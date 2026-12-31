@@ -8325,3 +8325,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dosyalar: `src/engine/daynight.js`, `src/engine/daynight3d.js`, ortak listeler (games, player, touch, sfx, catalog, bolumler, aramalar, diller), `tools/art/props.js` ve `scenes.js`, testler.
 - PR 642. Seçilen karede dönecek taşlar önceden parlar, kolayda kaç taş döneceği yazar. 2016 kural testi, derleme ve video testi geçti; dik ve yan telefon ile bilgisayar görüntülerine, el fotoğraflı sahte kameraya bakıldı. Gerçek telefon, canlı kamera ve çocukla denenmedi. Tarayıcı testi GitHub'da çalışıyor.
 - **Rapor:** Güneş ve ay taşlarını çevirerek robotla ya da iki kişi oynanan yeni bir tahta oyunu hazır.
+
+### 2026-12-31 | Claude (site) | HUP-398 | Canlı dala alındı (17444c5) | Yeni oyun: Gündüz Gece Taşları | PR 642
+
+- GitHub testleri yeşil. Canlı dalla birleşik hâlde derleme, 1697 oyun kuralı ve 319 öbür test geçti. 667×375 ve 390×844 boyunda oynandı, düğmelerin altında kalan bir şey yok. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** asıl kapakları bekliyoruz (yatay 720×480, kare 640×640), şimdikiler geçici.
+- **Rapor:** Yeni oyun Gündüz Gece Taşları geldi: araya alınan ay taşları güneşe döner, tahta aydınlanır. Robotla ya da iki kişi oynanır.
