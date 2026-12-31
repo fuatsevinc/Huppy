@@ -142,6 +142,9 @@ import './dew.js';
 import './dew-arena.js';
 import './area-arena.js';
 import './area.js';
+import './hilltop.js';
+import './caravan.js';
+import './warden.js';
 import './patrol.js';
 import './lander.js';
 import './angler.js';
@@ -341,7 +344,7 @@ function exit() {
   if (first && mode !== first) location.href = carry(pageUrl(document.documentElement.lang + '/oyun/' + shell.dataset.slugs.split(' ').find(s => s.startsWith(mode + ':')).split(':')[1] + '/')); else $('go').focus();
 }
 $('exit').onclick = exit;
-if (document.fullscreenEnabled) { $('full').hidden = false; $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }   // tam ekran reklam da görünebilsin diye yalnızca oyun değil, bütün sayfa
+if (document.fullscreenEnabled) { $('full').hidden = false; $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().then(() => game?.def.yatay && screen.orientation?.lock?.('landscape')).catch(() => {}); }   // tam ekran reklam da görünebilsin diye yalnızca oyun değil, bütün sayfa
 
 function setup() {
   const [vw, vh] = touch ? screenSize() : [video.videoWidth, video.videoHeight], k = Math.min(touch ? 9 : 1, 1280 / Math.max(vw, vh)), even = v => Math.round(v * k / 2) * 2;
@@ -494,9 +497,13 @@ $('siralama').onclick = e => { if (e.target === $('siralama')) closeRanks(); };
 $('kartac').onclick = () => { const c = players.create(fill(WIN.auto, { n: 1 }), 'robot-merhaba'); $('kazanc').children[2].textContent = c ? WIN.saved : WIN.fail; $('kartac').hidden = true; if (c) dispatchEvent(new Event('huppio-kart')); };
 
 // ---- oyunlar
+// Yan tutulunca güzel oynanan oyunlarda (yatay) dik duran telefona bir kez sorar. Kart açıkken oyun bekler, telefon dönünce kart kendiliğinden kapanır.
+let upright = false;
+const sideways = () => { const on = !!game?.def.yatay && !upright && !tv && !rec && !game.over && !menuOpen && !choosing && !waiting && !trouble && innerHeight > innerWidth && matchMedia('(pointer: coarse)').matches; if (on === $('yan').hidden) { $('yan').hidden = !on; if (on) { touch?.clear(); toastUntil = 0; hint(''); game.stop(); } else if (!choosing && !menuOpen) game?.hold(); } return on; };
+$('yangec').onclick = () => { upright = true; sideways(); };
 function playGame(now, dt) {
   if (look) { playLook(now, dt); return; }
-  if (!menuOpen && !choosing && !waiting && !trouble) day?.tick(dt, now); const on = !menuOpen && !choosing && !waiting && !trouble && !day?.holding;
+  const turn = sideways(); if (!menuOpen && !choosing && !waiting && !trouble && !turn) day?.tick(dt, now); const on = !menuOpen && !choosing && !waiting && !trouble && !turn && !day?.holding;
   if (touch) { if (on && !game.over) { if (game.def.body) { body = touch.body(game, dt); tracks = []; } else tracks = touch.hands(game, dt); } else tracks = []; }
   else if (game.def.family) trackFamily(now); else (usesBody(mode) ? trackBody : trackHands)(now); for (const t of tracks) { t.aim = t.size = t.grab = null; t.onStrip = t.busy = false; }
   if (on) { const t = game.t; game.body = body; game.faces = faces; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); counter.add(game.t - t); }
@@ -516,7 +523,7 @@ function playGame(now, dt) {
   if (game.look) { const name = game.look; game.look = null; openLook(name); }
 }
 function play(id) {
-  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; shell.classList.toggle('kol', !!touch?.stick.finger && sticks(id, picks[id]?.mode)); if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); versionButton(); if (day) { const d = dayOf(id); if (d !== day) { day.leave(); day = d || day; } if (game && d && picks[id]?.race) day.enter(id); else day.leave(); } together?.fit(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; shell.classList.toggle('kol', !!touch?.stick.finger && sticks(id, picks[id]?.mode)); if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); $('yan').hidden = true; versionButton(); if (day) { const d = dayOf(id); if (d !== day) { day.leave(); day = d || day; } if (game && d && picks[id]?.race) day.enter(id); else day.leave(); } together?.fit(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
@@ -731,7 +738,7 @@ function gestures(now) {
 // ---- kamerasız oyun: parmak, fare, klavye
 {
   const st = $('stage'), at = e => { const r = out.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H, e.pointerType === 'mouse']; };
-  const playing = () => touch && (game || studio) && !game?.over && !menuOpen && !choosing && !trouble && $('done').hidden;
+  const playing = () => touch && (game || studio) && !game?.over && !menuOpen && !choosing && !trouble && $('yan').hidden && $('done').hidden;
   st.addEventListener('pointerdown', e => { if (!playing() || e.button || e.target.closest('button')) return; document.activeElement?.blur(); try { st.setPointerCapture(e.pointerId); } catch { /* parmak bu arada kalktı */ } touch.press(e.pointerId, ...at(e)); });
   st.addEventListener('pointermove', e => { if (playing()) touch.move(e.pointerId, ...at(e)); });
   st.addEventListener('wheel', e => { if (playing() && !look && touch.roll(e.deltaMode ? e.deltaY * 30 : e.deltaY, game || studio)) e.preventDefault(); }, { passive: false });
