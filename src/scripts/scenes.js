@@ -49,6 +49,7 @@ import { drawPosy } from '../engine/posy.js';
 import { PICS } from '../engine/posy-rules.js';
 import { drawRill } from '../engine/rill.js';
 import { skyBack, skyFace } from '../engine/cirrus.js';
+import { PAINT as SKIFF, drawGleam, drawMist, drawSkiff } from '../engine/fog.js';
 import { drawDie, drawPawn, drawRoad } from '../engine/clover.js';
 import { STONES } from '../engine/clover-rules.js';
 import { drawLotus } from '../engine/lotus.js';
@@ -99,6 +100,7 @@ export const scenes = {
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  fog: ['#2b9fd0','#0f5f9c','robot-sevinc robot-dusun'],
   cirrus: ['#4aa3ea','#cdeaff','robot-sevinc robot-dusun'],
   clover: ['#7ccf4a','#dff5a8','robot-sevinc robot-merhaba'],
   rill: ['#7ccf4a','#dff5a8','robot-sevinc robot-merhaba'],
@@ -675,6 +677,12 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'fog': {
+      // İki kareye fener tutulur, sis kalkar ve tekne görünür.
+      const t=time%4.4, s=22, X=6, Y=17, up=k=>Math.min(1,Math.max(0,k)); x.strokeStyle='#ffffff40'; x.lineWidth=.6; for(let i=0;i<5;i++){ x.beginPath(); x.moveTo(X+i*s,Y); x.lineTo(X+i*s,Y+3*s); if(i<4){ x.moveTo(X,Y+i*s); x.lineTo(X+4*s,Y+i*s); } x.stroke(); }
+      const a=up((t-.7)*3), b=up((t-1.7)*3), out=up((t-2.3)*3); if(out>0){ x.save(); x.globalAlpha*=out; x.translate(X+2*s,Y+1.5*s+Math.sin(time*2)*.5); x.scale(s,s); drawSkiff(x,2,SKIFF[0]); x.restore(); }
+      for(let r=0;r<3;r++) for(let c=0;c<4;c++){ const k=r===1&&c===1?a:r===1&&c===2?b:0; if(k<1) drawMist(x,X+(c+.5)*s,Y+(r+.5)*s,s*1.05,r*5+c,(1-k)*.95); if(k>0&&out<1){ x.save(); x.globalAlpha*=k*(1-out); drawGleam(x,X+(c+.5)*s,Y+(r+.5)*s,s,time); x.restore(); } } draw(out>.5?'robot-sevinc':'robot-dusun',82,76-(out>.5?Math.abs(Math.sin(time*6))*3:0),30); break;
     }
     case 'cirrus': {
       // Eldeki uygun kart ortaya uçar, dönüp açık karta oturur.

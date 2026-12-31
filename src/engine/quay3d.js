@@ -42,6 +42,7 @@ const KINDS = {
   mavna: c => [hull(3, { color: c, deck: '#7f8798', high: .24, blunt: 4, wide: .385 }), ...['#ff8a1e', '#22b866', '#2f7bff', '#ffcf2e'].map((k, i) => box(.44, .24, .27, k, .52 - (i >> 1) * .50, .27, (i % 2 ? 1 : -1) * .15)), ...['#ff8a1e', '#22b866', '#2f7bff', '#ffcf2e'].flatMap((k, i) => [-.13, 0, .13].map(d => box(.02, .20, .28, new Color(k).multiplyScalar(.7).getStyle(), .52 - (i >> 1) * .50 + d, .275, (i % 2 ? 1 : -1) * .15))), ...cabin(.36, .36, .44, -.86, .15, c)],
   feribot: c => [hull(3, { color: c, deck: '#dfe6ee', high: .26, blunt: 3 }), box(1.62, .20, .56, '#ffffff', -.18, .28, 0), ...Array.from({ length: 6 }, (_, i) => [-1, 1].map(s => box(.15, .085, .02, '#2b6a9a', -.82 + i * .25, .30, s * .283))).flat(), box(1.70, .035, .62, '#eef2f7', -.18, .39, 0), box(.56, .18, .42, '#ffffff', .22, .49, 0), box(.02, .10, .34, GLASS, .505, .50, 0), box(.62, .035, .48, c, .22, .59, 0), pipe(.09, .075, .26, c, -.36, .53, 0), pipe(.078, .078, .06, '#ffffff', -.36, .60, 0), ...[-.76, -.58].flatMap(x => [-.13, .13].map(z => box(.11, .06, .16, '#ffb02e', x, .43, z)))],
 };
+export { KINDS, ball, box, cabin, hull, pipe, ring };
 export const KIND = b => !b.k ? 'robot' : b.len === 2 ? ['kayik', 'surat', 'romork', 'yelken'][b.look % 4] : ['balikci', 'mavna', 'feribot'][b.look % 3];
 
 export class Harbour extends Garden {
@@ -92,7 +93,10 @@ export class Harbour extends Garden {
   }
   // Fener kulesi ve palmiyeli ada: açık denizde, teknenin yolunun dışında.
   isle(P, W, H, tall, line, h) {
-    const px = (X, Y) => ({ x: (X - P.x) / P.s - h, z: (Y - P.y) / P.s - h }), g = new Group(), at = tall ? px(W * (line > 0 ? .22 : .80), P.y - P.s * 1.28) : px((P.x + P.n * P.s + W) / 2 + P.s * .35, H * (line > 0 ? .37 : .74)), k = tall ? .82 : 1.05; g.position.set(at.x, 0, at.z); g.scale.setScalar(k); this.sea.isle.value.set(at.x, at.z, .92 * k, 0); this.out.add(g);
+    const px = (X, Y) => ({ x: (X - P.x) / P.s - h, z: (Y - P.y) / P.s - h }), at = tall ? px(W * (line > 0 ? .22 : .80), P.y - P.s * 1.28) : px((P.x + P.n * P.s + W) / 2 + P.s * .35, H * (line > 0 ? .37 : .74)), k = tall ? .82 : 1.05; this.islet(at, k);
+  }
+  islet(at, k) {
+    const g = new Group(); g.position.set(at.x, 0, at.z); g.scale.setScalar(k); this.sea.isle.value.set(at.x, at.z, .92 * k, 0); this.out.add(g);
     const put = (q, m, x, y, z) => this.solid(q, m, x, y, z, g), sand = new MeshStandardMaterial({ color: '#f0d29a', roughness: 1 }), grass = new MeshStandardMaterial({ color: '#69b045', roughness: 1 }); put(new SphereGeometry(1, 40, 14, 0, TAU, 0, Math.PI / 2).scale(.98, .16, .84), sand, 0, -.02, 0); put(new SphereGeometry(1, 36, 14, 0, TAU, 0, Math.PI / 2).scale(.66, .24, .54), grass, -.05, .03, -.03);
     const white = new MeshPhysicalMaterial({ color: '#ffffff', roughness: .45, clearcoat: .4 }), red = new MeshPhysicalMaterial({ color: '#e5303f', roughness: .4, clearcoat: .5 }); for (let i = 0; i < 5; i++) put(new CylinderGeometry(.235 - (i + 1) * .021, .235 - i * .021, .27, 32), i % 2 ? red : white, 0, .33 + i * .27, 0); put(new CylinderGeometry(.21, .19, .05, 32), this.iron, 0, 1.57, 0); this.lamp = put(new CylinderGeometry(.115, .115, .20, 24), new MeshStandardMaterial({ color: '#fff4b0', emissive: '#ffd84a', emissiveIntensity: 1.2 }), 0, 1.69, 0); put(new ConeGeometry(.19, .20, 32), red, 0, 1.89, 0); put(new SphereGeometry(.035, 10, 8), white, 0, 2.01, 0);
     [[-.55, .05, .95, 0], [.52, .12, .80, 1], [-.36, .34, .66, 1]].forEach(([x, z, s, i]) => { const m = this.palms[i], t = m.map.image, o = put(new PlaneGeometry(t.width / t.height, 1).translate(0, .5, 0), m, x, .08, z); o.scale.setScalar(s); o.rotation.x = -.35; });

@@ -7576,6 +7576,49 @@ test('bulut destesi: her sürüm sonuna kadar oynanır, düz çizim hatasızdır
   } finally { globalThis.document = doc; }
 });
 
+// --- Sisteki Tekneler ---
+const Fog = await import('../src/engine/fog-rules.js'), { ROUND: FOG_ROUND, PART: FOG_PART, WHOLE: FOG_WHOLE } = await import('../src/engine/fog.js');
+const fogSet = (mode = 'kolay', { W = 1280, H = 720, touch = true, seed = 7 } = {}) => { const g = new Game('fog', W, H, null, { touch, mode }); g.wait = 0; g.fogStart(skySeed(seed)); return g; }, fogRun = (g, s, p) => { for (let i = 0; i < s * 60; i++) g.update(1 / 60, p ? [posyTip(p)] : []); }, fogWait = g => { for (let i = 0; i < 4000 && (g.fog_.aim || g.fog_.turn && g.fog_.phase === 'ara'); i++) g.update(1 / 60, []); }, fogGo = (mode, o) => { const g = fogSet(mode, o); if (g.fog_.phase === 'sakla') g.fogDo('basla'); return g; }, fogSee = B => B.boats.flatMap(b => b.cells);
+test('sisteki tekneler: tekneler sığar ve değmez, fener doğru söyler, bulunan teknenin çevresi açılır, sayı en yakın tekneyi gösterir', () => {
+  for (const [id, L] of Object.entries(Fog.BAYS)) for (let seed = 1; seed < 40; seed++) {
+    const B = Fog.bay(L, skySeed(seed)), n = L.n; assert.deepEqual(B.boats.map(b => b.len), L.fleet); assert.equal(new Set(fogSee(B)).size, L.fleet.reduce((a, b) => a + b), id); for (let i = 0; i < n * n; i++) for (let j = 0; j < n * n; j++) if (B.at[i] >= 0 && B.at[j] >= 0 && B.at[i] !== B.at[j]) assert.ok(Math.max(Math.abs((i / n | 0) - (j / n | 0)), Math.abs(i % n - j % n)) > 1, id + ' değiyor');
+    for (const b of B.boats) { const d = b.v ? n : 1; b.cells.forEach((c, k) => { assert.equal(c, b.cells[0] + k * d); if (!b.v) assert.equal(c / n | 0, b.cells[0] / n | 0); }); } const b = B.boats[0]; b.cells.forEach((c, k) => { const r = Fog.shine(B, c); assert.ok(r.hit); assert.equal(r.done, k === b.len - 1); }); assert.equal(Fog.shine(B, b.cells[0]), null); for (let i = 0; i < n * n; i++) if (B.shot[i] === 3) assert.equal(B.at[i], -1); assert.ok(B.shot.includes(3));
+    for (let i = 0; i < n * n; i++) { const d = Fog.steps(B, i); assert.equal(d === 0, B.at[i] >= 0); }
+    // Arayan yalnızca görünene bakar ve olası yerleri hiç kaçırmaz.
+    const C = Fog.bay(L, skySeed(seed + 90)); let k = 0; while (!Fog.clear(C)) { const W = Fog.chance(C, true), i = Fog.seek(C, skySeed(seed + k), 1, true), open = C.boats.filter(b => !b.done && b.hit); assert.ok(W[i] > 0 && !C.shot[i]); assert.ok(open.length || C.boats.every(b => b.done || b.cells.every(c => W[c] > 0)), 'gizli tekne elenmez'); Fog.shine(C, i); assert.ok(++k <= n * n); }
+  }
+});
+test('sisteki tekneler: karıştır ve başla, bulunca yeniden bakılır, ıskada sıra robota geçer, biten koy 10 puan verir', () => {
+  for (const [W, H] of [[1280, 720], [640, 1385]]) {
+    const g = fogSet('orta', { W, H }), at = i => g.fogSpots().find(s => s.i === i), was = g.fog_.own; assert.equal(g.fogSpots().length, 2); skyTap(g, at('karis')); assert.notEqual(g.fog_.own, was); skyTap(g, at('basla')); const Q = g.fog_, F = Q.far; assert.equal(Q.phase, 'ara'); assert.equal(g.fogSpots().length, 36);
+    const [b, c] = F.boats; skyTap(g, at(b.cells[0])); fogRun(g, .6); assert.equal(g.score, FOG_PART); assert.equal(Q.turn, 0, 'bulunca sıra sende kalır'); for (const i of b.cells.slice(1)) { skyTap(g, at(i)); fogRun(g, .6); } assert.equal(g.score, b.len * FOG_PART + FOG_WHOLE); assert.ok(b.done); assert.equal(Q.word, 6);
+    const s = g.fogSpots().find(s => F.at[s.i] < 0); skyTap(g, s); fogRun(g, .6); assert.equal(Q.turn, 1); assert.equal(g.fogSpots().length, 0, 'robotun sırasında dokunulmaz'); fogWait(g); assert.equal(Q.turn, 0); assert.ok(Q.own.shot.some(Boolean)); const p = { ...g.fogCell(s.i, g.fogPlace().a, 6) }; skyTap(g, p); assert.equal(Q.word, 13); assert.equal(Q.turn, 0);
+    for (const i of fogSee(F)) if (!F.shot[i]) { skyTap(g, at(i)); fogRun(g, .6); } assert.equal(Q.phase, 'son'); assert.ok(Q.won); assert.equal(g.score, 10 * FOG_PART + 4 * FOG_WHOLE + FOG_ROUND); fogRun(g, 4.2); assert.equal(g.fog_.stage, 1); assert.equal(g.fog_.phase, 'sakla'); assert.ok(!g.over);
+  }
+  const g = fogGo('kolay'), Q = g.fog_; Q.turn = 1; for (const i of fogSee(Q.own).slice(0, -1)) Fog.shine(Q.own, i); Q.aim = { i: fogSee(Q.own).at(-1), t: 9 }; g.update(1 / 60, []); assert.equal(Q.phase, 'son'); assert.ok(!Q.won); assert.equal(g.score, 0);
+});
+test('sisteki tekneler: tek kişilikte ıska fener götürür, kamerada bekleyen parmak bakar, klavye gezer, ipucu gizliyi söylemez', () => {
+  const g = fogSet('tek'), Q = g.fog_; assert.equal(Q.phase, 'ara'); assert.equal(Q.own, null); let n = 0; for (let i = 0; i < 49 && Q.phase === 'ara'; i++) if (Q.far.at[i] < 0 && !Q.far.shot[i]) { g.fogDo(i); fogRun(g, .6); n++; assert.equal(Q.turn, 0); } assert.equal(n, Fog.BAYS.tek.lamps); assert.equal(Q.phase, 'son'); assert.ok(!Q.won);
+  const c = fogGo('kolay', { touch: false }), R = c.fog_, i = R.far.boats[0].cells[0], p = c.fogSpots().find(s => s.i === i); fogRun(c, .5, p); assert.equal(R.far.shot[i], 0); fogRun(c, 1, p); assert.equal(R.far.shot[i], 2); fogRun(c, 2, p); assert.equal(R.far.shot.filter(Boolean).length, 1, 'bekleyen parmak bir kez bakar');
+  const k = fogSet('kolay'), put = a => { k.fogPad = [a]; k.update(1 / 60, []); }; put([1, 0]); assert.equal(k.fog_.pad, 'basla'); put('sec'); assert.equal(k.fog_.phase, 'ara'); put([1, 0]); assert.equal(k.fog_.pad, 12); put([1, 0]); put([0, -1]); assert.equal(k.fog_.pad, 8); put('sec'); fogRun(k, .6); assert.ok(k.fog_.far.shot[8]);
+  const h = fogGo('kolay'), A = h.fogHint(); assert.equal(A, -1); h.fog_.idle = 7; const tip = h.fogHint(); assert.ok(tip >= 0 && !h.fog_.far.shot[tip]); const other = fogGo('kolay', { seed: 21 }); other.fog_.idle = 7; assert.equal(other.fogHint(), tip, 'boş koyda ipucu tekneye bağlı değildir');
+});
+test('sisteki tekneler: koylar her ekranda sığar, düğmelerin altına girmez, birbirinden ayrılır, on dilde yazıları vardır', async () => {
+  const was = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[390, 844], [360, 640], [844, 390], [667, 375], [1280, 720], [820, 1180], [1024, 768], [1920, 1080]]) for (const touch of [true, false]) for (const mode of ['zor', 'tek']) {
+    globalThis.innerWidth = w; globalThis.innerHeight = h; const k = 1280 / Math.max(w, h), g = fogSet(mode, { W: w * k, H: h * k, touch }), at = [w, h, touch, mode].join(), P = g.fogPlace(), px = v => v / k, { a, b } = P, over = (A, B) => A.x < B.x + B.d && B.x < A.x + A.d && A.y < B.y + B.d && B.y < A.y + A.d;
+    assert.ok(px(a.x) > 10 && px(a.x + a.d) <= w && px(a.y) >= (w > h ? 12 : 160), at); assert.ok(px(a.y + a.d) <= h - (touch ? 8 : 70), at); if (w > h && h < 500) assert.ok(px(a.x + a.d) <= w - 305 || px(a.y) > 66, at + ' düğme'); assert.ok(px(a.s) > (touch ? 30 : 24), at + ' kare ' + px(a.s));
+    if (mode === 'zor') { assert.ok(!over(a, b), at + ' koylar üst üste'); assert.ok(px(b.x) >= 0 && px(b.x + b.d) <= w && px(b.y + b.d) <= h - (touch ? 8 : 70), at); if (w > h) assert.ok(px(b.y) >= 114, at + ' sürüm kutusu'); if (touch) assert.ok(px(b.x + b.d) <= w - 78 || px(b.y + b.d) <= h - 78, at + ' kayıt'); for (const q of P.btn) { assert.ok(px(q.r) > 20 && px(q.x + q.r) <= w && px(q.x - q.r) >= 0, at); assert.ok(w < h ? q.y - q.r > a.y + a.d : q.x - q.r > a.x + a.d && px(q.y - q.r) > 112, at + ' düğmeler'); } assert.ok(P.btn[1].x - P.btn[0].x > P.btn[0].r * 2, at); }
+    if (mode === 'zor') g.fogDo('basla'); for (const s of g.fogSpots()) assert.equal(g.fogAt(s, P), s.i, at);
+  } } finally { [globalThis.innerWidth, globalThis.innerHeight] = was; }
+  for (const l of LANGS) { const p = (await import(`../src/i18n/diller/${l}.js`)).default.play; assert.equal(p.fogWords.length, 15, l); assert.deepEqual(Object.keys(p.versions.fog), Object.keys(Fog.BAYS), l); assert.ok(p.fogWords.every(w => w.length <= 50), l); }
+});
+test('sisteki tekneler: her sürüm sonuna kadar oynanır, düz çizim hatasızdır, sahne yerleri alır, ekran dönünce oyun sürer', () => {
+  const doc = globalThis.document; try { const pen = new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? () => ({ width: 10 }) : /Gradient$/.test(String(k)) ? () => ({ addColorStop() {} }) : (...a) => { for (const v of a) if (typeof v === 'number') assert.ok(Number.isFinite(v), String(k)); }, set: (o, k, v) => { o[k] = v; return true; } }); globalThis.document = { createElement: () => ({ getContext: () => pen }) };
+    for (const [mode, L] of Object.entries(Fog.BAYS)) for (let seed = 1; seed < 5; seed++) { let g = fogSet(mode, { seed }), n = 0, wins = 0; while (!g.over && n++ < 40000) { const Q = g.fog_; if (Q.phase === 'sakla') g.fogDo('basla'); else if (Q.phase === 'ara' && !Q.turn && !Q.aim) g.fogDo(Fog.seek(Q.far, Q.rnd, .8, L.echo)); if (n === 200) { const at = JSON.stringify([Q.far, Q.own]); g = g.turned(640, 1385, { mode }); g.wait = 0; assert.equal(JSON.stringify([g.fog_.far, g.fog_.own]), at); } g.update(1 / 30, []); if (n % 15 === 0) g.fogDraw(pen); wins = g.fog_.wins; } assert.ok(g.over, mode); assert.equal(g.fog_.stage, L.rounds - 1); assert.ok(g.score >= wins * FOG_ROUND); assert.ok(g.fog_.mist.every(Number.isFinite)); }
+    const g = fogGo('kolay'); let got; g.view = { scene: { fog: true, render: q => (got = q, {}) } }; g.fogDraw(pen); assert.ok([got.own.x, got.own.y, got.own.s, got.P.a.s].every(Number.isFinite));
+  } finally { globalThis.document = doc; }
+});
+
 // --- Renk hafızası: gece göleti ---
 const { RULES: LOTUS, HUES } = await import('../src/engine/lotus.js');
 const pondGame = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('simon', W, H, null, { touch, mode }), t = new Touch(), run = n => { while (n-- > 0) g.update(1 / 60, touch ? t.hands(g, 1 / 60) : []); }, tap = i => { const p = g.pads()[i]; t.press(1, p.x, p.y); run(2); t.release(1); run(14); }, turn = () => { let n = 0; while (!g.mine && !g.over && n++ < 3000) run(1); }; g.wait = 0; return { g, t, run, tap, turn }; };
