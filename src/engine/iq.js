@@ -36,7 +36,7 @@ Object.assign(Game.prototype, {
   iqPlace() {
     const { U, W, H } = this, cam = !this.touch, wide = W > H, px = pixel(W, H), q = this.iq_?.q || {}, stem = this.iq_?.phase === 'bak' ? q.flash : q.stem, n = q.options?.length || 4, long = !!q.wide; let text, x0, x1, y0, y1, bot = null, desk;
     if (wide) {
-      const from = W * .175, to = Math.min(W * .70, W - BAR * px); const slim = px > 1.4; text = { x: (from + to) / 2, y: H * (slim ? .080 : .068), z: H * (slim ? .050 : .058), w: to - from, lines: 2 }; const room = !cam; x0 = W * .03; x1 = room ? W * .80 : W * .97; y0 = Math.max(H * .20, 94 * px); y1 = cam ? H - Math.max(H * .15, 100 * px) : H * .92; desk = H * .945; if (room) bot = { x: W * .90, h: Math.min(H * .50, W * .20) };
+      const from = W * .175, to = Math.max(W * .42, Math.min(W * .70, W - BAR * px)); const slim = px > 1.4; text = { x: (from + to) / 2, y: H * (slim ? .080 : .068), z: H * (slim ? .050 : .058), w: to - from, lines: 2 }; const room = !cam; x0 = W * .03; x1 = room ? W * .80 : W * .97; y0 = clamp(94 * px, H * .20, H * .27); y1 = cam ? H - clamp(100 * px, H * .15, H * .27) : H * .92; desk = H * .945; if (room) bot = { x: W * .90, h: Math.min(H * .50, W * .20) };
     } else {
       const top = U * (H > W * 1.4 ? .29 : .23); text = { x: W / 2, y: top + U * .10, z: U * .062, w: W * .80, lines: 2 }; const tall = H > W * 1.65 && !cam; x0 = W * .03; x1 = W * .97; y0 = top + U * .245; y1 = H - (cam ? U * .31 : tall ? U * .34 : Math.max(U * .12, 72 * px)); desk = H - (tall ? U * .06 : U * .02); if (tall) bot = { x: W * .5, h: U * .29 };
     }
