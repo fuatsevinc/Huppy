@@ -45,6 +45,7 @@ import * as Lantern from '../src/engine/lantern.js';
 import * as Yarn from '../src/engine/yarn.js';
 import * as Panes from '../src/engine/panes.js';
 import * as Jigsaw from '../src/engine/jigsaw.js';
+import * as Tiles from '../src/engine/tiles.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -6815,4 +6816,43 @@ test('vadide bisiklet: engel can götürür, sakin yolda yalnızca yavaşlatır;
 test('vadide bisiklet: her sırada geçilecek boş bir şerit vardır, yollar sırayla değişir', () => {
   for (let s = 1; s < 40; s++) seeded(s * 7919, () => { const g = new Game('bike', 1280, 720, null, { touch: true, mode: 'vadi' }), Q = g.bikeStart(); for (let k = 0; k < 40; k++) { Q.s = k * 100; g.bikeGrow(Q, Bike.RULES.vadi); const rows = new Map(); for (const o of Q.things) if (o.no >= 0) rows.set(o.no, [...rows.get(o.no) || [], o]); for (const r of rows.values()) { assert.ok(r.length < 3); const open = Bike.LANES.filter(x => r.every(o => Math.abs(o.x - x) > 1.6)); assert.ok(open.length); assert.ok(Q.cells.some(c => Math.abs(c.s - r[0].s) < 9 && open.includes(c.x)) || r[0].s < Q.s + 3); } } });
   const seen = new Set(); for (let i = 0; i < 3; i++) seen.add(new Game('bike', 1280, 720, null, { touch: true, mode: 'sure' }).bikeStart().place); assert.equal(seen.size, 3); assert.equal(new Game('bike', 1280, 720, null, { touch: true, mode: 'koy' }).bikeStart().place, 'koy');
+});
+
+// ---- Taşların Altındaki Resim
+const stoneSet = (mode = 'klasik', touch = true, W = 1280, H = 720, seed = 5) => { const g = new Game('tiles', W, H, null, { touch, mode }); g.wait = 0; g.met = true; g.tilesStart(hogSeed(seed * 7919)); for (let i = 0; i < 400 && g.tiles_.phase !== 'oyna'; i++) g.update(1 / 60, touch ? [] : jigHand({ x: W - 3, y: 3 }, false)); g.update(1 / 60, touch ? [] : jigHand({ x: W - 3, y: 3 }, false)); return g; };
+test('taşların altındaki resim: her dizilişin çözümü vardır, ilk kat resmin tamamını örter', () => {
+  for (const mode of Object.keys(Tiles.SIZES)) for (let n = 1; n <= 9; n++) {
+    const g = stoneSet(mode, true, 1280, 720, n), L = Tiles.SIZES[mode]; for (let r = 1; r < n % L.heaps.length + 1; r++) g.tilesStart(); const { all, rnd } = g.tiles_, count = {}; assert.ok(Tiles.pairs(all).length); for (const m of all) count[m.kind] = (count[m.kind] || 0) + 1; assert.ok(Object.values(count).every(c => c % 2 === 0));
+    assert.equal(all.filter(m => m.z === 0).length, L.a * L.b); for (const m of all) assert.ok(m.u >= 0 && m.v >= 0 && m.u <= L.a - 1 && m.v <= L.b - 1 && (!m.z || all.some(q => q.z === m.z - 1 && Math.abs(q.u - m.u) < 1 && Math.abs(q.v - m.v) < 1))); for (const p of all) assert.ok(!all.some(q => q !== p && q.z === p.z && Math.abs(q.u - p.u) < .99 && Math.abs(q.v - p.v) < .99), 'taşlar iç içe girmez');
+    const order = Tiles.deal(all, Array.from({ length: all.length / 2 }, (_, i) => i % L.kinds), rnd); for (const [p, q] of order) { assert.ok(Tiles.free(all, p) && Tiles.free(all, q) && p.kind === q.kind); p.gone = q.gone = true; }
+  }
+});
+test('taşların altındaki resim: kapalı ve farklı taş kalkmaz, ampul yarım puan verir, resimler depoda vardır', async () => {
+  const { existsSync } = await import('node:fs'); for (const p of Jigsaw.PICS) assert.ok(existsSync(new URL(`../public/kapaklar/${p}-kare.webp`, import.meta.url)), p); for (const k of Tiles.KINDS) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  const g = stoneSet(), Q = g.tiles_, shut = Q.all.find(m => !Tiles.free(Q.all, m)), [a, b] = Tiles.pairs(Q.all)[0], other = g.tilesFree().find(m => m.kind !== a.kind); assert.equal(g.tilesTry(a, shut), false); assert.equal(g.tilesTry(a, other), false); assert.ok(!a.gone && !shut.gone && !other.gone); assert.equal(g.score, 0);
+  g.tilesTry(a, b); assert.ok(a.gone && b.gone); assert.equal(g.score, 10); g.tilesPress('ipucu'); g.tilesTry(...Q.tip); assert.equal(g.score, 15);
+});
+test('taşların altındaki resim: açıkta eş kalmayınca taşlar karışır, üst üste kalan son iki taş yan yana serilir', () => {
+  for (let n = 1; n < 6; n++) {
+    const g = stoneSet('klasik', true, 1280, 720, n), Q = g.tiles_, top = Q.all.find(m => m.z === 1), low = Q.all.find(m => m.z === 0 && Math.abs(m.u - top.u) < 1 && Math.abs(m.v - top.v) < 1), kind = Tiles.pairs(Q.all)[0]; for (const m of Q.all) m.gone = ![top, low, ...kind].includes(m); if (new Set([top, low, ...kind]).size < 4) continue; top.kind = low.kind = 9; for (const m of kind) m.kind = 8; g.tilesMatch(...kind); assert.equal(Q.phase, 'karis'); for (let i = 0; i < 90; i++) g.update(1 / 60, []); assert.equal(Q.phase, 'oyna'); const p = Tiles.pairs(Q.all); assert.equal(p.length, 1); g.tilesTry(...p[0]); assert.equal(Q.phase, 'son'); assert.equal(g.score, 10 + 10 + 10);
+  }
+});
+for (const mode of Object.keys(Tiles.SIZES)) for (const by of ['sürükle', 'dokun', 'el', 'tuş']) test(`taşların altındaki resim: ${mode} ${by} ile biter`, () => {
+  const tall = by !== 'tuş', g = stoneSet(mode, by !== 'el', tall ? 390 : 1280, tall ? 844 : 720, mode.length + by.length), t = new Touch(), hs = g.U * .12; let hand = [], want = 0; const run = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, by === 'el' ? hand : t.hands(g, 1 / 60)); }, tap = k => { t.key(k, true, g); run(); t.key(k, false, g); run(); }, seen = new Set();
+  for (let k = 0; k < 9000 && !g.over; k++) {
+    const Q = g.tiles_; seen.add(Q.pic); if (Q.phase !== 'oyna') { hand = jigHand({ x: g.W - 3, y: 3 }, false, hs); run(); continue; } run(2); const P = g.tilesPlace(), [m, q] = Tiles.pairs(Q.all)[0], A = g.tilesCell(m), c = g.tilesCell(q), Z = { x: c.x, y: c.y + g.tilesLift(P) };
+    if (by === 'sürükle') { t.press(1, A.x, A.y); run(3); t.move(1, (A.x + Z.x) / 2, (A.y + Z.y) / 2); run(3); t.move(1, Z.x, Z.y); run(12); t.release(1); run(3); } else if (by === 'dokun') { for (const p of [A, c]) { t.press(1, p.x, p.y); run(3); t.release(1); run(3); } }
+    else if (by === 'el') { hand = jigHand(A, false, hs); run(12); hand = jigHand(A, true, hs); run(12); for (let i = 1; i <= 20; i++) { hand = jigHand({ x: A.x + (Z.x - A.x) * i / 20, y: A.y + (Z.y - A.y) * i / 20 }, true, hs); run(2); } run(8); hand = jigHand(Z, false, hs); run(14); }
+    else { for (const m2 of [m, q]) { Q.pad = m2; tap(' '); } }
+    assert.ok(m.gone && q.gone, `${mode} ${by} ${m.i} ${q.i}`); want += 10;
+  }
+  assert.ok(g.over); assert.equal(seen.size, Tiles.SIZES[mode].heaps.length); assert.ok(g.score >= want + 10 * seen.size); assert.ok(g.score >= Tiles.SIZES[mode].stars[2], String(g.score));
+});
+test('taşların altındaki resim: oklarla bütün açık taşlara gidilir', () => { for (const mode of Object.keys(Tiles.SIZES)) for (const [W, H] of [[1280, 720], [390, 844]]) { const g = stoneSet(mode, true, W, H), Q = g.tiles_, open = g.tilesFree(), seen = new Set([open[0]]), list = [open[0]]; for (const m of list) for (const move of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { Q.pad = m; g.tilesPad = [{ move }]; g.update(1 / 60, []); if (!seen.has(Q.pad)) { seen.add(Q.pad); list.push(Q.pad); } } assert.equal(seen.size, open.length, `${mode} ${W}`); } });
+test('taşların altındaki resim: her ekranda tahta ve düğmeler sığar, yazılar on dilde', async () => {
+  for (const touch of [true, false]) for (const mode of Object.keys(Tiles.SIZES)) for (const [W, H] of [[1280, 720], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [768, 1024], [390, 844]]) {
+    const g = stoneSet(mode, touch, W, H), P = g.tilesPlace(), B = P.board, at = [W, H, touch, mode].join(); assert.ok(B.x >= 0 && B.x + B.w <= W && B.y + B.h <= (touch || W > H ? H * .95 : H - g.U * .29), at); assert.ok(P.C > g.U * .08, at + ' taş ' + P.C / g.U); const high = Math.min(...g.tiles_.all.map(m => g.tilesCell(m, P, null).y)) - P.C * .5; assert.ok(high > P.text.y + P.text.z * .6, at + ' yazı ' + high);
+    for (const k of P.keys) { assert.ok(k.x - k.r >= 0 && k.x + k.r <= W && k.y + k.r <= H, at); assert.ok(W > H ? k.x - k.r > B.x + B.w : k.y + k.r < high, at + ' düğme'); assert.ok(Math.abs(k.y - P.text.y) > k.r + P.text.z * .5, at + ' yazı'); }
+  }
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(o.play.tilesWords).size, 10, l); assert.deepEqual(Object.keys(o.play.versions.tiles), Object.keys(Tiles.SIZES), l); }
 });
