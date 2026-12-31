@@ -18,7 +18,7 @@ Object.assign(Game.prototype, {
   lapHear(A, m) {
     if (m.kind === 'hello') { A.track = lay(m.seed); A.gone = new Set(m.away); A.clk = m.clock; A.tick = m.clock & 65535; A.zero = null; A.round = null; return; } if (m.kind !== 'step' || !A.track) return; A.clk += (m.ms - A.tick) & 65535; A.tick = m.ms; if (A.zero == null) A.zero = A.clk / 1000;
     for (const g of m.gone) { A.gone.add(g.no); if (g.by === A.id && this.park_?.me && !A.took?.has(g.no)) this.lapPick(A, g.no); } for (const i of m.back) { A.gone.delete(i); A.took?.delete(i); }
-    A.heat = m.heat; if (A.round != null && m.round !== A.round) { A.podium = m.podium.filter(i => i < 255).map(i => ({ id: i, bot: !A.map.some(p => p.id === i && !p.bot) })); A.cheer = 6; A.place = A.was; } A.round = m.round; A.was = m.rank;
+    A.heat = m.heat; if (A.round != null && m.round !== A.round) { A.podium = m.podium.filter(i => i < 255).map(i => ({ id: i, bot: !A.map.some(p => p.id === i && !p.bot) })); A.cheer = 6; const at = m.podium.indexOf(A.id); A.place = at < 0 ? A.was : at + 1; } A.round = m.round; A.was = m.rank;
   },
   lapPick(A, i) { const c = A.track.cells[i], p = this.parkPoint(c.x, this.lapFar(-c.y), .8); (A.took ||= new Set()).add(i); this.burst(p.x, p.y, '#4dffa0', 7, .5); this.say('catch'); },
   lapNow(A) { return A.zero == null ? 0 : A.zero + performance.now() / 1000 - (A.lead ?? performance.now() / 1000); },
