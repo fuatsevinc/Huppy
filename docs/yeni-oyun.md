@@ -94,6 +94,7 @@ Telli Hayvanlar oyununun uzun hayvanları da Blender ile üretilir: `python3 too
 - Masa üstü ve oda için örnek `billiard3d.js`: masa dik ekranda döner, `frame()` hepsini görüntüye sığdırır, topların üç lambalı yansıması `lamps()` içindeki çevreden gelir.
 - Işıklı salon ve cam top için örnek `pinball3d.js`: `halo()` parlayan nesnenin ışığını çizer, `orb()` maskotu cam topun içine koyar.
 - Yüzlerce eşyalı açık alan için örnek `clump3d.js`: `bit()` parçaları renkleriyle birleştirir, `lay()` bir türün bütün örneklerini tek seferde çizer; toprak ve yol gölgelendiriciyle boyanır.
+- Sürücünün gözünden yol ve dağ manzarası için örnek `bike3d.js`: `LOOK` tablosuna yeni yol eklenir, yamaçlar `tools/vadi` ile bir kez çizilip derinliğiyle birlikte kurulur, ıslak yol `reflect()` ile sahneyi yansıtır. Hız bulanıklığının değmeyeceği parçalar saydamlığı 0 yazar.
 - Işıklı mağara, asılı yol ve cam bilye için örnek `marble3d.js`: `crystals()` kristal öbeği kurar, göl ve ışık huzmeleri gölgelendiriciyle çizilir, her bölümde eski yolun parçaları bellekten silinir.
 - Kareli bahçe, çiçek ve pamuk gibi bulut için örnek `shield3d.js`: `dye()` rengi köşelere yazar, `part()` parçayı çoğaltılabilir yapar, `lay()` her karede dizer; `seat()` kamerayı tahta her ekrana sığacak kadar uzaklaştırır.
 - Kumsal ve haritaya göre kazılan yol için örnek `sprinkler3d.js`: `carve()` yolu kumun içine gerçekten oyar ve kenarına çakıl dizer, `sand()` kıyıya vuran köpüğü çizer; harita dik ekranda yan döner.

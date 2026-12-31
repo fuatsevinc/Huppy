@@ -133,6 +133,7 @@ import '../engine/pinball.js';
 import '../engine/clump.js';
 import '../engine/marble.js';
 import '../engine/shield.js';
+import '../engine/bike.js';
 import '../engine/sprinkler.js';
 import '../engine/halo.js';
 import '../engine/brick.js';
@@ -171,6 +172,7 @@ const CONTENT = {
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
   halo: { slug: 'isik-cemberi', category: 'hizli', color: '#2b4a9c' },
   sprinkler: { slug: 'kule-bekcisi', category: 'zihin', color: '#1f8fc4' },
+  bike: { slug: 'vadide-bisiklet', category: 'hizli', color: '#4d7f8f' },
   shield: { slug: 'bahce-kalkani', category: 'zihin', color: '#2f8f3f' },
   marble: { slug: 'bilye-yolu', category: 'hizli', color: '#5a4fc4' },
   clump: { slug: 'yapiskan-top', category: 'hizli', color: '#1f9d6b' },
