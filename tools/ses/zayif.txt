@@ -1,0 +1,69 @@
+de 0.4 Uhr -> Or.
+de 0.5 Ei -> Ai
+de 0.812 Maus: lebt woanders -> Mouse, Lettwanders.
+en 0.571 bee -> to be
+fr 0.571 œuf -> Duff.
+fr 0.645 Phoque : vit ailleurs -> Fouki, vite à yours.
+fr 0.571 8 -> Oui
+fr 0.8 Algues : vit ailleurs -> Auges Vitaille !
+fr 0.812 Krill : vit ailleurs -> Criu vite ailleurs.
+fr 0.733 Orque : vit ailleurs -> Or que... Vichayers.
+fr 0.667 Le manteau te tient chaud -> Le mentote t'enchô.
+fr 0.842 Le phoque mange le krill -> Le foque mange le criou.
+fr 0.828 Il pleut ! Que met-on ? -> Il pleut, qu'il met.
+fr 0.692 Herbe : vit ailleurs -> Erbivitair.
+fr 0.816 Le krill ne mange pas le phoque -> L'écrie une manche pas le foque.
+it 0.732 Il krill mangia le alghe -> Il che il manggia le augie.
+it 0.5 foca -> Soka
+it 0.842 Il pesce mangia il krill -> Il pece mangia il crìa.
+nl 0.571 vis -> Lies.
+nl 0.808 De arend eet de sprinkhaan niet -> De aren't aids de spring kan niet.
+nl 0.842 De arend eet de rups niet -> Jaren het de rups niet.
+nl 0.75 De muis eet de arend niet -> De moe is et je aan en niet.
+nl 0.4 ei -> Hey!
+pt 0.333 Rosa -> Há
+pt 0.4 Roxo -> Mói chó.
+vi 0.788 Cáo ăn sâu bướm. Loài bị ăn nay sẽ nhiều lên. -> Cáo Ấn sâu bường, lại bị Ấn này sẽ nhiều lên
+vi 0.235 Sáng -> Cảm ơn các bạn đã
+vi 0.833 Ốc sên: kính nào là đúng? -> Ủa xên kính nào là đúng?
+vi 0.571 chim -> Cìm
+vi 0.714 N: 2  =  N₂ -> Ní tu hai.
+vi 0.4 9 -> C
+vi 0.5 Bo -> Bộ
+vi 0.833 C: 2,  H: 2  =  C₂H₂ -> Carbon High Hydro High
+vi 0.809 C: 1,  H: 2,  O: 3  =  H₂CO₃ -> Carbon Mote Hydro High OxiBal
+vi 0.571 Cáo ăn ếch -> Cáu anh
+vi 0.744 Chim cánh cụt ăn nhuyễn thể -> Chim canh của tàn nhến thể
+vi 0.8 C: 1,  H: 4  =  CH₄ -> Carbon Mote Hidrobon
+vi 0.769 H: 3,  N: 1  =  NH₃ -> Hidro-ba-ni-t-m-o
+vi 0.333 6 -> Sao
+vi 0.4 Nâu -> No.
+vi 0.719 C: 1,  H: 4,  N: 2,  O: 1  =  CH₄N₂O -> Carbon Mote, Hydro Bon, Nita High, Ossimote
+vi 0.4 Flo -> So
+vi 0.632 Cáo ăn ếch. Loài bị ăn nay sẽ nhiều lên. -> Chào anh ếch, lại biển nai sêngu lên.
+vi 0.5 bướm -> BOOM
+vi 0.72 C: 3,  H: 8  =  C₃H₈ -> Carbon bar
+vi 0.714 H: 2,  O: 1  =  H₂O -> Hydro High Oximo
+vi 0.5 ếch -> H
+vi 0.571 thìa -> Thế
+vi 0.5 Đỏ -> Đó.
+vi 0.571 nhím -> Nìm
+vi 0.832 No bụng rồi. Một con voi lớn ăn khoảng một trăm năm mươi ki-lô cây cỏ  -> Nô bùng rồi. Một con voi lớn ăn khoảng 150 kg cây cỏ mỗi ngày.
+vi 0.286 ô tô -> Oh to
+vi 0.691 Ếch ăn chuột. Loài bị ăn nay sẽ nhiều lên. -> Ến chút, lôi biến này sẽ nhu lên.
+vi 0.84 Bắt giỏi quá! Chim cánh cụt hoàng đế lặn sâu hơn năm trăm mét. -> Bắt giỏi quá, chim cánh cụt hoàng đế làn sâu hơn 500 mét.
+vi 0.333 3 -> Ta. Ta. Ta. Ta.
+vi 0.703 Cá voi sát thủ ăn hải cẩu -> Cá vôi xá thu ân hải cầu.
+vi 0.708 Ếch ăn sâu bướm. Loài bị ăn nay sẽ nhiều lên. -> Ải khăn sâu bưm, loài biển này sáng nhiều
+vi 0.833 C: 2,  H: 4,  O: 2  =  C₂H₄O₂ -> Carbon high, hydro bon, oxy high.
+vi 0.75 Tiếp theo là gì? -> Chịp theo là gì?
+vi 0.69 C: 1,  O: 2  =  CO₂ -> Carbon mode OXIA
+vi 0.5 Ếch không ăn thỏ -> Ich goment hà.
+vi 0.333 Clo -> Cua
+vi 0.769 H: 2,  O: 2  =  H₂O₂ -> Hydro High Oxy
+vi 0.822 Bay đẹp quá! Ong đập cánh khoảng hai trăm lần mỗi giây. -> Bay, đẹp quá, ông đập cánh khoảng 200 lần mỗi giây.
+vi 0.848 C: 2,  H: 6  =  C₂H₆ -> Carbon high, hydros
+vi 0.5 gấu -> G
+vi 0.571 nhện -> Nên
+vi 0.844 Nhuyễn thể không ăn hải cẩu -> Nguyễn thầy không ăn hải cầu.
+alındı 376 zayıf 68

@@ -1,0 +1,55 @@
+name: Maskotun sesi
+# Oyunların okuduğu cümlelerden kaydı olmayanları on dilde üretir, dinleyip denetler ve paket olarak bırakır; depoya ses-topla.yml ekler.
+# Çalıştırmak için bir çalışma dalında tools/ses/istek.txt değiştirilir. Ayrıntı: tools/ses/README.md
+on:
+  push:
+    branches-ignore: [claude/project-thread-wfxere]
+    paths: ['tools/ses/istek.txt']
+permissions:
+  contents: read
+concurrency:
+  group: ses-${{ github.sha }}
+jobs:
+  hazirlik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs: { diller: "${{ steps.dil.outputs.diller }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci && node tools/ses/sozler.mjs --eksik > sozler.json && ls -la sozler.json
+      # istek.txt içindeki "diller:" satırı hangi dillerin üretileceğini söyler.
+      - id: dil
+        run: node -e "const w=require('fs').readFileSync('tools/ses/istek.txt','utf8').match(/^diller:(.*)$/m)?.[1].match(/\b[a-z]{2}\b/g), d=JSON.parse(require('fs').readFileSync('sozler.json')); console.log('diller='+JSON.stringify(Object.keys(d).filter(l=>d[l].length&&(!w||w.includes(l)))))" >> "$GITHUB_OUTPUT"
+      - id: ses
+        uses: actions/cache@v4
+        with: { path: ~/ses/zonos3-server, key: "ses-sunucu-${{ hashFiles('tools/ses/kur.sh') }}" }
+      - if: steps.ses.outputs.cache-hit != 'true'
+        run: bash tools/ses/kur.sh ~/ses
+      - run: mkdir paket && cp sozler.json ~/ses/zonos3-server paket/
+      - uses: actions/upload-artifact@v4
+        with: { name: hazirlik, path: paket, retention-days: 3 }
+  uret:
+    needs: hazirlik
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      # Öbür dalların denemelerine yer kalsın.
+      max-parallel: 14
+      matrix:
+        dil: ${{ fromJSON(needs.hazirlik.outputs.diller) }}
+        pay: [0/8, 1/8, 2/8, 3/8, 4/8, 5/8, 6/8, 7/8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: hazirlik, path: paket }
+      - run: mkdir -p ~/ses && cp paket/zonos3-server ~/ses/ && chmod +x ~/ses/zonos3-server && sudo apt-get install -qq -y ffmpeg >/dev/null && bash tools/ses/kur.sh ~/ses
+      - env: { SES_ILK: 12, SES_TUR: 9 }
+        run: bash tools/ses/soyle.sh ~/ses paket/sozler.json cikti ${{ matrix.dil }} ${{ matrix.pay }}
+      - if: always()
+        run: echo "AD=ses-${{ matrix.dil }}-$(echo ${{ matrix.pay }} | cut -c1)" >> "$GITHUB_ENV"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "${{ env.AD }}", path: cikti, retention-days: 7 }

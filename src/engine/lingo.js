@@ -3,7 +3,7 @@ import { GAMES, Game, SPRITES, sticker } from './games.js';
 import './more.js';   // stop() orada tanımlı, burada genişletilir
 import { T } from '../i18n/oyun.js';
 import { NAMES, PICS } from './onset.js';
-import { hush, speak, voiceFor } from './speak.js';
+import { canSpeak, hush, speak } from './speak.js';
 const TAU = Math.PI * 2, INK = '#1c1430', FONT = 'Rubik,system-ui,sans-serif', TEAM = ['#1e7bff', '#ff3d5a'], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mixed = a => { const b = [...a]; for (let i = b.length; --i > 0;) { const j = Math.random() * (i + 1) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export const HOLD = .6, WAIT = 1.6;
 export const LANGS = ['en', 'de', 'fr', 'es', 'it', 'tr', 'nl', 'pt', 'vi', 'ja'];
@@ -46,7 +46,7 @@ Object.assign(Game.prototype, {
     // Altı yeni sözcükten sonra önce yanılınanlar, sonra ötekiler yeniden sorulur.
     if (!duo && k === NEW) list = [...list, ...[...mixed(list.filter(p => missed.has(p))), ...mixed(list.filter(p => !missed.has(p)))].slice(0, ROUNDS - NEW)].map((p, i, a) => i === NEW && p === a[NEW - 1] ? a[NEW + 1] : i === NEW + 1 && a[NEW] === a[NEW - 1] ? a[NEW] : p);
     const pic = list[k], others = mixed(all.filter(p => p !== pic)).slice(0, RULES[this.mode.id].n - 1), side = () => ({ opts: mixed([pic, ...others]).map(p => ({ pic: p, ok: p === pic, at: 0 })), wait: 0, bad: -1, no: 9 });
-    this.lingo_ = { own, to, all, k, list, missed, pic, pts: o?.pts || [0, 0], sides: duo ? [side(), side()] : [side()], wrong: 0, by: -1, talk: false, voice: !!voiceFor(to), phase: 'plan', t: 0, idle: 0, hold: {}, locks: [], over: false }; if (RULES[this.mode.id].ask === 'word') this.lingoSay(pic);
+    this.lingo_ = { own, to, all, k, list, missed, pic, pts: o?.pts || [0, 0], sides: duo ? [side(), side()] : [side()], wrong: 0, by: -1, talk: false, voice: canSpeak(to), phase: 'plan', t: 0, idle: 0, hold: {}, locks: [], over: false }; if (RULES[this.mode.id].ask === 'word') this.lingoSay(pic);
   },
   lingoSay(pic) { const Q = this.lingo_; speak([WORDS[Q.to][pic]], Q.to, i => { Q.talk = i >= 0; }); },
   lingoStars() { return Math.max(1, 3 - this.lingo_.wrong); },

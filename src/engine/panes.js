@@ -121,7 +121,7 @@ Object.assign(Game.prototype, {
   panesTry(i, P = this.panesPlace()) {
     const Q = this.panes_, B = this.panesGame(), c = Q.list[i]; Q.idle = 0; if (c.at !== null) return; if (c.k !== Q.next) { Q.bad = { i, t: 0 }; Q.wrong = c.k; Q.sad = .8; if (this.touch) this.series = 0; this.panesSay(2); this.say('tick', .6); return; }
     c.at = 0; Q.next++; const p = this.panesCell(i, P), fast = B.quick && !Q.tip && Q.wait < B.quick; this.gain(Q.tip && !B.calm ? HELPED : FOUND + (fast ? QUICK : 0), p.x, p.y); this.bestSeries = Math.max(this.bestSeries, ++this.series); this.burst(p.x, p.y, '#ffe9a0', 12); this.burst(p.x, p.y, '#8fe3ff', 8); this.say('star', 1 + (Q.next % 10) * .06); Q.tip = false; Q.wait = 0; Q.joy = .9; Q.no = 9;
-    if (B.say && this.sound && globalThis.speechSynthesis) speak([String(this.panesNumber(c.k))], page()); if (Q.next % 10 === 0 && Q.next < Q.n) { this.panesSay(3); this.say('level'); } if (Q.next >= Q.n) { Q.phase = 'son'; Q.end = 0; Q.pad = null; this.say('level'); }
+    if (B.say && this.sound) speak([String(this.panesNumber(c.k))], page()); if (Q.next % 10 === 0 && Q.next < Q.n) { this.panesSay(3); this.say('level'); } if (Q.next >= Q.n) { Q.phase = 'son'; Q.end = 0; Q.pad = null; this.say('level'); }
   },
   panesTip() { const Q = this.panes_; Q.idle = 0; if (Q.tip) return; Q.tip = true; Q.helped++; this.panesSay(4); this.say('star', .9); },
   // Klavye: oklar o yöndeki en yakın cama geçer, boşluk ve Enter seçer, ? ipucu verir.
