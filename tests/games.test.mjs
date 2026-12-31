@@ -5988,7 +5988,7 @@ test('şişme parkur: düşen bir can verir ve engelin önünden sürer, bitişt
   { const g = make('klasik'), Q = g.park_, o = Q.course[2]; Object.assign(Q.me, { x: Park.HALF + 1.2, n: o.n - 2, y: 0 }); go(g, 40); assert.equal(g.lives, 2); assert.ok(Q.me.wet > 0); go(g, 90); assert.ok(Q.me.y === 0 && Q.me.n < o.n && Q.me.n > o.n - 4 && Math.abs(Q.me.x) < Park.HALF); }
   { const g = make('klasik'), Q = g.park_; Object.assign(Q.me, { x: 0, n: Q.end - .5 }); g.parkPad = { x: 0, go: true }; const was = g.score; go(g, 30); assert.ok(Q.win > 0 && Q.place === 1 && g.score >= was + Park.PRIZE[0]); go(g, 200); assert.equal(Q.level, 1); assert.ok(Q.me.n < 10); }
   const g = seeded(3, () => parkBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.park_.me.n, g.park_.me.n); assert.equal(t.score, g.score);
-  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.park), Object.keys(Park.RULES), l); assert.ok(o.play.parkRush && o.play.parkCalm && o.play.touch.park && o.games.park); }
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.park), [...Object.keys(Park.RULES), 'arena'], l); assert.ok(o.play.parkRush && o.play.parkCalm && o.play.touch.park && o.games.park); }
 });
 // Balonu koru: yapay oyuncu kalkanı balonun en yakınındaki oyuncağa götürür.
 const escortBot = (mode, by = 'dokun', { W = 1280, H = 720, secs = 600, stop = () => false } = {}) => {

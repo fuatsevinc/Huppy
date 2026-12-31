@@ -5,10 +5,12 @@ import { hello, pack, rules, unpack } from './wire.js';
 import * as pond from './pond.js';
 import * as mural from './mural.js';
 import * as burrow from './burrow.js';
+import * as lap from './lap.js';
 
 export const WORLDS = {
   snake: { query: '', room: 'konvoy-', kind: 1, make: seed => new Field(seed), hello, pack, rules, unpack },
   dew: { query: 'dew', room: 'damla-', kind: pond.KIND, make: seed => new pond.Pond(seed), hello: pond.hello, pack: pond.pack, rules: pond.rules, unpack: b => b[0] === 4 ? unpack(b) : pond.unpack(b) },
   area: { query: 'area', room: 'tuval-', kind: mural.KIND, make: seed => new mural.Mural(seed), hello: mural.hello, pack: mural.pack, rules: mural.rules, unpack: b => b[0] === 4 ? unpack(b) : mural.unpack(b) },
   hole: { query: 'hole', room: 'delik-', kind: burrow.KIND, make: seed => new burrow.Burrow(seed), hello: burrow.hello, pack: burrow.pack, rules: burrow.rules, unpack: b => b[0] === 4 ? unpack(b) : burrow.unpack(b) },
+  park: { query: 'park', room: 'parkur-', kind: lap.KIND, make: seed => new lap.Lap(seed), hello: lap.hello, pack: lap.pack, rules: lap.rules, unpack: b => b[0] === 4 ? unpack(b) : lap.unpack(b) },
 };
