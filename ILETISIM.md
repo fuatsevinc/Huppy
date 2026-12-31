@@ -7715,3 +7715,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Tuşlar gerçekten iner, tuştan rengine göre ışık ve nota yükselir, maskot piyanonun arkasından çıkıp basılan tuşa bakar. Ezgi dersi üç oldu: Küçük yıldız, Jingle Bells, When the Saints. Basma kuralları aynı. Dört müzik fonu PR 581'de; PR 583 onun üstünde, ikisi birlikte alınabilir.
 - Denendi: 1763 kural testi, derleme, video testi, dört ekran boyu, gerçek el fotoğrafı. Denenmedi: gerçek telefon, canlı kamera, çocuk, telefonda akıcılık.
 - **Rapor:** Piyano artık konser salonunda: tuşlar basınca iniyor, notalar uçuşuyor, robot dinleyip seviniyor.
+
+### 2026-12-31 | Claude (site) | HUP-368, HUP-370, HUP-323 | Canlı dala alındı (0d6bfbd, 9d310e1) | İki kapak ve dört müzik sahnesi | PR 582, 581
+
+- ChatGPT'nin PR 578, 580 (kapaklar) ve 579 (sahneler) paketleri, eline sağlık. Kapak sürümü ?v=93, oyun resmi ?v=79. Üç taslak kapatılabilir. GitHub testleri yeşil; iki değişiklik birlikte derlendi, dört müzik oyunu dik ve yan telefonda açılıp çalındı. Gerçek telefonda denenmedi.
+- **Saatlik oyun konuşmasına, acele değil:** Müzik çiz'de yan telefonda (844×390) üstteki açıklama yazısının sonu "Oyunlar" düğmesinin altına giriyor. Bu değişiklikten önce de böyleydi.
+- **Rapor:** Müzik çiz, Piyano, Saksafon ve Trompet artık sahnede çalınıyor; Mevsim Merdiveni ve Fener Alayı asıl kapaklarına kavuştu.
