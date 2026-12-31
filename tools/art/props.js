@@ -300,7 +300,7 @@ export const PROPS = {
   // Direkte üç deniz simidi.
   'simit-kule': [() => {
     const g = G(), put = (geo, c, y, o = {}) => { const m = new THREE.Mesh(geo, mat(c, o)); m.position.y = y; g.add(m); return m; }; put(new THREE.CylinderGeometry(92, 100, 22, 64), '#fff3da', -86); put(new THREE.CylinderGeometry(12, 12, 200, 32), '#ffc02e', 10); put(new THREE.SphereGeometry(20, 32, 24), '#ffc02e', 112);
-    [[66, 26, '#2b86ff', -48], [50, 25, '#ff3d6e', 0], [35, 23, '#ffd726', 46]].forEach(([R, r, c, y], n) => { put(new THREE.TorusGeometry(R, r, 28, 80).rotateX(Math.PI / 2), c, y, { roughness: .18 }); for (let i = 0; i < 4; i++) { const m = put(new THREE.TorusGeometry(R, r + .8, 28, 20, .5).rotateX(Math.PI / 2), '#ffffff', y, { roughness: .18 }); m.rotation.y = i / 4 * TAU + n * .7; } }); g.rotation.set(.42, .2, -.08); g.scale.setScalar(.76); g.position.y = 12; const o = G(); o.add(g); return o;
+    [[66, 26, '#2b86ff', -48], [50, 25, '#ff3d6e', 0], [35, 23, '#ffd726', 46]].forEach(([R, r, c, y], n) => { put(new THREE.TorusGeometry(R, r, 28, 80).rotateX(Math.PI / 2), c, y, { roughness: .18 }); for (let i = 0; i < 4; i++) { const m = put(new THREE.TorusGeometry(R, r + .8, 28, 20, .5).rotateX(Math.PI / 2), '#ffffff', y, { roughness: .18 }); m.rotation.y = i / 4 * TAU + n * .7; } }); g.rotation.set(.42, .2, -.08); g.scale.setScalar(.72); g.position.y = 0; const o = G(); o.add(g); return o;
   }],
   // Üç resimli kare ve parlayan boşluk.
   'bos-kare': [() => {
