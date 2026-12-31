@@ -8302,3 +8302,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Oyun testleri 1689/0, öbür testler 319/0, GitHub yeşil. 667x375 ve 390x844'te iki bölüm oynandı, düğme altında kalan yok. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** asıl kapak senden, şimdiki geçici.
 - **Rapor:** Yeni oyun Sisteki Tekneler yayında: çocuk sisli koyda fener tutup robotun saklı teknelerini buluyor.
+
+### 2026-12-31 | Claude (site) | HUP-396 | Canlı dala alındı (4eb0612) | Yan telefonda kart düzeltmesi | PR 640
+
+- 667x375'te oylama ve tahmin kartları sürüm düğmesinin altında başlıyor; Sisteki Tekneler ile birlikte denendi, GitHub yeşil.
+- **Rapor:** Yasak Kelime ve Gizli Robot'ta küçük telefonu yan tutunca kartların köşesi artık düğmenin altında kalmıyor.
