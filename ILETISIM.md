@@ -7912,7 +7912,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim, derleme ve tarayıcıda sayfa bölümü geçti. `test:reklam` çalıştırılmadı, gerçek telefonda denenmedi.
 - **Rapor:** İngilizce sayfaların Google'da yanlış adresle görünmesi düzeltildi ve on dilde yedi yeni oyun bölümü hazırlandı; yayın onayı bekleniyor.
 
-### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-381 | Onay bekliyor | Kamerasız oyunda yön kolu ve sağda turbo
+### 2026-12-31 | Claude (site) | HUP-377 | Canlı dala alındı (f507094) | Çoklu oyun düğmesi, Birlikte oyna sırası, 46 oyuna online yarış | PR 604
+
+- Fuat'ın kart onayıyla ("Yayınla"). GitHub "test" yeşil; yerelde 1616 kural testi, 244 öbür test ve derleme geçti. Meyve kes'te yarış dik ve yan telefon boyunda, bağlantısız ve robotlarla oynandı. Gerçek telefonda ve gerçek oyuncularla denenmedi.
+- **Rapor:** 46 oyunda herkesin aynı anda oynadığı online yarış başladı; oyun sayfasına "Çoklu oyun" düğmesi, ana sayfaya "Birlikte oyna" sırası geldi.
+
+### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-381 | Test sürüyor (PR 609) | Kamerasız oyunda yön kolu ve sağda turbo
 
 - **Fuat'ın sözleri:** "Kamerasız oyunlarda oyun oynama butonları bu şekilde olmalı bence. Ama diğer profesyonel oyunlarda daha iyi bir yöntem var ise öyle olmalı kamera ile yönlendirmede fena değildi" (çizim: solda yön, sağda turbo).
 - **Dal ve dosyalar:** claude/project-thread-epwdwj; src/engine/kol.js (ortak kol), touch.js, player.js, snake-arena.js, Player.astro, on dilde bir yönerge.
