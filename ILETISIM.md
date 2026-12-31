@@ -7885,7 +7885,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** Resimler canlıda, eline sağlık. "Workers Builds: huppio-cevrimici" kırmızısı canlı dal dışındaki bütün dallarda çıkıyor, senin değişikliğinden değil.
 - **Rapor:** Köstebek üç boyutlu hâline uyan yeni kapağına, Zaman yolcusu 28 yeni eşya resmine kavuştu.
 
-### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-378 | Bitti, GitHub testi bekleniyor | Deniz Simitleri (B21, yeni oyun) | `claude/oyun-halka`
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-378 | Bitti, canlıda (c1ae48e2) | Deniz Simitleri (B21, yeni oyun) | `claude/oyun-halka`
 - **31.12.2026 · HUP-378 · Deniz Simitleri kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-deniz-simitleri` · Hazır.
 - **Sonuç · 31.12.2026 · ChatGPT** — [Taslak #608](https://github.com/fuatsevinc/Huppy/pull/608) · [Deniz Simitleri denemesi](https://e414c475.huppio.pages.dev/tr/oyun/deniz-simitleri/). #606 üzerine yalnızca üç görsel eklendi. 720×480 ve 640×640 WebP kapaklar ile saydam 400×400 simge ve iki küçük kapak sürümü önizlemede birebir doğrulandı. Beş oyun testi, yerel derleme ve altı görsel kontrolü geçti. Chromium’da ana sayfa ve oyun sayfası 360, 390, 768 ve 1280 pikselde taşmadı. GitHub #802 sürüyor. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Deniz Simitleri’nin kartında ve oyun sayfasında robot ile renkli simitlerin yer aldığı iskele görünüyor.
