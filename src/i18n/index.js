@@ -20,4 +20,6 @@ export const langPaths = () => LANGS.map(lang => ({ params: { lang } }));
 export const playTexts = lang => { const t = texts(lang); return { ...t.play, names: Object.fromEntries(Object.entries(t.games).map(([id, g]) => [id, [g.name, g.how]])) }; };
 // Adresin dilden sonraki bölümü: '/de/tv/' -> '/tv/'
 export const bare = path => path.replace(/^\/[a-z]{2}(?=\/)/, '');
+// Dili çevrilmemiş ziyaretçiye gösterilecek adres (x-default). Ana sayfada ülkeye göre yönlendiren adres, ötekilerde İngilizce sayfa: dilsiz iç adresler Google'da İngilizce sayfanın yerini alıyordu.
+export const fallback = p => p === '/' ? p : `/en${p}`;
 export const longDate = (iso, lang) => new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
