@@ -310,6 +310,23 @@ test('piyano: yıldız dersi doğru tuşla ilerler', () => {
   const g = new Game('piano', 1280, 720, null, { mode: 'ogren', touch: true }), t = new Touch(), step = () => g.update(1 / 60, t.hands(g, 1 / 60)), hit = m => { const w = g.keys().filter(k => !k.black), s = g.pianoSpots()[w.findIndex(k => k.m === m)]; t.press(1, s.x, s.y); step(); t.release(1); step(); step(); };
   step(); hit(62); assert.equal(g.lesson.i, 0); for (let i = 0; i < 6; i++) { hit(g.lesson.list[i].m); for (let j = 0; j < 8; j++) step(); } assert.equal(g.lesson.i, 6);
 });
+test('piyano: öğretilen her ezgi her ekrandaki tuşlara sığar ve sonuna kadar çalınır', () => {
+  const songs = GAMES.find(g => g.id === 'piano').modes.filter(m => m.learn); assert.equal(songs.length, 3);
+  for (const m of songs) for (const [W, H, touch] of [[1280, 720, true], [1280, 720, false], [720, 1280, true], [720, 1280, false]]) {
+    const g = new Game('piano', W, H, null, { mode: m.id, touch }), L = g.lessonNow(), f = {}; let n = 0; g.say = s => { if (s === 'cheer') n++; };
+    for (let i = L.list.length; i--;) { const k = g.keys().find(k => k.m === L.list[L.i].m); assert.ok(k, `${m.id} ${W}`); g.clock += .2; g.keyDown(f, k, { x: 0, y: 0 }, .6); g.keyUp(f); } assert.equal(n, 1); assert.equal(L.i, 0);
+  }
+});
+test('piyano: üç boyutlu tuşlar dokunulan yerin tam üstünde durur', async () => {
+  const { Concert } = await import('../src/engine/piano3d.js'), LEAN = Math.PI / 3, S = Math.sin(LEAN), C = Math.cos(LEAN);
+  for (const [W, H, touch] of [[1280, 720, true], [1280, 590, true], [720, 1280, true], [720, 1280, false]]) {
+    const g = new Game('piano', W, H, null, { touch }), B = g.pianoBox(), f = 10 / g.U, L = B.h * f / (S * .955), D = L * C / .0471, c = Object.assign(Object.create(Concert.prototype), { W, H, f, D, near: B.y + B.h });
+    const see = ({ x, z }, y) => { const Y = y * C - z * S, q = D / (D - y * S - z * C); return { x: W / 2 + x * q / f, y: c.near - Y * q / f }; };
+    for (const y of [0, .3]) for (const [X, Y] of [[100, 300], [W - 80, B.y], [W / 2, c.near]]) { const p = see(c.loc(X, Y, y), y); assert.ok(Math.abs(p.x - X) < .01 && Math.abs(p.y - Y) < .01, JSON.stringify(p)); }
+    // Düz çizimdeki daralma ile gerçek perspektif arasında en çok birkaç piksel fark kalır.
+    for (const k of g.keys()) for (const y of [k.y, k.y + k.h]) for (const u of [k.u, k.u + k.kw]) { const p = see({ x: u * f, z: c.loc(0, y).z }, 0); assert.ok(Math.abs(p.x - (W / 2 + u * g.tilt(y))) < k.kw * .08, `${p.x} ${W / 2 + u * g.tilt(y)}`); }
+  }
+});
 test('taş kağıt makasta son elin sonucu görülür, sonra oyun biter', () => {
   const g = new Game('rps', 1280, 720, null), h = [hand(640, 600)], r = Math.random; Math.random = () => .99;   // bilgisayar hep makas, oyuncu hep kağıt
   try { run(g, 30, () => { if (g.lives === 0 && !g.over) g.saw = g.r?.res; return h; }); } finally { Math.random = r; } assert.ok(g.over); assert.equal(g.saw, 'Kaybettin'); assert.equal(g.score, 0);
