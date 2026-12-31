@@ -24,6 +24,7 @@ import { drawRing } from '../../src/engine/lido.js';
 import { drawPebble, drawPosy } from '../../src/engine/posy.js';
 import { PICS } from '../../src/engine/posy-rules.js';
 import { drawRill } from '../../src/engine/rill.js';
+import { skyBack, skyFace } from '../../src/engine/cirrus.js';
 import { drawDie, drawPawn, drawRoad } from '../../src/engine/clover.js';
 import { STONES } from '../../src/engine/clover-rules.js';
 import { scene as jigPic } from '../../src/engine/jigsaw.js';
@@ -79,7 +80,7 @@ const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam',
 await loadSprites('/public/', ['maskot-cocuk', 'h-kedi', 'roket', 'elma', 'futbol', 'araba', 'y-aycicegi']);
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
-export const SQUARE = { clover: [600, 800], rill: [600, 800], posy: [600, 800], lido: [600, 800], nook: [600, 800], quay: [600, 800], parade: [600, 800], seasons: [600, 800], tiles: [600, 800], jigsaw: [600, 800], yarn: [600, 800], lantern: [600, 800], hogs: [640, 800], hoses: [640, 800], vines: [640, 800], pour: [745, 800], crawl: [640, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
+export const SQUARE = { cirrus: [400, 800], clover: [600, 800], rill: [600, 800], posy: [600, 800], lido: [600, 800], nook: [600, 800], quay: [600, 800], parade: [600, 800], seasons: [600, 800], tiles: [600, 800], jigsaw: [600, 800], yarn: [600, 800], lantern: [600, 800], hogs: [640, 800], hoses: [640, 800], vines: [640, 800], pour: [745, 800], crawl: [640, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
 const lines = c => mat(c, { metalness: .85, roughness: .1, clearcoat: 1, clearcoatRoughness: .04, emissive: c, emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 });
 const glow = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
 
@@ -143,6 +144,9 @@ export const ART = {
     x.filter = 'blur(9px)'; x.drawImage(meadow, 200, 0, meadow.height * 1.5, meadow.height, -30, -30, 1260, 860); x.filter = 'none'; const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#06281c66'); g.addColorStop(1, '#06281cd0'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); reseed(5); for (let i = 0; i < 22; i++) soft(x, rand(40, 1160), rand(30, 770), rand(5, 26), '#fff6b070');
     for (const [n, a, b, c] of [['bukalemun', [275, 160], [985, 112], '#2fd8c8'], ['yilan', [268, 350], [1008, 305], '#ff9a4d'], ['kertenkele', [275, 535], [1005, 480], '#8ff04a'], ['tirtil', [340, 720], [1000, 664], '#d8ff5a']]) { x.save(); x.filter = 'blur(14px)'; x.strokeStyle = c + '66'; x.lineWidth = 110; x.lineCap = 'round'; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); x.restore(); crawler(x, n, a, b, 58, { clock: a[1] / 90, sing: n === 'yilan' || n === 'kertenkele', amp: n === 'yilan' ? 14 : 0, age: .02 }); }
     for (const [X, Y, s, c] of [[330, 260, 1.2, '#ffd21f'], [850, 215, 1, '#fff'], [1080, 410, 1.15, '#7dff9b'], [150, 455, .9, '#ff8fd0'], [600, 420, .9, '#5ff4ff']]) { x.save(); x.translate(X, Y); x.scale(s, s); x.rotate(-.1); for (const [k, w] of [['#0c2018', 15], [c, 7]]) { x.strokeStyle = x.fillStyle = k; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); x.moveTo(15, 0); x.lineTo(15, -58); x.quadraticCurveTo(38, -48, 36, -24); x.stroke(); x.beginPath(); x.ellipse(0, 0, 18, 13, -.35, 0, 7); x.stroke(); x.fill(); } x.restore(); } }, g: G() }),
+  cirrus: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#4aa3ea'); g.addColorStop(1, '#bfe6ff'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#ffffff70'; for (const [a, b, r] of [[120, 130, 80], [220, 110, 100], [330, 140, 70], [900, 90, 70], [1000, 70, 95], [1100, 110, 70]]) { x.beginPath(); x.arc(a, b, r, 0, TAU); x.fill(); }
+    const put = (f, X, Y, w, r) => { x.save(); x.translate(X, Y); x.rotate(r); x.translate(-w / 2, -w * .68); f(w); x.restore(); }; put(w => skyBack(x, w), 205, 250, 170, -.12); put(w => skyFace(x, 45, w), 470, 245, 190, .1); [[23, -.36], [47, -.12], [80, .12], [5, .36]].forEach(([c, r], i) => put(w => skyFace(x, c, w), 170 + i * 165, 610 + Math.abs(i - 1.5) ** 2 * 14, 215, r)); x.drawImage(bots.sevinc, 560, 60, 320, 320); [[900, 1, 330], [1030, 2, 470], [900, 3, 610]].forEach(([X, k, Y]) => drawPawn(x, X, Y, 62, k, k === 2)); }, g: G() }),
   clover: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#a5e05c'); g.addColorStop(1, '#35953f'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const X = 430, Y = 410, R = 318; drawRoad(x, X, Y, R); [[2, 0], [7, 0], [12, 1], [19, 2], [27, 3]].forEach(([i, k]) => drawPawn(x, X + STONES[i].x * R, Y + STONES[i].y * R - 14, 40, k, k === 0)); drawDie(x, 905, 190, 170, 6, .2); x.drawImage(bots.sevinc, 760, 330, 420, 420); }, g: G() }),
   rill: () => ({ wall: null, bg(x) {
