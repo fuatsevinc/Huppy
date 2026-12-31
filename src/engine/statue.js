@@ -7,6 +7,43 @@ const TAU = Math.PI * 2, INK = '#1c1430', FONT = 'Rubik,system-ui,sans-serif', c
 export const RULES = { kolay: { n: 6, dance: [5, 7], grace: 1, still: 2, tol: .62 }, orta: { n: 7, dance: [4, 8], grace: .75, still: 3, tol: .45 }, zor: { n: 8, dance: [3, 9], grace: .55, still: 4, tol: .34, tease: true } };
 export const LEAST = 2;   // müzik susmadan önce yakalanması gereken nota
 const TUNE = ['neseli', 'spor', 'macera'], POSE = ['sevinc', 'merhaba', 'tamam'], COLORS = ['#ff4f8f', '#ffb21a', '#1fc2a4', '#8c5cf0', '#2f8cff'];
+// Ölçüler robot boyuna göre. Üst yüzey ayakların altında sabit kalır.
+function stoneBase(x, cx, cy, size, frozen) {
+  x.save();
+  x.translate(cx, cy);
+  x.scale(size, size);
+  const oval = (y, r, depth, fill) => {
+    x.beginPath();
+    x.ellipse(0, y, r, depth, 0, 0, TAU);
+    x.fillStyle = fill;
+    x.fill();
+  };
+  oval(.074, .385, .05, '#100f344d');
+  const face = x.createLinearGradient(-.36, 0, .36, 0);
+  face.addColorStop(0, '#595573');
+  face.addColorStop(.21, frozen ? '#d3efff' : '#e0d9ce');
+  face.addColorStop(.52, frozen ? '#98c8e9' : '#aba8b9');
+  face.addColorStop(.88, '#656081');
+  face.addColorStop(1, '#918fa9');
+  for (const [r, y, h] of [[.36, .005, .055], [.295, -.058, .063]]) {
+    x.fillStyle = face;
+    x.beginPath();
+    x.ellipse(0, y + h, r, .033, 0, 0, Math.PI);
+    x.lineTo(-r, y);
+    x.lineTo(r, y);
+    x.closePath();
+    x.fill();
+    x.strokeStyle = '#292345';
+    x.lineWidth = .008;
+    x.stroke();
+    oval(y + .009, r, .033, '#ffffff80');
+    oval(y, r, .033, frozen ? '#e5faff' : '#f8ebd9');
+    oval(y, r - .016, .026, frozen ? '#9ccae4' : '#bbb4bc');
+  }
+  oval(-.056, .17, .021, '#20193655');
+  x.restore();
+}
+
 GAMES.push({ id: 'statue', icon: 'heykel', art: ['nota', 'y-kelebek', ...POSE.map(k => 'robot-' + k)], behind: true, modes: [{ id: 'kolay', stars: [15, 30, 42] }, { id: 'orta', stars: [18, 34, 50] }, { id: 'zor', stars: [20, 38, 56] }] });
 SPRITES.push('heykel');
 
@@ -62,7 +99,8 @@ Object.assign(Game.prototype, {
     if (freeze) { const e = clamp(Q.t * 4, 0, 1), m = U * .055 * e; for (let i = 0; i < 3; i++) { x.strokeStyle = '#bfeaff' + ['60', '90', 'e0'][i]; x.lineWidth = m * (3 - i) * .7; x.strokeRect(0, 0, W, H); } }
     this.handsBehind?.(x);   // gerçek el sahnenin önünde, notaların arkasında
     // Robot müzikle dans eder, müzik susunca kaidesinin üstünde taş kesilir. Çevresindeki halka duruşun süresidir.
-    const y0 = b.y + b.z * .5; x.fillStyle = '#8f8aa8'; x.strokeStyle = INK; x.lineWidth = U * .006; for (const [f, h, d] of [[.36, .09, 0], [.29, .08, .08]]) { x.beginPath(); x.roundRect(b.x - b.z * f, y0 - b.z * d, b.z * f * 2, b.z * h, b.z * .02); x.fill(); x.stroke(); }
+    const y0 = b.y + b.z * .5;
+    stoneBase(x, b.x, y0, b.z, freeze);
     const pose = POSE[Q.k % 3], beat = t * 5.2, hop = dance ? Math.abs(Math.sin(beat)) * b.z * .07 : Q.phase === 'won' ? Math.abs(Math.sin(t * 8)) * b.z * .1 : 0, lean = dance ? Math.sin(beat) * .16 : Q.phase === 'lost' ? Math.sin(Q.t * 30) * .06 * Math.max(0, 1 - Q.t) : .1;
     x.save(); x.translate(b.x, y0 - b.z * .02 - hop); x.rotate(lean); x.scale(1, 1 + (dance ? Math.cos(beat * 2) * .025 : 0)); x.drawImage(freeze ? stone('robot-' + (dance ? POSE[(beat / Math.PI | 0) % 3] : pose)) : sticker('robot-' + (dance ? POSE[(beat / Math.PI | 0) % 3] : pose)), -b.z / 2, -b.z, b.z, b.z); x.restore();
     if (freeze) { const f = clamp(Q.still / R.still, 0, 1), r = b.z * .56; for (const [c, l, q] of [[INK, .03, 1], ['#ffffff', .018, 1], ['#ffb21a', .018, f]]) { if (!q) continue; x.beginPath(); x.arc(b.x, b.y, r, -TAU / 4, -TAU / 4 + TAU * q); x.strokeStyle = c; x.lineWidth = U * l; x.stroke(); } }
