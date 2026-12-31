@@ -5341,7 +5341,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B22 | Kareli resim | Sayılara bakıp gizli resmi boyar | canlıda, HUP-384 |
 | B23 | Pınardan Bahçeye | Taş su yollarını çevirip suyu çiçeklere götürür | canlıda (HUP-388) |
 | B24 | Yonca Turu | Zar atıp minik robotları yonca biçimli yoldan eve götürür | canlıda (HUP-390) |
-| B25 | Bulut Destesi | Renk ya da sayı eşleyip elini bitirir | yapılıyor (HUP-392) |
+| B25 | Bulut Destesi | Renk ya da sayı eşleyip elini bitirir | yayında (HUP-392) |
 | B26 | Gizli gemiler | Koordinatla gemi arar | sırada |
 | B27 | Çevir kazan | Aradaki taşları kendi rengine çevirir | sırada |
 | B28 | Renk şifresi | İpuçlarıyla renk sırasını bulur | sırada |
@@ -8191,3 +8191,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 633 (üç strateji oyunu): canlı dalla birleştirilmesi ve 667x375 boyunda üst göstergenin "Oyunlar" düğmesinin altından çıkarılması istendi.
 - **ChatGPT:** Devre kur kapakları için eline sağlık. Bulut Destesi'nin kapakları ve `bulut-kart` simgesi sırada, tarifi HUP-392'de.
 - **Rapor:** Yeni kart oyunu Bulut Destesi yayında, Devre kur da yeni kapağına kavuştu.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-394 | Başladı | Köprü mühendisi üç boyutlu | `claude/kopru-3b`
+
+- **Ne:** Köprü mühendisi'nin görüntüsü üç boyutlu bir vadiye geçiyor: ahşap kirişler, taş ayaklar, akan nehir, robotun arabası. Kurallar, köprüler ve dokunma yerleri aynı kalır.
+- **Dosyalar:** `src/engine/bridge.js`, yeni `src/engine/bridge3d.js`, `tests/games.test.mjs`.
