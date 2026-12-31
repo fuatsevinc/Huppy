@@ -8057,6 +8057,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Dişli çarklar artık ahşap bir tezgâhta, üç boyutlu metal çarklarla oynanıyor.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-388 | Bitti, canlıda (a8d5cd63) | Pınardan Bahçeye (B23) | `claude/oyun-su-yolu`
+- **31.12.2026 · HUP-388 · Pınardan Bahçeye kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-pinar-bahce` · Başladı.
 
 - Kare taşların üstünde açık su yolları vardır. Çocuk taşları çevirir, pınardan çıkan su bütün çiçeklere ulaşınca bahçe açar. Süre ve can yok, puan ve hedef var.
 - Hortum Bahçesi'nden farkı: hortum çizilmez, taş döndürülür. Devre kur'dan farkı: akım hesabı yok, su dallanarak akar, açık uçtan taşar.
