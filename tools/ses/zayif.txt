@@ -50,16 +50,25 @@ it 0.839 Topo: vive altrove -> Topo, vive a outrovi.
 it 0.829 Il pesce mangia il krill -> Il pesce mangiare il crio.
 it 0.842 Il pesce mangia le alghe -> Il pece manja le aughe.
 it 0.828 Il krill scarseggia. Chi aumenterà? -> E il crius carceggia, che aumenterà.
+ja 0.833 ばったは へったよ。 おなかが すくのは だれ？ -> バッタは減ったよ。お腹が空くのは誰?
 ja 0.841 おなかいっぱい。タコには心ぞうが三つあり、血は青い色をしています。 -> お腹いっぱい、タコにはシロゾウが3つあり、血は青い色をしています。
+ja 0.5 だいけい -> 大剣
 ja 0.848 夜になって、子どもが一ぴきいません！小さな足あとを追いかけよう。 -> 夜になって子供が一匹いません。小さな足跡を追いかけよう。
 ja 0.75 N: 2  =  N₂ -> 地層に
 ja 0.8 H: 3,  N: 1  =  NH₃ -> 水素三至素一
 ja 0.848 C: 1,  H: 4,  N: 2,  O: 1  =  CH₄N₂O -> 酸素1水素4-2酸素1
 ja 0.5 つき -> 月
+ja 0.824 子ネコたちが暗やみでまいごです！小さく光る足あとを追いかけよう。 -> 子猫たちが暗闇で迷子です。小さく光る足跡を追いかけよう。
+ja 0.774 おひさまが あつい！なにを きよう？ -> お日様が暑い、何を着よう?
 ja 0.571 フッ素 -> ふっそ
+ja 0.8 あめだ！なにを きよう？ -> アメだ、何を着よう。
 ja 0.833 夜なのに、子どもが一ぴきいません！小さな足あとをたどろう。 -> 夜なのに子供が一匹いません。小さな足跡をたどろう。
+ja 0.8 ゆきだ！なにを きよう？ -> 雪だ、何を着よう。
 ja 0.818 ひなたちが暗やみでまいごです！小さく光る足あとを追いかけよう。 -> ヒナたちが暗闇で迷子です。小さく光る足跡を追いかけよう。
+ja 0.826 いちばん小さい子がいない！地面に足あとがあります。小さくて明るい足あとを追いかけよう。 -> 一番小さい子がいない地面に足跡があります小さくて明るい足跡を追いかけよう
+ja 0.5 ホウ素 -> 放送
 ja 0.75 C: 1,  O: 2  =  CO₂ -> 酸素イ酸素
+ja 0.75 H: 2,  O: 2  =  H₂O₂ -> 水素二三素
 ja 0.615 C: 2,  H: 6  =  C₂H₆ -> 炭素2
 nl 0.836 Wat haalt dit gereedschap eruit? -> Wat haalt dit gereedschap bij ied?
 nl 0.821 De rups eet de arend niet -> Du hoops eet de are niet.
@@ -99,47 +108,63 @@ vi 0.793 Ếch ăn chuột. Thức ăn ít đi nên sẽ bị đói. -> H. Ăn. 
 vi 0.571 chim -> Cìm
 vi 0.78 Chim cánh cụt không ăn tảo -> Xin cánh cút không ăn tạo.
 vi 0.545 Chim nhỏ ăn cỏ -> Cìm nhé, anh cà.
+vi 0.848 Nhuyễn thể ăn tảo. Thức ăn ít đi nên sẽ bị đói. -> Muốn thể ăn tàu, thức ăn ít đi nên sẽ bị đói.
 vi 0.571 N: 2  =  N₂ -> Ní tư hay.
 vi 0.4 9 -> C
 vi 0.807 Cáo ăn ếch. Thức ăn ít đi nên sẽ bị đói. -> Cáu ăn ich, thức ăn ít dienen sẽ bị đôi.
 vi 0.833 C: 2,  H: 2  =  C₂H₂ -> Carbon High Hydro High
 vi 0.837 C: 1,  H: 2,  O: 3  =  H₂CO₃ -> Carbon mốt, hydro high, oxy.
+vi 0.444 ổ khóa -> ủ hoa
 vi 0.5 Natri -> NET
 vi 0.8 C: 1,  H: 4  =  CH₄ -> CABON MOT HYDRO
 vi 0.621 H: 3,  N: 1  =  NH₃ -> Hidro bà nít tâmut
+vi 0.333 6 -> Sao
 vi 0.765 Ếch: sống ở nơi khác -> Lại tình sống ở nơi khác.
 vi 0.4 Nâu -> No.
+vi 0.812 C: 2,  H: 4  =  C₂H₄ -> Carbon High Hydro
+vi 0.772 C: 1,  H: 4,  N: 2,  O: 1  =  CH₄N₂O -> Carbon mốt hydro bôn ní tờ hài oxy
+vi 0.833 Ếch ít đi. Con nào sẽ đói? -> Ảch ít đi, con nào sẽ rối.
 vi 0.364 mũ len -> Mouver
 vi 0.286 Neon -> Nêu
+vi 0.667 Cáo ăn ếch. Loài bị ăn nay sẽ nhiều lên. -> Câu anh ếc, loài bi anh nai sê nhu lên.
 vi 0.4 bướm -> B
 vi 0.75 C: 3,  H: 8  =  C₃H₈ -> Cárbon bá hidrotán
+vi 0.769 O: 2  =  O₂ -> Oxyhack
+vi 0.8 H: 2,  O: 1  =  H₂O -> Hydro-high oxymote
 vi 0.831 Cá voi sát thủ ăn hải cẩu. Thức ăn ít đi nên sẽ bị đói. -> Cá vôi xa thu ăn, hải cầu. Thức ăn ít đi nên sẽ bị đòi.
 vi 0.222 Argon -> Hạ gó.
+vi 0.8 Rắn ít đi. Con nào sẽ đói? -> An đi đi, con nào sẽ đói?
 vi 0.571 kính râm -> Kinh dân
+vi 0.5 ếch -> H
 vi 0.786 Cá ít đi. Con nào sẽ đói? -> Con nào sẽ đói?
 vi 0.5 Nitơ -> Ní tớ
 vi 0.429 chìa khóa -> Chị hoa
 vi 0.571 thìa -> Thế
 vi 0.5 Đỏ -> Đo.
+vi 0.5 nhím -> Ninh
 vi 0.286 cáo -> Khảo
 vi 0.444 Lithi -> Líti
 vi 0.4 Ếch ăn châu chấu -> Pei tàn cho cho
+vi 0.632 Ếch ăn chuột. Loài bị ăn nay sẽ nhiều lên. -> Ich an chốt. Loài bị ăn này sẽ nhiều lên
 vi 0.091 3 -> Hãy subscribe cho kênh G
 vi 0.789 Cá voi sát thủ ăn hải cẩu -> Cà vôi sát thù ăn hải cầu
 vi 0.831 Ếch ăn sâu bướm. Loài bị ăn nay sẽ nhiều lên. -> H. An sâu bường. Loài bị ăn này sẽ nhiều lên.
 vi 0.571 Vàng -> Vạn
 vi 0.571 bóng -> Bon
 vi 0.833 C: 2,  H: 4,  O: 2  =  C₂H₄O₂ -> Carbon High Hydro Bon Oxy High
+vi 0.545 Tiếp theo là gì? -> Đi phía lá gì
 vi 0.815 C: 1,  O: 2  =  CO₂ -> Carbon, mốt, oxy.
 vi 0.333 thỏ -> Tàu
 vi 0.545 Ô che mưa cho bạn -> Ô chì mạchà
 vi 0.828 Rắn ăn ếch. Loài bị ăn nay sẽ nhiều lên. -> Dàn ăn ích, loài bị ấn này sẽ nhiều lên.
 vi 0.545 Ếch ăn sâu bướm -> Ich an so bơm.
+vi 0.772 Cá ăn tảo. Loài bị ăn nay sẽ nhiều lên. -> Cả anh tạo, loài biển này sẽ nhiều lên.
 vi 0.56 Ếch không ăn thỏ -> Ich t hong an ta.
 vi 0.4 Clo -> Cô
 vi 0.769 H: 2,  O: 2  =  H₂O₂ -> Hydro High Oxy
 vi 0.743 C: 2,  H: 6  =  C₂H₆ -> Carbon High Hidro Sal
+vi 0.4 gấu -> Go.
 vi 0.571 Nhôm -> Nhớ
 vi 0.571 nhện -> Nên
 vi 0.844 Nhuyễn thể không ăn hải cẩu -> Nguyễn thầy không ăn hải cầu.
-alındı 8306 zayıf 144
+alındı 8837 zayıf 169
