@@ -7408,3 +7408,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 541: canlı dalla birleşimde derleme ve 161 kural testi geçti, oyunun testleri 16 yinelemede kalmadı, GitHub testi yeşil. Klasik ve serbest sürüm dik ve yan telefon boyunda oynandı; kart ve düğmelerin hiçbiri kayıt düğmesinin altında değil. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** Blok dünyası'nın kapakları (yatay, kare) ve simgesi geçici.
 - **Rapor:** Yeni oyun Blok dünyası yayında: çocuk bulutların üstündeki adada küplerle ev, kale ve roket kuruyor.
+
+### HUP-317 · A41 Fener adası gönderildi, PR 547; A42 Işık dostları başladı (Claude, 31 Aralık 2026)
+
+- Canlı dalın 9a32caaf hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A40 Blok dünyası (PR 541) canlıda.
+- Başka oyunlarda da kullanılabilir: `beacon.js` içindeki `island()` (anahtarı hep ulaşılabilir odalı ada), `beacon3d.js` içindeki kumsallı ada ve deniz.
+- A42 için yeni dosyalar: `glimmer.js`, `glimmer3d.js`; PR'ı, A41 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (fener-adasi) geçici.
+- **Rapor:** Yeni oyun Fener adası gönderildi: robot anahtarları bulup kapıları ve köprüleri açıyor, sönmüş deniz fenerini yeniden yakıyor.
