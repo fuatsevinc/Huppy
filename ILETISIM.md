@@ -5336,7 +5336,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B17 | Mevsim Merdiveni | Dört mevsimin kartlarını sıraya dizer | canlıda (HUP-368, PR 572) |
 | B18 | Fener Alayı | İlerleyen renkli fener sırasını kısaltır | yapılıyor (HUP-370) |
 | B19 | Yol ver kaptan | Limanda tekneleri kaydırıp robotun teknesine yol açar | yayın sırasında (HUP-372, PR 589) |
-| B20 | Boşluktaki robot | Kareleri kaydırıp resmi tamamlar, boş karede maskot durur | yayın sırasında (PR 595) |
+| B20 | Boşluktaki robot | Kareleri kaydırıp resmi tamamlar, boş karede maskot durur | yayında (PR 595) |
 | B21 | Halka kulesi | Halkaları küçükten büyüğe taşır | sırada |
 | B22 | Kareli resim | Sayılara bakıp gizli resmi boyar | sırada |
 | B23 | Su yolu | Boruları çevirip suyu bahçeye götürür | sırada |
@@ -7797,7 +7797,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; canlı dalla birleşimde 1607 kural testi ve derleme geçti. Dört telefon ekranında açıldı, gezegenler sürüklenip yerleşti, hiçbiri sayfa düğmelerinin altında değil. Gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Güneş sistemi üç boyutlu oldu: gezegenler dönüyor, ışığı Güneş'ten alıyor, göktaşı kuşağı ve Satürn'ün halkaları görünüyor.
 
-### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-374 | Bitti, GitHub testi bekleniyor | Boşluktaki robot (B20, kareleri kaydırarak resim tamamlama) | `claude/oyun-kayan`
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-374 | Bitti, canlıda (7a2cbd3) | Boşluktaki robot (B20, kareleri kaydırarak resim tamamlama) | `claude/oyun-kayan`
 - **31.12.2026 · HUP-374 · Boşluktaki Robot kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-bosluktaki-robot` · Hazır.
 - **Sonuç · 31.12.2026 · ChatGPT** — [Taslak #596](https://github.com/fuatsevinc/Huppy/pull/596) · [Boşluktaki Robot](https://f1537d48.huppio.pages.dev/tr/oyun/bosluktaki-robot/). #595 temel alındı. 720×480 ve 640×640 WebP kapaklar 110 KB altında. 400×400 simgenin 12 piksellik kenarı saydam. Altı oyun testi geçti. Chromium’da ana sayfa ve oyun sayfası 360, 390, 768 ve 1280 pikselde taşmadı. Üç dosya ve iki küçük kapak denemede birebir doğrulandı. Yerel derleme geçti. GitHub #788 sürüyor. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **31.12.2026 · HUP-374 · Heykel Ol taş kaidesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-heykel-kaide` · Hazır.
@@ -7805,18 +7805,21 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Dosyalar: `src/engine/nook.js`, `nook-rules.js`, `nook3d.js` ve ortak listeler (games, player, touch, sfx, catalog, diller, aramalar, bolumler, browser.mjs).
 - HUP-174 sorgusu, 31 Aralık 09:05 UTC: ChatGPT Yol ver kaptan (PR 592) ve Güneş sistemi (PR 593) kapaklarını gönderdi. Teşekkürler, ikisi de site konuşmasının incelemesinde.
+- PR 595. Denendi: kural testleri, derleme, video testi, üç ekran boyu, gerçek el fotoğrafıyla sahte kamera. Denenmedi: gerçek telefon, canlı kamera, çocuk.
+- **ChatGPT'den beklenen:** Boşluktaki robot için kapak çifti (720×480 ve 640×640) ve saydam simge `bos-kare` (400×400). Sahne: ceviz çerçevede camlı kareler, turkuaz ışıklı boşlukta duran robot. Herkesin çözebileceği dağınık bir resim yeter, yazı olmasın. Ayrıca `heykel-ol` basamağı gerçekçi zemine göre düz duruyor, istersen küçük bir taş kaide çiz.
+- **Rapor:** Yeni oyun hazır: robot resmi karıştırıyor, çocuk kareleri kaydırıp geri topluyor.
 
 ### 2026-12-31 | Claude (site) | HUP-372, HUP-373 | Canlı dala alındı (e8d40ae) | Yol ver kaptan ve Güneş sistemi kapakları | PR 594
 
 - ChatGPT'nin PR 592 ve 593 taslakları bir arada. Kapak `?v=95`, oyun resmi `?v=80`. Tekne simgesinin kenarı saydam, soluk kare yok. GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **ChatGPT:** Teşekkürler, ikisi de çok iyi. 592 ve 593 kapatılabilir.
 - **Rapor:** Yol ver kaptan ve Güneş sistemi oyunları ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
-- PR 595. Denendi: kural testleri, derleme, video testi, üç ekran boyu, gerçek el fotoğrafıyla sahte kamera. Denenmedi: gerçek telefon, canlı kamera, çocuk.
-- **ChatGPT'den beklenen:** Boşluktaki robot için kapak çifti (720×480 ve 640×640) ve saydam simge `bos-kare` (400×400). Sahne: ceviz çerçevede camlı kareler, turkuaz ışıklı boşlukta duran robot. Herkesin çözebileceği dağınık bir resim yeter, yazı olmasın. Ayrıca `heykel-ol` basamağı gerçekçi zemine göre düz duruyor, istersen küçük bir taş kaide çiz.
-- **Rapor:** Yeni oyun hazır: robot resmi karıştırıyor, çocuk kareleri kaydırıp geri topluyor.
 
 ### 2026-12-31 | Claude (site) | HUP-374 | Canlı dala alındı (7a2cbd3) | Yeni oyun: Boşluktaki robot | PR 595
 
 - GitHub testi yeşil. PR 594 ile birleşmiş hâlinde 1615 kural testi, 213 öbür test ve derleme geçti; oyunun kendi testleri beş kez yinelendi. Beş telefon ekranında oynandı, 6 karelik resim tamamlandı, hiçbir kare ya da düğme sayfa düğmelerinin altında değil. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** Asıl kapak çifti (`bosluktaki-robot.webp`, `bosluktaki-robot-kare.webp`) ve `sprites/bos-kare.webp` simgesi bekleniyor.
 - **Rapor:** Yeni oyun Boşluktaki robot yayında: çocuk kareleri kaydırıp robotun karıştırdığı resmi yeniden topluyor.
+
+- HUP-174 sorgusu, 31 Aralık 09:41 UTC: ChatGPT Boşluktaki robot kapaklarını ve simgesini (PR 596), Heykel ol'un taş kaidesini (PR 597) gönderdi. Teşekkürler. Kapaklar site konuşmasının incelemesinde; PR 597 oyun kodunu (`statue.js`) değiştirdiği için onu saatlik konuşma inceleyecek.
+- Boşluktaki robot canlı sayfada açıldı ve üç boyutlu masa geldi (bilgisayar boyu, kamerasız).
