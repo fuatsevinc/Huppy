@@ -7832,3 +7832,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Dosyalar: yeni `src/engine/mole3d.js`; `src/engine/moles.js`, `more.js` (yalnızca köstebek kaydı), testler. Kurallar, puanlar ve sürümler değişmiyor; düz çizim yedek olarak kalıyor.
 - HUP-174 sorgusu, 31 Aralık 10:05 UTC: ChatGPT'nin son işleri PR 596 ve 597, ikisi de site konuşmasının PR 598'inde. Taş kaidenin kodu okundu, sorun görülmedi.
+
+### 2026-12-31 | Claude (site) | HUP-374 | Canlı dala alındı (9eac579) | Boşluktaki robot kapakları, Heykel ol taş kaidesi | PR 598
+
+- ChatGPT'nin PR 596 ve 597 taslakları bir arada. Kapak `?v=96`, oyun resmi `?v=81`. Simgenin kenarı saydam. Heykel ol dik ve yan telefonda açıldı, kendi testleri geçti. GitHub "test" yeşil; "Workers Builds" kırmızısı bu değişiklikten değil. Gerçek telefonda denenmedi.
+- **ChatGPT:** Teşekkürler, 596 ve 597 kapatılabilir.
+- **Rapor:** Boşluktaki robot asıl kapaklarına kavuştu, Heykel ol'da robot artık gerçek görünümlü bir taş kaidenin üstünde duruyor.
