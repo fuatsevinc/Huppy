@@ -113,6 +113,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  orchard: ['#8fd6ff','#6fae3a','robotun-bahcesi robot-merhaba'],
   glimmer: ['#232c66','#1f5a48','isik-dostlari robot-merhaba'],
   beacon: ['#1f9bd0','#1b5f9a','fener-adasi robot-merhaba robot-sevinc'],
   voxel: ['#4a9af0','#e2553f','blok-dunyasi robot-merhaba'],
@@ -744,6 +745,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'orchard': {
+      // Filiz büyür, havuç olgunlaşır, robot onu toplar.
+      const g=x.createLinearGradient(0,0,0,60); g.addColorStop(0,'#7cc9ff'); g.addColorStop(1,'#e2f6ff'); x.fillStyle=g; x.fillRect(0,0,100,100); x.fillStyle='#ffe07a'; x.beginPath(); x.arc(82,16,8,0,7); x.fill(); x.fillStyle='#7cc04a'; x.beginPath(); x.ellipse(24,58,50,18,0,0,7); x.ellipse(84,60,46,16,0,0,7); x.fill(); x.fillStyle='#d8b07a'; x.fillRect(0,58,100,42); x.fillStyle='#a8683a'; x.beginPath(); x.roundRect(4,74,92,20,3); x.fill(); x.fillStyle='#5a3820'; x.beginPath(); x.roundRect(7,72,86,10,4); x.fill();
+      const u=(time*.22)%1; for(let i=0;i<4;i++){ const X=18+i*21, k=Math.max(0,Math.min(1,(u-.05-i*.03)/.4)), up=i===2?0:Math.max(0,Math.min(1,(u-.62-i*.08)/.12)), a=up>0&&u>.95?(1-u)/.05:1; if(k<=0) continue; x.save(); x.globalAlpha=a; x.translate(X,76-up*20); x.fillStyle='#ff8a2a'; x.beginPath(); x.moveTo(-5*k,0); x.quadraticCurveTo(0,-4*k,5*k,0); x.quadraticCurveTo(3*k,9*k*Math.max(.25,up),0,16*k*Math.max(.2,up)); x.quadraticCurveTo(-3*k,9*k*Math.max(.25,up),-5*k,0); x.fill(); x.fillStyle='#4fae3a'; for(const q of [-.55,0,.55]){ x.save(); x.rotate(q+.1*Math.sin(time*3+i)); x.beginPath(); x.ellipse(0,-9*k,2.4*k,8*k,0,0,7); x.fill(); x.restore(); } x.restore(); }
+      draw('robot-merhaba',20+60*Math.max(0,Math.min(1,(u-.55)/.4)),46-Math.abs(Math.sin(time*6))*2,36,0); if(u>.18&&u<.5) for(let i=0;i<9;i++){ const v=(time*1.6+i*.21)%1; x.fillStyle='rgba(90,180,255,.85)'; x.beginPath(); x.ellipse(14+i*9,50+v*22,1,2.4,0,0,7); x.fill(); } break;
     }
     case 'glimmer': {
       // Çalıdan çıkan yaratık robotun fenerini izler, kalbi dolar.
