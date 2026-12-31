@@ -115,6 +115,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  pamper: ['#bfe6f2','#ff7fae','bebek-robota-bak robot-merhaba robot-sevinc'],
   bistro: ['#8fd05a','#e8542f','robotun-mutfagi robot-merhaba robot-sevinc'],
   cottage: ['#9fdcff','#6fae3a','robotun-evi robot-merhaba'],
   orchard: ['#8fd6ff','#6fae3a','robotun-bahcesi robot-merhaba'],
@@ -754,6 +755,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'pamper': {
+      // Biberon bebek robota gelir, robot sevinir, kalpler uçuşur.
+      x.fillStyle='#bfe6f2'; x.fillRect(0,0,100,100); x.fillStyle='rgba(255,255,255,.35)'; for(let i=0;i<8;i++) x.fillRect(i*14,0,7,74); x.fillStyle='#fffaf0'; x.fillRect(0,56,100,20); x.fillStyle='#e0a066'; x.fillRect(0,74,100,26); x.fillStyle='#6fc4ea'; x.beginPath(); x.ellipse(50,88,36,9,0,0,7); x.fill(); x.fillStyle='#ffd24a'; x.beginPath(); x.ellipse(50,88,23,5.6,0,0,7); x.fill();
+      const u=(time*.26)%1, w=Math.min(1,u/.3), k=w*w*(3-2*w), joy=u>.62, X=92-30*k+(joy?(u-.62)*110:0), Y=74-26*k; draw(joy?'robot-sevinc':'robot-merhaba',46,60-(joy?Math.abs(Math.sin(time*9))*5:0),52,joy?.07*Math.sin(time*9):0); x.save(); x.translate(X,Y); x.rotate(-.9*k); x.fillStyle='#fff'; x.beginPath(); x.roundRect(-5.5,-6,11,17,3.5); x.fill(); x.fillStyle='#8fd0ff'; x.fillRect(-5.5,1,11,4); x.fillStyle='#ff8fb8'; x.beginPath(); x.roundRect(-4.6,-9.5,9.2,4,1.4); x.fill(); x.fillStyle='#ffcfa8'; x.beginPath(); x.ellipse(0,-11.5,2.4,3.2,0,0,7); x.fill(); x.restore();
+      if(joy) for(let i=0;i<4;i++){ const p=((u-.62)/.38+i*.2)%1, a=22+i*17, b=50-p*36, r=4*Math.sin(p*3.14); x.fillStyle='#ff5f94'; x.beginPath(); x.moveTo(a,b+r); x.bezierCurveTo(a-r*1.6,b,a-r*.8,b-r*1.2,a,b-r*.4); x.bezierCurveTo(a+r*.8,b-r*1.2,a+r*1.6,b,a,b+r); x.fill(); } break;
     }
     case 'bistro': {
       // Malzemeler sırayla hamura düşer, pizza tamamlanır.
