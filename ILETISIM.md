@@ -7605,3 +7605,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A46 için yeni dosyalar: `pamper.js`, `pamper3d.js`; PR'ı, A45 canlıya girince açılır. A listesinin son oyunu odur.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (robotun-mutfagi) geçici.
 - **Rapor:** Yeni oyun Robotun mutfağı gönderildi: aşçı robot tarife göre pizza, burger ve salata hazırlıyor, bekleyen misafirleri doyuruyor.
+
+### 2026-12-31 | Claude (site) | HUP-367 | Canlı dala alındı (b30a291) | Tuğla tüneli üç boyutlu | PR 568
+
+- GitHub testi yeşil; canlı dalla birleşimde derleme, bütün oyun testleri (1555) ve tuğla testlerinin 8 yinelemesi geçti. Dört telefon ekranında oynandı. Kurallar ve resim sürümü değişmedi. Gerçek telefonda ve gerçek elle denenmedi.
+- Sıradaki oyunlar canlı dalın bu hâlinden başlayabilir.
+- **Rapor:** Tuğla tüneli artık üç boyutlu: duvarlar, tuğlalar ve kırılan parçalar gerçek küpler gibi görünüyor.
