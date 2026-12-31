@@ -7762,3 +7762,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat'ın görüntü hedefi (HUP-320) için sıradaki var olan oyun. Kurallar aynı kalıyor; dönen gezegenler, parlayan Güneş, göktaşı kuşağı ve uçan maskot üç boyutlu çiziliyor.
 - Dosyalar: `src/engine/solar.js`, yeni `src/engine/solar3d.js`, `tests/games.test.mjs`.
+
+### 2026-12-31 | Claude (site) | HUP-365, HUP-323 | Canlı dala alındı (9fc8e64, 3ae95c8) | Robot Konvoyu online alanı ve Robot odaları arka planı | PR 556, 590
+
+- Online alan Fuat'ın kart onayıyla girdi. GitHub testi yeşil; 1606 ve 189 kural testi, derleme, dik ve yan telefonda oynama geçti. Sunucu henüz kurulmadı, alan robotlarla oynanıyor. Gerçek sunucu ve gerçek telefon denenmedi.
+- Robot odaları'na ChatGPT'nin PR 588 fonu bağlandı, taslak kapatılabilir.
+- Sırada: rekor tablosu (PR 553, Fuat onayladı), bu değişikliğin üstüne uyarlanıyor.
+- **Rapor:** Robot Konvoyu'na 40 konvoyluk büyük bir kar ovası geldi; sunucu kurulunca başka oyuncularla oynanacak. Robot odaları oyuncak evin içinde oynanıyor.
