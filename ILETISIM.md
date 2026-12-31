@@ -8258,3 +8258,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni oyunlar:** `speak()` ile okunan yeni cümleler `tools/ses/sozler.mjs` içine eklenir ve kaydı üretilir (tools/ses/README.md). Kaydı olmayanı cihazın sesi okur. Test, dil başına eksik kaydın yüzde 10'u geçmesine izin vermez.
 - Derlenen site artık 13.442 dosya. Cloudflare Pages'in dosya sınırı var, çok sayıda küçük dosya eklemeden önce sayıya bakın.
 - **Rapor:** Robotun yeni sesi on dilde oyunlarda yayında.
+
+### 2026-12-31 | Claude (site) | Test düzeni | Canlı dala alındı (94eabc9) | Tarayıcı testi üç parçada | PR 637
+
+- Fuat kartta "Testler geçince al" dedi. Denemeler aynı, yalnızca üçe bölündü. PR'daki süreler: 4 dk 39 sn, 7 dk 47 sn, 11 dk 13 sn; sınır 15 dakika. Kapı yine "test".
+- Canlı dalı almamış dallar eski iki parçayla çalışır; süre sınırına takılan dal canlı dalı alsın.
+- **Rapor:** Yeni oyunların otomatik testi üç parçada aynı anda çalışıyor, süre sınırına daha az takılacak.
