@@ -14,3 +14,5 @@ Yeni oyun ekleyince, `npm run build` sonrasında:
 Ses denetimi: üretilen her cümle geri dinlenir, sonuç `<ses>/tr-0.jsonl` içindedir. 0,93'ün altında kalan cümleyi yeniden söylet; aynı cümlenin iki kez duyulması ses kısaysa dinleyen programın hatasıdır. "Bir hikâye seç." anlaşılmıyor, "Bir hikaye seç!" diye söyletilir.
 
 Kapağı ya da görünümü değişen oyunun videosu eskir: çekimini ve videosunu silip 2. adımdan yeniden başla (yalnızca kapak değiştiyse 5. adım yeter).
+
+Tek komutla bakılacak liste: `secim.json` içinde olmayan oyunun videosu yoktur. Çekimi `DIST=<derlenmiş site>` ile sabit bir kopyadan yap ki site bu arada yeniden derlenince bozulmasın. Çekim ve ses üretimi aynı anda çalışınca ikisi de çok yavaşlar, önce çekimleri bitir.
