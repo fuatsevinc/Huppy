@@ -88,6 +88,7 @@ import * as Sprinkler from '../src/engine/sprinkler.js';
 import * as Halo from '../src/engine/halo.js';
 import * as Voxel from '../src/engine/voxel.js';
 import * as Beacon from '../src/engine/beacon.js';
+import * as Glimmer from '../src/engine/glimmer.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6556,12 +6557,48 @@ test('fener adası: fenere varınca ışık yanar, yeni ada gelir; dokunulan yer
   const g = beaconNew('klasik'), Q = g.beacon_, T = Q.isle.tower; Q.man.x = T.dx; Q.man.y = T.dy; run60(g, .1); assert.ok(Q.done > 0); assert.equal(g.score, 10); run60(g, 4.5); assert.equal(Q.no, 1); assert.ok(!(Q.done > 0));
   const h = beaconNew('sakin'), t = new Touch(), P = h.beacon_, [x, y] = P.isle.man, c = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [x + a, y + b]).find(([a, b]) => Beacon.free(P.isle, a, b)), p = h.beaconPoint(...c); t.press(1, p.x, p.y); h.update(1 / 60, t.hands(h, 1 / 60)); t.release(1); for (let i = 0; i < 60; i++) h.update(1 / 60, t.hands(h, 1 / 60)); assert.ok(Math.hypot(P.man.x - c[0], P.man.y - c[1]) < .2);
 });
+// ---- Işık dostları
+// Yapay oyuncu: advise() nereye yürüneceğini söyler. most: kaç dostu birden götürür, care 0: koşar ve mor robota bakmaz.
+const glimmerBot = (mode, by, { W = 1280, H = 720, secs = 500, lag = .4, most = 2, care = 1, stop } = {}) => {
+  const g = new Game('glimmer', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hz = 30; let n = 0, down = false, keys = [], aim = { x: W / 2, y: H / 2 }; g.wait = 0;
+  for (let i = 0; i < hz * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.glimmer_; if (Q && (n -= 1 / hz) <= 0) { n = lag; const c = Glimmer.advise(Q, most, care), p = g.glimmerPoint(...c); aim = { x: Math.min(W - 4, Math.max(4, p.x)), y: Math.min(H - 4, Math.max(4, p.y)) }; if (by === 'dokun') { if (down) t.release(1); t.press(1, aim.x, aim.y); down = true; } }
+    if (by === 'el') { const l = handUp([0, 1, 0, 0, 0], W / 2, H / 2, 90), dx = aim.x - l[8].x, dy = aim.y - l[8].y; g.update(1 / hz, [{ id: 1, c: { ...aim }, l: l.map(p => ({ ...p, x: p.x + dx, y: p.y + dy })) }]); continue; }
+    if (by === 'tuş' && Q) { const c = Glimmer.advise(Q, most, care), dx = c[0] - Q.man.x, dy = c[1] - Q.man.y, want = [dx > .3 ? 'ArrowRight' : dx < -.3 ? 'ArrowLeft' : '', dy > .3 ? 'ArrowDown' : dy < -.3 ? 'ArrowUp' : ''].filter(Boolean); for (const k of keys) if (!want.includes(k)) t.key(k, false, g); for (const k of want) if (!keys.includes(k)) t.key(k, true, g); keys = want; }
+    g.update(1 / hz, t.hands(g, 1 / hz));
+  } return g;
+};
+test('ışık dostları: dikkatli oyuncu yıldız alır, yerinde duran almaz ama oyun biter', () => {
+  for (const mode of Object.keys(Glimmer.RULES)) { let one = 0, two = 0; const L = [2, 5, 8, 11, 14]; for (const s of L) { const g = seeded(s * 7919, () => glimmerBot(mode, 'dokun')); assert.ok(g.over, `${mode} biter`); if (g.score >= g.stars[0]) one++; if (g.score >= g.stars[1]) two++; } assert.equal(one, L.length, `${mode} bir yıldız`); assert.ok(two >= 3, `${mode} iki yıldız: ${two}`); const g = seeded(3 * 7919, () => { const g = new Game('glimmer', 1280, 720, null, { touch: true, mode }); g.wait = 0; for (let i = 0; i < 30 * 240 && !g.over; i++) g.update(1 / 30, []); return g; }); assert.ok(g.over, `${mode} boşta biter`); assert.ok(g.score < g.stars[0], `${mode} boşta ${g.score}`); }
+});
+test('ışık dostları: el, dokunma ve tuşla her ekranda oynanır', () => {
+  let s = 8300; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [591, 1280]]) for (const mode of ['klasik', 'sakin']) { const g = seeded(s++ * 7919, () => glimmerBot(mode, by, { W, H, secs: 60, stop: g => { const m = g.glimmer_?.man; if (m) { assert.ok(Number.isFinite(m.x + m.y)); const p = g.glimmerPoint(m.x, m.y); assert.ok(p.x > 0 && p.x < W && p.y > 0 && p.y < H, 'robot ekranda kalır'); } } })); assert.ok(g.score >= 10, `${mode} ${by} ${W}: ${g.score}`); }
+});
+const glimmerNew = (mode, k = 1, at = [0, 0], s = 5) => { const g = seeded(s * 7919, () => { const g = new Game('glimmer', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); return g; }), Q = g.glimmer_; Q.next = 99; Q.wait = 99; Q.pals = [{ id: 50, k, b: 0, x: at[0], y: at[1], st: 'bekle', t: 0, trust: 0, fear: 0, face: 0, step: 0, lost: 0, no: 0 }]; return { g, Q, p: Q.pals[0] }; };
+test('ışık dostları: yanında duran robota güvenir, peşine takılır, halkada albüme girer', () => {
+  const { g, Q, p } = glimmerNew('klasik', 1, [-4, 0]); Q.man.x = -3; Q.man.y = 0; run60(g, 1.5); assert.equal(p.st, 'izle'); Q.goal = [Q.home.x, Q.home.y]; let i = 0; for (; i < 60 * 8 && p.st === 'izle'; i++) { Q.goal = [Q.man.x + Math.sign(Q.home.x - Q.man.x) * Math.min(2, Math.abs(Q.home.x - Q.man.x)), Q.home.y]; g.update(1 / 60, []); } assert.equal(p.st, 'ev'); assert.equal(g.score, 5); assert.deepEqual(Q.met, [1]);
+  // Albümde olan dost az puan getirir, çalısına döner.
+  Q.pals.push({ ...p, id: 51, st: 'izle', x: Q.home.x + .5, y: Q.home.y, seat: undefined, no: 9 }); Q.last2 = -9; g.update(1 / 60, []); assert.equal(g.score, 7); assert.equal(Q.pals.find(q => q.id === 51).st, 'kac');
+});
+test('ışık dostları: koşan robot ürkütür, yürüyen ürkütmez, Sakin sürümde kimse ürkmez', () => {
+  const pass = (mode, far) => { const { g, Q, p } = glimmerNew(mode, 1, [1, -.5]); p.trust = .01; Q.man.x = -4; Q.man.y = -1.5; for (let i = 0; i < 60 * 3; i++) { Q.goal = [Q.man.x + far, -1.5]; if (Q.man.x > 3) break; g.update(1 / 60, []); } return p; };
+  assert.ok(['kac'].includes(pass('klasik', 6).st) , 'koşunca kaçar'); assert.notEqual(pass('klasik', 1.5).st, 'kac'); assert.notEqual(pass('sakin', 6).st, 'kac');
+});
+test('ışık dostları: mor robot yakalarsa can gider, fener ışığı onu kovar', () => {
+  const foe = (mode, near) => { const { g, Q, p } = glimmerNew(mode, 0, [4, -2]); Q.man.x = near ? 5.2 : -5; Q.man.y = -1; Q.foe = { x: near ? 6 : 4.4, y: -2, st: 'av', lit: 0, face: 0, step: 0, t: 0 }; run60(g, 1); return { g, Q, p }; };
+  const a = foe('klasik', false); assert.equal(a.g.lives, 2); assert.equal(a.p.st, 'kac'); assert.equal(a.Q.foe?.st ?? 'git', 'git'); const b = foe('klasik', true); assert.equal(b.g.lives, 3); assert.ok(b.g.score >= 3); assert.notEqual(b.Q.foe?.st, 'av'); const c = foe('sure', false); assert.ok(!c.g.over); assert.equal(c.p.st, 'kac');
+  const d = seeded(6 * 7919, () => glimmerBot('sakin', 'dokun', { secs: 90, stop: g => { assert.ok(!g.glimmer_?.foe); } })); assert.ok(d.score > 0);
+});
+test('ışık dostları: sayfa dolunca yeni sayfa açılır, ekran dönünce oyun sürer', () => {
+  const { g, Q, p } = glimmerNew('klasik'); Q.met = [0, 2, 3, 4, 5]; p.st = 'izle'; p.x = Q.home.x; p.y = Q.home.y; g.update(1 / 60, []); assert.ok(Q.done > 0); assert.equal(g.score, 15); run60(g, 4.2); assert.equal(Q.page, 1); assert.deepEqual(Q.met, []); assert.deepEqual(Glimmer.pageKinds(1), [6, 7, 8, 9, 10, 11]); assert.equal(new Set(Glimmer.pageKinds(2)).size, 6);
+  g.glimmer_.met = [7]; const t = g.turned(720, 1280, {}); t.wait = 0; run60(t, 1); assert.deepEqual(t.glimmer_.met, [7]); assert.ok(t.glimmer_.tall); assert.deepEqual(t.glimmer_.home, Glimmer.home(720, 1280));
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon', 'glimmer']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);

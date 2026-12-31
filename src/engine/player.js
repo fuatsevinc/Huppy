@@ -142,6 +142,7 @@ import './sprinkler.js';
 import './halo.js';
 import './voxel.js';
 import './beacon.js';
+import './glimmer.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
