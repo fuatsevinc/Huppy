@@ -2,11 +2,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { cars, D, Field, FULL, PLACES, SEATS, SIZE, TICK } from '../src/net/field.js';
-import { hear, hello, pack, say, unpack } from '../src/net/wire.js';
-import { Link } from '../src/net/link.js';
+import { BURN, cars, D, Field, FULL, PLACES, SEATS, SIZE, speed, TICK, walk } from '../src/net/field.js';
+import { call, called, hear, hello, names, pack, rules, say, unpack } from '../src/net/wire.js';
+import { invite, Link, meet } from '../src/net/link.js';
+import { decent } from '../cevrimici/suzgec.js';
+import { Oda } from '../cevrimici/oda.js';
+import { Players } from '../src/scripts/oyuncu.js';
 import { onRequestGet } from '../functions/api/alan.js';
-import { ONLINE } from '../src/i18n/cevrimici.js';
+import { ONLINE, TOGETHER } from '../src/i18n/cevrimici.js';
 import { playTexts, texts } from '../src/i18n/index.js';
 import { LANGS } from '../src/i18n/ulkeler.js';
 import { Game } from '../src/engine/games.js';
@@ -26,18 +29,50 @@ test('çevrimiçi alan: 40 kişi bir dakika oynar, kimse alanın dışına ya da
   for (const seed of [7919, 15838]) { const F = new Field(seed), all = Array.from({ length: FULL }, () => F.join()); let ate = 0, fell = 0; run(F, 60, i => { for (const p of all) if ((i + p.id) % 20 === 0) F.steer(p.id, F.rnd() * 6 - 3); });
     for (const p of all) { ate += p.got; fell += p.falls || 0; assert.ok(p.x >= 0 && p.x <= SIZE && p.y >= 0 && p.y <= SIZE); assert.ok(p.state !== 'yuru' || PLACES.every(o => o.kind === 'gölet' || D(o, p) > o.r - .6), 'engelin içinde'); } assert.ok(ate > 40 && fell > 5, `${ate} ${fell}`); assert.equal(F.people, FULL); }
 });
-test('çevrimiçi alan: çarpınca konvoyun yarısı gider, sonra korumalı başlar; kendi kuyruğu ve duvar zarar vermez', () => {
-  const F = new Field(7919, false), a = F.join({ x: 60, y: 60, n: 10 }), b = F.join({ x: 80, y: 60, n: 6 }); run(F, 4, i => { F.steer(a.id, Math.PI); F.steer(b.id, Math.PI); }); assert.equal(a.falls || 0, 0, 'duvara dayanmak zarar vermez'); b.falls = 0;
+test('çevrimiçi alan: çarpınca konvoyun yarısı gider, sonra korumalı başlar; kendi kuyruğu zarar vermez', () => {
+  const F = new Field(7919, false), a = F.join({ x: 60, y: 60, n: 10 }), b = F.join({ x: 80, y: 60, n: 6 }); a.falls = b.falls = 0;
   a.trail = Array.from({ length: 40 }, (_, i) => ({ x: 120, y: 60 + i * .7 })); Object.assign(a, { x: 120, y: 60, ang: -Math.PI / 2, aim: -Math.PI / 2, want: -Math.PI / 2, n: 14, safe: 0, state: 'yuru' }); Object.assign(b, { x: 115, y: 70, ang: 0, n: 6, safe: 0, state: 'yuru', trail: [{ x: 115, y: 70 }] });
   run(F, 1.2, () => { F.steer(a.id, -Math.PI / 2); F.steer(b.id, 0); }); assert.equal(b.falls, 1); assert.equal(b.state, 'carpti'); assert.equal(b.n, 3); assert.equal(a.falls || 0, 0); run(F, 1.5); assert.equal(b.state, 'yuru'); assert.ok(b.safe > 0);
-  const c = new Field(3, false), p = c.join({ x: 120, y: 120, n: 30 }); let k = 0; run(c, 12, () => c.steer(p.id, k += .3)); assert.equal(p.falls || 0, 0, 'kendi kuyruğu');
+  const c = new Field(3, false), p = c.join({ x: 120, y: 120, n: 30 }); p.safe = 0; let k = 0; run(c, 12, () => c.steer(p.id, k += .3)); assert.equal(p.falls || 0, 0, 'kendi kuyruğu');
+});
+test('çevrimiçi alan: ağaca, taşa ve çite çarpan can kaybeder, gölet zarar vermez; korunan yanmaz', () => {
+  for (const kind of ['koru', 'kaya', 'gölet', 'çit']) for (const safe of [0, 9]) { const F = new Field(7919, false), o = PLACES.find(q => q.kind === kind) || { x: 0, y: 120, r: 0 }, p = F.join({ x: o.x + o.r + 6, y: o.y, n: 6 }); Object.assign(p, { safe, ang: Math.PI }); run(F, 1.2, () => F.steer(p.id, Math.PI)); assert.equal(p.falls || 0, kind === 'gölet' || safe ? 0 : 1, `${kind} ${safe}`); }
+});
+test('çevrimiçi alan: turbo iki kat hızlıdır, her iki saniyede bir robot eksiltir, robot bitince durur', () => {
+  const p = { x: 40, y: 120, ang: 0, aim: 0, v: 0, n: 5, trail: [] }, q = { ...p, trail: [], turbo: true }; for (let i = 0; i < 60; i++) { walk(p, TICK); walk(q, TICK); } assert.ok(Math.abs(q.v / p.v - 2) < .02); assert.ok(p.v <= speed(5));
+  const F = new Field(7919, false), a = F.join({ x: 120, y: 120, n: 4 }); F.meals = () => []; let k = 0; const go = (s, t) => run(F, s, () => { a.safe = 9; F.steer(a.id, k += .3, t); }); go(.2, true); assert.equal(a.n, 3, 'basınca bir robot'); go(BURN, true); assert.equal(a.n, 2);
+  for (let i = 0; i < 5; i++) { go(TICK, true); go(TICK, false); } assert.equal(a.n, 2, 'sık basmak fazladan almaz'); go(BURN * 4, true); assert.equal(a.n, 0); assert.ok(a.v < 9);
+});
+test('çevrimiçi alan: çarpanın kaybettiği robotlar yere düşer, toplayana iki sayılır', () => {
+  const F = new Field(7919, false), p = F.join({ x: 120, y: 120, n: 10 }); p.trail = Array.from({ length: 80 }, (_, i) => ({ x: 120, y: 120 + i * .5 })); F.food.clear(); F.crash(p); assert.equal(p.n, 5); const fell = [...F.food.values()]; assert.equal(fell.length, 3); assert.ok(fell.every(f => f.v === 2));
+  const q = F.join({ x: fell[0].x, y: fell[0].y }); for (const f of fell.slice(1)) F.food.delete(f.id); F.step(TICK); assert.equal(q.n, 2); assert.equal(q.got, 2); const m = unpack(hello(F, q.id)).food; assert.ok(m.every(f => f.v === 1));
+  F.food.clear(); F.drop({ x: 50, y: 50 }, 2); assert.equal(unpack(hello(F, q.id)).food[0].v, 2);
+});
+test('çevrimiçi alan: tanıdığının bağlantısıyla gelen onun yakınında başlar', () => {
+  for (let s = 1; s < 9; s++) { const F = new Field(s * 7919), far = F.join({ x: 30, y: 30 }), pal = F.join({ x: 190, y: 190 }), p = F.join({ by: pal.id }); assert.ok(D(p, pal) < 75, D(p, pal)); assert.ok(F.join({ by: 47 })); assert.ok(far); }
+});
+test('çevrimiçi alan: robotlar ağaçtan, taştan ve çitten kaçar', () => { const F = new Field(7919); let n = 0, all = 0; const was = F.crash.bind(F); F.crash = p => { all++; if (p.x < 2 || p.y < 2 || p.x > SIZE - 2 || p.y > SIZE - 2 || PLACES.some(o => o.kind !== 'gölet' && D(o, p) < o.r + .7)) n++; was(p); }; run(F, 120); assert.ok(n < all * .1, `${all} çarpışmanın ${n} tanesi engele`); });
+test('takma ad süzgeci: olağan adlar geçer; kötü söz, numara ve adres geçmez', () => {
+  for (const n of ['Fuat', 'Tilki 482', 'Işık', 'Ömer', 'Amina', 'Malik', 'Nazım', 'Cassie', 'Matilda', 'Đức', 'Zoé', 'さくら', 'ドラゴン']) assert.equal(decent(n), n);
+  for (const n of ['', '482', '05321234567', 'fuuuck', 'f u c k', 'S1kt1r', 'site www', 'amk', 'Arschloch', '😀', null]) assert.equal(decent(n), '', String(n)); assert.equal(decent('<b>Ali</b>').includes('<'), false); assert.ok([...decent('Abcdefghijklmnopqrstuvwxyz')].length <= 16);
+});
+test('takma ad izni: karta yazılır, ad değişince düşer', () => { let s = null; const P = new Players(() => ({ getItem: () => s, setItem: (_, v) => { s = v; }, removeItem: () => { s = null; } })), c = P.create('Kaptan', 'tilki'); assert.equal(P.mine.acik, undefined); P.reveal(c.id, true); assert.equal(P.mine.acik, true); P.edit(c.id, 'Kaptan', 'ayi'); assert.equal(P.mine.acik, true); P.edit(c.id, 'Ali Can', 'ayi'); assert.equal(P.mine.acik, undefined); });
+test('paylaşılan bağlantı: yalnızca geçerli oda ve yer okunur', () => { assert.deepEqual(invite('?alan=3-17'), { room: 3, seat: 17 }); assert.deepEqual(invite('?k=a&alan=1'), { room: 1, seat: null }); for (const q of ['', '?alan=9-1', '?alan=0', '?alan=3-', '?alan=x', '?alan=3-170']) assert.equal(invite(q), null, q); });
+test('oda: ad süzülüp herkese gider, çıkınca silinir; bozuk ileti gönderen çıkarılır', () => {
+  class Sock { constructor() { this.on = {}; this.out = []; } accept() {} addEventListener(k, f) { this.on[k] = f; } send(b) { this.out.push(unpack(new Uint8Array(b))); } close() { this.shut = true; } say(b) { this.on.message({ data: b.slice().buffer }); } }
+  const R = globalThis.Response, made = []; globalThis.WebSocketPair = class { constructor() { this[0] = {}; this[1] = new Sock(); made.push(this[1]); } }; globalThis.Response = class { constructor(b, o) { Object.assign(this, o); } }; const o = new Oda(); try {
+    assert.equal(o.fetch({ url: 'https://oda/?no=3&yan=' }).status, 101); o.fetch({ url: 'https://oda/?no=3&yan=0' }); const [a, b] = made; assert.deepEqual(a.out.slice(0, 2).map(m => m.kind), ['rules', 'hello']); assert.equal(a.out[0].room, 3);
+    a.say(call('Kaptan')); assert.deepEqual([...b.out.at(-1).names.values()], ['Kaptan']); o.fetch({ url: 'https://oda/?no=3&yan=' }); assert.deepEqual([...made[2].out.at(-1).names.values()], ['Kaptan']); a.say(call('fuck')); assert.equal(b.out.at(-1).names.size, 0); a.say(call('Kaptan')); a.on.close(); assert.equal(b.out.at(-1).names.size, 0);
+    b.say(say(1, true)); assert.ok(!b.shut); b.say(new Uint8Array([9, 9])); assert.ok(b.shut); for (let i = 0; i < 8; i++) made[2].say(call('Ali')); assert.ok(made[2].shut, 'ad değiştirme sınırı');
+  } finally { clearInterval(o.clock); globalThis.Response = R; delete globalThis.WebSocketPair; }
 });
 test('çevrimiçi alan: sessiz kalan durur, uzun süre sessiz kalan odadan çıkarılır', () => {
   const F = new Field(7919, false), p = F.join(); F.steer(p.id, 0); run(F, 5); assert.equal(p.aim, null); assert.deepEqual(F.lost(), []); run(F, 45); assert.deepEqual(F.lost(), [p.id]); F.steer(p.id, NaN); assert.equal(p.want, null);
 });
-test('çevrimiçi iletiler: oyuncudan yalnızca yön gider, bozuk ileti sayılmaz', () => {
-  for (const a of [-3.1, -1, 0, .5, 3.1]) { const b = say(a); assert.equal(b.length, 3); assert.ok(Math.abs(hear(b).a - a) < .001); } assert.deepEqual([...say(null)], [2]); assert.deepEqual(hear(say(null)), { a: null });
-  for (const b of [[], [1], [1, 2], [1, 2, 3, 4], [2, 0], [3], [9, 9, 9]]) assert.equal(hear(new Uint8Array(b)), null); assert.equal(hear(null), null);
+test('çevrimiçi iletiler: oyuncudan yön, turbo ve izinli ad gider, bozuk ileti sayılmaz', () => {
+  for (const a of [-3.1, -1, 0, .5, 3.1]) { const b = say(a); assert.equal(b.length, 3); assert.ok(Math.abs(hear(b).a - a) < .001); } assert.deepEqual([...say(null)], [2]); assert.deepEqual(hear(say(null)), { a: null, turbo: false }); assert.equal(hear(say(1, true)).turbo, true); assert.equal(hear(say(1)).turbo, false);
+  assert.equal(called(call('Tilki ğ')), 'Tilki ğ'); assert.equal(called(call('')), ''); assert.equal(called(say(1)), null); assert.deepEqual([...unpack(names(new Map([[7, 'Ayşe'], [9, 'さくら']]))).names], [[7, 'Ayşe'], [9, 'さくら']]); assert.deepEqual(unpack(rules(3)), { kind: 'rules', turbo: true, room: 3 });
+  for (const b of [[], [1], [1, 2], [1, 2, 3, 4], [2, 0], [3], [4], [9, 9, 9]]) assert.equal(hear(new Uint8Array(b)), null); assert.equal(hear(null), null);
 });
 test('çevrimiçi iletiler: alan aynı biçimde açılır, ileti küçük kalır', () => {
   const F = new Field(7919), p = F.join(); F.steer(p.id, 1); const food = new Map(unpack(hello(F, p.id)).food.map(f => [f.id, f])); assert.equal(food.size, F.food.size); let big = 0, m;
@@ -55,12 +90,15 @@ test('çevrimiçi bağlantı: bağlanınca yalnızca yön gönderir, kopunca kon
   const F = new Field(7919), p = F.join(), got = [], L = new Link(m => got.push(m), 'ws://deneme'); L.keep = () => ({ x: 50, y: 50, n: 12, got: 20, falls: 1 }); const ws = Fake.all[0]; assert.equal(L.online, false); ws.open(F, p.id); assert.equal(L.online, true);
   for (let t = 0; t < 2000; t += 16) L.step(.016, t / 500, 1000 + t); assert.ok(ws.sent.length > 5 && ws.sent.length <= 21, ws.sent.length); assert.ok(ws.sent.every(b => hear(b)));
   ws.close(); assert.equal(L.online, false); const last = got.at(-1), me = last.near.find(q => q.id === L.me); assert.equal(me.n, 12); assert.equal(last.got, 20); assert.equal(last.falls, 1); L.close();
-  const M = new Link(() => {}, 'ws://deneme'), w = Fake.all[1]; w.open(F, p.id); M.close(); assert.equal(w.readyState, 3); assert.ok(!M.field, 'oyundan çıkınca yeniden kurulmaz');
+  const N = new Link(() => {}, 'ws://deneme'), y = Fake.all[1]; N.call('Ali'); y.open(F, p.id); assert.equal(y.sent.length, 0, 'eski sunucuya ad ve turbo gitmez'); N.step(.1, 1, 9e3, true); assert.equal(y.sent[0][0], 1); N.close();
+  meet.at = { room: 3, seat: 17 }; try { const G = new Link(() => {}, 'ws://deneme'), z = Fake.all[2]; assert.equal(z.url, 'ws://deneme?oda=3&yan=17'); G.call('Ali'); z.readyState = 1; z.onmessage({ data: rules(4).buffer }); z.open(F, p.id); assert.equal(called(z.sent[0]), 'Ali'); G.step(.1, 1, 9e3, true); assert.equal(z.sent[1][0], 3); assert.equal(G.spot(), `4-${p.id}`); z.close(); assert.ok(G.field); G.step(.1, 1, 1e4); G.step(.1, 1, 19e3); assert.equal(Fake.all[3].url, 'ws://deneme?oda=4', 'kopunca aynı odaya döner'); Fake.all[3].open(F, p.id); assert.equal(G.field, null); G.close(); } finally { meet.at = null; }
+  const M = new Link(() => {}, 'ws://deneme'), w = Fake.all.at(-1); w.open(F, p.id); M.close(); assert.equal(w.readyState, 3); assert.ok(!M.field, 'oyundan çıkınca yeniden kurulmaz');
 }));
 
 test('çevrimiçi giriş: yalnızca kendi sitemizden ve websocket ile; başlıklar odaya geçmez', async () => {
   const seen = [], ALAN = { fetch: async (u, o) => { seen.push([u, o]); return { status: 101 }; } }, go = (h, env = { ALAN }) => onRequestGet({ env, request: { url: 'https://huppio.com/api/alan', headers: new Headers(h) } }), ok = { upgrade: 'websocket', origin: 'https://huppio.com', 'cf-connecting-ip': '192.0.2.1', cookie: 'a=b', 'user-agent': 'x' };
   assert.equal((await go({})).status, 426); assert.equal((await go({ ...ok, origin: 'https://baska.example' })).status, 403); assert.equal((await go({ upgrade: 'websocket' })).status, 403); assert.equal((await go(ok, {})).status, 503); assert.equal(seen.length, 0);
+  for (const [q, u] of [['?oda=3&yan=17', '?oda=3&yan=17'], ['?oda=9', ''], ['?oda=2&yan=x&ad=y', '?oda=2']]) { await onRequestGet({ env: { ALAN }, request: { url: 'https://huppio.com/api/alan' + q, headers: new Headers(ok) } }); assert.equal(seen.pop()[0], 'https://oda/' + u); }
   assert.equal((await go(ok)).status, 101); assert.deepEqual(seen, [['https://oda/', { headers: { Upgrade: 'websocket' } }]]);
   const err = console.error; console.error = () => {}; try { assert.equal((await go(ok, { ALAN: { fetch: async () => { throw new Error('kapalı'); } } })).status, 503); } finally { console.error = err; }
   const include = JSON.parse(readFileSync(new URL('../public/_routes.json', import.meta.url), 'utf8')).include; assert.ok(include.some(p => p === '/*' || p.startsWith('/api')), include.join());
@@ -82,5 +120,6 @@ test('çevrimiçi sürüm: 48 oyuncunun renk ikilisi ayrıdır ve iki renk birbi
 test('çevrimiçi sürüm: oyundan çıkınca ve yeni oyunda bağlantı kapanır', () => { const s = readFileSync(new URL('../src/engine/player.js', import.meta.url), 'utf8'); assert.equal(s.split('game?.arenaShut()').length, 3); });
 for (const l of LANGS) test(`${l} çevrimiçi metinleri eksiksiz`, () => {
   const o = ONLINE[l], all = JSON.stringify(o); assert.equal(o.text.length, 2); assert.doesNotMatch(all, /—|""/); if (l !== 'tr') assert.doesNotMatch(all, /[ğışİŞĞ]/, 'Türkçe yazı kalmış'); for (const s of [o.text[0], o.families]) assert.ok(s.includes('{g}') && s.includes('{v}')); assert.ok(o.text[1].includes('IP') && o.text[1].includes('Cloudflare'));
+  assert.deepEqual(Object.keys(TOGETHER[l]), Object.keys(TOGETHER.tr)); for (const k of ['number', 'shown', 'bad', 'ask']) assert.ok(TOGETHER[l][k].includes('{n}')); assert.doesNotMatch(JSON.stringify(TOGETHER[l]), /—|""/);
   const v = texts(l).play.versions.snake.arena; assert.ok(v.includes('40') && v.length <= 18, v);
 });

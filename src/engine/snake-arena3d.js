@@ -4,15 +4,15 @@ import { BoxGeometry, CircleGeometry, Color, CylinderGeometry, DynamicDrawUsage,
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { PLACES, SIZE } from '../net/field.js';
 import { pair } from './snake-arena.js';
-import { ROCKS, SUN, TREES, Winter } from './snake3d.js';
+import { MAX, ROCKS, SUN, TREES, Winter } from './snake3d.js';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, HALF = SIZE / 2;
-const NEAR = 54, CROWD = 620, SHADE = 420, MARK = 1024;   // ayrıntılı çizilen, sade çizilen robot sayısı; yere düşen lekeler; iz resminin boyu
+const CROWD = 900, SHADE = 420, MARK = 1024;   // sade çizilen en çok robot (ayrıntılı çizilen MAX'i aşamaz: aşarsa ekran kartı o listenin tamamını atlar, yakındaki her robot kaybolur); yere düşen lekeler; iz resminin boyu
 export const open = s => new Arena(...s.art, s.r);
 
 export class Arena extends Winter {
   constructor(side, far, r) {
-    super(side, far, true, r); for (const o of [this.star, this.wire, ...this.box]) this.s.remove(o); const c = this.trail; c.width = c.height = MARK; this.spot = new Object3D(); this.last = new Map();
+    super(side, far, true, r); this.lag = .0345; for (const o of [this.star, this.wire, ...this.box]) this.s.remove(o); const c = this.trail; c.width = c.height = MARK; this.spot = new Object3D(); this.last = new Map();
     // Uzaktaki robotlar az üçgenle çizilir: kalabalıkta telefonu yormaz.
     const tint = (g, c) => { c = new Color(c); const n = g.attributes.position.count, a = g.attributes.position.clone(); for (let i = 0; i < n; i++) a.setXYZ(i, c.r, c.g, c.b); g.setAttribute('color', a); return g; };
     const face = mergeGeometries([tint(new SphereGeometry(1, 9, 6).scale(.76, .54, .42).translate(0, .06, .58), '#0a0918'), tint(new CylinderGeometry(.05, .06, .5, 4).translate(0, 1.15, 0), '#7d8096'), ...[-1, 1].map(s => tint(new CylinderGeometry(.36, .36, .2, 7).rotateZ(Math.PI / 2).translate(s, 0, 0), '#f6f7fb'))]), eyes = mergeGeometries([...[-1, 1].map(s => new SphereGeometry(.18, 5, 4).scale(.8, 1.25, .4).translate(s * .3, .1, .97)), new SphereGeometry(.18, 5, 4).translate(0, 1.46, 0)]);
@@ -41,15 +41,15 @@ export class Arena extends Winter {
   point(p) { const v = new Vector3(p.x / this.W * 2 - 1, 1 - p.y / this.H * 2, .5).unproject(this.cam).sub(this.cam.position).normalize(), c = this.cam.position, k = v.y < -.03 ? -c.y / v.y : 400; return { x: c.x + v.x * k + HALF, y: c.z + v.z * k + SIZE }; }
 
   show({ A, M, mine, others, t, dt, hurt, U }) {
-    this.adapt(dt); this.size(this.W, this.H); const at = o => ({ x: o.x - HALF, z: o.y - SIZE }), h = at(M), S = { ang: M.ang, v: M.v / 8.4 * .28 * U, go: M.v > .3, happy: A.happy, end: 0, t: A.hurt || 0 }, H = this.head; const { busy, f, spin, jump } = this.drive(h, S, U, t, dt, hurt);
+    this.adapt(dt); const NEAR = this.scale > .75 ? MAX : 24; this.size(this.W, this.H); const at = o => ({ x: o.x - HALF, z: o.y - SIZE }), h = at(M), S = { ang: M.ang, v: M.v / 8.4 * .28 * U, go: M.v > .3, happy: A.happy, end: 0, t: A.hurt || 0 }, H = this.head; const { busy, f, spin, jump } = this.drive(h, S, U, t, dt, hurt);
     const eye = A.eye; this.lean += (clamp(-spin * .006, -.02, .02) - this.lean) * (1 - Math.exp(-dt * 3)); this.aimCam(eye, .012 * Math.sin(t * .5) + (hurt ? .02 * Math.sin(A.hurt * 38) * Math.exp(-A.hurt * 4) : 0));
     const cx = eye.x, cy = eye.y, front = cy + this.deep * .62, in_ = o => o.y < front && Math.abs(o.x - cx) < 46 + (cy - o.y) * .9 && cy - o.y < 95; let n = 0, m = 0, b = 0, rings = 0; const tone = c => this.tones[c];
     const ring = (x, z, s, c) => { if (rings >= 14) return; this.put(this.ring, rings, x, .07, z, 0, s, 1); this.ring.setColorAt(rings++, (this.tint ||= new Color()).set(c)); };
     // Yakındakiler ayrıntılı ve gölgeli, ötekiler sade ve altında lekeyle çizilir.
     const mini = (o, y, yaw, s, c, roll = 0, pitch = 0) => { const q = at(o), near = Math.hypot(o.x - cx, (o.y - cy - 4) * 1.1) < 19 && n < NEAR; if (near) { for (const g of this.few) this.put(g, n, q.x, y, q.z, yaw, s, s, pitch, roll); this.body.setColorAt(n++, tone(c)); } else if (m < CROWD) { for (const g of this.many) this.put(g, m, q.x, y, q.z, yaw, s, s, pitch, roll); this.many[0].setColorAt(m++, tone(c)); if (b < SHADE) this.put(this.blob, b++, q.x + .35 * s, .06, q.z + .15 * s, 0, s * 1.05, 1); } };
-    const face = (a, o) => Math.atan2(a.x - o.x, a.y - o.y), train = (p, list, c) => { let was = p; if (p.soft && Math.sin(t * 14) > .2) return; list.forEach((o, i) => { if (in_(o)) mini(o, .98 + Math.max(0, Math.sin(t * 9 - i * .9)) * .22, face(was, o), .98, c[i % 2], 0, .12); was = o; }); };
+    const face = (a, o) => Math.atan2(a.x - o.x, a.y - o.y), train = (p, list, c) => { let was = p; const s = p.soft ? .84 + .1 * Math.sin(t * 8) : .98; list.forEach((o, i) => { if (in_(o)) mini(o, .98 + Math.max(0, Math.sin(t * 9 - i * .9)) * .22, face(was, o), s, c[i % 2], 0, .12); was = o; }); };
     train(M, mine, pair(A.id)); for (const p of others) { const c = pair(p.id); train(p, p.cars, c); if (!in_(p)) continue; const yaw = Math.PI / 2 - p.ang, q = at(p); mini(p, 1.62 + Math.sin(t * 3 + p.id) * .1, p.down ? yaw + t * 6 : yaw, 1.62, c[0], p.down ? .4 : 0, .16); if (!p.bot) ring(q.x, q.z, 2.6, '#ffcb2e'); }
-    if (!hurt && A.dir != null) ring(h.x + Math.cos(A.dir) * 5, h.z + Math.sin(A.dir) * 5, .6, '#ff8a1c'); if (M.soft) ring(h.x, h.z, 2.6 + .2 * Math.sin(t * 8), '#3ed38a'); for (const q of A.food.values()) if (in_(q)) { const hop = Math.abs(Math.sin(t * 3.4 + q.id)); mini(q, 1 + hop * .75, clamp(Math.atan2(M.x - q.x, M.y - q.y), -.9, .9), 1.1 * Math.min(1, q.age * 3), q.c, Math.sin(t * 5 + q.id) * .12); }
+    if (!hurt && A.dir != null) ring(h.x + Math.cos(A.dir) * 5, h.z + Math.sin(A.dir) * 5, .6, '#ff8a1c'); if (M.soft) ring(h.x, h.z, 2.6 + .2 * Math.sin(t * 8), '#3ed38a'); for (const q of A.food.values()) if (in_(q)) { const hop = Math.abs(Math.sin(t * 3.4 + q.id)); mini(q, 1 + hop * .75, clamp(Math.atan2(M.x - q.x, M.y - q.y), -.9, .9), (q.v > 1 ? 1.4 : 1.1) * Math.min(1, q.age * 3), q.c, Math.sin(t * 5 + q.id) * .12); if (q.v > 1) ring(q.x - HALF, q.y - SIZE, 2 + .15 * Math.sin(t * 6 + q.id), '#ffcb2e'); }
     const done = (list, k) => { for (const g of list) { g.count = k; g.instanceMatrix.needsUpdate = true; if (g.instanceColor) g.instanceColor.needsUpdate = true; } }; done(this.few, n); done(this.many, m); done([this.blob], b); done([this.ring], rings);
     this.marks(A, M, others, dt); this.dusty(h, S, H, dt, busy, f, spin, hurt, jump);
     const s = this.sun, R = 36; s.target.position.set(Math.round(cx - HALF), 0, Math.round(cy - SIZE - 3)); s.position.copy(s.target.position).addScaledVector(SUN, 80); if (this.reached !== R) { this.reached = R; Object.assign(s.shadow.camera, { left: -R, right: R, top: R * .8, bottom: -R * .8, near: 10, far: 160 }); s.shadow.camera.updateProjectionMatrix(); }

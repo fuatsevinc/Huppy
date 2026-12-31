@@ -186,6 +186,7 @@ import { T, fill, nameOf, howOf, versionName } from '../i18n/oyun.js';
 import { ROOT, pageUrl } from '../scripts/root.js';
 import { adBetweenGames } from '../scripts/ads.js';
 import { moveFocus } from '../scripts/spatial.js';
+import { Together } from '../scripts/birlikte.js';
 import { counter } from '../scripts/sayac.js'; import { live as ranked } from '../scripts/rekor.js'; import { Board, line } from '../scripts/tablo.js'; import { versionId, CLOSED } from '../data/rekor.js'; import { memory } from '../scripts/hatirla.js'; import { players } from '../scripts/oyuncu.js'; import { STARS } from '../data/hedefler.js'; import { carry } from '../scripts/kaynak.js';
 
 const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -225,14 +226,14 @@ $('go').onclick = async () => {
   video.srcObject = stream; await video.play().catch(() => {});
   msg.textContent = T.preparing; await art;
   shell.hidden = false; document.body.classList.add('oyunda'); msg.textContent = ''; go.disabled = false;
-  setup(); play(id); watch(); if (!pick) menu(true); else choose(true); if (!loaded(id)) load(id, job); running = true; wakeSound(); lastT = -1; requestAnimationFrame(tick);
+  setup(); play(id); watch(); if (!pick) menu(true); else choose(!together?.called); if (!loaded(id)) load(id, job); running = true; wakeSound(); lastT = -1; requestAnimationFrame(tick);
 };
 // Kamerasız başlangıç: izin istenmez, takip modeli inmez.
 if ($('go2')) $('go2').onclick = async () => {
   if ($('go').disabled) return; $('go').disabled = $('go2').disabled = true; $('msg').textContent = T.preparing;
   openSound();
   const id = first || 'pop'; touch = new Touch(); await dress(id); shell.hidden = false; shell.classList.add('dokun'); document.body.classList.add('oyunda'); $('msg').textContent = ''; $('go').disabled = $('go2').disabled = false;
-  setup(); play(id); if (first) choose(true); else menu(true); if (!loaded(id)) load(id); running = true; wakeSound(); lastDraw = performance.now(); requestAnimationFrame(tick);
+  setup(); play(id); if (first) choose(!together?.called); else menu(true); if (!loaded(id)) load(id); running = true; wakeSound(); lastDraw = performance.now(); requestAnimationFrame(tick);
 };
 const live = () => !!(stream || touch);
 // Ses ancak dokunuşla açılabilir, bu yüzden başlatma düğmesinde hazırlanır.
@@ -312,7 +313,7 @@ function stopCamera() { stream?.getTracks().forEach(t => t.stop()); stream = nul
 // Oyundan çıkınca kamera kapanır. İçeride başka oyuna geçildiyse onun sayfasına gidilir.
 function exit() {
   if (rec) { rec.m.stop(); return; } noRank();
-  closeLook(false); counter.flush(); running = false; game?.stop(); game?.arenaShut(); stopCamera(); touch = null; shell.classList.remove('dokun'); calm(); hold(false); loading = ''; menuOpen = false; $('menu').hidden = true; shell.classList.remove('liste'); choose(false); $('cursor').hidden = true; shell.hidden = true; document.body.classList.remove('oyunda'); closeSound();
+  closeLook(false); together?.close(); counter.flush(); running = false; game?.stop(); game?.arenaShut(); stopCamera(); touch = null; shell.classList.remove('dokun'); calm(); hold(false); loading = ''; menuOpen = false; $('menu').hidden = true; shell.classList.remove('liste'); choose(false); $('cursor').hidden = true; shell.hidden = true; document.body.classList.remove('oyunda'); closeSound();
   if (document.fullscreenElement) document.exitFullscreen();
   if (first && mode !== first) location.href = carry(pageUrl(document.documentElement.lang + '/oyun/' + shell.dataset.slugs.split(' ').find(s => s.startsWith(mode + ':')).split(':')[1] + '/')); else $('go').focus();
 }
@@ -492,7 +493,7 @@ function playGame(now, dt) {
   if (game.look) { const name = game.look; game.look = null; openLook(name); }
 }
 function play(id) {
-  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return scenes[mode] || null; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return scenes[mode] || null; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); versionButton(); together?.fit(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
@@ -505,6 +506,8 @@ function choose(open) {
   $('kinds').replaceChildren(...(def.kinds || []).map(k => make(k, k === game.kind, () => { game.kind = k; (picks[mode] ||= {}).kind = k.id; for (const b of $('kinds').children) b.toggleAttribute('aria-current', b.dataset.v === k.id); })));
   $('modes').replaceChildren(...def.modes.map(m => make(m, m === game.mode, () => { (picks[mode] ||= {}).mode = m.id; play(mode); }))); $('modes').querySelector('[aria-current]')?.focus();
 }
+// Çevrimiçi alanda tanıdık çağırma ve takma adı gösterme penceresi (scripts/birlikte.js). Paylaşılan bağlantıyla gelen, sürüm seçmeden alana girer.
+const together = $('birlikte') ? new Together($, () => game) : null; if (together?.called) { (picks.snake ||= {}).mode = 'arena'; $('msg').textContent = together.T.come; }
 $('ver').onclick = () => { choose(!choosing); if (!choosing) game?.hold(); };
 function menu(open) {
   closeLook(false);
@@ -707,7 +710,7 @@ function gestures(now) {
   st.addEventListener('pointermove', e => { if (playing()) touch.move(e.pointerId, ...at(e)); });
   st.addEventListener('wheel', e => { if (playing() && !look && touch.roll(e.deltaMode ? e.deltaY * 30 : e.deltaY, game || studio)) e.preventDefault(); }, { passive: false });
   st.addEventListener('pointerup', e => touch?.release(e.pointerId)); for (const n of ['pointercancel', 'pointerleave']) st.addEventListener(n, e => touch?.leave(e.pointerId));
-  addEventListener('keydown', e => { if (!playing() || look || e.ctrlKey || e.metaKey || e.altKey || (e.key === ' ' || e.key === 'Enter') && document.activeElement?.closest('button')) return; if (touch.key(e.key, true, game || studio)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  addEventListener('keydown', e => { if (!playing() || look || together?.shown || e.ctrlKey || e.metaKey || e.altKey || (e.key === ' ' || e.key === 'Enter') && document.activeElement?.closest('button')) return; if (touch.key(e.key, true, game || studio)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   addEventListener('keyup', e => { if (touch && (game || studio)) touch.key(e.key, false, game || studio); }); addEventListener('blur', () => touch?.clear());
 }
 
