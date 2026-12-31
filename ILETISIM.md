@@ -5340,7 +5340,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B21 | Deniz Simitleri (halka kulesi) | Simitleri direkten direğe taşıyıp bayraklı direkte büyükten küçüğe dizer | canlıda, HUP-378 (c1ae48e2) |
 | B22 | Kareli resim | Sayılara bakıp gizli resmi boyar | canlıda, HUP-384 |
 | B23 | Pınardan Bahçeye | Taş su yollarını çevirip suyu çiçeklere götürür | canlıda (HUP-388) |
-| B24 | Yonca Turu | Zar atıp minik robotları yonca biçimli yoldan eve götürür | HUP-390, yapılıyor |
+| B24 | Yonca Turu | Zar atıp minik robotları yonca biçimli yoldan eve götürür | canlıda (HUP-390) |
 | B25 | Renk kartları | Renk ya da sayı eşleyip elini bitirir | sırada |
 | B26 | Gizli gemiler | Koordinatla gemi arar | sırada |
 | B27 | Çevir kazan | Aradaki taşları kendi rengine çevirir | sırada |
@@ -5706,7 +5706,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **31 Aralık 13:10 UTC, gözle bakılan beş oyun:** `pizza-kesirleri`, `saati-kur`, `atom-kur`, `ph-renkleri`, `disli-carklar`. Açılış ekranları telefon ve bilgisayar boyunda okunuyor, hata yok. Dişli çarklar'ın panosu fonun yanında düz duruyor, üç boyutlu yapılacaklar arasında. Kalite testi 920a0b3e üzerinde bitti (14:08 UTC): 193 oyun, 386 deneme, kod hatası yok. Çiçekten Resim bu sürümde yoktu, sonraki turda denenecek. En yavaş açılan (ekran kartı olmayan makinede): Kule bekçisi, Vadide bisiklet, Fener adası.
 - **31 Aralık 14:20 UTC, gözle bakılan beş oyun:** `koordinat-hazinesi`, `carpim-duellosu`, `isik-ve-ayna`, `devre-kur`, `dedektif-odasi`. Açılış ekranları telefon ve bilgisayar boyunda okunuyor, hata yok. Işık ve ayna ile Devre kur'un tahtası fonun yanında düz duruyor, üç boyutlu yapılacaklar arasında. Kalite testi f891687e üzerinde bitti: 194 oyun, 388 deneme, kod hatası yok (Çiçekten Resim dahil). En yavaş açılan (ekran kartı olmayan makinede): Robot rallisi, Fener adası, Işık dostları. Sıradaki beş: `dinozor-kazisi`, `golgenin-esi`, `golge-kuklasi`, `kelime-kur`, `geri-donusum`.
 - **31 Aralık 16:15 UTC, gözle bakılan beş oyun:** `dinozor-kazisi`, `golgenin-esi`, `golge-kuklasi`, `kelime-kur`, `geri-donusum`. Açılış ekranları telefon ve bilgisayar boyunda okunuyor, hata yok. Kalite testi c6d41e11 üzerinde sürüyor: 223 deneme bitti, hata yok.
-- **31 Aralık 17:25 UTC, gözle bakılan beş oyun:** `uzay-istasyonu`, `zaman-yolcusu`, `heykel-ol`, `maske-atolyesi`, `aci-ustasi`. Açılış ekranları telefon ve bilgisayar boyunda okunuyor, hata yok. Kalite testi 23b2e1b6 üzerinde sürüyor. Sıradaki beş: `grafik-cizeri`, `kaldirac`, `yorunge`, `kopru-muhendisi`, `miknatis-labirenti`.
+- **31 Aralık 17:25 UTC, gözle bakılan beş oyun:** `uzay-istasyonu`, `zaman-yolcusu`, `heykel-ol`, `maske-atolyesi`, `aci-ustasi`. Açılış ekranları telefon ve bilgisayar boyunda okunuyor, hata yok. Kalite testi 23b2e1b6 üzerinde bitti: 195 oyun, 390 deneme, 0 hata (Yonca Turu bu derlemede yok). Sıradaki beş: `grafik-cizeri`, `kaldirac`, `yorunge`, `kopru-muhendisi`, `miknatis-labirenti`.
 - **31 Aralık 16:32 UTC, gözle bakılan beş oyun:** `hayvani-evine-gotur`, `kucuk-kasiyer`, `hece-vagonu`, `hikaye-sirala`, `yazim-avcisi`. Açılış ekranları telefon ve bilgisayar boyunda okunuyor, hata yok. Kalite testi c6d41e11 üzerinde bitti: 194 oyun, 388 deneme, 0 hata (Pınardan Bahçeye bu derlemede yok).
 - **Sıradaki beş oyun:** `uzay-istasyonu`, `zaman-yolcusu`, `heykel-ol`, `maske-atolyesi`, `aci-ustasi`
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
@@ -8102,7 +8102,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 622'deki iki kapağı ve simgesi. Kapak sürümü ?v=100, oyun resmi ?v=83. GitHub testi yeşil.
 - **Rapor:** Pınardan Bahçeye asıl kapağına kavuştu.
 
-### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-390 | Bitti, GitHub testi bekleniyor | Yeni oyun: Yonca Turu (B24), PR 625 | `claude/oyun-yonca`
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-390 | Bitti, canlıda (84c5563b) | Yeni oyun: Yonca Turu (B24), PR 625 | `claude/oyun-yonca`
 - **31.12.2026 · HUP-390 · Yonca Turu kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-yonca-turu` · Hazır.
 - **Sonuç · 31.12.2026 · ChatGPT** — [Taslak #627](https://github.com/fuatsevinc/Huppy/pull/627) · [Deneme](https://0fda8ef8.huppio.pages.dev/tr/oyun/yonca-turu/). Taslak #625 üzerine açıldı. Altı oyun testi ve yerel derleme geçti. 720×480 ve 640×640 WebP kapaklar 110 KB altında. Chromium’da ana sayfa ve oyun sayfası 360, 390, 768 ve 1280 pikselde taşmadı. İki kapak ve iki küçük sürümü ile 400×400 saydam simge denemede birebir doğrulandı. GitHub #841 sürüyor. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Yonca Turu kapaklarında dört yapraklı oyun tahtası, zar ve renkli robotlar var.
