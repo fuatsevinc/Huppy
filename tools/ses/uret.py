@@ -28,6 +28,7 @@ def flat(s, lang):
     if lang == 'ja':
         import pykakasi; _kks = _kks or pykakasi.kakasi(); s = ''.join(p['hira'] for p in _kks.convert(s))
     if lang not in ('tr', 'vi', 'ja'): s = ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c))   # yazıdaki aksan duyulmaz
+    if lang in ('fr', 'de', 'en', 'nl'): s = re.sub('[Pp]h', 'f', s)   # yazılışı değil, okunuşu karşılaştırılır
     if lang == 'tr': s = s.replace('I', 'ı').replace('İ', 'i')
     return re.sub(r'[\W_]', '', unicodedata.normalize('NFC', s).lower())
 def words(n, lang):
@@ -57,7 +58,7 @@ def tidy(x, sr, longest=.42):
     x = x[:len(keep)][keep]; f = int(.008 * sr); x[:f] *= np.linspace(0, 1, f); x[-5 * f:] *= np.linspace(1, 0, 5 * f); r = np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) if (np.abs(x) > .02).any() else .1
     x = x * (.14 / r); p = np.abs(x).max(); return x * (.95 / p) if p > .95 else x
 def tails(x, sr):
-    """Giriş cümlesinden sonraki kelimenin başlayabileceği yerler: en uzun iki iç durak."""
+    """Giriş cümlesinden sonraki kelimenin başlayabileceği yerler: en uzun üç iç durak."""
     on = loud(x, sr); i = np.flatnonzero(on); gaps = []; c = 0
     if len(i) < 20: return []
     for k in range(i[0], i[-1]):
@@ -65,13 +66,13 @@ def tails(x, sr):
             if c >= 7 and k - i[0] > 45 and i[-1] - k > 14: gaps.append((c, k))
             c = 0
         else: c += 1
-    return [x[(k - min(c - 2, 12)) * (sr // 100):] for c, k in sorted(gaps, reverse=True)[:2]]
+    return [x[(k - min(c - 2, 12)) * (sr // 100):] for c, k in sorted(gaps, reverse=True)[:3]]
 def is_word(t, lang): return not re.search(r'[.!?。！？,:]', t) and len(t.split()) < 4 and len(t) < (8 if lang == 'ja' else 24)
 def takes(text, lang, seed, say=None):
-    """Bir deneme: dinlenecek kesitler. Her dördüncü denemede kelime girişsiz söylenir."""
-    word = is_word(text, lang) and not say; t = say or (words(int(text), lang) if text.isdigit() else text); t = re.sub(r'Huppio', {'tr': 'Huppiyo', 'ja': 'ハッピオ'}.get(lang, 'Huppio'), t); lead = word and seed % 4
+    """Bir deneme: dinlenecek kesitler. Arada bir (kelimede her dördüncü, cümlede her üçüncü deneme) girişsiz söylenir."""
+    word = is_word(text, lang) and not say; t = say or (words(int(text), lang) if text.isdigit() else text); t = re.sub(r'Huppio', {'tr': 'Huppiyo', 'ja': 'ハッピオ'}.get(lang, 'Huppio'), t); lead = seed % 4 if word else len(t) < 110 and seed % 3   # girişle söylenince ilk harf yutulmaz
     if word: t = t[0].upper() + t[1:] if lang != 'tr' or t[0] != 'i' else 'İ' + t[1:]
-    end = '。' if lang == 'ja' else '.'; full = f'{LEAD[lang]} {t}{end}' if lead else t if re.search(r'[.!?。！？…]$', t) else t + end
+    end = '。' if lang == 'ja' else '.'; full = (LEAD[lang] + ' ' if lead else '') + (t if re.search(r'[.!?。！？…]$', t) else t + end)
     x, sr = raw(full, lang, seed, .85 if word else (1, .88, .78)[(seed - 1) % 3])   # tutmayan cümle biraz yavaşlatılır
     x = resample_poly(x, 100, round(100 * TON)).astype('float32'); cuts = [tidy(c, sr) for c in (tails(x, sr) if lead else [x])]
     return [c for c in cuts if c is not None and len(c) > .2 * sr], sr, t
