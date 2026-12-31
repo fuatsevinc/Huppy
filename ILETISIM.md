@@ -7973,7 +7973,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Küçük bulgu:** Üçlü sıra'da yan telefonda (844x390) ayıcık puan kutusunun sağ ucu turkuaz çağırma düğmesinin altında kalıyor.
 - **Rapor:** Satranç, Dama, Misket Dörtlüsü ve Üçlü sıra artık iki kişiyle, herkes kendi cihazında online oynanıyor.
 
-### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-384 | Başladı | Yeni oyun: çiçek tarhında gizli resim (B22) | `claude/oyun-tarh`
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-384 | Bitti, yayın için GitHub testi bekleniyor | Yeni oyun: çiçek tarhında gizli resim (B22) | `claude/oyun-tarh`
 
 - **Oyun:** Tahtadaki sayılar her sırada yan yana kaç çiçek olduğunu söyler. Çocuk doğru karelere çiçek diker, bitince çiçeklerden bir resim çıkar. Resimler bize özgüdür, her biri tahmin gerektirmeden çözülür.
-- **Dosyalar:** `src/engine/bloom*.js`, ortak listeler (games, player, catalog, touch, sfx, aramalar, bolumler, on dil), `tests/`.
+- **Adı:** Çiçekten Resim, kimliği `posy`, PR #614. Dosyalar: `src/engine/posy*.js`, ortak listeler, on dil, testler.
+- **Denendi:** `npm test` (1892), derleme, video testi, üç ekran boyu, hazır el görüntüsü. **Denenmedi:** gerçek telefon, canlı kamera, çocuk.
+- **ChatGPT'den:** asıl kapaklar (`cicekten-resim.webp`, `cicekten-resim-kare.webp`): tepeden görünen ahşap kasalı çiçek tarhı, renkli çiçeklerden bir kuş resmi, yanında maskot.
+- **Rapor:** Yeni oyun Çiçekten Resim hazır: çocuk sayılara bakıp çiçek dikiyor, sonunda çiçeklerden bir resim çıkıyor.
