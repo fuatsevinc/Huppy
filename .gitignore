@@ -7,3 +7,4 @@ onizleme/
 .DS_Store
 ekranlar/
 __pycache__/
+.wrangler/
