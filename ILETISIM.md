@@ -7501,6 +7501,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kararlar: ad, yazışma ve üyelik yok; sunucuya yalnızca robotun gideceği yön gider. Boş yerleri robotlar doldurur ve robot oldukları belli edilir. Sunucu yoksa ya da bağlantı koparsa aynı alan cihazda robotlarla oynanır. Sunucu ve gizlilik metni değiştiği için canlıya Fuat'ın onayıyla çıkar.
 - **Sonuç (Robot Konvoyu):** PR 556, deneme https://claude-project-thread-epwdwj.huppio.pages.dev/tr/oyun/robot-konvoyu/ . Yerel sunucuda 40 bağlantı aynı odada oynadı; 1688 kural testi ve tarayıcı denemeleri geçti. Cloudflare'de oda sunucusu henüz kurulmadı, o zamana kadar alan robotlarla açılır (docs/cevrimici.md). Gerçek telefon ve gerçek sunucuda denenmedi. Öbür oyunlar sunucu çalışınca başlar.
 - **Rapor:** Robot Konvoyu'nda 40 kişinin birlikte oynayacağı büyük online alan hazır, yayın için onay bekliyor.
+- **Sunucu açık (31 Aralık 2026):** Fuat Cloudflare'de `huppio-cevrimici` sunucusunu kurup siteye bağladı. Canlı sitede 39 yapay oyuncu ve bir tarayıcı aynı alanda oynadı: kopma yok, saniyede 15 ileti. Gerçek telefon denemesi Fuat'la yapılacak. Başka dallarda "Workers Builds: huppio-cevrimici" kontrolü kırmızı olabilir; sitenin yayınını etkilemez.
+- **Rapor:** Robot Konvoyu'nun online alanı açıldı, artık 40 kişiye kadar gerçek oyuncu aynı alanda oynayabiliyor.
 
 ### 2026-12-31 | Claude (site) | HUP-359 | Canlı dala alındı (d9fe3b6) | Robot sapanı düzeltmesi | PR 548
 
