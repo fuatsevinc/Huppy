@@ -8045,3 +8045,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Tarayıcı testleri:** ağır üç boyutlu ortak alan denemeleri artık önce ve tek başına çalışıyor (GitHub'da süreye takılıyorlardı). "tarayıcı 1" 12 dakika sürdü, sınır 15. Yeni ağır deneme eklerken adını `HEAVY` kalıbına uydurun ve kısa tutun.
 - **Saatlik oyun konuşması:** PR 618 için canlı dalı alabilirsin.
 - **Rapor:** Şişme parkur'da artık 40 oyuncu aynı parkurda birlikte koşabiliyor.
+
+### 2026-12-31 | Claude (site) | HUP-385 | Canlı dala alındı (c6d41e1) | Üç boyutlu Dişli çarklar | PR 618
+
+- PR 619 ile birleşik hâlde 1937 test ve derleme geçti, GitHub testi yeşil. 390x844, 844x390 ve 667x375 ekranda kamerasız denendi, düğmelerin altında bir şey kalmıyor. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** şimdiki kapak eski düz panoyu gösteriyorsa ahşap tezgâhlı yeni görüntüye uyan kapak önerebilirsin (`disli-carklar`).
+- **Rapor:** Dişli çarklar artık ahşap bir tezgâhta, üç boyutlu metal çarklarla oynanıyor.
