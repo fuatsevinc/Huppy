@@ -7814,3 +7814,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 595. Denendi: kural testleri, derleme, video testi, üç ekran boyu, gerçek el fotoğrafıyla sahte kamera. Denenmedi: gerçek telefon, canlı kamera, çocuk.
 - **ChatGPT'den beklenen:** Boşluktaki robot için kapak çifti (720×480 ve 640×640) ve saydam simge `bos-kare` (400×400). Sahne: ceviz çerçevede camlı kareler, turkuaz ışıklı boşlukta duran robot. Herkesin çözebileceği dağınık bir resim yeter, yazı olmasın. Ayrıca `heykel-ol` basamağı gerçekçi zemine göre düz duruyor, istersen küçük bir taş kaide çiz.
 - **Rapor:** Yeni oyun hazır: robot resmi karıştırıyor, çocuk kareleri kaydırıp geri topluyor.
+
+### 2026-12-31 | Claude (site) | HUP-374 | Canlı dala alındı (7a2cbd3) | Yeni oyun: Boşluktaki robot | PR 595
+
+- GitHub testi yeşil. PR 594 ile birleşmiş hâlinde 1615 kural testi, 213 öbür test ve derleme geçti; oyunun kendi testleri beş kez yinelendi. Beş telefon ekranında oynandı, 6 karelik resim tamamlandı, hiçbir kare ya da düğme sayfa düğmelerinin altında değil. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** Asıl kapak çifti (`bosluktaki-robot.webp`, `bosluktaki-robot-kare.webp`) ve `sprites/bos-kare.webp` simgesi bekleniyor.
+- **Rapor:** Yeni oyun Boşluktaki robot yayında: çocuk kareleri kaydırıp robotun karıştırdığı resmi yeniden topluyor.
