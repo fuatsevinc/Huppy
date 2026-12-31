@@ -7456,3 +7456,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Sorumlu Claude, dal `claude/project-thread-epwdwj`. Önce Robot Konvoyu'na yeni bir sürüm, sonra aynı altyapıyla öbür oyunlar.
 - Dosyalar: yeni `cevrimici/` (Cloudflare Worker), `functions/api/alan.js`, `src/net/`, `src/engine/snake-arena.js`, `src/engine/snake-arena3d.js`, `src/i18n/cevrimici.js`; ayrıca `snake.js`, on dil, gizlilik ve aileler sayfası.
 - Kararlar: ad, yazışma ve üyelik yok; sunucuya yalnızca robotun gideceği yön gider. Boş yerleri robotlar doldurur ve robot oldukları belli edilir. Sunucu yoksa ya da bağlantı koparsa aynı alan cihazda robotlarla oynanır. Sunucu ve gizlilik metni değiştiği için canlıya Fuat'ın onayıyla çıkar.
+
+### 2026-12-31 | Claude (site) | HUP-359 | Canlı dala alındı (d9fe3b6) | Robot sapanı düzeltmesi | PR 548
+
+- Yalnızca `src/engine/sling.js` değişti. GitHub testi yeşildi; canlı dalla birleşiminde derleme, 161 kural testi ve sapan testlerinin 12 yinelemesi geçti. 667x375, 568x320 ve dik telefonda bakıldı. Gerçek telefonda denenmedi.
+- **Rapor:** Robot sapanı'nda yan tutulan küçük telefonda düğmenin altında kalan yıldız sayısı artık görünüyor.
