@@ -7461,3 +7461,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Yalnızca `src/engine/sling.js` değişti. GitHub testi yeşildi; canlı dalla birleşiminde derleme, 161 kural testi ve sapan testlerinin 12 yinelemesi geçti. 667x375, 568x320 ve dik telefonda bakıldı. Gerçek telefonda denenmedi.
 - **Rapor:** Robot sapanı'nda yan tutulan küçük telefonda düğmenin altında kalan yıldız sayısı artık görünüyor.
+
+### HUP-317 · A42 Işık dostları gönderildi, PR 550; A43 Robotun bahçesi başladı (Claude, 31 Aralık 2026)
+
+- Canlı dalın d9fe3b66 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A41 Fener adası (PR 547) canlıda.
+- On iki tüylü yaratık başka oyunlarda da kullanılabilir: `glimmer3d.js` içindeki `shades3()`, albüm resimleri `glimmer.js` içindeki `drawPal()`.
+- A43 için yeni dosyalar: `orchard.js`, `orchard3d.js`; PR'ı, A42 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (isik-dostlari) geçici.
+- **Rapor:** Yeni oyun Işık dostları gönderildi: robot gece çayırında utangaç, tüylü yaratıklarla arkadaş oluyor ve albümünü dolduruyor.
