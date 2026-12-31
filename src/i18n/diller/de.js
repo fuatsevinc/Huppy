@@ -254,6 +254,7 @@ export default {
       free: 'Tippe ein Bild an und färbe es, ziehe im Freien eine Saite',
     },
     near: 'Aus der Nähe ansehen', nearBack: 'Zurück zum Spiel', nearIn: 'Näher', nearOut: 'Weiter weg', nearNext: 'Weiter', nearPrev: 'Zurück', nearHand: 'Dreh es mit der Hand, zieh beide Hände auseinander', nearTouch: 'Dreh es mit dem Finger, zoome mit zwei Fingern',
+    simonBack: 'Tippe die Reihenfolge rückwärts an', simonCalm: 'Gleiche Reihenfolge, die Blüten helfen dir', simonTurn: 'Jetzt rückwärts!',
     watch: 'Schau zu', turn: 'Du bist dran', rewatch: 'Schau noch mal', bravo: 'Super!',
     rpsCount: ['Schere', 'Stein', 'Papier', 'Zeig!'], rpsResult: ['Unentschieden', 'Gewonnen!', 'Verloren'], rpsHand: 'Zeig deine Hand', you: 'Du', computer: 'Computer',
     bodyLost: 'Ich sehe dich nicht, komm zurück', bodyFront: 'Stell dich vor die Kamera', bodyFeet: 'Geh zurück, bis man deine Füße sieht', bodyHead: 'Geh zurück, bis man deinen Kopf sieht', bodyRight: 'Etwas nach rechts', bodyLeft: 'Etwas nach links', bodyNear: 'Komm etwas näher', bodyGood: 'Super, bleib so',
@@ -514,6 +515,7 @@ export default {
       catch: { klasik: 'Klassisch: 60 Sekunden', liste: 'Obstliste: 3 Leben', sakin: 'Ruhig: ab 2 Jahren' },
       pong: { klasik: 'Klassisch: 3 Leben', surpriz: 'Überraschungen', cift: 'Zu zweit', sakin: 'Ruhig: langsam' },
       ball: { klasik: 'Klassisch: 3 Leben', pota: 'Korb: triff hinein', cok: 'Drei Bälle', sakin: 'Ruhig: Ballons' },
+      simon: { klasik: 'Klassisch: gleiche Folge', ters: 'Rückwärts: ab 8', sakin: 'Ruhig: ab 4 Jahren' },
       mole: { klasik: 'Klassisch: 45 Sekunden', usta: 'Profi: mit Helm', sayi: 'Zahlen ordnen', sakin: 'Ruhig: ab 3 Jahren' },
       slice: { klasik: 'Klassisch: 3 Leben', sure: '60 s: Eis', sakin: 'Ruhig: ab 3' },
       pop: { klasik: 'Klassisch: 45 s', sakin: 'Ruhig: ab 2', renk: 'Farbenjagd: 3 Leben' },
@@ -1696,9 +1698,9 @@ export default {
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',
-      about: 'Vier Farben leuchten nacheinander auf und du wiederholst die Reihenfolge mit den Händen. Jede Runde kommt eine Farbe dazu.',
+      about: 'Auf dem nächtlichen Teich öffnen sich vier bunte Seerosen nacheinander und leuchten, und du wiederholst die Reihenfolge mit den Händen. Jede Runde kommt eine Farbe dazu. Rückwärts gehst du vom Ende zum Anfang; in der ruhigen Version verlierst du kein Leben und die richtige Blüte hilft dir.',
       steps: ['Schau zu, welche Farben leuchten, und merk dir die Reihenfolge.', 'Steht da „Du bist dran“, berühr die Farben in der gleichen Reihenfolge.', 'Jede richtige Runde gibt so viele Punkte, wie die Reihe lang ist.'],
-      tips: ['Jede Farbe hat einen eigenen Ton, merk dir die Reihe wie eine Melodie.', 'Sag die Farben leise mit.', 'Wartest du 7 Sekunden, zählt die Runde als falsch.'],
+      tips: ['Jede Farbe hat einen eigenen Ton, merk dir die Reihe wie eine Melodie.', 'Sag die Farben leise mit.', 'Wartest du 7 Sekunden, zählt die Runde als falsch. In der ruhigen Version wird die Reihe einfach noch einmal gezeigt.'],
     },
     rps: {
       name: 'Schere, Stein, Papier', how: 'Zähl bis drei, zeig deine Hand, schlag den Computer',

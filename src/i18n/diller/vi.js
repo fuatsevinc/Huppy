@@ -254,6 +254,7 @@ export default {
       free: 'Chạm vào hình để tô màu, kéo ở chỗ trống để tạo dây',
     },
     near: 'Nhìn gần', nearBack: 'Trở lại trò chơi', nearIn: 'Gần hơn', nearOut: 'Xa hơn', nearNext: 'Tiếp theo', nearPrev: 'Trước đó', nearHand: 'Xoay bằng tay, dang hai tay để phóng to', nearTouch: 'Xoay bằng một ngón, phóng to bằng hai ngón',
+    simonBack: 'Chạm theo thứ tự ngược, từ cuối về đầu', simonCalm: 'Đúng thứ tự, và hoa sẽ giúp bạn', simonTurn: 'Giờ làm ngược lại!',
     watch: 'Hãy xem', turn: 'Đến lượt bạn', rewatch: 'Xem lại nhé', bravo: 'Giỏi lắm!',
     rpsCount: ['Búa', 'Bao', 'Kéo', 'Ra tay!'], rpsResult: ['Hòa', 'Bạn thắng!', 'Bạn thua'], rpsHand: 'Đưa tay ra', you: 'Bạn', computer: 'Máy tính',
     bodyLost: 'Không thấy bạn, hãy quay lại', bodyFront: 'Đứng trước camera', bodyFeet: 'Lùi lại để thấy bàn chân', bodyHead: 'Lùi lại để thấy đầu', bodyRight: 'Sang phải một chút', bodyLeft: 'Sang trái một chút', bodyNear: 'Lại gần một chút', bodyGood: 'Tốt lắm, đứng yên đó',
@@ -514,6 +515,7 @@ export default {
       catch: { klasik: 'Cổ điển: 60 giây', liste: 'Danh sách trái cây: 3 mạng', sakin: 'Nhẹ nhàng: từ 2 tuổi' },
       pong: { klasik: 'Cổ điển: 3 mạng', surpriz: 'Bất ngờ', cift: 'Hai người', sakin: 'Bóng chậm' },
       ball: { klasik: 'Cổ điển: 3 mạng', pota: 'Rổ: thả bóng vào', cok: 'Ba quả bóng', sakin: 'Bóng bay chậm' },
+      simon: { klasik: 'Cổ điển: đúng thứ tự', ters: 'Đảo ngược: từ 8 tuổi', sakin: 'Nhẹ nhàng: từ 4 tuổi' },
       mole: { klasik: 'Cổ điển: 45 giây', usta: 'Cao thủ: đội mũ', sayi: 'Số: từ bé đến lớn', sakin: 'Nhẹ nhàng: từ 3 tuổi' },
       slice: { klasik: 'Cổ điển: 3 mạng', sure: '60 giây: băng', sakin: 'Nhẹ nhàng: 3+' },
       pop: { klasik: 'Cổ điển: 45 s', sakin: 'Nhẹ nhàng: 2+', renk: 'Săn màu: 3 mạng' },
@@ -1696,9 +1698,9 @@ export default {
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',
-      about: 'Bốn màu lần lượt sáng lên và bạn lặp lại thứ tự bằng tay. Mỗi vòng thêm một màu.',
+      about: 'Trên mặt hồ ban đêm, bốn bông súng nhiều màu lần lượt nở và phát sáng, bạn lặp lại thứ tự bằng tay. Mỗi vòng thêm một màu. Ở bản đảo ngược, bạn đi từ cuối về đầu; ở bản nhẹ nhàng, bạn không mất mạng và bông hoa đúng sẽ giúp bạn.',
       steps: ['Xem các màu sáng lên và ghi nhớ thứ tự.', 'Khi hiện chữ “Đến lượt bạn”, chạm vào các màu theo đúng thứ tự.', 'Mỗi vòng đúng được số điểm bằng độ dài của chuỗi.'],
-      tips: ['Mỗi màu có âm thanh riêng, hãy nhớ thứ tự như một giai điệu.', 'Tự đọc nhẩm tên các màu.', 'Nếu bạn chờ 7 giây, vòng đó tính là sai.'],
+      tips: ['Mỗi màu có âm thanh riêng, hãy nhớ thứ tự như một giai điệu.', 'Tự đọc nhẩm tên các màu.', 'Nếu bạn chờ 7 giây, vòng đó tính là sai. Ở bản nhẹ nhàng, thứ tự sẽ được chiếu lại.'],
     },
     rps: {
       name: 'Oẳn tù tì', how: 'Đếm đến ba, đưa tay ra và thắng máy tính',

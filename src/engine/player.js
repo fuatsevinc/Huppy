@@ -163,6 +163,7 @@ import './rain.js';
 import './catching.js';
 import './slicing.js';
 import './moles.js';
+import './lotus.js';
 import './bouncing.js';
 import './rally.js';
 import './juggle.js';

@@ -254,6 +254,7 @@ export default {
       free: 'Tik op een plaatje om te verven, sleep op een lege plek voor een snaar',
     },
     near: 'Van dichtbij bekijken', nearBack: 'Terug naar het spel', nearIn: 'Dichterbij', nearOut: 'Verder weg', nearNext: 'Volgende', nearPrev: 'Vorige', nearHand: 'Draai met je hand, haal je handen uit elkaar om in te zoomen', nearTouch: 'Draai met je vinger, zoom met twee vingers',
+    simonBack: 'Raak ze achterstevoren aan, van laatste naar eerste', simonCalm: 'Zelfde volgorde, en de bloemen helpen je', simonTurn: 'Nu achterstevoren!',
     watch: 'Kijk', turn: 'Jouw beurt', rewatch: 'Kijk nog eens', bravo: 'Goed zo!',
     rpsCount: ['Steen', 'Papier', 'Schaar', 'Nu!'], rpsResult: ['Gelijk', 'Gewonnen!', 'Verloren'], rpsHand: 'Laat je hand zien', you: 'Jij', computer: 'Computer',
     bodyLost: 'Ik zie je niet, kom terug', bodyFront: 'Ga voor de camera staan', bodyFeet: 'Ga achteruit, laat je voeten zien', bodyHead: 'Ga achteruit, laat je hoofd zien', bodyRight: 'Iets naar rechts', bodyLeft: 'Iets naar links', bodyNear: 'Kom iets dichterbij', bodyGood: 'Mooi, blijf zo staan',
@@ -514,6 +515,7 @@ export default {
       catch: { klasik: 'Klassiek: 60 seconden', liste: 'Fruitlijst: 3 levens', sakin: 'Rustig: vanaf 2 jaar' },
       pong: { klasik: 'Klassiek: 3 levens', surpriz: 'Verrassingen', cift: 'Twee spelers', sakin: 'Rustig: langzaam' },
       ball: { klasik: 'Klassiek: 3 levens', pota: 'Basket: gooi raak', cok: 'Drie ballen', sakin: 'Rustig: ballonnen' },
+      simon: { klasik: 'Klassiek: zelfde volgorde', ters: 'Achterstevoren: vanaf 8', sakin: 'Rustig: vanaf 4 jaar' },
       mole: { klasik: 'Klassiek: 45 seconden', usta: 'Expert: helmen', sayi: 'Getallen op rij', sakin: 'Rustig: vanaf 3 jaar' },
       slice: { klasik: 'Klassiek: 3 levens', sure: '60 seconden: ijs', sakin: 'Rustig: 3+' },
       pop: { klasik: 'Klassiek: 45 s', sakin: 'Rustig: 2+', renk: 'Kleurenjacht: 3 levens' },
@@ -1696,9 +1698,9 @@ export default {
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',
-      about: 'Vier kleuren lichten na elkaar op en jij herhaalt de volgorde met je handen. Elke ronde komt er een kleur bij.',
+      about: 'Op de vijver gaan ’s nachts vier gekleurde waterlelies na elkaar open en geven licht, en jij herhaalt de volgorde met je handen. Elke ronde komt er een kleur bij. Achterstevoren ga je van de laatste naar de eerste; in de rustige versie verlies je geen leven en helpt de juiste bloem je.',
       steps: ['Kijk welke kleuren oplichten en onthoud de volgorde.', 'Staat er ‘Jouw beurt’, raak dan de kleuren in dezelfde volgorde aan.', 'Elke goede ronde geeft evenveel punten als de reeks lang is.'],
-      tips: ['Elke kleur heeft een eigen geluid, onthoud de reeks als een wijsje.', 'Zeg de kleuren zachtjes mee.', 'Wacht je 7 seconden, dan is de ronde fout.'],
+      tips: ['Elke kleur heeft een eigen geluid, onthoud de reeks als een wijsje.', 'Zeg de kleuren zachtjes mee.', 'Wacht je 7 seconden, dan is de ronde fout. In de rustige versie zie je de reeks gewoon nog een keer.'],
     },
     rps: {
       name: 'Steen papier schaar', how: 'Tel tot drie, laat je hand zien, versla de computer',

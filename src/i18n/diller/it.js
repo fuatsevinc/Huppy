@@ -254,6 +254,7 @@ export default {
       free: 'Tocca una figura per colorarla, trascina nel vuoto per tendere una corda',
     },
     near: 'Guarda da vicino', nearBack: 'Torna al gioco', nearIn: 'Più vicino', nearOut: 'Più lontano', nearNext: 'Successivo', nearPrev: 'Precedente', nearHand: 'Giralo con la mano, allarga le mani per avvicinarlo', nearTouch: 'Giralo con un dito, ingrandisci con due dita',
+    simonBack: 'Toccali al contrario, dall’ultimo al primo', simonCalm: 'Stesso ordine, e i fiori ti aiutano', simonTurn: 'Ora al contrario!',
     watch: 'Guarda', turn: 'Tocca a te', rewatch: 'Guarda ancora', bravo: 'Ottimo!',
     rpsCount: ['Sasso', 'Carta', 'Forbici', 'Mostra!'], rpsResult: ['Pareggio', 'Hai vinto!', 'Hai perso'], rpsHand: 'Mostra la mano', you: 'Tu', computer: 'Computer',
     bodyLost: 'Non ti vedo, torna davanti', bodyFront: 'Mettiti davanti alla fotocamera', bodyFeet: 'Vai indietro, mostra i piedi', bodyHead: 'Vai indietro, mostra la testa', bodyRight: 'Un po’ a destra', bodyLeft: 'Un po’ a sinistra', bodyNear: 'Avvicinati un po’', bodyGood: 'Perfetto, resta così',
@@ -514,6 +515,7 @@ export default {
       catch: { klasik: 'Classico: 60 secondi', liste: 'Lista della frutta: 3 vite', sakin: 'Tranquillo: da 2 anni' },
       pong: { klasik: 'Classico: 3 vite', surpriz: 'Sorprese', cift: 'Due giocatori', sakin: 'Palla lenta' },
       ball: { klasik: 'Classico: 3 vite', pota: 'Canestro: fai centro', cok: 'Tre palle', sakin: 'Palloncini lenti' },
+      simon: { klasik: 'Classico: stesso ordine', ters: 'Al contrario: da 8 anni', sakin: 'Tranquillo: da 4 anni' },
       mole: { klasik: 'Classico: 45 secondi', usta: 'Esperto: caschi', sayi: 'Numeri in ordine', sakin: 'Tranquillo: da 3 anni' },
       slice: { klasik: 'Classico: 3 vite', sure: '60 s: gelo', sakin: 'Tranquillo: 3+' },
       pop: { klasik: 'Classico: 45 s', sakin: 'Tranquillo: 2+', renk: 'Caccia al colore: 3 vite' },
@@ -1696,9 +1698,9 @@ export default {
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',
-      about: 'Quattro colori si accendono uno dopo l’altro e tu ripeti l’ordine con le mani. A ogni turno si aggiunge un colore.',
+      about: 'Di notte, nello stagno, quattro ninfee colorate si aprono e brillano una dopo l’altra, e tu ripeti l’ordine con le mani. A ogni turno si aggiunge un colore. Al contrario vai dall’ultimo al primo; nella versione tranquilla non perdi vite e il fiore giusto ti aiuta.',
       steps: ['Guarda i colori che si accendono e ricorda l’ordine.', 'Quando compare «Tocca a te», tocca i colori nello stesso ordine.', 'Ogni turno giusto dà tanti punti quanti sono i colori della serie.'],
-      tips: ['Ogni colore ha il suo suono: ricorda la serie come una melodia.', 'Ripeti i colori sottovoce.', 'Se aspetti 7 secondi, il turno vale come sbagliato.'],
+      tips: ['Ogni colore ha il suo suono: ricorda la serie come una melodia.', 'Ripeti i colori sottovoce.', 'Se aspetti 7 secondi, il turno vale come sbagliato. Nella versione tranquilla la serie viene mostrata di nuovo.'],
     },
     rps: {
       name: 'Sasso carta forbici', how: 'Conta fino a tre, mostra la mano, batti il computer',

@@ -7389,3 +7389,22 @@ test('deniz simitleri: çözümü izleyen oyun üç bölümle biter, ekran dön�
     ['kolay', 'orta', 'zor'].forEach((mode, s) => seeded((s + 3) * 7919, () => { let g = lidoSet(null, 2, { mode }), n = 0; while (!g.over && n++ < 4000) { const Q = g.lido_; if (Q.phase === 'oyna' && n % 5 === 0) { const m = Lido.solve(Q.posts, Q.goal)[0]; g.lidoTap(m[0]); g.lidoTap(m[1]); } if (n === 12) { const at = JSON.stringify(Q.posts); g = g.turned(640, 1385, { mode }); g.wait = 0; assert.equal(JSON.stringify(g.lido_.posts), at); } g.update(1 / 30, []); if (n % 10 === 0) g.lidoDraw(pen); assert.ok(g.lido_.bob.every(b => b.x === null || Number.isFinite(b.x + b.y))); } assert.ok(g.over, mode); assert.equal(g.score, 150, 'en kısa yol tam puandır'); }));
   } finally { globalThis.document = doc; }
 });
+
+// --- Renk hafızası: gece göleti ---
+const { RULES: LOTUS, HUES } = await import('../src/engine/lotus.js');
+const pondGame = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('simon', W, H, null, { touch, mode }), t = new Touch(), run = n => { while (n-- > 0) g.update(1 / 60, touch ? t.hands(g, 1 / 60) : []); }, tap = i => { const p = g.pads()[i]; t.press(1, p.x, p.y); run(2); t.release(1); run(14); }, turn = () => { let n = 0; while (!g.mine && !g.over && n++ < 3000) run(1); }; g.wait = 0; return { g, t, run, tap, turn }; };
+test('renk hafızası: üç sürümde doğru sıra puan verir, tersten sürümde sondan başa gidilir', () => {
+  for (const mode of Object.keys(LOTUS)) for (const [W, H] of [[1280, 720], [390, 844], [844, 390]]) {
+    const { g, tap, turn } = pondGame(mode, W, H); let sum = 0; for (let r = 1; r <= 4; r++) { turn(); assert.equal(g.seq.length, r); const want = LOTUS[mode].back ? [...g.seq].reverse() : [...g.seq]; for (const i of want) tap(i); sum += r; assert.equal(g.score, sum, `${mode} ${W}`); } assert.equal(g.lives, g.def.lives);
+  }
+  const { g, tap, turn } = pondGame('ters'); turn(); g.seq = [0, 1]; g.show = 2; tap(0); assert.equal(g.lives, 2, 'baştan başlamak ters sürümde yanlıştır');
+});
+test('renk hafızası: yanlışta ve beklemede can gider, sakin sürümde gitmez ve doğru çiçek parlar', () => {
+  const a = pondGame('klasik'); a.turn(); a.tap((a.g.seq[0] + 1) % 4); assert.equal(a.g.lives, 2); a.turn(); a.run(60 * 8); assert.equal(a.g.lives, 1); assert.equal(a.g.simonHint(), -1);
+  const b = pondGame('sakin'); b.turn(); assert.equal(b.g.simonHint(), -1); b.tap((b.g.seq[0] + 1) % 4); assert.ok(!b.g.over); b.turn(); assert.equal(b.g.simonHint(), b.g.seq[0]); b.tap(b.g.seq[0]); assert.equal(b.g.score, 1); b.turn(); assert.equal(b.g.simonHint(), -1, 'doğru turdan sonra yardım kapanır'); b.run(60 * 80); assert.ok(b.g.over, 'süre bitince biter');
+});
+test('renk hafızası: sahne yerleri ve ışığı alır, düz çizim hatasızdır, ekran dönünce sıra korunur, on dilde yazıları vardır', async () => {
+  const x = new Proxy({ globalAlpha: 1 }, { get: (o, k) => k in o ? o[k] : /Gradient/.test(String(k)) ? () => ({ addColorStop() {} }) : (...a) => { for (const v of a) if (typeof v === 'number') assert.ok(Number.isFinite(v), String(k)); }, set: (o, k, v) => { o[k] = v; return true; } });
+  const had = globalThis.document; globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => x }) }; try { for (const mode of Object.keys(LOTUS)) { const { g, turn, run } = pondGame(mode); g.simonDraw(x); run(50); g.simonDraw(x); turn(); g.simonDraw(x); let got; g.view = { scene: { pond: true, seat: P => assert.equal(P.length, 4), render: q => (got = q, {}) } }; g.simonDraw(x); assert.equal(got.pads.length, HUES.length); assert.equal(got.hint, -1); const t = g.turned(720, 1280, {}); assert.deepEqual(t.seq, g.seq); assert.ok(t.pads().every(p => p.x > 0 && p.x < 720 && p.y < 1280)); } } finally { globalThis.document = had; }
+  for (const l of LANGS) { const p = (await import(`../src/i18n/diller/${l}.js`)).default.play; assert.deepEqual(Object.keys(p.versions.simon), Object.keys(LOTUS), l); assert.ok(p.simonBack && p.simonCalm && p.simonTurn && p.simonBack.length <= 52 && p.simonCalm.length <= 52, l); }
+});

@@ -254,6 +254,7 @@ export default {
       free: 'Toca un dibujo para pintarlo, arrastra en un hueco para tensar una cuerda',
     },
     near: 'Mirar de cerca', nearBack: 'Volver al juego', nearIn: 'Más cerca', nearOut: 'Más lejos', nearNext: 'Siguiente', nearPrev: 'Anterior', nearHand: 'Gíralo con la mano, separa las dos manos para acercarlo', nearTouch: 'Gíralo con un dedo, acércalo con dos dedos',
+    simonBack: 'Tócalas al revés, de la última a la primera', simonCalm: 'Mismo orden, y las flores te ayudan', simonTurn: '¡Ahora al revés!',
     watch: 'Mira', turn: 'Te toca', rewatch: 'Mira otra vez', bravo: '¡Bravo!',
     rpsCount: ['Piedra', 'Papel', 'Tijera', '¡Ya!'], rpsResult: ['Empate', '¡Ganaste!', 'Perdiste'], rpsHand: 'Enseña la mano', you: 'Tú', computer: 'Ordenador',
     bodyLost: 'No te veo, vuelve a la pantalla', bodyFront: 'Ponte delante de la cámara', bodyFeet: 'Aléjate, se deben ver tus pies', bodyHead: 'Aléjate, se debe ver tu cabeza', bodyRight: 'Un poco a la derecha', bodyLeft: 'Un poco a la izquierda', bodyNear: 'Acércate un poco', bodyGood: 'Perfecto, quédate así',
@@ -514,6 +515,7 @@ export default {
       catch: { klasik: 'Clásico: 60 segundos', liste: 'Lista de frutas: 3 vidas', sakin: 'Tranquilo: desde 2 años' },
       pong: { klasik: 'Clásico: 3 vidas', surpriz: 'Sorpresas', cift: 'Dos jugadores', sakin: 'Tranquilo: lento' },
       ball: { klasik: 'Clásico: 3 vidas', pota: 'Canasta: encesta', cok: 'Tres pelotas', sakin: 'Tranquilo: globos' },
+      simon: { klasik: 'Clásico: mismo orden', ters: 'Al revés: desde 8 años', sakin: 'Tranquilo: desde 4 años' },
       mole: { klasik: 'Clásico: 45 segundos', usta: 'Experto: cascos', sayi: 'Números en orden', sakin: 'Tranquilo: desde 3 años' },
       slice: { klasik: 'Clásico: 3 vidas', sure: '60 s: hielo', sakin: 'Tranquilo: 3+' },
       pop: { klasik: 'Clásico: 45 s', sakin: 'Tranquilo: 2+', renk: 'Caza de colores: 3 vidas' },
@@ -1696,9 +1698,9 @@ export default {
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',
-      about: 'Cuatro colores se encienden uno tras otro y tú repites el orden con las manos. En cada ronda se añade un color más.',
+      about: 'En el estanque, de noche, cuatro nenúfares de colores se abren y brillan uno tras otro, y tú repites el orden con las manos. En cada ronda se añade un color más. Al revés vas del último al primero; en la versión tranquila no pierdes vidas y la flor correcta te ayuda.',
       steps: ['Mira los colores que se encienden y recuerda el orden.', 'Cuando ponga «Te toca», toca los colores en el mismo orden.', 'Cada ronda correcta da tantos puntos como colores tiene la serie.'],
-      tips: ['Cada color tiene su sonido: recuerda la serie como una melodía.', 'Di los colores en voz baja.', 'Si esperas 7 segundos, la ronda cuenta como fallo.'],
+      tips: ['Cada color tiene su sonido: recuerda la serie como una melodía.', 'Di los colores en voz baja.', 'Si esperas 7 segundos, la ronda cuenta como fallo. En la versión tranquila la serie se muestra otra vez.'],
     },
     rps: {
       name: 'Piedra, papel o tijera', how: 'Cuenta hasta tres, enseña la mano y gana al ordenador',
