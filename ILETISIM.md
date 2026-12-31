@@ -7923,6 +7923,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Fuat'ın sözleri:** "Online oyunlarda alanlar yeteri kadar geniş olmalı ve oyuncular birbirleri ile etkileşim içerisinde olmalı şuan oyunlarda her oyuncunun ismi robot dahi olsa oyuncunun üzerinde olmalı".
 - **Dal ve dosyalar:** claude/project-thread-epwdwj; src/net/match.js, match-link.js, src/scripts/mac.js, src/data/esles.js, src/i18n/esles.js, cevrimici/oda.js, functions/api/alan.js, chess.js, checkers.js, four.js, row.js, snake-arena.js, player.js.
+- **HUP-383, 31 Aralık 14:15 UTC:** PR 613 canlıda, üç alan canlı sunucuda 40'ar yapay oyuncuyla denendi, kopan olmadı. Şişme parkur dalda (1ed2ca35), Fuat'ın onayı bekleniyor; PR'ı PR 605 girince açılacak (park3d.js ortak).
+- **Rapor:** Büyüyen damla, Boya bölgesi ve Aç delik'in 40 kişilik alanları canlıda çalışıyor; Şişme parkur onay bekliyor.
 - **HUP-383, 31 Aralık 13:15 UTC:** Şişme parkur'un 40 kişilik ortak parkuru yazıldı (net/lap.js, net/hurdles.js, park-arena.js, park.js, park3d.js, snake-arena.js). 1925 test geçti, yerel sunucuda 42 yapay oyuncu oynadı; gerçek telefonda ve kamerayla denenmedi. PR 613 canlıya girince ayrı PR açılacak.
 - **Rapor:** Şişme parkur'un üç kulvarlı ortak parkuru hazır; ilk üç alan yayına girince onaya sunulacak.
 - **HUP-383, 31 Aralık 12:55 UTC:** Büyüyen damla, Boya bölgesi ve Aç delik ortak alanları hazır, PR açıldı, Fuat'ın onayı bekleniyor (net/pond.js, net/mural.js, net/burrow.js, net/worlds.js, dew*.js, area*.js, hole*.js, touch.js). 1912 test geçti; gerçek telefonda denenmedi. Şimdi Şişme parkur (park.js).
