@@ -5340,7 +5340,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B21 | Deniz Simitleri (halka kulesi) | Simitleri direkten direğe taşıyıp bayraklı direkte büyükten küçüğe dizer | canlıda, HUP-378 (c1ae48e2) |
 | B22 | Kareli resim | Sayılara bakıp gizli resmi boyar | canlıda, HUP-384 |
 | B23 | Pınardan Bahçeye | Taş su yollarını çevirip suyu çiçeklere götürür | canlıda (HUP-388) |
-| B24 | Renkli yarış tahtası | Zar atıp dört piyonu eve götürür | sırada |
+| B24 | Yonca Turu | Zar atıp minik robotları yonca biçimli yoldan eve götürür | HUP-390, yapılıyor |
 | B25 | Renk kartları | Renk ya da sayı eşleyip elini bitirir | sırada |
 | B26 | Gizli gemiler | Koordinatla gemi arar | sırada |
 | B27 | Çevir kazan | Aradaki taşları kendi rengine çevirir | sırada |
@@ -8097,3 +8097,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin PR 622'deki iki kapağı ve simgesi. Kapak sürümü ?v=100, oyun resmi ?v=83. GitHub testi yeşil.
 - **Rapor:** Pınardan Bahçeye asıl kapağına kavuştu.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-390 | Başladı | Yeni oyun: Yonca Turu (B24) | `claude/oyun-yonca`
+- **Ne:** Dört yapraklı yonca biçiminde bir bahçe yolu. Zar atılır, minik robotlar turu tamamlayıp ortadaki yuvaya girer. Kolayda herkes yan yana durabilir, klasikte yakalanan robot yuvasına döner, iki kişilik sürümde sırayla oynanır. Altı beklemek yok: 5 ya da 6 çıkarır, üçüncü denemede çıkış kesindir.
+- **Dosyalar:** yeni `src/engine/clover.js`, `clover-rules.js`, `clover3d.js`; ortak listeler (games, player, catalog, touch, sfx, bolumler, aramalar, diller), `tools/art`, testler.
