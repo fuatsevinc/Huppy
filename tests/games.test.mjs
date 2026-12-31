@@ -909,6 +909,15 @@ test('balon atışı: atıcıya dokunmak balonları değiştirir, çizgiyi geçi
 });
 test('balon atışı: klavyeyle nişan alınır ve atılır', () => { const s = aimer('kolay'), g = s.g; s.t.key('ArrowRight', true, g); s.step(20); s.t.key('ArrowRight', false, g); assert.ok(g.angle > .2, `açı ${g.angle}`); s.t.key('Enter', true, g); s.step(3); assert.equal(g.ball_ ?? null, null); s.t.key('Enter', false, g); s.step(1); assert.ok(g.ball_); });
 
+test('balon atışı: üç boyutlu sahneye bütün balonlar ve robotlar yerinde gider, oyun aynı kalır', () => {
+  const doc = globalThis.document; try { const pen = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {} }), set: (o, k, v) => { o[k] = v; return true; } }); globalThis.document = { createElement: () => ({ getContext: () => pen }) };
+  for (const [touch, W, H] of [[true, 1280, 720], [false, 640, 1385]]) {
+    const g = new Game('aim', W, H, null, { touch, mode: 'kurtar' }), seen = [], h = [hand(W / 2, H * .4)], stub = pen; g.wait = 0; run(g, .1, h); g.view = { scene: { balloons: true, seat() {}, draw: (x, o) => seen.push(o) } };
+    const n = g.board.rows.flat().filter(k => k !== null && k !== ROBOT).length; g.aimDraw(stub); assert.equal(seen[0].list.length, n + 2); assert.equal(seen[0].cages.length, robots(g.board)); const p = g.aimAt(0, 0); assert.ok(seen[0].list.concat(seen[0].cages).some(q => Math.hypot(q.x - p.x, q.y - p.y) < 1));
+    g.aimFire(); run(g, .05, h); g.aimDraw(stub); assert.ok(g.ball_ && seen[1].list.length === n + 3); run(g, 2.5, h); g.aimMood('robot-sevinc', 2); g.aimDraw(stub); const last = seen.at(-1); assert.equal(last.mood, 'joy'); assert.ok(last.list.every(q => [q.x, q.y, q.s, q.tilt || 0].every(Number.isFinite)));
+  } } finally { globalThis.document = doc; }
+});
+
 test('balon atışı: seri gökkuşağı ve bomba kazandırır, ikisi de boşa gitmez', () => {
   const s = aimer('kolay'), g = s.g, land = (rows, k, spot) => { board(g, rows, 1, 1); g.series = 0; g.board.rows.length = Math.max(rows.length, 1); g.aimLand({ k, spot }); };
   land(['112200112', '000000000'], RAINBOW, [2, 4]); assert.deepEqual(shown(s), ['1122..112']); assert.equal(g.series, 1); assert.equal(g.board.miss, 0);
