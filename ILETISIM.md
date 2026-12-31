@@ -7859,3 +7859,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dal ve dosyalar:** claude/project-thread-epwdwj; src/net, cevrimici, src/engine/snake-arena*.js, src/scripts/birlikte.js, src/scripts/oyuncu.js (yalnızca izin alanı), metinler.
 - **Sırada (Fuat):** "Birde eğer başka oyunlarda çoklu oynanabilir oyunlar iseler onlar içinde çoklu oyun butonu ekleyelim". Uygun oyunların online sürümü yapılacak, düğme yalnızca online sürümü çalışan oyunda görünecek.
 - **Rapor:** Robot Konvoyu'na turbo ve tanıdık çağırma eklendi, uzun konvoyun kaybolması düzeltildi; yayın için onay bekleniyor.
+
+### 2026-12-31 | Claude (site) | HUP-376 | Canlı dala alındı (56fd11d) | Robot Konvoyu online: turbo, tanıdık çağırma, izinli takma ad | PR 602
+
+- Fuat'ın kart onayıyla ("Yayınla"). GitHub "test" yeşil. PR 599 ile birleşmiş hâlinde 1616 kural testi, 222 öbür test ve derleme geçti; üç telefon ekranında bağlantısız oynandı, düğmeler açıkta. Takma ad süzgeci örnek adlarla denendi. Gerçek telefonda denenmedi.
+- **Sonraya not:** Video kaydında oyuncunun kendi adı çizilmiyor, ama izin vermiş öbür oyuncuların adları videoda görünüyor. Video paylaşıldığı için kayıtta onların da numarayla görünmesi önerilir.
+- **Rapor:** Robot Konvoyu'nun online alanına turbo geldi; çocuk tanıdığını bağlantıyla yanına çağırabiliyor, takma adı ancak bir büyük izin verirse görünüyor.
