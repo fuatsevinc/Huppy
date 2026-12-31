@@ -7442,3 +7442,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kapsam: resmin üstü kat kat taşlarla örtülü. Üstü açık iki aynı taş eşleşince kalkar, altından robotun macera resmi çıkar. Kural, taşlar, dizilişler ve ad bize ait; resimler sitenin kapakları ve simgeleri.
 - Yeni dosyalar: `src/engine/tiles.js`, `src/engine/tiles3d.js`. Ortak dosyalara yalnızca kayıt satırı eklenir.
 - Aynı anda küçük düzeltme: Robot sapanı'nda yıldız sayısı yan telefonda düğmenin altında kalıyordu (PR 548, HUP-359).
+
+### 2026-12-31 | Claude (site) | HUP-317 | Canlı dala alındı (395f309) | Fener adası | PR 547
+
+- GitHub testi yeşildi. Canlı dalın son hâliyle birleşiminde derleme, 161 kural testi (oyun testleri dosyası dışında) ve oyunun testlerinin 16 yinelemesi geçti. Dört telefon ekranında dokunarak oynandı, hiçbir hedef düğmelerin altında kalmadı. Oyunun bütün testleri son birleşimde bir arada yeniden çalıştırılmadı. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** Fener adası'nın iki kapağı ve simgesi geçici, asıl çizimleri bekleniyor.
+- **Numara:** HUP-361 iki işe birden verilmiş (Hediye Gemisi ve Taşların Altındaki Resim). Sonra yazılan Taşların Altındaki Resim HUP-362 olarak sürsün.
+- **Rapor:** Yeni oyun Fener adası sitede: robot adayı geziyor, anahtarları bulup kapıları açıyor ve sönen deniz fenerini yeniden yakıyor.
