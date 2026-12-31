@@ -63,10 +63,10 @@ test('ortak parkur: on dilde yazısı var, düğme yarışa değil alana götür
   assert.equal(ONLINE_MODE.park, 'arena'); for (const l of LANGS) { const P = playTexts(l).lap; assert.ok(AREA[l].sees.park, l); assert.deepEqual(Object.keys(P).sort(), ['boost', 'care', 'eat', 'first', 'fist', 'hit', 'last', 'left', 'win']); assert.match(P.win, /\{n\}/); assert.match(P.left, /\{n\}/); assert.equal(texts(l).play.versions.park.arena, texts(l).play.versions.snake.arena); }
 });
 test('ortak parkur: oyun robotlarla oynanır, kendi robotumuz sunucudakiyle aynı yerdedir, düşünce can gider, yarış sonunda ödül gelir', () => {
-  const was = performance.now; let now = 1000; performance.now = () => now;
+  const was = performance.now, luck = Math.random; let now = 1000, seed = 7919; performance.now = () => now; Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;   // her çalışmada aynı parkur ve robotlar
   try {
     const g = new Game('park', 844, 390, null, { touch: true, mode: 'arena' }); g.wait = 0; Object.assign(T, playTexts('tr')); g.lap(.03, []); const A = g.arena_, F = A.link.field, me = F.seats[A.id]; me.wit = 1; assert.ok(A.me && A.track && F); let far = 0, n = 0, most = 0; const step = () => { now += 1000 / 30; if (me.state === 'yuru' && n % 6 === 0) { F.mind(me); A.aim_ = me.aim; } g.arrow = A.aim_ == null ? null : { x: Math.cos(A.aim_), y: Math.sin(A.aim_) }; if (A.aim_ == null) A.dir = null; g.lap(1 / 30, []); n++; most = Math.max(most, g.park_.foes.filter(f => !f.gone).length); if (me.state === 'yuru' && A.me.state === 'yuru') far += Math.hypot(A.me.x - me.x, apart(A.me.y, me.y)); };
     for (let i = 0; i < 30 * 40; i++) step(); assert.ok(far / n < .8, String(far / n)); assert.ok(g.score > 20, String(g.score)); assert.equal(g.score, me.got); assert.ok(most > 3 && most <= MOB); assert.ok(g.park_.cells.length < 60); assert.equal(new Set(g.park_.foes.filter(f => !f.gone).map(f => f.id)).size, g.park_.foes.filter(f => !f.gone).length);
     const lives = g.lives; A.fell = true; g.lap(.03, []); assert.equal(g.lives, lives - 1); F.heat = .01; me.m = 9999; const got = me.got; for (let i = 0; i < 12; i++) step(); assert.ok(me.got >= got + PRIZE[0]); assert.ok(A.cheer > 0 && A.place === 1); assert.match(g.lapWord(), /kazandı|Denize/); g.arenaShut();
-  } finally { performance.now = was; }
+  } finally { performance.now = was; Math.random = luck; }
 });
