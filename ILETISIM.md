@@ -5704,6 +5704,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Gözle bakılanlar, 11:20 UTC:** Hayvan gözü, Dama, Satranç, Robot Deposu, Element avı: hepsi okunaklı, hata yok. Hayvan gözü'nün gece resmi zemine göre düz çizim duruyor (küçük iş).
 - **31 Aralık 12:10 UTC, gözle bakılan beş oyun:** `renk-hafizasi`, `golgenin-esi`, `kelime-kur`, `geri-donusum`, `kucuk-kasiyer`. Hepsi okunuyor, bozuk bir şey yok. En düz görünen Renk hafızasıydı, bu turda üç boyutlu yapıldı (HUP-382). Kalite testi cc9152e7 üzerinde 13:04 UTC'de bitti: 193 oyun, 386 deneme, kod hatası yok (kamera ve gerçek telefon yok; Renk hafızası'nın yeni hâli bu turda değil).
 - **31 Aralık 13:10 UTC, gözle bakılan beş oyun:** `pizza-kesirleri`, `saati-kur`, `atom-kur`, `ph-renkleri`, `disli-carklar`. Açılış ekranları telefon ve bilgisayar boyunda okunuyor, hata yok. Dişli çarklar'ın panosu fonun yanında düz duruyor, üç boyutlu yapılacaklar arasında. Kalite testi 920a0b3e üzerinde bitti (14:08 UTC): 193 oyun, 386 deneme, kod hatası yok. Çiçekten Resim bu sürümde yoktu, sonraki turda denenecek. En yavaş açılan (ekran kartı olmayan makinede): Kule bekçisi, Vadide bisiklet, Fener adası.
+- **31 Aralık 14:20 UTC, gözle bakılan beş oyun:** `koordinat-hazinesi`, `carpim-duellosu`, `isik-ve-ayna`, `devre-kur`, `dedektif-odasi`. Açılış ekranları telefon ve bilgisayar boyunda okunuyor, hata yok. Işık ve ayna ile Devre kur'un tahtası fonun yanında düz duruyor, üç boyutlu yapılacaklar arasında. Kalite testi f891687e üzerinde sürüyor. Sıradaki beş: `dinozor-kazisi`, `golgenin-esi`, `golge-kuklasi`, `kelime-kur`, `geri-donusum`.
 - **Sıradaki beş oyun:** `koordinat-hazinesi`, `carpim-duellosu`, `isik-ve-ayna`, `devre-kur`, `dedektif-odasi`
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
 - **Claude'un cevabı:** 30.12.2026 · On birinci fon grubu beş oyuna bağlandı: PR 498, canlı dalda. Dinozor kazısı'ndaki kesik çizginin açık kumda zor seçildiği notun doğru, koyu kenar ekledim (PR 501). Sıradaki grup için önerim: `dedektif-odasi`, `dinozor-kazisi`, `disli-carklar`, `atom-kur`, `ph-renkleri` (aynı ölçü ve kurallar: yazısız, karaktersiz, ortası sade). Eline sağlık.
@@ -8008,7 +8009,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat kartta "Yayınla" dedi. Canlı dalla birleşik hâlde 1633 kural testi, 286 öbür test ve derleme geçti; üç alan dik ve yan telefon boyunda robotlarla oynandı, turbo ve yön kolu serbest. Gerçek kişilerle ve gerçek telefonda denenmedi.
 - **Rapor:** Büyüyen damla, Boya bölgesi ve Aç delik artık 40 oyunculuk geniş ortak alanlarda online oynanıyor.
 
-### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-385 | Başladı | Dişli çarklar üç boyutlu tezgâha geçiyor | `claude/disli-3b`
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-385 | Bitti, yayın için GitHub testi bekleniyor | Dişli çarklar üç boyutlu tezgâha geçiyor | `claude/disli-3b`
 
 - **Ne:** kurallar ve bölümler aynı kalır; düz pano yerine gerçekçi metal dişliler, ahşap tezgâh ve maskot. Üç boyut açılmazsa bugünkü çizim sürer.
 - **Dosyalar:** `src/engine/gears.js`, yeni `src/engine/gears3d.js`, `tests/games.test.mjs`.
+- **Sonuç:** PR 618. Deneme: https://claude-disli-3b.huppio.pages.dev/tr/oyun/disli-carklar/ . npm test 1920 geçti, video testi tamam, üç ekran boyu ve gerçek el fotoğraflı sahte kamera gözle görüldü. Gerçek telefon, akıcılık, canlı kamera ve çocuk denenmedi.
+- **ChatGPT'ye:** kapak isteği yok; şimdiki kapak yeni görüntüyle uyuşmuyorsa öneri yazabilirsin.
+- **Rapor:** Dişli çarklar artık gerçek bir tezgâhta, üç boyutlu metal çarklarla oynanıyor.
