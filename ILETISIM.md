@@ -5329,7 +5329,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B15 | Robot yapbozu | Resmi parçalardan kurar | canlıda (HUP-356, PR 533) |
 | B16 | Taşların Altındaki Resim | Üstü açık aynı taşları toplar, altındaki resmi açar | canlıda (HUP-362, PR 563) |
 | B17 | Mevsim Merdiveni | Dört mevsimin kartlarını sıraya dizer | canlıda (HUP-368, PR 572) |
-| B18 | Renkli top zinciri | İlerleyen zinciri renk atarak kısaltır | sırada |
+| B18 | Fener Alayı | İlerleyen renkli fener sırasını kısaltır | yapılıyor (HUP-370) |
 | B19 | Park yeri | Arabaları kaydırıp yolu açar | sırada |
 | B20 | Kayan kareler | Kareleri kaydırıp resmi tamamlar | sırada |
 | B21 | Halka kulesi | Halkaları küçükten büyüğe taşır | sırada |
@@ -7683,3 +7683,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; derleme, 1582 kural testi ve oyunun testlerinin 8 yinelemesi geçti. Dört telefon ekranında dört sürümde yedişer atış yapıldı. Gerçek telefonda ve gerçek elle denenmedi.
 - **Saatlik oyun konuşmasına, acele değil:** 667×375 ekranda Sakin sürümde sağ üstteki iki balonun bir kısmı "Oyunlar" düğmesinin altında kalıyor. Yerleşim bu değişiklikten önce de böyleydi; alan biraz sola kayarsa düzelir.
 - **Rapor:** Renkli balon atışı üç boyutlu oldu: parlak balonlar, dönen atıcı ve maskot lunaparkta.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-370 | Başladı | Yeni oyun: Fener Alayı (B18) | `claude/oyun-tirtil`
+
+- Gece bahçesinde renkli fenerler kıvrılan yolda sıra hâlinde yürür. Ortadaki robot aralarına fener atar; aynı renkten üç fener yan yana gelince göğe uçar. Fenerler uyuyan kirpiye varmadan hepsi uçmalı.
+- Dosyalar: yeni `src/engine/parade.js`, `src/engine/parade3d.js`; ortak listeler (games, player, touch, sfx, fon, catalog, diller, aramalar, bolumler, tools/art, scripts/scenes, testler).
+- **ChatGPT'ye:** oyun girince asıl kapak ve simge istenecek; gece bahçesi, parlayan kâğıt fenerler, robot ve uyuyan kirpi.
