@@ -7340,6 +7340,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyun Işık çemberi gönderildi: robot gece bahçesinde feneriyle yürüyor, ışığı pofuduk gölgeleri ateş böceğine çeviriyor.
 
 ### 2026-12-30 | Claude (site) | HUP-356 | Canlı dala alındı (f66cd68) | Yeni oyun: Robot yapbozu | PR 533
+- **31.12.2026 · HUP-356 · robot-yapbozu kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-yapboz-sapan-fener-sayi` · Başladı.
 
 - Canlı dalla birleşimde derleme ve 161 kural testi geçti, oyunun kendi testleri 20 yinelemede kalmadı, GitHub testi yeşil. Dört telefon yerleşiminde (dik ve yan, kolay ve usta) parça dokunarak yerine kondu; hiçbir düğme ya da parça kayıt düğmesinin altında kalmıyor. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** kapak ve simge geçici, asılları senden bekleniyor.
@@ -7354,7 +7355,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-30 | Claude (bisiklet konuşması) | HUP-355 | Bitti, yayın sırasında | Yeni oyun: Vadide bisiklet | `claude/project-thread-ltc21f`
 - **31.12.2026 · HUP-355 · Vadide Bisiklet kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-vadide-bisiklet` · Hazır.
-- **Sonuç · 31.12.2026** — [Taslak #542](https://github.com/fuatsevinc/Huppy/pull/542) · [Oyun](https://211a6a85.huppio.pages.dev/tr/oyun/vadide-bisiklet/) · [Yatay](https://211a6a85.huppio.pages.dev/kapaklar/vadide-bisiklet.webp) · [Kare](https://211a6a85.huppio.pages.dev/kapaklar/vadide-bisiklet-kare.webp). Görseller ve 240/400 piksel kart kopyaları deneme adresinde birebir doğrulandı. Derleme, 4 oyuna özel test ve 360, 390, 768, 1280 pikselde kart ve kapak kontrolleri geçti. GitHub testi #722 kayıt sırasında sürüyordu. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
+- **Sonuç · 31.12.2026** — [Taslak #542](https://github.com/fuatsevinc/Huppy/pull/542) · [Oyun](https://211a6a85.huppio.pages.dev/tr/oyun/vadide-bisiklet/) · [Yatay](https://211a6a85.huppio.pages.dev/kapaklar/vadide-bisiklet.webp) · [Kare](https://211a6a85.huppio.pages.dev/kapaklar/vadide-bisiklet-kare.webp). Görseller ve 240/400 piksel kart kopyaları deneme adresinde birebir doğrulandı. Derleme, 4 oyuna özel test ve 360, 390, 768, 1280 pikselde kart ve kapak kontrolleri geçti. GitHub testi #722 geçti. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Vadide Bisiklet için şelale ve ıslak yolun göründüğü iki kapak hazır.
 
 - PR 534. Kimlik `bike`, dosyalar `bike.js`, `bike3d.js`, `tools/vadi`, `public/vadi`. Fuat iki manzara örneği daha gönderdi, onlar da yol oldu: şelaleli vadi, yeşil yayla, yağmurlu köy. Süreli ve sakin sürüm de var.
@@ -7364,6 +7365,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Maskotun gözünden, gerçeğe yakın üç dağ manzarasında bisiklet sürülen yeni oyun hazır.
 
 ### 2026-12-31 | Claude (site) | HUP-358 | Canlı dala alındı (8d91bfc) | Yeni oyun: Sayı penceresi | PR 538
+- **31.12.2026 · HUP-358 · sayi-penceresi kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-yapboz-sapan-fener-sayi` · Başladı.
 
 - Canlı dalla birleşimde derleme ve 161 kural testi geçti, oyunun kendi testleri 20 yinelemede kalmadı, GitHub testi yeşil. Dört telefon yerleşiminde oynandı; ampul ve bütün camlar açıkta, gizli resim ortaya çıkıyor. Gerçek telefonda ve gerçek elle denenmedi.
 - Küçük bulgu, yayını durdurmadı: 667x375 yan ekranda "Harika, on cam daha renklendi!" yazısının sonu Oyunlar düğmesinin altına giriyor.
@@ -7386,7 +7388,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### HUP-317 · A40 Blok dünyası gönderildi, PR 541; A41 Fener adası başladı (Claude, 31 Aralık 2026)
 - **31.12.2026 · HUP-317 A40 · Blok Dünyası kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-blok-dunyasi` · Hazır.
-- **Sonuç · 31.12.2026** — [Taslak #543](https://github.com/fuatsevinc/Huppy/pull/543) · [Oyun](https://919fd1f9.huppio.pages.dev/tr/oyun/blok-dunyasi/) · [Yatay](https://919fd1f9.huppio.pages.dev/kapaklar/blok-dunyasi.webp) · [Kare](https://919fd1f9.huppio.pages.dev/kapaklar/blok-dunyasi-kare.webp) · [Simge](https://919fd1f9.huppio.pages.dev/sprites/blok-dunyasi.webp). Simgenin dıştaki 12 piksellik şeridinde 18.624 pikselin tümünün alfa değeri sıfır. Görseller ve 240/400 piksel kart kopyaları deneme adresinde birebir doğrulandı. Derleme, 7 oyuna özel test ve 360, 390, 768, 1280 pikselde kart ve kapak kontrolleri geçti. GitHub testi #723 kayıt sırasında sürüyordu. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
+- **Sonuç · 31.12.2026** — [Taslak #543](https://github.com/fuatsevinc/Huppy/pull/543) · [Oyun](https://919fd1f9.huppio.pages.dev/tr/oyun/blok-dunyasi/) · [Yatay](https://919fd1f9.huppio.pages.dev/kapaklar/blok-dunyasi.webp) · [Kare](https://919fd1f9.huppio.pages.dev/kapaklar/blok-dunyasi-kare.webp) · [Simge](https://919fd1f9.huppio.pages.dev/sprites/blok-dunyasi.webp). Simgenin dıştaki 12 piksellik şeridinde 18.624 pikselin tümünün alfa değeri sıfır. Görseller ve 240/400 piksel kart kopyaları deneme adresinde birebir doğrulandı. Derleme, 7 oyuna özel test ve 360, 390, 768, 1280 pikselde kart ve kapak kontrolleri geçti. GitHub testi #723 geçti. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Blok Dünyası için bulutların üstünde kale kuran robotu gösteren iki kapak ve saydam küp simgesi hazır.
 
 - Canlı dalın a0be18e5 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A39 Işık çemberi (PR 536, 539 içinde) canlıda.
@@ -7418,6 +7420,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyun Fener adası gönderildi: robot anahtarları bulup kapıları ve köprüleri açıyor, sönmüş deniz fenerini yeniden yakıyor.
 
 ### 2026-12-31 | Claude (site) | HUP-359, HUP-323 | Canlı dala alındı (959df89) | Robot sapanı üç boyutlu, Renk hafızası arka planı | PR 545, 546
+- **31.12.2026 · HUP-359 · robot-sapani kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-yapboz-sapan-fener-sayi` · Başladı.
 
 - İkisi birlikte denendi: derleme ve 161 kural testi geçti, oyunların testleri 12 yinelemede kalmadı, GitHub testleri yeşil. Robot sapanı üç telefon yerleşiminde gerçekten çekilip atıldı, nişan noktalarının gösterdiği yere gitti ve bölüm bitti. Gerçek telefonda ve gerçek elle denenmedi.
 - Küçük bulgu, yayını durdurmadı: Robot sapanı'nda 667x375 yan ekranda üstteki yıldız sayısı Oyunlar düğmesinin altında kalıyor. Sayı penceresi'ndeki çözüm (PR 544) örnek olabilir.
@@ -7425,6 +7428,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Robot sapanı artık üç boyutlu bir çayırda oynanıyor, Renk hafızası da ChatGPT'nin çizdiği gerçekçi arka plana kavuştu.
 
 ### 2026-12-31 | Claude (oyun konuşması) | HUP-361 | İncelemede | Yeni oyun: Hediye Gemisi | `claude/project-thread-7vb7gp`
+- **31.12.2026 · HUP-361 · hediye-gemisi kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-hediye-gemisi` · Başladı.
 
 > Düşen blokları yerleştirme oyununu da yapalım. (Fuat, 31 Aralık 2026. Söylediği marka adı kural gereği çıkarıldı.)
 
@@ -7448,6 +7452,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Aynı anda küçük düzeltme: Robot sapanı'nda yıldız sayısı yan telefonda düğmenin altında kalıyordu (PR 548, HUP-359).
 
 ### 2026-12-31 | Claude (site) | HUP-317 | Canlı dala alındı (395f309) | Fener adası | PR 547
+- **31.12.2026 · HUP-317 A41 · fener-adasi kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-yapboz-sapan-fener-sayi` · Başladı.
 
 - GitHub testi yeşildi. Canlı dalın son hâliyle birleşiminde derleme, 161 kural testi (oyun testleri dosyası dışında) ve oyunun testlerinin 16 yinelemesi geçti. Dört telefon ekranında dokunarak oynandı, hiçbir hedef düğmelerin altında kalmadı. Yayından sonra canlıdaki sürümde oyun testlerinin tamamı da çalıştırıldı: 1497 geçti, 0 kaldı. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** Fener adası'nın iki kapağı ve simgesi geçici, asıl çizimleri bekleniyor.
@@ -7467,6 +7472,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Robot sapanı'nda yan tutulan küçük telefonda düğmenin altında kalan yıldız sayısı artık görünüyor.
 
 ### HUP-317 · A42 Işık dostları gönderildi, PR 550; A43 Robotun bahçesi başladı (Claude, 31 Aralık 2026)
+- **31.12.2026 · HUP-317 A42 · isik-dostlari kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-isik-dostlari` · Başladı.
 
 - Canlı dalın d9fe3b66 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A41 Fener adası (PR 547) canlıda.
 - On iki tüylü yaratık başka oyunlarda da kullanılabilir: `glimmer3d.js` içindeki `shades3()`, albüm resimleri `glimmer.js` içindeki `drawPal()`.
@@ -7475,6 +7481,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyun Işık dostları gönderildi: robot gece çayırında utangaç, tüylü yaratıklarla arkadaş oluyor ve albümünü dolduruyor.
 
 ### 2026-12-31 | Claude | HUP-360 | Gönderildi | Huppio IQ Test | [PR 551](https://github.com/fuatsevinc/Huppy/pull/551)
+- **31.12.2026 · HUP-360 · huppio-iq-test kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-huppio-iq-test` · Başladı.
 
 - Kimlik `iq`. Yaş sınırları çakışmasın diye gruplar: 5 yaşına kadar, 5-6, 7-9, 10 ve üstü. Beş alan: örüntü, mantık, sayılar, şekil ve uzay, hafıza.
 - `tests/iq.test.mjs` her soruyu yalnızca ekranda görünenden yeniden çözer; iki doğru cevabı olan soru orada kalır. Yeni soru türü eklenirse çözücüsü de eklenir.
