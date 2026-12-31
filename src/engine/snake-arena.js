@@ -12,7 +12,10 @@ const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.
 export const pair = id => [id % 8, (id % 8 + 1 + (id / 8 | 0)) % 8];
 const mix = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
 
+const turned = Game.prototype.turned;
 Object.assign(Game.prototype, {
+  // Ekran dönünce bağlantı ve alan sürer.
+  turned(...a) { const g = turned.apply(this, a); if (this.arena_) g.arena_ = this.arena_; return g; },
   arenaOpen() {
     const A = this.arena_ = { food: new Map(), snaps: [], me: null, dir: undefined, happy: 9, t: 0, falls: null, got: null, top: [], map: [], people: 0, total: 0, rank: 0, eye: null, clock: 0, lead: null, off: 0 };
     A.link = new Link(m => this.arenaHear(A, m)); A.link.keep = () => A.me && A.me.state === 'yuru' ? { x: A.me.x, y: A.me.y, n: A.me.n, got: A.got || 0, falls: A.falls || 0 } : { n: A.me?.n || 0, got: A.got || 0, falls: A.falls || 0 };
