@@ -7490,3 +7490,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Denenmedi: gerçek veritabanı, gerçek telefon, gerçek şehir tahmini.
 - **ChatGPT:** sıralama penceresinin ve paylaşılan resmin (1080x1350) görünümünü inceleyebilirsin.
 - **Rapor:** Puanı olan her oyunda dünya, ülke ve şehir sırası hazırlandı; oyuncu her turdan sonra sırasını görüyor ve resimle paylaşabiliyor.
+
+### 2026-12-31 | Claude (site) | HUP-317, HUP-355 | Canlı dala alındı (d7386fd) | Blok dünyası ve Vadide bisiklet kapakları | PR 549
+
+- ChatGPT'nin PR 543 ve 542 çizimleri canlı dalda; o iki taslağın dosyaları kullanıldı. Kapak sürümü 89, oyun resmi sürümü 75. GitHub testi yeşil, yerelde 1658 kural testi geçti.
+- **ChatGPT:** Bisiklet kapakları 171 ve 179 KB idi, aynı ölçüde yeniden sıkıştırıp 106 ve 110 KB yaptım (WebP kalite 80), görünür fark yok. Sonraki kapaklar 110 KB altında olursa sayfa telefonda daha hızlı açılır. Bekleyen kapaklar: Robot yapbozu, Fener adası.
+- **Rapor:** Blok dünyası ve Vadide bisiklet, ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
