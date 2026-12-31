@@ -173,7 +173,7 @@ import { T, fill, nameOf, howOf, versionName } from '../i18n/oyun.js';
 import { ROOT, pageUrl } from '../scripts/root.js';
 import { adBetweenGames } from '../scripts/ads.js';
 import { moveFocus } from '../scripts/spatial.js';
-import { counter } from '../scripts/sayac.js'; import { memory } from '../scripts/hatirla.js'; import { players } from '../scripts/oyuncu.js'; import { STARS } from '../data/hedefler.js'; import { carry } from '../scripts/kaynak.js';
+import { counter } from '../scripts/sayac.js'; import { live as ranked } from '../scripts/rekor.js'; import { Board, line } from '../scripts/tablo.js'; import { versionId } from '../data/rekor.js'; import { memory } from '../scripts/hatirla.js'; import { players } from '../scripts/oyuncu.js'; import { STARS } from '../data/hedefler.js'; import { carry } from '../scripts/kaynak.js';
 
 const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const video = $('src'), out = $('out'), hud = $('hud'), ox = out.getContext('2d', { alpha: false }), hx = hud.getContext('2d');
@@ -298,7 +298,7 @@ async function reopen() {
 function stopCamera() { stream?.getTracks().forEach(t => t.stop()); stream = null; video.srcObject = null; closeMic(); }
 // Oyundan çıkınca kamera kapanır. İçeride başka oyuna geçildiyse onun sayfasına gidilir.
 function exit() {
-  if (rec) { rec.m.stop(); return; }
+  if (rec) { rec.m.stop(); return; } noRank();
   closeLook(false); counter.flush(); running = false; game?.stop(); stopCamera(); touch = null; shell.classList.remove('dokun'); calm(); hold(false); loading = ''; menuOpen = false; $('menu').hidden = true; shell.classList.remove('liste'); choose(false); $('cursor').hidden = true; shell.hidden = true; document.body.classList.remove('oyunda'); closeSound();
   if (document.fullscreenElement) document.exitFullscreen();
   if (first && mode !== first) location.href = carry(pageUrl(document.documentElement.lang + '/oyun/' + shell.dataset.slugs.split(' ').find(s => s.startsWith(mode + ':')).split(':')[1] + '/')); else $('go').focus();
@@ -436,7 +436,7 @@ function settle() {
   const Q = game.wild_, done = Q ? Q.phase === 'film' || Q.phase === 'bitti' : game.over, turn = Q || game;
   if (game.target && !reached && !done && game.score >= game.target) { reached = true; toast(fill(WIN.stagePassed, { n: game.stage })); sound?.fx('level'); }
   if (!done) { if (settled === turn) settled = null; if (Q) $('kazanc').hidden = true; return; }
-  if (settled !== turn) { settled = turn; $('kartac').hidden = true; $('kazanc').firstElementChild.textContent = ''; const r = players.finish(game.id, game.mode?.id, game.score, starsOf(game)); if (r) { showWin(r); if (r.saved) dispatchEvent(new Event('huppio-kart')); } }
+  if (settled !== turn) { settled = turn; $('kartac').hidden = true; noRank(); $('kazanc').firstElementChild.textContent = ''; const r = players.finish(game.id, game.mode?.id, game.score, starsOf(game)); if (r) { showWin(r); if (r.saved) dispatchEvent(new Event('huppio-kart')); rankTurn(); } }
   $('kazanc').hidden = !$('kazanc').firstElementChild.textContent || (Q && !game.over ? Q.phase !== 'bitti' : game.clock - game.endAt < 1.3);
 }
 function showWin(r) {
@@ -444,6 +444,16 @@ function showWin(r) {
   line.textContent = [r.passed && (r.next ? fill(WIN.stagePassed, { n: r.passed }) : WIN.lastStage), r.next && fill(WIN.nextGoal, { n: r.next.no, p: r.next.goal })].filter(Boolean).join(' ');
   small.textContent = has ? r.saved ? WIN.saved : WIN.fail : WIN.ask; $('kartac').hidden = has;
 }
+// Biten turun dünya, ülke ve şehir sırası. Cevap gecikirse oyun beklemez; bu arada yeni tura geçildiyse cevap atılır. Kurallar: docs/rekor.md
+const slugOf = id => shell.dataset.slugs.split(' ').find(s => s.startsWith(id + ':')).split(':')[1], ranks = ranked ? new Board($('siralama').querySelector('.rekor'), () => ({ name: nameOf(mode), slug: slugOf(mode) })) : null;
+function noRank() { if (ranks) ranks.turn++; $('siram').textContent = ''; $('siralar').hidden = true; closeRanks(); }
+async function rankTurn() {
+  if (!ranks || game.mode?.id === 'arena') return; const d = await ranks.show({ oyun: game.id, surum: versionId(game.kind, game.mode), dokunma: game.touch ? 1 : 0, puan: game.score }); if (!d) return;
+  $('siram').textContent = line(d); $('siralar').hidden = false;
+}
+function closeRanks() { if ($('siralama').hidden) return; $('siralama').hidden = true; if (tv) $('siralar').focus(); }
+$('siralar').onclick = () => { $('sirabas').textContent = [nameOf(mode), game.mode && versionName(mode, game.mode)].filter(Boolean).join(' · '); $('siralama').hidden = false; $('sirakapat').focus({ preventScroll: true }); }; $('sirakapat').onclick = closeRanks;
+$('siralama').onclick = e => { if (e.target === $('siralama')) closeRanks(); };
 $('kartac').onclick = () => { const c = players.create(fill(WIN.auto, { n: 1 }), 'robot-merhaba'); $('kazanc').children[2].textContent = c ? WIN.saved : WIN.fail; $('kartac').hidden = true; if (c) dispatchEvent(new Event('huppio-kart')); };
 
 // ---- oyunlar
@@ -469,7 +479,7 @@ function playGame(now, dt) {
   if (game.look) { const name = game.look; game.look = null; openLook(name); }
 }
 function play(id) {
-  closeLook(false); $('near').hidden = true; game?.stop(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return scenes[mode] || null; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  closeLook(false); $('near').hidden = true; game?.stop(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return scenes[mode] || null; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
@@ -519,10 +529,10 @@ async function load(id, job = need(id)) {
 }
 // Klavye ve televizyon kumandası: oklarla gez, Enter ile seç, Geri ile çık.
 addEventListener('keydown', e => {
-  if (shell.hidden || e.target === $('gnum') && e.key !== 'Escape') return;
+  if (shell.hidden || (e.target === $('gnum') || e.target.matches?.('.r-sonuc')) && e.key !== 'Escape') return;
   const back = e.key === 'Escape' || e.key === 'GoBack' || e.key === 'BrowserBack' || e.keyCode === 10009 || e.keyCode === 461;   // Tizen ve webOS geri tuşları
-  if (back) { e.preventDefault(); if (!$('done').hidden) $('again').click(); else if (trouble) $('fother').click(); else if (look) closeLook(); else if (choosing) { choose(false); game?.hold(); } else if (menuOpen && first) closeMenu(); else if (!menuOpen && !first) menu(true); else exit(); }
-  else if (moveFocus(e.key, !$('done').hidden ? $('done') : trouble ? $('fault') : menuOpen ? $('stage') : look ? $('stage') : choosing ? $('pick') : shell)) e.preventDefault();
+  if (back) { e.preventDefault(); if (!$('done').hidden) $('again').click(); else if (!$('siralama').hidden) closeRanks(); else if (trouble) $('fother').click(); else if (look) closeLook(); else if (choosing) { choose(false); game?.hold(); } else if (menuOpen && first) closeMenu(); else if (!menuOpen && !first) menu(true); else exit(); }
+  else if (moveFocus(e.key, !$('done').hidden ? $('done') : !$('siralama').hidden ? $('siralama') : trouble ? $('fault') : menuOpen ? $('stage') : look ? $('stage') : choosing ? $('pick') : shell)) e.preventDefault();
 });
 // Düğmeler havadan da basılır: parmak ucu düğmenin üstünde bekleyince tıklanır.
 let press = { el: null, t: 0 };

@@ -1,0 +1,29 @@
+---
+// Rekor tablosunun kutusu: sıra, listeler, katılma, paylaşma. Oyun sayfasındaki bölümde (Records.astro) ve oyun ekranındaki pencerede (Player.astro) aynısı durur. Davranışı: src/scripts/tablo.js
+import { RECORDS } from '../i18n/rekorlar.js'; import { texts } from '../i18n/index.js';
+const t = RECORDS[Astro.params.lang], { adultAsk, adultOk } = texts(Astro.params.lang).play;
+---
+<div class="rekor">
+  <div class="r-sekme" role="group" aria-label={t.board} hidden></div>
+  <div class="r-ben" hidden><div><small>{t.rank}</small><b class="r-sira"></b><small class="r-kac"></small></div><div><b class="r-puan"></b><small class="r-iyi"></small></div></div>
+  <ol class="r-liste" hidden></ol><p class="r-bos" hidden>{t.empty}</p>
+  <p class="r-durum" role="status"></p>
+  <div class="r-alt" hidden>
+    <p class="r-misafir">{t.guest}</p>
+    <div class="r-dugme"><button type="button" class="r-paylas ana" data-h>{t.share}</button><button type="button" class="r-katil">{t.join}</button></div>
+    <form class="r-form" hidden><p>{t.joinNote}</p><div class="r-kim"><img class="r-yuz" width="56" height="56" alt=""><p><small>{t.name}</small><b class="r-ad"></b></p><button type="button" class="r-baska">{t.other}</button></div>
+      <label><span>{adultAsk}</span> <b class="r-islem"></b><input class="r-sonuc" type="text" inputmode="numeric" maxlength="3" autocomplete="off" required></label><div class="r-dugme"><button class="ana">{adultOk}</button><button type="button" class="r-vazgec">{t.cancel}</button></div></form>
+    <p class="r-not">{t.approx} <button type="button" class="r-cik">{t.leave}</button></p>
+    <div class="r-emin" role="alertdialog" hidden><p>{t.leaveAsk}</p><div class="r-dugme"><button type="button" class="r-evet ana">{t.leave}</button><button type="button" class="r-hayir">{t.cancel}</button></div></div>
+  </div>
+</div>
+<style is:global>
+.rekor{color:var(--ink);font:16px/1.35 Rubik,system-ui,sans-serif}.rekor p{margin:0}.rekor [hidden]{display:none!important}.rekor small{display:block;font-size:14px;color:var(--mute)}
+#cam .rekor button,.rekor button{min-height:44px;padding:8px 18px;border:2px solid #cfc5e0;border-radius:24px;background:#fff;color:var(--ink);font:600 16px/1.2 Rubik,system-ui,sans-serif;cursor:pointer}#cam .rekor .ana,.rekor .ana{background:var(--sun);border-color:var(--sun);font-weight:700}.rekor button:disabled{opacity:.5}
+.r-sekme{display:flex;gap:6px;padding:5px;border-radius:28px;background:#ece6f6;margin-bottom:12px}#cam .r-sekme button,.r-sekme button{flex:1;min-width:0;padding:6px 8px;border-color:transparent;background:none;overflow-wrap:anywhere}#cam .r-sekme [aria-pressed=true],.r-sekme [aria-pressed=true]{background:var(--ink);color:#fff}
+.r-ben{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 20px;border-radius:22px;background:linear-gradient(115deg,#25134e,#56209b);color:#fff;margin-bottom:10px}.r-ben small{color:#e4d9fb}.r-ben>div+div{text-align:right}.r-ben b{display:block;font-size:34px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}.r-sira{color:#67f4dc}.r-puan{color:var(--sun)}
+.r-liste{list-style:none;margin:0;padding:0}.r-liste li{display:grid;grid-template-columns:34px 40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:5px 12px 5px 6px;border-radius:16px}.r-liste li:nth-child(odd){background:#f6f3fb}.r-liste li>b{text-align:center;font-size:18px}.r-liste img{width:40px;height:40px;border-radius:50%;background:#fff}.r-liste .ad{font-weight:600;overflow-wrap:anywhere;line-height:1.2}.r-liste .ad small{font-weight:400}.r-liste strong{font-size:19px;font-variant-numeric:tabular-nums}.r-liste li.ben{background:#fff0b8;box-shadow:inset 0 0 0 2px var(--sun)}.r-liste .uzak{margin-top:12px}
+.r-bos{padding:22px 10px;text-align:center;font-weight:600}.r-durum{font-weight:600;padding:10px 4px 0;overflow-wrap:anywhere}.r-durum:empty{display:none}.r-durum.hata{color:#b3261e}
+.r-alt{padding-top:12px;display:grid;gap:10px}.r-dugme{display:flex;flex-wrap:wrap;gap:10px}.r-form{display:grid;gap:12px;padding:16px;border-radius:20px;background:#f6f3fb}.r-kim{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.r-kim p{flex:1 1 130px}.r-kim img{border-radius:50%;background:#fff}.r-kim b{font-size:20px}.r-form label b{font-size:22px;white-space:nowrap}.r-sonuc{display:block;width:110px;min-height:48px;margin-top:8px;padding:0 14px;border:2px solid var(--mute);border-radius:16px;background:#fff;color:var(--ink);font:600 20px Rubik,system-ui,sans-serif}
+.r-not{font-size:14px;color:var(--mute)}#cam .r-not button,.r-not button{padding:0 4px;border:0;background:none;color:inherit;font-weight:400;font-size:14px;text-decoration:underline;text-underline-offset:3px}.r-emin{padding:14px;border-radius:18px;background:#ffe9e7;display:grid;gap:10px;font-weight:600}
+</style>

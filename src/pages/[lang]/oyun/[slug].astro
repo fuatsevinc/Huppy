@@ -1,5 +1,5 @@
 ---
-import Base from '../../../layouts/Base.astro'; import GameTile from '../../../components/GameTile.astro'; import AdSlot from '../../../components/AdSlot.astro'; import Player from '../../../components/Player.astro'; import Remember from '../../../components/Remember.astro'; import Favorite from '../../../components/Favorite.astro'; import Comments from '../../../components/Comments.astro'; import Stages from '../../../components/Stages.astro'; import Start from '../../../components/Start.astro';
+import Base from '../../../layouts/Base.astro'; import GameTile from '../../../components/GameTile.astro'; import AdSlot from '../../../components/AdSlot.astro'; import Player from '../../../components/Player.astro'; import Remember from '../../../components/Remember.astro'; import Favorite from '../../../components/Favorite.astro'; import Comments from '../../../components/Comments.astro'; import Records from '../../../components/Records.astro'; import Stages from '../../../components/Stages.astro'; import Start from '../../../components/Start.astro';
 import { catalog, CATALOG } from '../../../data/catalog.js'; import { SITE } from '../../../config/site.js'; import { texts, fill, LANGS, INFO } from '../../../i18n/index.js'; import { TOUCH } from '../../../engine/touch.js'; import { homeGroup, neighbours, crumbs } from '../../../i18n/bolumler.js'; import { APP } from '../../../i18n/uygulama.js'; import { SEARCH, heading, summary } from '../../../i18n/aramalar.js';
 export const getStaticPaths = () => LANGS.flatMap(lang => CATALOG.map(({ slug }) => ({ params: { lang, slug } })));
 const { lang, slug } = Astro.params, { ui } = texts(lang), games = catalog(lang), game = games.find(g => g.slug === slug);
@@ -26,6 +26,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [about, ...(SITE.ur
       <h2>{ui.unseen}</h2><p>{game.category === 'beden' ? ui.unseenBody : ui.unseenHand} <a href={`/${lang}/nasil-calisir/`}>{ui.moreHelp}</a></p></article>
     <AdSlot slot="game" kule />
   </div>
+  {!APP && <Records game={game} />}
   {!APP && <Comments game={game} />}
   <section class="wrap sonraki"><h2>{ui.nextGame}</h2><ul class="tiles">{others.map(g => <li><GameTile game={g} /></li>)}</ul></section>
   <div class="wrap"><AdSlot slot="gameEnd" /></div>

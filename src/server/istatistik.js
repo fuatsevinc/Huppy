@@ -42,6 +42,7 @@ export function page({ moods = [], said = [], queue = 0, offers = 0, rows, befor
   return shell(`<header><h1>Oyun istatistikleri</h1><nav aria-label="Dönem">${PERIODS.map(([n, t]) => `<a href="${link(n, esc(sort))}"${n === days ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></header>
 <p class="queue${queue ? ' on' : ''}"><a href="/istatistik/yorumlar">${queue ? `${num(queue)} yorum seni bekliyor` : 'Yorumlar'}</a></p>
 <p class="queue${offers ? ' on' : ''}"><a href="/istatistik/sponsorlar">${offers ? `${num(offers)} sponsor başvurusu var` : 'Sponsor başvuruları'}</a></p>
+<p class="queue"><a href="/istatistik/rekorlar">Rekorlar</a></p>
 ${!all.tur ? '<section class="card"><h2>Bu dönemde sayılan oyun yok</h2><p>Birisi bir oyunu en az 5 saniye oynayınca burada görünür.</p></section>' : `
 <section class="tiles"><div class="card"><span>Oynanan tur</span><strong>${num(all.tur)}</strong>${oldAll ? `<small>${change(all.tur, oldAll.tur)} önceki döneme göre</small>` : ''}</div><div class="card"><span>Toplam süre</span><strong>${time(all.saniye)}</strong></div><div class="card"><span>Tur başına süre</span><strong>${time(all.saniye / all.tur)}</strong></div><div class="card"><span>Kamerasız oynanan</span><strong>%${pct(all.dokunma, all.tur)}</strong></div></section>
 <section class="card"><h2>Hangi cihazla oynanıyor</h2><div class="split">${stack(all, all.tur)}</div><ul class="legend">${DEVICES.map(d => `<li><i class="${d}"></i>${LABEL[d]} <b>${num(all[d])}</b> <span>%${pct(all[d], all.tur)}</span></li>`).join('')}</ul></section>

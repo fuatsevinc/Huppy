@@ -1,5 +1,6 @@
 // Oyuncu kartı sayfası. Kayıt ve kurallar: oyuncu.js. Ad ekrana yalnızca textContent ile yazılır.
 import { players, need, levelOf, badges, clean, MAX } from './oyuncu.js';
+import { leave, seats } from './rekor.js';
 import { fill } from '../i18n/oyun.js';
 const $ = id => document.getElementById(id), T = $('icerik').dataset, faces = JSON.parse($('kartim').dataset.yuz), form = $('ac'), go = form.querySelector('.btn'); let editing = null;
 const nf = new Intl.NumberFormat(document.documentElement.lang), rows = [...document.querySelectorAll('#hedefler li')], medals = [...document.querySelectorAll('#rozetler li')];
@@ -29,6 +30,7 @@ form.onsubmit = e => {
 };
 $('vazgec').onclick = close; $('duzenle').onclick = () => { open(players.mine); $('ad').focus(); }; $('ekle').onclick = () => { open(null); $('ad').focus(); };
 $('sil').onclick = () => { $('eminyazi').textContent = fill(T.sil, { name: players.mine.ad }); $('emin').hidden = false; $('hayir').focus(); };
-$('hayir').onclick = () => { $('emin').hidden = true; $('sil').focus(); }; $('evetsil').onclick = () => { players.remove(players.mine.id); close(); changed(); };
+$('hayir').onclick = () => { $('emin').hidden = true; $('sil').focus(); }; $('evetsil').onclick = () => { const { id } = players.mine; players.remove(id); leave(id).catch(() => seats.drop(id));   // rekor tablosundaki puanları da gider
+  close(); changed(); };
 addEventListener('pageshow', e => { if (e.persisted) show(); });
 form.hidden = true; show();
