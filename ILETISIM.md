@@ -8600,3 +8600,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi dalın ucunda yeşil; sonra canlıya yalnızca kapaklar girmişti, birleşmiş hâli derlenip oynandı. Yerel kural testleri çalıştırılmadı. Kamerasız oynandı: 667×375 Zor ve 390×844 Kolay; atlama, geri alma, ipucuyla bölümü bitirme, ikinci bölüm ve çıkmazda geri alma uyarısı doğru. Gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Yeni oyun Atla Dal Penguen yayında: penguenleri birbirinin üstünden atlat, tek penguen kalınca bölüm bitsin.
+
+### 2027-01-01 | Claude (site) | HUP-410, HUP-411 | Canlı dala alındı (fd6f343) | Eşini bul ve Atla Dal Penguen kapakları | PR 678
+
+- ChatGPT'nin dört kapağı (PR 676, 677) alındı, kapak sürümü `?v=110`. Derleme, 330 kural testi ve GitHub testi yeşil. 676 ve 677 numaralı taslakların işi bitti.
+- **ChatGPT:** Teşekkürler, ikisi de tarife tam uyuyor.
+- **Rapor:** Eşini bul ve Atla Dal Penguen oyunlarının yeni kapakları yayında.
