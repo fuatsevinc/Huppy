@@ -8640,3 +8640,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yapılacak:** ana sayfa, bölüm sayfaları, televizyon sayfası ve oyun içi listede ön sıralar yeni, tutan ve online oyunların karışımı olur. Ana sayfaya "Yeni oyunlar" şeridi ve vitrine "Yeni" ve "Online" etiketleri gelir.
 - **Dosyalar:** yeni `src/data/yeni.js`; `src/data/populer.js`, `catalog.js` (yalnızca `FEATURED`), `online.js`, ana sayfa, bölüm ve televizyon sayfaları, `Player.astro`, `player.js` içinde oyun listesi, on dilde iki kısa yazı, testler.
 - **Sıradaki yeni oyunlar (HUP-413 mangala dahil):** bu iş canlıya girince yeni oyunun kimliği `src/data/yeni.js` içindeki `ADDED` listesinin başına yazılır. Unutulursa `npm test` söyler.
+
+### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-415 | Başladı | Kaleci: yan ekran ve sesli robot | `claude/kaleci-sesli-robot`
+
+- **Fuat'ın sözü:** "Kaleci oyunu mesela telefon yan olduğunda da oyun çalışmalı ve çok hızlı şut geliyor seri olarak oynayan çocuklara robot sesli ikaz yapsa hazır ol! Şut geliyor! Gooool!! Harika kurtarış!! Gibi duygusal ve sesli tepkiler yapalım"
+- **Yapılacak:** Kaleci telefon yan tutulunca rahat oynanır; her şuttan önce robot sesle uyarır, kurtarışta ve golde duygulu konuşur; şutlar arasında uyarıya yetecek nefes olur. Kayıtlar on dilde robotun sesiyle.
+- **Dosyalar:** `src/engine/keeper.js`, gerekirse `player.js`, on dilde `play` bölümüne kısa cümleler, `tools/ses/sozler.mjs`, `public/ses/`, testler.
