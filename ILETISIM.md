@@ -8523,6 +8523,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Hayvanı evine götür oyununda on iki ev ve hayvanlar artık üç boyutlu.
 
 ### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-408 | Bitti, Fuat'ın onayını bekliyor | Dalga Kupası | PR 668
+- **01.01.2027 · HUP-408 · Dalga Kupası kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-dalga-kupasi` · Başladı.
 
 - Sekiz pist, kupa ve tek pist, Klasik, Sakin ve Online (12 kişi), on dil, kapak ve simge hazır. Ön izleme: https://claude-oyun-dalga-kupasi.huppio.pages.dev/tr/oyun/dalga-kupasi/
 - Yerelde 2058 test ve derleme geçti; yerel oda sunucusuyla iki tarayıcı aynı yarışta buluştu. Tarayıcı denemeleri GitHub'da sürüyor. Gerçek telefonda ve gerçek elle denenmedi.
