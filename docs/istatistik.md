@@ -22,7 +22,7 @@ Hangi oyunun ne kadar oynandığını telefon, bilgisayar, televizyon ve tablet 
 - **Reklam verirken:** Google Ads'te otomatik etiketleme kapatılır, yoksa adrese tıklama numarası (`gclid`) eklenir.
 - **Eklenmeyecek:** ziyaretçiyi tanıyan numara, tarayıcı parmak izi, dış ölçüm hizmeti. Bunlar izin kutusu ister ve çocuklar için uygun değildir. Ölçüm genişlerse gizlilik metinleri de değişir.
 - **Yeni oyun:** ek iş yoktur, `src/data/catalog.js` içindeki her oyun kendiliğinden sayılır.
-- **Ana sayfa:** son 28 günde toplam 200 tur olunca, en az 20 tur oynanan oyunlar popülerlik sırasıyla öne geçer; öncesinde `FEATURED` geçerlidir. Sıra derleme sırasında okunur, yani her yayında yenilenir. Öndeki oyun daha çok tıklandığı için sıra kendini besler; yeni oyunları değerlendirirken tur başına süreye de bakın.
+- **Ana sayfa:** son 28 günde toplam 200 tur olunca, en az 20 tur oynanan oyunlar popülerlik sırasıyla `FEATURED` listesinin önüne geçer. Ön sıralarda bunlar, yeni oyunlar ve online oyunlar birer birer karışır (`src/data/populer.js`). Sıra derleme sırasında okunur, yani her yayında yenilenir. Öndeki oyun daha çok tıklandığı için sıra kendini besler; yeni oyunları değerlendirirken tur başına süreye de bakın.
 - **Güven:** sayaç adresi herkese açıktır, isteyen sahte sayı gönderebilir. Uymayan iletiler atılır ama sayılar kesin kabul edilmemeli.
 - **Sınır:** D1 ücretsiz planı günde 100.000 satır yazar ([fiyatlar](https://developers.cloudflare.com/d1/platform/pricing/)). Dolarsa o gün sayım durur, oyunlar çalışmaya devam eder.
 

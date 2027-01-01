@@ -62,11 +62,11 @@ const jobs = {
     await p.waitForSelector('#motion:visible');
     assert.equal(await p.locator('.wall canvas').count(), CATALOG.length);
     await p.locator('.vitrin').scrollIntoViewIfNeeded();
-    const card = p.locator('.vitrin [data-scene="kick"]');
-    await p.waitForFunction(() => document.querySelector('.vitrin [data-scene="kick"]').getContext('2d').getImageData(1,1,1,1).data[3] > 0);
+    const card = p.locator('.vitrin [data-scene="slice"]');
+    await p.waitForFunction(() => document.querySelector('.vitrin [data-scene="slice"]').getContext('2d').getImageData(1,1,1,1).data[3] > 0);
     const frame = () => card.evaluate(c => c.toDataURL());
     const before = await frame();
-    await p.waitForFunction(old => document.querySelector('.vitrin [data-scene="kick"]').toDataURL() !== old, before);
+    await p.waitForFunction(old => document.querySelector('.vitrin [data-scene="slice"]').toDataURL() !== old, before);
     await p.click('#motion');
     assert.equal(await p.locator('[data-scene]:visible').count(), 0);
     await p.click('#motion');
@@ -94,7 +94,7 @@ const jobs = {
     await p.waitForFunction(() => window.__app.game.t > 6, null, { timeout: 60000 }); assert.deepEqual(await stored(), []); await p.click('#exit'); await p.waitForSelector('#hatirla:visible'); assert.deepEqual(await stored(), []);
     await p.click('#evet'); assert.deepEqual(await stored(), ['oyunlarim']); assert.ok(await p.evaluate(() => JSON.parse(localStorage.oyunlarim).pop[0] >= 5));
     await p.goto(URL_ + '/tr/'); await p.waitForSelector('#benim li'); assert.equal(await p.locator('#benim li').count(), 1); assert.match(await p.getAttribute('#ilk', 'href'), /balon-patlat/); assert.ok(await p.isHidden('#hatirla')); await shot(p, 'favori');
-    await p.click('#unut2'); assert.deepEqual(await stored(), []); assert.ok(await p.isHidden('#benim') && await p.isVisible('#evet')); assert.match(await p.getAttribute('#ilk', 'href'), /robot-sapani/); assert.deepEqual(p.outside, []); await p.context().close();
+    await p.click('#unut2'); assert.deepEqual(await stored(), []); assert.ok(await p.isHidden('#benim') && await p.isVisible('#evet')); assert.ok((await p.getAttribute('#ilk', 'href')) === await p.locator('.vitrin a').first().getAttribute('href')); assert.deepEqual(p.outside, []); await p.context().close();
   },
   async 'ekran kartı görüntüyü kapatınca oyun düz çizimle sürer, üç boyut geri gelir'() {
     const p = await open('/tr/', { width: 390, height: 844 }); await p.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; window.kartlar = new Set(); HTMLCanvasElement.prototype.getContext = function (...a) { const x = get.apply(this, a); if (x && /webgl/.test(a[0])) window.kartlar.add(x); return x; }; });

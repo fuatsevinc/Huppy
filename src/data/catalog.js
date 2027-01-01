@@ -197,8 +197,8 @@ setTexts(playTexts('tr'));   // motor tarayıcı dışında (derleme, test, kapa
 const SECTIONS = ['beden', 'hizli', 'muzik', 'zihin'];
 export const categories = lang => SECTIONS.map(id => ({ id, ...texts(lang).categories[id] }));
 
-// Ana sayfada en önde, büyük karelerde duran oyunlar. Seçim bizim; yeterince oynanma sayılınca yerlerini en çok oynananlar alır (populer.js).
-export const FEATURED = ['sling', 'pop', 'sketch', 'kick', 'keeper', 'drums'];
+// Tutacağını düşündüğümüz oyunlar. Seçim bizim; yeterince oynanma sayılınca başlarına en çok oynananlar geçer (populer.js).
+export const FEATURED = ['snake', 'slice', 'sling', 'pop', 'hole', 'penalty', 'racer', 'iq', 'keeper', 'hoops', 'sketch', 'kick'];
 
 // Sıra, sitedeki sıradır. Adres her dilde aynıdır.
 const CONTENT = {
