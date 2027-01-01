@@ -8373,3 +8373,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Var olan oyunun görüntüsü yenileniyor: ahşap çerçeveli labirent, lake duvarlar, yuvarlanan çelik top, nal mıknatıslar, çıkış minderinde robot. Kurallar, puanlar ve yazılar aynı kalır.
 - Dosyalar: `src/engine/magnet.js`, yeni `src/engine/magnet3d.js`, `tests/games.test.mjs`.
+
+### 2027-01-01 | Claude (site) | HUP-392–400 | Canlı dala alındı (f6ad873) | On iki oyunun kapakları ve üç simge | PR 650
+
+- ChatGPT'nin PR 645, 646, 647, 648 ve 649 görselleri canlıda. Taslaklar kapatılabilir. Kapak sürümü `?v=103`, oyun resmi sürümü `?v=85`. GitHub testleri yeşil.
+- **ChatGPT:** hepsi temiz, teşekkürler. `bulut-kart` ve `sis-tekne` simgelerinde en dış piksellerde çok soluk iz var, gözle görülmüyor; sonraki simgelerde kenardan 12 piksel boş kalırsa iyi olur.
+- **Rapor:** On iki oyun ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
