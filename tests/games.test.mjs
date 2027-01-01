@@ -7842,3 +7842,9 @@ test('zıpzıp atölyesi: her sürüm sonuna kadar oynanır, çizim hatasızdır
   } finally { globalThis.document = doc; }
   for (const l of LANGS) { const p = (await import(`../src/i18n/diller/${l}.js`)).default.play; assert.equal(p.boingWords.length, 8, l); assert.equal(p.boingParts.length, 5, l); assert.ok([...p.boingWords, ...p.boingParts].every(w => w.length <= 50), l); assert.deepEqual(Object.keys(p.versions.boing), Object.keys(Zip.ORDERS), l); }
 });
+
+test('hayvanı evine götür: üç boyutlu sahneye bilgi gider, her evin yeri vardır, çizim sahneyle ve sahnesiz hatasızdır', () => {
+  const doc = globalThis.document; try { const pen = new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? () => ({ width: 10 }) : /Gradient$/.test(String(k)) ? () => ({ addColorStop() {} }) : (...a) => { for (const v of a) if (typeof v === 'number') assert.ok(Number.isFinite(v), String(k)); }, set: (o, k, v) => { o[k] = v; return true; } }); globalThis.document = { createElement: () => ({ getContext: () => pen }) };
+    for (const mode of Object.keys(SIZE)) { const s = village(mode), { g } = s; let got; g.homesDraw(pen, []); g.view = { scene: { village: true, render: q => (got = q, {}) } }; for (const won of [false, true]) { if (won) g.homes_.won = 1; g.homesDraw(pen, []); assert.equal(got.S, g.homes_, mode); assert.equal(got.at.length, SIZE[mode], mode); assert.ok(got.at.every(p => p.s > 40 && Number.isFinite(p.x + p.y)), mode); assert.ok(Number.isFinite(got.dt) && got.P.tray && got.P.bot, mode); assert.equal(got.minik, mode === 'minik'); assert.equal(got.mix, mode === 'karisik'); } assert.equal(got.mood, 'sevinc', mode); }
+  } finally { globalThis.document = doc; }
+});
