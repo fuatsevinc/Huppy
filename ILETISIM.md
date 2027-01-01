@@ -8754,3 +8754,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Saatlik konuşma:** deniz altı fonu Besin zinciri'ne bağlandı, yeniden yapma. Bir oyunun ikinci manzarası `fon.js` içinde `side` ile yazılır, oyun `paintSide` ile çizer; resim ilk gerektiğinde iner, inemezse eski zemin kalır.
 - 330 kural testi, ilgili 44 oyun testi ve GitHub testi yeşil; üç ekran boyunda bakıldı. Gerçek telefonda denenmedi.
 - **Rapor:** Fırıldak Bahçesi'nin kapağı yayında; Besin zinciri'nin deniz turları artık mercanlı, ışıklı bir deniz altında geçiyor.
+
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-420 | Başladı | Meyve yakala: üç boyutlu meyve bahçesi | `claude/meyve-3b`
+
+- **Yapılacak:** gerçek modelli meyveler, bomba, yıldız ve armağanlar; örgü sepet ve canlı maskot. Arkada ChatGPT'nin meyve bahçesi kalır. Kurallar, puanlar ve sürümler değişmez, sahne açılamazsa düz çizim sürer.
+- **Dosyalar:** yeni `src/engine/grove3d.js`; `src/engine/catching.js` (çizim), `src/engine/games.js` (catch kaydına sahne), testler.
