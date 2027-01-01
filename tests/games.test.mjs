@@ -1133,6 +1133,16 @@ test('eşini bul: kamerada üstünden geçmek açmaz, durmak açar', () => {
   const g = new Game('pairs', 1280, 720, null, { mode: 'resim' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }; g.wait = 0; for (let i = 0; i < 150; i++) g.update(1 / 60, [h]); const S = g.pairsSpots(); for (let i = 0; i < 50; i++) { h.l[8] = { x: i * 26, y: S[0].y }; g.update(1 / 60, [h]); } assert.equal(g.pairs_.open.length, 0); h.l[8] = { x: S[0].x, y: S[0].y }; for (let i = 0; i < 120; i++) g.update(1 / 60, [h]); assert.deepEqual(g.pairs_.open, [0]);
 });
 
+test('eşini bul: üç boyutlu sahneye kurallar gider, yerler aynı kalır, sahnesiz çizim de hatasızdır', () => {
+  const ctx = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ctx, set: (o, k, v) => (o[k] = v, true) }), was = globalThis.document; globalThis.document ??= { createElement: () => ({ getContext: () => ctx }) };
+  try { for (const mode of ['resim', 'sayi', 'robot', 'iki']) for (const [W, H] of [[1280, 720], [720, 1280], [1280, 591]]) {
+    const { g } = pairer(mode, W, H), before = g.pairsSpots().map(p => [p.x, p.y]), P = g.pairsPlace(), got = []; g.pairs_.cards[0].hold = .2; g.pairsDraw(ctx); g.view = { scene: { memo: true, seat: (...a) => got.push(a), render: o => (got.push(o), {}) } }; g.pairsDraw(ctx);
+    assert.equal(got[0][0].at.length, g.pairs_.cards.length); assert.equal(got[1].Q, g.pairs_); assert.equal(got[1].bot, mode === 'robot'); assert.ok(got[1].dt >= 0); assert.deepEqual(g.pairsSpots().map(p => [p.x, p.y]), before);
+    // Maskot kartların üstüne binmez.
+    const B = P.bot; for (const p of P.at) assert.ok(W > H ? B.x + B.s * .3 < p.x - P.s / 2 : B.y < p.y - P.s / 2, 'maskot kartın üstünde');
+  } } finally { globalThis.document = was; }
+});
+
 // --- Üçlü sıra ---
 const rower = (mode, W = 1280, H = 720) => { const g = new Game('row', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
 const place3 = (s, i) => { const p = s.g.rowSpots()[i]; tap(s, p.x, p.y); };
