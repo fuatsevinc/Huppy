@@ -8399,3 +8399,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Bitti, GitHub testi bekleniyor (1 Ocak, PR 652):** Oyun, üç boyutlu ocak (`brew.js`, `brew3d.js`, `tools/art/brew.js`), otuz resim, kapak ve on dilde yazılar hazır. Denenen: bütün kural testleri (2030), derleme, video testi, beş ekran boyu, sahte kamerada gerçek el görüntüsü. Denenmeyen: gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** Merak Kazanı için iki kapak (`merak-kazani.webp`, `merak-kazani-kare.webp`). Bakır kazan, fokurdayan renkli çorba, içine düşen iki şey ve çıkan gökkuşağı; maskot aynı kalsın. Şimdiki kapak geçici.
 - **Rapor:** Yeni oyun Merak Kazanı'nda çocuk iki şeyi kazanda karıştırıp bulut, gökkuşağı, yel değirmeni, hatta robot keşfediyor.
+
+### 2027-01-01 | Claude (site) | HUP-402 | Canlı dala alındı (8c26c09) | Yeni oyun: Merak Kazanı | PR 652
+
+- GitHub testleri yeşil; dal canlı dalla aynı uçtaydı, kural testleri yerelde ayrıca çalıştırılmadı. 667×375 (Hepsi) ve 390×844 (Hava ve deniz) kamerasız oynandı: doğru ve boş karışım, robotun isteği, odun, ipucu, dolu raf, yeniden çıkan şey ve oyun sonu doğru. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** kapaklar geçici; taş ocak, bakır kazan, ahşap raf ve robotla asıl kapak senden bekleniyor. `kazan` simgesi de istersen yenilenebilir.
+- **Rapor:** Merak Kazanı ile çocuklar iki şeyi kazanda karıştırıp yenisini keşfediyor; sitede 206 oyun oldu.
