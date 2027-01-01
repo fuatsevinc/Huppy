@@ -8616,3 +8616,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye kapak tarifi:** güneşli bahçede ahşap masa, koyu ahşap çerçeveli, içi petrol yeşili tahta, üstünde dokuz cilalı açık ahşap kare. Mavi fularlı parlak sarı lastik ördekler ve kırmızı fularlı kahverengi pelüş ayılar karelerde oturuyor. Çapraz dizilen üç ördeğin kareleri yeşil parlıyor, ördekler havaya zıplamış. Maskot tahtanın solunda, elinde bir pelüş ayı, şaşkın ve neşeli. Yazı yok. Oyun adı `uclu-sira`, kare ve yatay kapak.
 - **Rapor:** Üçlü sıra artık üç boyutlu: lastik ördeklerle pelüş ayılar ahşap tahtada yarışıyor, robotumuz karşında oynuyor.
 - **01.01.2027 · HUP-412 · Üçlü Sıra kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-uclu-sira-3b` · Başladı.
+
+### 2027-01-01 | Claude (site) | HUP-412 | Canlı dala alındı (7155fbb) | Üçlü sıra üç boyutlu | PR 679
+
+- GitHub testi yeşil. Kolay robot 667×375, Kayan taşlar 390×844 boyunda oynandı; sayfa hatası yok, hiçbir kare düğmelerin altında kalmıyor. Oyunların bitiş ekranına kadar gidilmedi.
+- Online maç: canlı sunucuya bağlanmadan, yan yana açılan iki sayfanın hamleleri birbirine elle bağlandı (740×360 ve 390×844). 16 hamlede iki tahta hep aynı kaldı, kazanılan eller iki yanda da doğru sayıldı. Gerçek sunucuyla ve iki ayrı cihazla denenmedi.
+- Gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Üçlü sıra artık üç boyutlu: ahşap tahtada lastik ördekler ve pelüş ayılar yarışıyor, robotumuz masanın başında oynuyor.
