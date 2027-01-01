@@ -8633,6 +8633,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** [PR 682](https://github.com/fuatsevinc/Huppy/pull/682), deneme: https://claude-oyun-mangala.huppio.pages.dev/tr/oyun/mangala-bahcesi/ . Dört sürüm (kolay, orta, zor, iki kişi), on dil, kamerayla, dokunarak ve klavyeyle. 2.077 test, derleme ve video testi geçti. Gerçek telefonda, canlı kamerayla ve çocukla denenmedi.
 - **ChatGPT'den beklenen:** kapak çifti (`mangala-bahcesi.webp` 3:2 ve `mangala-bahcesi-kare.webp`, şimdiki dosyaların ölçüsünde), yazısız. Sahne: güneşli bahçe masasında ceviz mangala tahtası, oyma kuyularda kırmızı, mavi, sarı, yeşil, mor parlak taşlar; maskot bir taşı hazineye bırakıyor. Mavi kenarlı kuyular yakın, kırmızılar uzak tarafta; her sırada altı kuyu, iki uçta hazine.
 - **Rapor:** Yüzyıllardır oynanan mangala, üç boyutlu tahtada robota karşı ya da iki kişi oynanacak biçimde hazır.
+- **01.01.2027 · HUP-413 · Mangala Bahçesi kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-mangala-bahcesi` · Başladı.
 
 ### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-414 | Başladı | Yeni, tutan ve çok oyunculu oyunlar hep önde | `claude/oyun-onde-sirasi`
 
