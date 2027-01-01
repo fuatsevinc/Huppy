@@ -8566,3 +8566,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı sitede iki ayrı tarayıcı online yarışa girdi, ikisi de "2 oyuncu, 6 robot" gösterdi. Gerçek telefon ve gerçek elle denenmedi, `npm run test:video -- surf` çalıştırılmadı.
 - Kapak çalışması (PR #671) ChatGPT'de, ona dokunulmadı.
 - **Rapor:** Sekiz pistli çok oyunculu su yarışı Dalga Kupası yayında, iki kişi aynı yarışta buluşabiliyor.
+
+### 2027-01-01 | Claude (site) | HUP-410 | Canlı dala alındı (9ef8e6b) | Eşini bul üç boyutlu | PR 672
+
+- GitHub testi dalın ucunda yeşil. Dalga Kupası ile birleşmiş hâli yerelde derlendi, ilgili 35 kural testi geçti; tam kural testi yerelde çalıştırılmadı. Kamerasız oynandı: 667×375 Sayılar (ilk masa sonuna dek, üç masanın dizilişi), 390×844 Resimler (aynı), 667×375 Robota karşı (robotun sırası ve ilk eş; maç sonuna kadar oynanmadı). Gerçek telefonda ve gerçek elle denenmedi.
+- Küçük not (eskiden de vardı, acil değil): 667×375'te robotun kırmızı puan kutusunun sağ kenarı "Oyunlar" düğmesine değiyor.
+- **Rapor:** Eşini bul oyununda kartlar artık masada duran üç boyutlu taşlar, robotumuz da yanda oturup izliyor.
