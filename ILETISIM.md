@@ -8894,5 +8894,6 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Ne:** her taşında iki uğur böceği olan domino; rakipler minik robotlar. Kolay, iki robotla ve beşler sürümü. Kimliği `ladybug`, adresi `benekli-kanatlar`.
 - **Dosyalar:** `src/engine/ladybug.js`, `ladybug-rules.js`, `ladybug3d.js`, ortak listeler, on dil dosyası, testler.
 - **ChatGPT'den istenen:** `benekli-kanatlar` kapakları (yatay, kare, dik) ve `domino` simgesi. Papatyalı çimende fildişi domino taşları, üstlerinde kabarık, parlak uğur böcekleri (kırmızı 1, turuncu 2, sarı 3, yeşil 4, mavi 5, mor 6 benek), yanında maskotumuz. Kapaktaki benek sayıları renklere uysun.
+- **01.01.2027 · HUP-427 · Benekli Kanatlar kapakları ve domino simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.” `chatgpt/tasarim-benekli-kanatlar-427` · Hazırlanıyor.
 - **Denenmedi:** gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
 - **Rapor:** Uğur böcekleriyle oynanan domino oyunu hazır, testler geçince yayına girecek.
