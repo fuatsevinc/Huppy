@@ -50,7 +50,7 @@ def city(k):
     Image.fromarray(tone(im).astype('uint8').transpose(1, 2, 0)).save(f'{OUT}/s/{k}.webp', quality=58, method=6)
     return k, [round(x0, 6), round(y0, 6), round(w, 6), round(h, 6)], len(names), asks, len(z), os.path.getsize(f'{OUT}/s/{k}.webp')
 if __name__ == '__main__':
-    os.makedirs(f'{OUT}/s', exist_ok=True); os.environ.setdefault('CURL_CA_BUNDLE', os.path.expanduser('~/.ccr/ca-bundle.crt')); countries()
+    os.makedirs(f'{OUT}/s', exist_ok=True); countries()
     with Pool(3) as p: R = list(p.imap_unordered(city, list(C)))
     for r in R: print(*r)
     json.dump({r[0]: r[1] for r in sorted(R)}, open(f'{OUT}/sokak.json', 'w'), separators=(',', ':'))
