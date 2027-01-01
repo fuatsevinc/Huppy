@@ -14,3 +14,6 @@ export function fault(text) {
   if (/@|＠/.test(text) || /(?:\p{Nd}[\s().\/+-]*){7,}/u.test(text)) return 'iletisim';
   return LINK.test(text) ? 'baglanti' : '';
 }
+
+// Yoruma eklenen tek resim ya da video. Tarayıcı bu ölçülere küçültür (src/scripts/yorum-medya.js), sunucu sınırları denetler (src/server/medya.js).
+export const PHOTO = { side: 1280, bytes: 500_000 }, CLIP = { side: 854, seconds: 15, rate: 1_000_000, bytes: 2_500_000 };

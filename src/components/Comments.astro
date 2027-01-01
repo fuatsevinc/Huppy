@@ -1,9 +1,9 @@
 ---
 // Oyun sayfasının sonundaki beğeni ve yorum bölümü. Davranışı: src/scripts/yorum.js
-import { COMMENTS } from '../i18n/yorumlar.js'; import { texts, fill } from '../i18n/index.js'; import { FACES, REASONS, MAX } from '../data/yorum.js'; import { LEGAL } from '../config/site.js';
-const { game } = Astro.props, { lang } = Astro.params, t = COMMENTS[lang], { adultAsk, adultOk, adultNo } = texts(lang).play;
+import { COMMENTS } from '../i18n/yorumlar.js'; import { MEDIA } from '../i18n/yorum-medya.js'; import { texts, fill } from '../i18n/index.js'; import { FACES, REASONS, MAX } from '../data/yorum.js'; import { LEGAL } from '../config/site.js';
+const { game } = Astro.props, { lang } = Astro.params, t = COMMENTS[lang], m = MEDIA[lang], { adultAsk, adultOk, adultNo } = texts(lang).play;
 const [mailStart, mailEnd] = t.reportMail.split('{email}');
-const say = { thanks: t.thanks, sent: t.sent, kisa: t.short, uzun: t.long, baglanti: t.link, iletisim: t.contact, dolu: t.full, fail: t.fail, reported: t.reported, adultNo };
+const say = { thanks: t.thanks, sent: t.sent, kisa: t.short, uzun: t.long, baglanti: t.link, iletisim: t.contact, dolu: t.full, fail: t.fail, reported: t.reported, adultNo, resim: m.bad, yersiz: m.full, media: { busy: m.busy, ready: m.ready, covered: m.covered, cut: m.cut, bad: m.bad, big: m.big, hidden: m.hidden, alt: m.alt } };
 const MOUTH = { bayildim: 'M14 27q10 14 20 0z', guzel: 'M15 29q9 8 18 0', sevmedim: 'M16 33q8-6 16 0' };
 ---
 <section class="wrap yorum" id="yorumlar" data-oyun={game.id} data-dil={lang} data-soz={JSON.stringify(say)}>
@@ -17,7 +17,9 @@ const MOUTH = { bayildim: 'M14 27q10 14 20 0z', guzel: 'M15 29q9 8 18 0', sevmed
     <ul id="yorum-liste" hidden></ul><p id="yorum-bos">{t.empty}</p>
     <button id="yorum-ac" class="btn" type="button">{t.write}</button>
     <form id="yorum-kapi" hidden><label for="yorum-sonuc">{adultAsk} <b id="yorum-islem"></b></label><input id="yorum-sonuc" type="text" inputmode="numeric" maxlength="3" autocomplete="off" required><div class="dugmeler"><button class="btn">{adultOk}</button><button class="btn light" type="button" data-vazgec>{t.cancel}</button></div></form>
-    <form id="yorum-form" hidden><label for="yorum-metin">{t.label}</label><p class="kucuk" id="yorum-kural">{fill(t.rules, { n: MAX })}</p><textarea id="yorum-metin" rows="4" maxlength={MAX} aria-describedby="yorum-kural" autocomplete="off" required></textarea><div class="dugmeler"><button class="btn">{t.send}</button><button class="btn light" type="button" data-vazgec>{t.cancel}</button></div></form>
+    <form id="yorum-form" hidden><label for="yorum-metin">{t.label}</label><p class="kucuk" id="yorum-kural">{fill(t.rules, { n: MAX })}</p><textarea id="yorum-metin" rows="4" maxlength={MAX} aria-describedby="yorum-kural" autocomplete="off" required></textarea>
+      <div class="ekle"><label for="yorum-dosya">{m.add}</label><p class="kucuk" id="yorum-dosya-kural">{m.rules}</p><input id="yorum-dosya" type="file" accept="image/*,video/*" aria-describedby="yorum-dosya-kural"><progress id="yorum-sure" max="1" aria-label={m.busy} hidden></progress><p class="durum" id="yorum-dosya-durum" role="status"></p>
+        <div id="yorum-on" hidden><div id="yorum-onizle"></div><button id="yorum-dosya-sil" class="bildir" type="button">{m.remove}</button><label class="soz"><input id="yorum-soz" type="checkbox"> <span>{m.promise}</span></label></div></div><div class="dugmeler"><button class="btn">{t.send}</button><button class="btn light" type="button" data-vazgec>{t.cancel}</button></div></form>
     <p class="durum" id="yorum-durum" role="status"></p>
     <p class="kucuk">{t.honest}</p>
   </div>
@@ -38,5 +40,7 @@ const MOUTH = { bayildim: 'M14 27q10 14 20 0z', guzel: 'M15 29q9 8 18 0', sevmed
 .sikayet fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.sikayet legend{font-weight:600;padding:4px 0 10px}.sikayet button{min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);font:500 15px/1.25 Rubik,system-ui,sans-serif;cursor:pointer}.sikayet button:hover{border-color:var(--ink)}
 .yaz>form{margin-top:16px;display:grid;gap:12px;max-width:560px}.yaz label{font-weight:600}.yaz label b{white-space:nowrap;font-size:22px}.yaz .btn.light{border:2px solid var(--line)}.dugmeler{display:flex;flex-wrap:wrap;gap:10px}
 .yaz :is(input,textarea){width:100%;padding:12px 14px;border:2px solid var(--mute);border-radius:16px;background:#fff;color:var(--ink);font:17px/1.45 Rubik,system-ui,sans-serif}.yaz input{max-width:120px}.yaz textarea{resize:vertical}
+#yorum-liste .ek,#yorum-onizle>*{display:block;max-width:min(100%,420px);max-height:460px;margin:10px 0;border-radius:18px;background:#0001}
+.ekle{display:grid;gap:8px}.ekle>.kucuk{margin:0}.ekle input[type=file]{max-width:none;padding:10px}.ekle progress{width:100%}.soz{display:flex;gap:12px;align-items:flex-start;font-weight:500!important;line-height:1.4}.soz input{flex:none;width:26px!important;height:26px;margin:0}
 @media(max-width:820px){.yorum{grid-template-columns:minmax(0,1fr)}}
 </style>

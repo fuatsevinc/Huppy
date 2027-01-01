@@ -12,6 +12,10 @@ import { liked } from '../src/server/istatistik.js';
 import { WAITING } from '../src/server/yorum.js';
 import { onRequestGet as list, onRequestPost as post } from '../functions/api/yorum.js';
 import { onRequestGet as desk, onRequestPost as act } from '../functions/istatistik/yorumlar.js';
+import { onRequestGet as openFile } from '../functions/api/medya.js';
+import { onRequestGet as deskFile } from '../functions/istatistik/medya.js';
+import { SPACE, clip, photo } from '../src/server/medya.js';
+import { MEDIA } from '../src/i18n/yorum-medya.js';
 import { onRequestGet as stats } from '../functions/istatistik/index.js';
 
 const HOST = 'https://huppio.com', KNOWN = Object.fromEntries(CATALOG.map(g => [g.id, { name: g.name, slug: g.slug }])), AUTH = { authorization: 'Basic ' + Buffer.from(':deneme').toString('base64') };
@@ -74,3 +78,42 @@ for (const l of LANGS) test(`${l} yorum yazıları eksiksiz`, () => {
   const all = JSON.stringify(COMMENTS[l]); assert.doesNotMatch(all, /—|""/); if (l !== 'tr') assert.doesNotMatch(all, /[ğışİŞĞ]/, 'Türkçe yazı kalmış'); for (const n of ['60', '30']) assert.ok(COMMENTS[l].privacy[1].includes(n));
 });
 test('uygulamada yorum bölümü yok', () => { for (const f of ['pages/[lang]/oyun/[slug].astro', 'pages/[lang]/aileler.astro', 'components/Info.astro']) assert.match(readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8'), /APP/); });
+
+// Resim ve video
+const seg = (m, data) => [0xff, m, (data.length + 2) >> 8, (data.length + 2) & 255, ...data], txt = s => [...Buffer.from(s, 'latin1')];
+const jpg = ({ w = 640, h = 480, extra = [], tail = [] } = {}) => new Uint8Array([0xff, 0xd8, ...seg(0xe0, txt('JFIF\0')), ...extra, ...seg(0xc0, [8, h >> 8, h & 255, w >> 8, w & 255, 1]), ...seg(0xda, [1, 2]), 1, 2, 0xff, 0, 3, 0xff, 0xd9, ...tail]);
+const mp4 = (inside = '', size = 2000) => { const b = new Uint8Array(size); for (let i = 0; i < size; i++) b[i] = i * 7 % 251; b.set(txt('\0\0\0\x18ftypisom' + inside)); return b; };
+const sendFile = async (s, { body = say('Çizdiğimiz resim'), resim = jpg(), video, headers = {} } = {}) => {
+  const f = new FormData(); f.set('veri', JSON.stringify(body)); if (resim) f.set('resim', new Blob([resim])); if (video) f.set('video', new Blob([video]));
+  const q = new Request(HOST, { method: 'POST', body: f }), b = await q.arrayBuffer(), r = await post({ env: s.env, request: new Request(HOST + '/api/yorum', { method: 'POST', body: b, headers: { origin: HOST, 'user-agent': 'iPhone', 'content-type': q.headers.get('content-type'), 'content-length': String(b.byteLength), ...headers } }) }); return [r.status, await r.json()];
+};
+const file = (s, q, headers = {}, fn = openFile) => fn({ env: s.env, request: new Request(`${HOST}/api/medya?${q}`, { headers }) });
+test('resim onaylanmadan verilmez; bildirilince ve silinince kapanır', async () => {
+  const s = setup(); assert.deepEqual(await sendFile(s), [200, { tamam: true }]); assert.equal((await file(s, 'id=1')).status, 404); assert.equal((await file(s, 'id=1', {}, deskFile)).status, 401);
+  const r = await file(s, 'id=1', AUTH, deskFile); assert.equal(r.status, 200); assert.match(r.headers.get('cache-control'), /no-store/); assert.match((await s.page())[1], /medya\?id=1" alt[^]*Resmi silip yazıyı yayınla/);
+  await s.decide('yayinla', 1); const ok = await file(s, 'id=1'); assert.equal(ok.headers.get('content-type'), 'image/jpeg'); assert.deepEqual(new Uint8Array(await ok.arrayBuffer()), jpg());
+  const [row] = (await (await list({ env: s.env, request: new Request(`${HOST}/api/yorum?oyun=pop&dil=tr`) })).json()).yorumlar; assert.equal(row.medya, 'resim');
+  await s.send({ tur: 'sikayet', id: 1, neden: 'kisisel' }); assert.equal((await file(s, 'id=1')).status, 404); await s.decide('sil', 1); assert.deepEqual(s.rows('medya'), []);
+});
+test('resim silinip yalnızca yazı yayınlanabilir; toplu silme ve süre resmi de siler', async () => {
+  const s = setup(); await sendFile(s); await s.decide('resimsiz', 1); assert.deepEqual(await s.see(), ['Çizdiğimiz resim']); assert.deepEqual(s.rows('medya'), []);
+  await sendFile(s); await s.decide('temizle', ''); assert.deepEqual(s.rows('medya'), []); await sendFile(s); s.sql.prepare("UPDATE yorum SET gun = ? WHERE durum = 'bekliyor'").run(day(61)); await s.see(); assert.deepEqual(s.rows('medya'), []); assert.equal(s.rows('yorum').length, 1);
+});
+test('resimdeki konum bilgisi, açıklama ve sona eklenenler atılır', () => {
+  const gizli = [...seg(0xe1, txt('Exif\0\0GPS 53.5')), ...seg(0xfe, txt('not')), ...seg(0xed, txt('Photoshop'))]; assert.deepEqual(photo(jpg({ extra: gizli, tail: txt('PK gizli') })), jpg());
+  for (const b of [jpg({ w: 5000 }), new Uint8Array(500_001), new Uint8Array(txt('<svg onload=1>')), jpg().subarray(0, 30), new Uint8Array()]) assert.equal(photo(b), null);
+});
+test('sesli, konumlu ve tanınmayan video reddedilir', async () => {
+  assert.equal(clip(mp4()), 'video/mp4'); for (const x of ['hdlr\0\0\0\0\0\0\0\0soun', '©xyz+53.5', 'com.apple.quicktime.location.ISO6709']) assert.equal(clip(mp4(x)), ''); assert.equal(clip(new Uint8Array(500)), ''); assert.equal(clip(mp4('', 2_500_001)), '');
+  const s = setup(); assert.deepEqual(await sendFile(s, { video: new Uint8Array(500) }), [400, { hata: 'resim' }]); assert.deepEqual(await sendFile(s, { resim: null, video: mp4() }), [400, { hata: 'resim' }]); assert.deepEqual(await sendFile(s, { body: { tur: 'tepki', oyun: 'pop', tepki: 'guzel' } }), [400, { hata: 'gecersiz' }]); assert.deepEqual(await sendFile(s, { headers: { 'content-length': '9000000' } }), [413, { hata: 'uzun' }]); assert.equal((await sendFile(s, { headers: { origin: 'https://kotu.dev' } }))[0], 403);
+});
+test('büyük video parçalanır, istenen aralık doğru verilir', async () => {
+  const s = setup(), v = mp4('', 2_100_000); assert.equal((await sendFile(s, { video: v }))[0], 200); assert.deepEqual(s.rows('medya').map(r => r.parca), [1, 2, 3, 0]); await s.decide('yayinla', 1);
+  const get = async range => { const r = await file(s, 'id=1&video', range ? { range } : {}); return [r.status, r.headers.get('content-range'), Buffer.from(await r.arrayBuffer())]; };
+  const [st, , all] = await get(); assert.equal(st, 200); assert.ok(all.equals(Buffer.from(v)));
+  for (const [range, a, z] of [['bytes=0-1', 0, 1], ['bytes=899990-900010', 899990, 900010], ['bytes=1900000-', 1900000, 2099999], ['bytes=-5', 2099995, 2099999]]) { const [c, h, b] = await get(range); assert.equal(c, 206); assert.equal(h, `bytes ${a}-${z}/2100000`); assert.ok(b.equals(Buffer.from(v.subarray(a, z + 1))), range); } assert.equal((await get('bytes=3000000-'))[0], 416);
+});
+test('resimlere ayrılan yer dolunca yazı yine alınır', async () => {
+  const s = setup(); await sendFile(s); s.sql.prepare('UPDATE medya SET boy = ?').run(SPACE.waiting); assert.deepEqual(await sendFile(s), [503, { hata: 'yersiz' }]); assert.equal((await s.send(say('Yalnızca yazı')))[0], 200);
+});
+for (const l of LANGS) test(`${l} resim ve video yazıları eksiksiz`, () => { assert.deepEqual(Object.keys(MEDIA[l]), Object.keys(MEDIA.tr)); const all = JSON.stringify(MEDIA[l]); assert.doesNotMatch(all, /—|""/); if (l !== 'tr') assert.doesNotMatch(all, /[ğışİŞĞ]/); });
