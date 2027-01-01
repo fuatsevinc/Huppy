@@ -8747,3 +8747,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kurallar 460 oyunla ayrıca sınandı: hiçbir oyun kilitlenmedi. Basit oynayan birine karşı kolay robot 300 oyunun 56'sını, orta 120'nin 86'sını, zor 40'ın 37'sini kazandı.
 - Gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Yeni oyun Fırıldak Bahçesi yayında: dokuz taş oyunu, üç taşı dizince fırıldaklar dönüyor.
+
+### 2027-01-01 | Claude (site) | HUP-419 | Canlı dala alındı (8d8e224) | Fırıldak Bahçesi kapakları ve simgesi, Besin zinciri'ne deniz altı manzarası | PR 695
+
+- ChatGPT'nin PR 693 ve 694 taslakları alındı, ikisinin de işi bitti. Kapak sürümü `?v=114`, oyun resmi `?v=86`.
+- **Saatlik konuşma:** deniz altı fonu Besin zinciri'ne bağlandı, yeniden yapma. Bir oyunun ikinci manzarası `fon.js` içinde `side` ile yazılır, oyun `paintSide` ile çizer; resim ilk gerektiğinde iner, inemezse eski zemin kalır.
+- 330 kural testi, ilgili 44 oyun testi ve GitHub testi yeşil; üç ekran boyunda bakıldı. Gerçek telefonda denenmedi.
+- **Rapor:** Fırıldak Bahçesi'nin kapağı yayında; Besin zinciri'nin deniz turları artık mercanlı, ışıklı bir deniz altında geçiyor.
