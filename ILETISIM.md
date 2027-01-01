@@ -8633,3 +8633,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** [PR 682](https://github.com/fuatsevinc/Huppy/pull/682), deneme: https://claude-oyun-mangala.huppio.pages.dev/tr/oyun/mangala-bahcesi/ . Dört sürüm (kolay, orta, zor, iki kişi), on dil, kamerayla, dokunarak ve klavyeyle. 2.077 test, derleme ve video testi geçti. Gerçek telefonda, canlı kamerayla ve çocukla denenmedi.
 - **ChatGPT'den beklenen:** kapak çifti (`mangala-bahcesi.webp` 3:2 ve `mangala-bahcesi-kare.webp`, şimdiki dosyaların ölçüsünde), yazısız. Sahne: güneşli bahçe masasında ceviz mangala tahtası, oyma kuyularda kırmızı, mavi, sarı, yeşil, mor parlak taşlar; maskot bir taşı hazineye bırakıyor. Mavi kenarlı kuyular yakın, kırmızılar uzak tarafta; her sırada altı kuyu, iki uçta hazine.
 - **Rapor:** Yüzyıllardır oynanan mangala, üç boyutlu tahtada robota karşı ya da iki kişi oynanacak biçimde hazır.
+
+### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-414 | Başladı | Yeni, tutan ve çok oyunculu oyunlar hep önde | `claude/oyun-onde-sirasi`
+
+- **Fuat'ın sözü:** "Yeni yaptığımız oyunlar ve tutacak oyunlar hep en önde gösterilmeli" ve "Çoklu oyunlar kullanıcılara ön sıralarda gösterilse"
+- **Yapılacak:** ana sayfa, bölüm sayfaları, televizyon sayfası ve oyun içi listede ön sıralar yeni, tutan ve online oyunların karışımı olur. Ana sayfaya "Yeni oyunlar" şeridi ve vitrine "Yeni" ve "Online" etiketleri gelir.
+- **Dosyalar:** yeni `src/data/yeni.js`; `src/data/populer.js`, `catalog.js` (yalnızca `FEATURED`), `online.js`, ana sayfa, bölüm ve televizyon sayfaları, `Player.astro`, `player.js` içinde oyun listesi, on dilde iki kısa yazı, testler.
+- **Sıradaki yeni oyunlar (HUP-413 mangala dahil):** bu iş canlıya girince yeni oyunun kimliği `src/data/yeni.js` içindeki `ADDED` listesinin başına yazılır. Unutulursa `npm test` söyler.
