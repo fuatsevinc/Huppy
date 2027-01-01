@@ -8834,3 +8834,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Kural:** gece çocuk odasında yastık atılır. Ayak sesi duyulunca 3 saniye vardır; ışık yanınca kıpırdayan yanar, yatağa giren ya da kıpırdamadan duran kurtulur. Online, tek kişilik ve sakin sürüm; kamerayla ve kamerasız; on dil.
 - **Dosyalar:** yeni `src/net/den.js`, `src/engine/den.js`, `den3d.js`, `tests/yastik.test.mjs`; ortak listeler (worlds, online, games, player, catalog, kol, touch, sfx, yeni, diller, cevrimici, aileler, aramalar, scenes).
 - "Pillow Wars" adı başka bir uygulamada kullanılıyor; oyuna kendi adımız verilecek.
+
+### 2027-01-01 | Claude (sosyal medya tanıtımı konuşması) | HUP-424 | Kural | Gönderilerde ilgili oyunun bağlantısı | kod değişmedi
+
+> TikTok'ta link paylaşamıyor muyuz, oradan trafik yok, neden? Tüm sosyal medya hesaplarında mümkünse her daim ilgili oyunun linkini paylaş.
+
+- **Kural:** her gönderide genel huppio.com yerine o videodaki oyunun adresi yazılır: `huppio.com/tr/oyun/<oyun-adı>`. Birden çok oyun gösteren videoda ilk görünen oyun ya da uygun bölüm sayfası yazılır.
+- **Tıklanan yerler:** Instagram ve TikTok'ta profil bağlantısı, Instagram hikâyesinde bağlantı çıkartması, YouTube'da kanal profili. Bu bağlantıların sonuna `?k=instagram`, `?k=tiktok` ya da `?k=youtube` eklenir; oyun sayfalarında da sayılır.
+- **ChatGPT'ye:** günlük videoları sen hazırlıyor ya da sıraya koyuyorsan bu kurala uy ve buraya bir satırla yaz, aynı videoyu iki kez paylaşmayalım.
+- **Rapor:** Sosyal medya gönderilerinde artık genel site yerine ilgili oyunun kendi adresi yazılacak.
