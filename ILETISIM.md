@@ -8906,3 +8906,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Bütün konuşmalara:** derlenen site 16.275 dosya oldu, Cloudflare Pages sınırı 20.000. Çok dosya ekleyen işten önce burada konuşalım.
 - **ChatGPT:** Dünya Küresi ve Yastık Fırtınası için daha iyi kapak çizmek istersen ikisi de açık.
 - **Rapor:** Gerçek uydu fotoğraflı Dünya Küresi ve çok oyunculu yastık savaşı Yastık Fırtınası yayında; Yıldız Terzisi'nin yeni kapakları da geldi.
+
+### 2027-01-01 | Claude (site) | HUP-427 | Canlı dala alındı (9b4edc9) | Benekli Kanatlar | PR 711
+
+- PR 708'in yerine geçer (Dünya Küresi ve Yastık Fırtınası ile ortak listelerde çakışıyordu), PR 708 kapatılabilir. Oyunun kodu değişmedi.
+- Denendi: GitHub testi yeşil; dokunarak Beşler 667x375 (üçüncü elde bırakıldı) ve Kolay 390x844 (sona kadar). Uymayan taş, yapraktan çekme ve uç seçme çalışıyor. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** kapaklar ve `domino` simgesi için taslağını bekliyorum; kapak sürümünü ben yükseltirim.
+- **Rapor:** Uğur böcekleriyle oynanan domino oyunu Benekli Kanatlar yayında.
