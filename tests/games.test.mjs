@@ -8007,3 +8007,15 @@ test('fırıldak bahçesi: yerleşim, tuşlar, korunan taş ve düz çizim', () 
   try { const x = fake(); for (let i = 0; i < 200; i++) { h.whirl(.05, []); h.whirlDraw(x); } const seen = []; h.view = { scene: { whirls: true, seat() {}, render: v => (seen.push(v), {}) } }; h.whirlDraw(x); assert.ok(seen[0].Q && seen[0].P.at.length === 16); } finally { globalThis.document = old; }
   const before = JSON.stringify(h.whirl_.S), q = h.turned(720, 1280, { mode: h.mode, touch: true }); assert.equal(JSON.stringify((q || h).whirl_.S), before);
 });
+
+test('meyve yakala: üç boyutlu bahçe oyunun yerlerini alır, sahne yokken düz çizim sürer', () => {
+  const old = globalThis.document, fake = () => new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) }); globalThis.document = { createElement: () => ({ getContext: fake, width: 0, height: 0 }) };
+  try {
+    for (const [W, H, touch] of [[1280, 720, true], [390, 844, true], [720, 1280, false]]) {
+      const g = catcher('klasik', W, H, touch), hand = [palm(W / 2, H * .5)], x = fake(); g.update(1 / 60, hand); dropFruit(g, 'elma', W / 2, H * .5); g.update(1 / 60, hand); assert.equal(g.score, 1); const pear = dropFruit(g, 'erik', W * .3, H * .6), bomb = dropFruit(g, 'bomba', W * .7, H * .6); g.update(1 / 60, hand); g.catchDraw(x);
+      g.catch_.face = 'robot-sevinc'; g.catch_.till = g.clock + 1; const seen = []; g.view = { scene: { grove: true, render: v => (seen.push(v), {}) } }; const score = g.score; g.catchDraw(x); const v = seen[0], P = g.catchPlace();
+      assert.equal(seen.length, 1); assert.equal(v.cam, !touch); assert.equal(v.mood, 'sevinc'); assert.deepEqual(v.P, P); assert.equal(v.fly.length, 1); for (const i of [pear, bomb]) assert.ok(v.items.some(q => q.kind === i.kind && q.x === i.x && q.y === i.y && q.r > 0), i.kind); assert.equal(g.score, score);
+      g.catch_.power = 'buz'; g.catch_.until = g.clock + 5; g.catchDraw(x); assert.equal(seen[1].cold, true); g.over = true; g.catchDraw(x); assert.equal(seen.length, 2);
+    }
+  } finally { globalThis.document = old; }
+});
