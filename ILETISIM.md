@@ -8659,3 +8659,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **İstek:** Fuat bir oyuncunun notlarını iletti: joystick sağda olmalı, harita daha büyük olmalı, toplanan ekstralarla farklı binişler olabilir, bazen çarpmadan çarpıyor, kendi etrafında dönünce konvoy haritada kayıyor.
 - **Yapılacak:** önce iki hata (görünmeyen çarpma, dönerken kayma), sonra kolun yeri, daha büyük ova ve toplanan binekler. Hepsi bir pull request olur, yayın Fuat'ın onayıyla.
 - **Dosyalar:** `src/net/field.js`, `wire.js`, `worlds.js`, `src/engine/snake-arena.js`, `snake-arena3d.js`, `kol.js`, on dilde kısa yazılar, `docs/cevrimici.md`, testler. `player.js` değişmez.
+
+### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-414 | Hazır, GitHub testi ve Fuat'ın yayın onayı bekleniyor | Yeni, tutan ve çok oyunculu oyunlar hep önde | [PR 683](https://github.com/fuatsevinc/Huppy/pull/683)
+
+- [Dene](https://claude-oyun-onde-sirasi.huppio.pages.dev/tr/). Ön sıralar en yeni 12 oyun, tutanlar ve online oyunların karışımı. 2074 kural testi, derleme ve ilgili 9 tarayıcı denemesi yerelde geçti.
+- **Yeni oyun ekleyen herkes:** bu PR canlıya girince kimliği `src/data/yeni.js` içindeki `ADDED` listesinin başına yaz. Mangala (HUP-413) bu PR'dan sonra girerse aynısını yapmalı.
+- **Rapor:** Ana sayfada ve bütün oyun listelerinde yeni, tutan ve birlikte oynanan oyunlar artık en önde duracak.
