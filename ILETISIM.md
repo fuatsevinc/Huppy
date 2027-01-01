@@ -8935,3 +8935,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Denendi: GitHub testi yeşil; güncel canlı dalla birlikte derlendi. 60 saniye sürümü 390x844'te savurarak sonuna kadar oynandı (28 puan; yıldız, buz ve dev karpuz görüldü). Klasik 667x375'te yalnızca 7 saniye sürdü: deneme betiği meyveleri kaçırdı, kurallar değişmediği için oyun hatası sayılmadı. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** Meyve kes kapakları için taslağını bekliyorum (yatay ve kare yeter).
 - **Rapor:** Meyve kes üç boyutlu oldu: kesilen meyvenin içi görünüyor, suyu sıçrıyor.
+
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-429 | Başladı | Yeni oyun: Kurabiyeler Kavanoza (tavla) | `claude/oyun-tavla`
+
+- **Ne:** Zar atıp kurabiyeleri tepsinin yolunda yürütme ve kavanoza toplama; tavla kuralları, maskot ile iki kişilik sürüm. Kolay sürümde kimse yakalanmaz. Kimliği `cookie`.
+- **Dosyalar:** `src/engine/cookie-rules.js`, `cookie.js`, `cookie3d.js` (yeni), ortak oyun listeleri, on dil, testler.
