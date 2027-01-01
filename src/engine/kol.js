@@ -1,7 +1,7 @@
 // Kamerasız oyunda baş parmakla kullanılan yön kolu ve karşısındaki iş düğmesi. Yön verilen her oyun kullanabilir: STICK listesine oyunun kimliği eklenir.
 // Kol alt köşededir (çoğu oyunda sol), ama parmak o köşede nereye basarsa ortası oraya gelir; parmak uzaklaşınca arkasından sürüklenir, böylece ters yöne dönmek hep kısa bir harekettir.
 // Oyuna g.arrow olarak birim yön verir; bu, ok tuşlarının verdiği yönle aynıdır. Ekranın kalanına dokunmak eskisi gibi çalışır. Farede kol yoktur.
-export const STICK = new Set(['surf', 'snake', 'hilltop', 'caravan', 'warden']);
+export const STICK = new Set(['den', 'surf', 'snake', 'hilltop', 'caravan', 'warden']);
 // Ortak alanlarda (arena) kol her oyunda vardır.
 export const sticks = (id, mode) => STICK.has(id) || mode === 'arena';
 const TAU = Math.PI * 2, D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);

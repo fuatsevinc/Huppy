@@ -110,6 +110,7 @@ export const scenes = {
   decoy: ['#2fb5a8','#1c2a6e','h-kedi h-kopek h-tavsan h-ayi robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  globe: ['#1c3f9c','#070b24','robot-sevinc'],
   ladybug: ['#9be27a','#2f7f35','robot-dusun robot-sevinc'],
   stitch: ['#1b1658','#5a48b8','robot-merhaba robot-sevinc h-balik'],
   whirl: ['#a8dcff','#7a4a26','robot-merhaba robot-sevinc'],
@@ -203,6 +204,7 @@ export const scenes = {
   climber: ['#8cc2ec','#d9ecfb','arazi-arabasi pil'],
   helix: ['#8cc2ec','#d9ecfb','sarmal robot-sevinc'],
   hopper: ['#4f8fe0','#bfe0fb','yayli robot-sevinc pil'],
+  den: ['#3d4fa8','#1b2150','yastik robot-sevinc robot-merhaba'],
   surf: ['#2fb8d4','#0f7fa6','sorf-tahtasi pil'],
   racer: ['#6fa24c','#50535c','yaris-arabasi robot-sevinc pil'],
   strider: ['#6f9a4c','#4d5058','tabela yol-minibus yol-kamyonet robot-merhaba robot-sevinc pil'],
@@ -289,7 +291,7 @@ const tau = Math.PI * 2;
 const {sin, cos, max, min, abs} = Math;
 const jump = t => 4*t*(1-t);
 
-let paneCard;
+let paneCard, earthPic;
 export function paint(ctx, id, time, target) {
   const phase = time / 1.65, t = phase % 1, a = tau*t;
   const beat = cos(a), swing = sin(a), lift = jump(t);
@@ -711,6 +713,12 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'globe': {
+      // Dünya döner, büyür; işaret yerine iner.
+      const u=(time*.22)%1, k=u<.45?0:Math.min(1,(u-.45)*4), r=30+k*9; for(let i=0;i<26;i++){ x.fillStyle=`rgba(255,255,255,${.3+.5*Math.sin(time*2+i)**2})`; x.beginPath(); x.arc((i*37)%100,(i*61)%100,.5+i%3*.25,0,7); x.fill(); }
+      if(!earthPic){ earthPic=new Image(); import('./root.js').then(m=>{ earthPic.src=m.ROOT+'dunya/kucuk.webp'; }); } x.save(); x.beginPath(); x.arc(46,52,r,0,7); x.fillStyle='#1b5fa8'; x.fill(); x.clip(); if(earthPic.complete&&earthPic.naturalWidth){ const w=r*4.4, s=((time*9)%w); for(const q of [0,-w]) x.drawImage(earthPic,46-r-s+w+q,52-r*1.1,w,r*2.2); } const g=x.createRadialGradient(46-r*.4,52-r*.45,r*.2,46,52,r); g.addColorStop(0,'#ffffff30'); g.addColorStop(.7,'#00000010'); g.addColorStop(1,'#00000a90'); x.fillStyle=g; x.fillRect(0,0,100,100); x.restore(); x.strokeStyle='#7ec8ff'; x.lineWidth=1.2; x.beginPath(); x.arc(46,52,r+.6,0,7); x.stroke();
+      if(k>0){ const y=46-(1-k)*26; x.fillStyle='#ff3b5c'; x.beginPath(); x.moveTo(48,y); x.bezierCurveTo(44,y-9,40,y-11,40,y-16); x.arc(48,y-16,8,Math.PI,0); x.bezierCurveTo(56,y-11,52,y-9,48,y); x.fill(); x.fillStyle='#fff'; x.beginPath(); x.arc(48,y-16,3,0,7); x.fill(); } draw('robot-sevinc',84,80-k*Math.abs(Math.sin(time*6))*4,30); break;
     }
     case 'ladybug': {
       // Taşlar sırayla yanaşır: her yeni böcek ucundakiyle aynıdır.
@@ -1234,6 +1242,11 @@ export function paint(ctx, id, time, target) {
       const n=Math.floor(time*1.1), u=time*1.1-n, rise=(n+u*u*(3-2*u))*24, X=i=>50+[-20,15,-6,22,-16,8][((i%6)+6)%6], puff=(a,b,k)=>{ x.fillStyle='#fff'; x.beginPath(); for(const [e,f,r] of [[-10,1,5],[0,0,7],[10,1,5],[-5,3,5],[5,3,5]]) { x.moveTo(a+e*k+r*k,b+f*k); x.arc(a+e*k,b+f*k,r*k,0,7); } x.fill(); };
       x.globalAlpha=.4; for(let i=0;i<4;i++) puff(8+i*29,((i*37+rise*.35)%130)-14,.7); x.globalAlpha=1; for(let i=n-2;i<n+5;i++) { const y=80-(i*24-rise), on=i===n?Math.max(0,1-u*4):0; puff(X(i),y+on*4,1); if(i%3===1&&i>n) draw('pil',X(i),y-13,12); }
       const a=X(n)+(X(n+1)-X(n))*u, y=80-(n*24+u*24-rise)-Math.sin(u*Math.PI)*20; draw('yayli',a,y-22,34,(X(n+1)-X(n))*.004*sin(u*3.14)); break;
+    }
+    case 'den': {
+      // Karanlık odada iki robot yastık atar; arada ışık yanar, o sırada ikisi de donar.
+      const k=time%6/6, lit=k>.72, t=lit?0:k*6, hit=u=>Math.max(0,1-Math.abs(u-.9)*6); x.fillStyle=lit?'#e8b878':'#33408c'; x.fillRect(-20,-20,150,78); x.fillStyle=lit?'#a8713f':'#4a4472'; x.fillRect(-20,56,150,60); x.fillStyle='#ffe08a'; x.beginPath(); x.roundRect(42,lit?8:14,lit?16:2.5,lit?48:42,1); x.fill();
+      const a=t/1.5%1, b=(t/1.5+.5)%1; draw('robot-merhaba',20,60-hit(b)*3,36,lit?0:-.1*hit(b)); draw('robot-sevinc',80,60-hit(a)*3,36,lit?0:.1*hit(a)); if(!lit) { draw('yastik',26+a*46,42-sin(a*3.14)*22,17,a*7); draw('yastik',74-b*46,48-sin(b*3.14)*16,17,-b*7); } else { draw('yastik',38,78,17,.2); draw('yastik',62,80,17,-.3); } break;
     }
     case 'surf': {
       // Robot dalgaların üstünde kayar, arada rampadan uçar gibi zıplar, pilleri toplar; önde iki sıra dalga akar.
