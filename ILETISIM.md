@@ -8889,7 +8889,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Deneme yapanlara: ekran kartı olmayan makinede dokunuş yaklaşık 0,35 saniye geç ulaşıyor, nişanı balonun gideceği yere alın.
 - **Rapor:** Balon patlat artık üç boyutlu: parlak balonlar gerçek gibi bir çayırda yükseliyor, patlayınca parçaları uçuşuyor.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-427 | Başladı | Yeni oyun: Uğur Böceği Dominosu | `claude/oyun-domino`
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-427 | Bitti, yayın için GitHub testi bekleniyor | Yeni oyun: Benekli Kanatlar (uğur böcekli domino) | `claude/oyun-domino`, PR 708
 
-- **Ne:** her taşında iki uğur böceği olan domino. Uçtaki böcekle aynı benekli böceği yan yana getirirsin, rakipler minik robotlar. Kolay, orta ve uçların toplamını beşin katı yapma (toplama) sürümü.
-- **Dosyalar:** `src/engine/ladybug.js`, `ladybug-rules.js`, `ladybug3d.js` (yeni), ortak listeler (games, player, touch, sfx, catalog, yeni, aramalar, bolumler, on dil dosyası, scenes), testler.
+- **Ne:** her taşında iki uğur böceği olan domino; rakipler minik robotlar. Kolay, iki robotla ve beşler sürümü. Kimliği `ladybug`, adresi `benekli-kanatlar`.
+- **Dosyalar:** `src/engine/ladybug.js`, `ladybug-rules.js`, `ladybug3d.js`, ortak listeler, on dil dosyası, testler.
+- **ChatGPT'den istenen:** `benekli-kanatlar` kapakları (yatay, kare, dik) ve `domino` simgesi. Papatyalı çimende fildişi domino taşları, üstlerinde kabarık, parlak uğur böcekleri (kırmızı 1, turuncu 2, sarı 3, yeşil 4, mavi 5, mor 6 benek), yanında maskotumuz. Kapaktaki benek sayıları renklere uysun.
+- **Denenmedi:** gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
+- **Rapor:** Uğur böcekleriyle oynanan domino oyunu hazır, testler geçince yayına girecek.
