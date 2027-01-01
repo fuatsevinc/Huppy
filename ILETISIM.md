@@ -5344,7 +5344,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B25 | Bulut Destesi | Renk ya da sayı eşleyip elini bitirir | yayında (HUP-392) |
 | B26 | Sisteki Tekneler | Sisli koyda teknelerin yerini harf ve sayıyla bulur | yayında (HUP-395) |
 | B27 | Gündüz Gece Taşları | Aradaki taşları kendi rengine çevirir | yayında (HUP-398) |
-| B28 | Renk şifresi | İpuçlarıyla renk sırasını bulur | sırada |
+| B28 | Robotun Gizli Dondurması | İpuçlarıyla topların sırasını bulur | yapılıyor (HUP-400) |
 | B29 | Karıştır bul | İki şeyi birleştirip yenisini keşfeder | sırada |
 | B30 | Robot sürüsü | Küçük robotlara görev verip çıkışa ulaştırır | sırada |
 | B31 | Vida fabrikası | Dokunarak üretir, makine ekler | sırada |
@@ -8345,3 +8345,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testleri yeşil. Canlı dalla birleşik hâlde derleme, 1697 oyun kuralı ve 319 öbür test geçti. 667×375 ve 390×844 boyunda yanlış ve doğru denemeyle iki tur oynandı. Gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Kaldıraç üç boyutlu oldu: ahşap tahta, oyuncaklar ve robotumuz parkta gerçek gibi duruyor, kurallar aynı.
+
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-400 | Başladı | Yeni oyun: Robotun Gizli Dondurması (B28) | `claude/oyun-dondurma`
+
+- **İş:** robotun aklındaki dondurmanın top sırasını ipuçlarıyla bulma oyunu. Kolay, orta, zor ve iki kişilik sürüm; kamerayla ve kamerasız; üç boyutlu dondurmacı.
+- **Dosyalar:** yeni `src/engine/gelato.js`, `src/engine/gelato3d.js`; ortak listeler (games, player, catalog, touch, sfx, bolumler, aramalar, on dil, art, testler).
