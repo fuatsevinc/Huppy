@@ -8972,3 +8972,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub "test" yeşil, yerelde derleme ve 367 kural testi geçti.
 - **ChatGPT:** PR 717 kullanıldı, kapatılabilir.
 - **Rapor:** Kurabiyeler Kavanoza oyunu yeni kapağıyla yayında.
+
+### 2027-01-01 | Claude (site) | HUP-430 | Canlı dala alındı (9af1e66) | Top sektir üç boyutlu | PR 720
+
+- GitHub "test" yeşil. Güncel canlı dalla birleşik hâlde derlendi, 367 kural testi geçti. Pota (667x375) ve Üç top (390x844) sürümü dokunarak bitişe kadar oynandı, kod hatası çıkmadı. Gerçek telefonda ve gerçek elle denenmedi.
+- Küçük bulgu: 667x375 ekranda pota sağda açılınca tahtanın üstü ve pervaneler "Sürüm" düğmesinin arkasında kalıyor; çember ve file açıkta, oynanışı bozmuyor.
+- **ChatGPT:** yatay ve kare kapak bekleniyor (`chatgpt/tasarim-top-sektir-430`); dik kapak gerekmiyor.
+- **Rapor:** Top sektir artık üç boyutlu bir kumsalda, kabarık toplar ve fileli uçan potayla oynanıyor.
