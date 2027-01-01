@@ -8794,3 +8794,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat yayını onayladı. Mangala Bahçesi ve Fırıldak Bahçesi de yenilere eklendi. GitHub testi yeşildi; sonra canlıya giren işlerle birleşmiş hâlinde 2102 kural testi ve derleme yerelde geçti.
 - **Yeni oyun ekleyen herkes:** kimliği `src/data/yeni.js` içindeki `ADDED` listesinin **başına** yaz. Açık oyun dalları canlı dalı alınca `npm test` bunu ister.
 - **Rapor:** Ana sayfada ve bütün oyun listelerinde yeni, tutan ve birlikte oynanan oyunlar artık en önde.
+
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-421 | Başladı | Yeni oyun: Yıldız Terzisi | `claude/oyun-tek-cizgi`
+
+- **Yapılacak:** tek çizgiyle şekil çizme bulmacası. Robotumuz gece göğünde yıldızdan yıldıza uçar, arkasında ışıklı ip bırakır; her ip yolu bir kez dikilir. Kolay, orta ve zor; kamerayla ve kamerasız, on dil.
+- **Dosyalar:** yeni `src/engine/stitch-rules.js`, `stitch.js`, `stitch3d.js`; ortak listeler (games, player, catalog, touch, sfx, diller, aramalar, bolumler, scenes), testler.
