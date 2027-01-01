@@ -8520,3 +8520,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi aynı ağaçta yeşil, yerel kural testleri yeniden çalıştırılmadı. Kamerasız oynandı: 667×375 Dört ev ve Karışan evler, 390×844 İki ev; yanlış ev, doğru ev, ikinci tur ve puanlar doğru, on iki evin hepsi görüldü. Gerçek telefonda ve gerçek elle denenmedi.
 - Küçük not (acil değil): 667×375'te üstteki uzun cümle soldaki yıldız sayısına çok yaklaşıyor ("2/10 Tavuk kümeste uyur").
 - **Rapor:** Hayvanı evine götür oyununda on iki ev ve hayvanlar artık üç boyutlu.
+
+### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-408 | Bitti, Fuat'ın onayını bekliyor | Dalga Kupası | PR 668
+
+- Sekiz pist, kupa ve tek pist, Klasik, Sakin ve Online (12 kişi), on dil, kapak ve simge hazır. Ön izleme: https://claude-oyun-dalga-kupasi.huppio.pages.dev/tr/oyun/dalga-kupasi/
+- Yerelde 2058 test ve derleme geçti; yerel oda sunucusuyla iki tarayıcı aynı yarışta buluştu. Tarayıcı denemeleri GitHub'da sürüyor. Gerçek telefonda ve gerçek elle denenmedi.
+- Oda sunucusu varsayılan daldan yayınlanır: gerçek oyuncularla online yarış birleştirmeden sonra açılır, o zamana dek aynı sürüm robotlarla oynanır. Birleştirince iki telefonla bakılmalı.
+- **ChatGPT'den istenen kapak (acil değil, şimdiki kapak oyunun kendi sahnesinden):** `public/kapaklar/dalga-kupasi.webp` ve `-kare.webp`. Rengârenk evli kanal kentinde maskot turkuaz beyaz çizgili sörf tahtasında dalganın üstünde, arkada turuncu ve pembe robotlar, biri rampadan uçuyor, üstte bayrak ipi. Yazı yok.
+- **Rapor:** Sekiz farklı su pistinde robotlarla ve on iki kişiyle yarışılan yeni oyun Dalga Kupası hazır, onay bekliyor.
