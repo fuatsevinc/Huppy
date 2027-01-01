@@ -16,6 +16,7 @@ export default {
     ad: 'Advertentie', ads: 'Advertenties', adSample: 'Voorbeeld: hier komt een advertentie',
     hero: 'Zet je camera aan en speel met je handen of met je hele lichaam. Gratis en zonder download.',
     motionStop: 'Beweging stoppen', motionStart: 'Beweging starten',
+    newGames: 'Nieuwe spelletjes', newTag: 'Nieuw',
     featured: 'Uitgelichte spelletjes', featuredNote: 'De beste om mee te beginnen', back: 'Terug schuiven', forward: 'Verder schuiven',
     tvBand: 'Speel met je hele lichaam voor de tv', tvBandText: 'Sluit een computer met camera aan op je tv en doe een paar stappen achteruit. Je kiest de spelletjes van een afstand met je hand of met de pijltjestoetsen.', tvBandButton: 'Tv-weergave',
     start: 'Camera aan en spelen', startTouch: 'Speel zonder camera', playName: '{name} spelen', free: 'Vrij spelen', seconds: '{n} seconden', lives: '{n} levens', wholeBody: 'Je hele lichaam moet in beeld zijn',

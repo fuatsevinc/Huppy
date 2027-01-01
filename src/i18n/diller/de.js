@@ -16,6 +16,7 @@ export default {
     ad: 'Anzeige', ads: 'Anzeigen', adSample: 'Beispiel: Hier erscheint Werbung',
     hero: 'Schalte deine Kamera ein und spiele mit den Händen oder dem ganzen Körper. Kostenlos und ohne Download.',
     motionStop: 'Bewegung anhalten', motionStart: 'Bewegung starten',
+    newGames: 'Neue Spiele', newTag: 'Neu',
     featured: 'Empfohlene Spiele', featuredNote: 'Damit fängst du am besten an', back: 'Zurück blättern', forward: 'Weiter blättern',
     tvBand: 'Spiele vor dem Fernseher mit dem ganzen Körper', tvBandText: 'Schließ einen Computer mit Kamera an den Fernseher an und geh ein Stück zurück. Die Spiele wählst du aus der Ferne mit der Hand oder mit den Pfeiltasten.', tvBandButton: 'Fernseh-Ansicht',
     start: 'Kamera an und los', startTouch: 'Ohne Kamera spielen', playName: '{name} spielen', free: 'Freies Spiel', seconds: '{n} Sekunden', lives: '{n} Leben', wholeBody: 'Dein ganzer Körper muss zu sehen sein',

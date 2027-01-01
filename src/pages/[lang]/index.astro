@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'; import Row from '../../components/Row.astro'; import AdSlot from '../../components/AdSlot.astro';
 import Texts from '../../components/Texts.astro'; import Party from '../../components/Party.astro'; import Remember from '../../components/Remember.astro'; import { groups, groupGames, TEXTS } from '../../i18n/bolumler.js'; import { SEARCH } from '../../i18n/aramalar.js'; import { square, hero } from '../../data/resimler.js';
-import { catalog, categories } from '../../data/catalog.js'; import { popular, order, front as pickFront } from '../../data/populer.js'; import { SITE } from '../../config/site.js'; import { texts, langPaths } from '../../i18n/index.js'; import { QUESTIONS } from '../../i18n/sorular.js'; import { APP, APP_TEXTS } from '../../i18n/uygulama.js';
+import { catalog, categories } from '../../data/catalog.js'; import { popular, order } from '../../data/populer.js'; import { fresh } from '../../data/yeni.js'; import { ONLINE_MODE } from '../../data/online.js'; import { PARTY } from '../../i18n/birlikte.js'; import { SITE } from '../../config/site.js'; import { texts, langPaths } from '../../i18n/index.js'; import { QUESTIONS } from '../../i18n/sorular.js'; import { APP, APP_TEXTS } from '../../i18n/uygulama.js';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params, { site, ui } = texts(lang), POPULAR = await popular(), CATALOG = order(catalog(lang), POPULAR), CATEGORIES = categories(lang);
 const BANDS = { beden: '#ff9d85', hizli: '#8fd3ff', muzik: '#d9c2ff' };
@@ -10,14 +10,13 @@ const schema = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', name: SITE.name, description: homeText, inLanguage: lang, ...(url && { '@id': `${url}/#site`, url: `${url}/`, publisher: { '@id': `${url}/#kurum` } }) },
   ...(url ? [{ '@type': 'Organization', '@id': `${url}/#kurum`, name: SITE.name, url: `${url}/`, logo: `${url}/icon-512.png` }] : []),
 ] };
-const front = pickFront(CATALOG, POPULAR), wall = [...front, ...CATALOG.filter(g => !front.includes(g))];
-// Vitrin: öne çıkan altı oyun ve sıradaki ilk oyun. Birincisi büyük durur.
-const show = [...front, ...CATALOG.filter(g => !front.includes(g))].slice(0, 7);
+// Vitrin: sıranın ilk yedi oyunu. Birincisi büyük durur. Sıranın kuralı: src/data/populer.js
+const show = CATALOG.slice(0, 7), NEW = fresh(CATALOG), tags = g => [NEW.includes(g) && ['yeni', ui.newTag], !APP && ONLINE_MODE[g.id] && ['on', PARTY[lang].online]].filter(Boolean);
 // Şeritler: bölümlerin ilk on iki oyunu, kalanı bölümün kendi sayfasında.
 const GROUPS = groups(lang), group = id => GROUPS.find(g => g.id === id), LONG = 12;
-const fromGroup = (id, color) => ({ id, title: group(id).name, color, more: group(id).url, games: groupGames(id, CATALOG) });
-const fromCategory = (id, page) => { const c = CATEGORIES.find(c => c.id === id); return { id, title: c.name, note: c.note, color: BANDS[id], more: group(page).url, games: CATALOG.filter(g => g.category === id) }; };
-const ROWS = [fromGroup('kucukler', '#ffd9b8'), fromCategory('beden', 'beden'), fromCategory('hizli', 'el'), fromCategory('muzik', 'muzik'), fromGroup('matematik', '#ffe39a'), fromGroup('fen', '#a9e4ef'), fromGroup('zeka', '#cfd0ff')];
+const fromGroup = (id, color) => ({ id, title: group(id).name, color, more: group(id).url, games: order(groupGames(id, CATALOG), POPULAR) });
+const fromCategory = (id, page) => { const c = CATEGORIES.find(c => c.id === id); return { id, title: c.name, note: c.note, color: BANDS[id], more: group(page).url, games: order(CATALOG.filter(g => g.category === id), POPULAR) }; };
+const ROWS = [{ id: 'yeni', title: ui.newGames, color: '#ffe27a', games: NEW }, fromGroup('kucukler', '#ffd9b8'), fromCategory('beden', 'beden'), fromCategory('hizli', 'el'), fromCategory('muzik', 'muzik'), fromGroup('matematik', '#ffe39a'), fromGroup('fen', '#a9e4ef'), fromGroup('zeka', '#cfd0ff')];
 // Aramada bulunması için: oyunun adı, aranan adı, anlatımı ve bölümleri.
 const words = g => [g.name, SEARCH[lang][g.id], g.how, ...GROUPS.filter(k => k.id !== 'el' && groupGames(k.id, CATALOG).includes(g)).map(k => k.name)].filter(Boolean).join(' ');
 const [showAll, foundText] = [ui.showAll.replace('{n}', CATALOG.length), ui.found];
@@ -32,7 +31,7 @@ const [showAll, foundText] = [ui.showAll.replace('{n}', CATALOG.length), ui.foun
       <div class="intro">
         <h1>{site.tagline}!</h1>
         <p>{APP ? APP_TEXTS[lang].hero : ui.hero}</p>
-        <a class="btn" id="ilk" href={`/${lang}/oyun/${front[0].slug}/`}><span>{front[0].name}</span> <span aria-hidden="true">→</span></a>
+        <a class="btn" id="ilk" href={`/${lang}/oyun/${show[0].slug}/`}><span>{show[0].name}</span> <span aria-hidden="true">→</span></a>
       </div>
       <img {...hero} sizes="(max-width:680px) 260px, (max-width:1240px) 40vw, 480px" alt="" width="1536" height="1024" fetchpriority="high" />
     </div>
@@ -43,7 +42,7 @@ const [showAll, foundText] = [ui.showAll.replace('{n}', CATALOG.length), ui.foun
     <Party games={CATALOG} />
     <div class="shelf">
       <div class="wall-title"><h2>{ui.featured}</h2><button id="motion" type="button" data-stop={ui.motionStop} data-start={ui.motionStart} hidden>{ui.motionStop}</button></div>
-      <ul class="vitrin">{show.map((g, i) => <li><a class="sq" href={`/${lang}/oyun/${g.slug}/`}><img data-game={g.id === 'pop' ? undefined : g.id} {...square(g.slug)} sizes={i ? '(max-width:760px) 46vw, (max-width:1240px) 19vw, 230px' : '(max-width:760px) 92vw, (max-width:1240px) 38vw, 470px'} width="640" height="640" alt="" loading="eager">{g.id === 'pop' && <canvas id="tanitim" aria-hidden="true"></canvas>}<span>{g.name}</span></a></li>)}</ul>
+      <ul class="vitrin">{show.map((g, i) => <li><a class="sq" href={`/${lang}/oyun/${g.slug}/`}><img data-game={g.id === 'pop' ? undefined : g.id} {...square(g.slug)} sizes={i ? '(max-width:760px) 46vw, (max-width:1240px) 19vw, 230px' : '(max-width:760px) 92vw, (max-width:1240px) 38vw, 470px'} width="640" height="640" alt="" loading="eager">{g.id === 'pop' && <canvas id="tanitim" aria-hidden="true"></canvas>}{tags(g).length > 0 && <em>{tags(g).map(([k, t]) => <i class={k}>{t}</i>)}</em>}<span>{g.name}</span></a></li>)}</ul>
       <Remember />
     </div>
   </div></section>
@@ -104,6 +103,7 @@ const [showAll, foundText] = [ui.showAll.replace('{n}', CATALOG.length), ui.foun
 .vitrin{grid-template-columns:repeat(5,minmax(0,1fr))}.vitrin li:first-child{grid-area:1/1/span 2/span 2}
 canvas{display:block;width:100%;aspect-ratio:1;background:#2a1f4a}
 .vitrin span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-weight:700;line-height:1.15;font-size:18px;overflow-wrap:anywhere;hyphens:auto;background:linear-gradient(transparent,#0d0a16d8)}.vitrin li:first-child span{font-size:28px;padding:40px 20px 18px}
+.vitrin em{position:absolute;left:8px;top:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;font-style:normal}.vitrin i{padding:5px 12px;border-radius:14px;background:var(--sun);color:var(--ink);font:700 14px/1.2 Rubik,system-ui,sans-serif}.vitrin i.yeni{background:#65f4e3}
 .all{padding-block:36px 8px}.all h2{margin-bottom:16px}
 .wall{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:20px}.wall.kisa li:nth-child(n+19){display:none}
 #goster{display:flex;margin:26px auto 0}

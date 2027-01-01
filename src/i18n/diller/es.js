@@ -16,6 +16,7 @@ export default {
     ad: 'Publicidad', ads: 'Anuncios', adSample: 'Ejemplo: aquí aparecerá un anuncio',
     hero: 'Enciende la cámara y juega con las manos o con todo el cuerpo. Gratis y sin descargas.',
     motionStop: 'Parar movimiento', motionStart: 'Activar movimiento',
+    newGames: 'Juegos nuevos', newTag: 'Nuevo',
     featured: 'Juegos destacados', featuredNote: 'Los mejores para empezar', back: 'Desplazar atrás', forward: 'Desplazar adelante',
     tvBand: 'Juega con todo el cuerpo delante del televisor', tvBandText: 'Conecta al televisor un ordenador con cámara y da unos pasos atrás. Eliges los juegos a distancia con la mano o con las flechas del teclado.', tvBandButton: 'Vista de televisor',
     start: 'Encender cámara y jugar', startTouch: 'Jugar sin cámara', playName: 'Jugar a {name}', free: 'Juego libre', seconds: '{n} segundos', lives: '{n} vidas', wholeBody: 'Se debe ver todo tu cuerpo',

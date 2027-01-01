@@ -16,6 +16,7 @@ export default {
     ad: 'Quảng cáo', ads: 'Quảng cáo', adSample: 'Mẫu: quảng cáo sẽ hiện ở đây',
     hero: 'Bật camera rồi chơi bằng tay hoặc cả cơ thể. Miễn phí, không cần tải gì.',
     motionStop: 'Dừng chuyển động', motionStart: 'Bật chuyển động',
+    newGames: 'Trò chơi mới', newTag: 'Mới',
     featured: 'Trò chơi nổi bật', featuredNote: 'Nên bắt đầu từ những trò này', back: 'Cuộn lại', forward: 'Cuộn tới',
     tvBand: 'Chơi bằng cả cơ thể trước TV', tvBandText: 'Nối máy tính có camera với TV rồi lùi lại. Chọn trò chơi từ xa bằng tay hoặc bằng các phím mũi tên.', tvBandButton: 'Giao diện TV',
     start: 'Bật camera và chơi', startTouch: 'Chơi không cần camera', playName: 'Chơi {name}', free: 'Chơi tự do', seconds: '{n} giây', lives: '{n} mạng', wholeBody: 'Camera phải thấy toàn thân bạn',
