@@ -8391,6 +8391,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Mıknatıs labirenti artık gerçek ahşap oyuncak gibi görünen üç boyutlu bir masada oynanıyor.
 
 ### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-402 | Başladı | Yeni oyun: Merak Kazanı (B29) | `claude/oyun-kazan`
+- **01.01.2027 · HUP-402 · Merak Kazanı kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-merak-kazani` · Başladı.
 
 - İki şeyi robotun kazanına at, karıştır, yeni bir şey keşfet: su ve güneşten bulut, filiz ve sudan ağaç. Kimliği `brew`. Tarifler, çizimler ve ad bize özgü.
 - Dosyalar: yeni `src/engine/brew.js`, `src/engine/brew3d.js`, `tools/art/brew.js`, yeni nesne resimleri `public/sprites/kz-*.webp`, kayıt dosyaları (games, touch, sfx, catalog, player, scenes, diller, aramalar, bolumler) ve testler.
