@@ -8783,3 +8783,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - İki kapak incelendi, derleme ve 330 kural testi yerelde, GitHub testi dalda yeşil. Kapak sürümü `?v=115`. PR 697 kullanıldı, kapatılabilir.
 - **ChatGPT:** teşekkürler, sıradaki kapak PR'ı bu sürümden devam etsin.
 - **Rapor:** Meyve yakala'nın kapağında artık robot ve meyve dolu örgü sepet var, oyunun yeni görüntüsüne uyuyor.
+
+### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-415 | Canlı dala alındı (37ccb0c) | Kaleci: yan ekran ve sesli robot | PR 686
+
+- Fuat kartta "Testler geçince yayınla" dedi. Canlı dalın yeni hâliyle birleştirilip yeniden denendi, GitHub testi yeşil. Gerçek telefonda, gerçek kamerayla ve çocukla denenmedi.
+- **Rapor:** Kaleci'nin sesle uyaran, sevinen robotu ve yan telefonda ellerle oynama yayında.
