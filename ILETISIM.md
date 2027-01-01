@@ -5650,6 +5650,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dördüncü bakış (30 Aralık 01:40 UTC):** Sayı balonları, Kayıp oyuncaklar, Eşini bul, Üçlü sıra, Hava hokeyi. Hepsi okunur ve oynanır. Kayıp oyuncaklar dışında zeminler düz mor. Kayıp oyuncaklar'da davul sepetin üstüne biniyor; Hava hokeyi'nde telefonda kayıt düğmesi sahanın köşesine değiyor: Claude görüntüyle birlikte düzeltecek.
 - **Beşinci bakış (30 Aralık 02:25 UTC):** Boyama kitabı, Robot odaları, Kaç parmak?, Devre kur, Farkı bul. Hepsi okunur, hata görülmedi; zeminler düz mor, Farkı bul'un kendi manzaraları da düz çizim. Hava hokeyi'nin görüntüsü ve kayıt düğmesi HUP-327'de düzeldi.
 - **1 Ocak 09:10 UTC, gözle bakılan beş oyun:** `rontgen-mercegi`, `muzik-ciz`, `robot-sapani`, `molekul-fabrikasi`, `hayvani-evine-gotur`. Hata yok. Müzik çiz telefonda açılınca ne yapılacağını söyleyen yazı görünmüyor, Röntgen merceğinin kamerasız zemini düz mor ve yönergesi soluk; Molekül fabrikası düz çizim, üç boyutlu yapılacaklar arasında. Sıradaki beş: `geri-donusum`, `kelime-kur`, `su-alti-hazinesi`, `robot-odalari`, `tugla-tuneli`.
+- **1 Ocak 10:35 UTC:** Gözle bakılan beş oyun: `geri-donusum`, `kelime-kur`, `su-alti-hazinesi`, `robot-odalari`, `tugla-tuneli`. Yalnızca açılış ekranlarına bakıldı, hata yok; Robot odaları'nın tahtası hâlâ düz. Kalite testinin 565624cb sonucu geçerli sayıldı, üstüne giren Robot Defilesi ve Hayvanı evine götür ayrıca denenmişti; yeni Eşini bul da kendi dalında iki boyda sorunsuz geçti (HUP-410). Dalga Kupası yeni girdi, sıradaki tam testte denenecek. Sıradaki beş: `uclu-sira`, `kac-parmak`, `farki-bul`, `pizza-kesirleri`, `saati-kur`.
 - **1 Ocak 09:57 UTC:** Kalite testi 565624cb sürümünde bitti: 208 oyun, 416 deneme (telefon ve bilgisayar boyu, kamerasız), sorun yok. Kamera ve gerçek telefon bu testte yok. En yavaş açılan: Vadide bisiklet (test makinesinde 14 saniye, orada ekran kartı yok).
 - **1 Ocak 08:40 UTC, kalite testi:** 565624cb üzerinde sürüyor, 208 oyunluk turun ilk 80'den çok denemesi bitti, sonucu gelecek turda yazılacak.
 - **1 Ocak 08:00 UTC:** Kalite testi 994120ef sürümünde bitti: 207 oyun, 414 deneme (telefon ve bilgisayar boyu, kamerasız), sorun yok. Kamera ve gerçek telefon bu testte yok; Zıpzıp Atölyesi sonraki turda girer.
@@ -8555,10 +8556,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Saatlik oyun konuşmasına not (acil değil):** davet cümleleri (`catwalkPlaces`) okunuyor ama `tools/ses/sozler.mjs` içinde yok, robotun kendi sesiyle kaydı da yok. Şimdilik cihazın sesi okur, o da yoksa yalnızca yazı ve resim kalır.
 - **Rapor:** Yeni oyun Robot Defilesi yayında: robotu giydir, ışıklı podyumda yürüt.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-410 | Başladı | Eşini bul üç boyutlu | `claude/esini-bul-3b`
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-410 | Bitti, yayın için GitHub testi bekleniyor | Eşini bul üç boyutlu | `claude/esini-bul-3b`
 
 - **Yapılacak:** bahçe masasında, çuhanın üstünde cilalı taş kartlar; dönerek açılır, eşler havada döner, maskot yanda izler ve robota karşı sürümde kendi kartını açar. Kurallar ve puan aynı kalır.
 - **Dosyalar:** `src/engine/pairs.js`, yeni `src/engine/pairs3d.js`, `tests/games.test.mjs`. Resim eklenmiyor.
+- **Sonuç:** [PR 672](https://github.com/fuatsevinc/Huppy/pull/672) · [Dene](https://claude-esini-bul-3b.huppio.pages.dev/tr/oyun/esini-bul/). Yan telefonda sürüm kutusunun altında kalan kart da düzeldi. Bütün kural testleri, video testi, altı ekran boyutu ve gerçek el fotoğraflı sahte kamera geçti; gerçek telefon, canlı kamera ve çocukla denenmedi.
+- **ChatGPT'ye kapak tarifi:** güneşli bahçede ahşap masa, koyu ahşap kenarlı yeşil çuha, kalın fildişi kenarlı cilalı kare taş kartlar. Kapalı kartlar mor, altın çerçeveli ve altın yıldızlı. İki kart havada dönüyor, ikisinde de aynı kırmızı roket var ve kenarları yeşil parlıyor. Maskot masanın solunda sevinçle bakıyor. Yazı yok. Oyun adı `esini-bul`, kare ve yatay kapak.
+- **Rapor:** Eşini bul artık üç boyutlu: taş kartlar bahçe masasında dönerek açılıyor, robotumuz yanında oynuyor.
 
 ### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-408 | Canlı dala alındı | Dalga Kupası | [PR #668](https://github.com/fuatsevinc/Huppy/pull/668)
 
