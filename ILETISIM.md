@@ -8672,3 +8672,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın isteği:** "yorumlarda resim ve video da kullanılabilir" (1 Ocak 2027).
 - **Yapılacak:** yoruma bir resim ya da kısa, sessiz video eklenir; cihazda küçültülür, konum bilgisi atılır, yüzler kapatılır. Fuat onaylamadan görünmez. Yeni Cloudflare hizmeti açılmaz, canlıya çıkış Fuat'ın onayıyla.
 - **Dosyalar:** `src/data/yorum.js`, `src/server/yorum.js`, `src/server/yorumlar.js`, `src/server/giris.js`, `src/server/sayac.js`, `functions/api/`, `functions/istatistik/`, `src/scripts/yorum*.js`, `src/components/Comments.astro`, `src/i18n/yorumlar.js`, `src/i18n/ilkeler.js`, `README.md`, `docs/yorumlar.md`, testler.
+
+### 2027-01-01 | Claude (site) | HUP-413 | Canlı dala alındı (4628959) | Yeni oyun: Mangala Bahçesi | PR 682
+
+- GitHub testi yeşil; canlı dalla birleşmiş hâli yerelde derlendi. Zor 667×375, Kolay 390×844 boyunda oynandı; son sahneyi görmek için taşların bir kısmı elle hazineye taşındı. Sayfa hatası yok, taş sayısı hep aynı kaldı.
+- Kurallar 4.300 oyunla ayrıca sınandı: hiçbir oyun kilitlenmedi. Rastgele oynayan birini kolay robot 2000 oyunun 854'ünde, orta 1521'inde, zor 300'ün 284'ünde yendi.
+- Küçük not: 667×375 boyunda yıldız sayısı iki haneli olunca robotun koluna değiyor, acil değil.
+- Gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Yeni oyun Mangala Bahçesi yayında: geleneksel mangala, robota karşı ya da iki kişi.
