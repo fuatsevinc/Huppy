@@ -419,6 +419,8 @@ export const PROPS = {
   ...Object.fromEntries(Object.entries(EVE_ART).map(([k, f]) => ['ev-' + k, [f]])),
   // Zıpzıp Atölyesi: beş makine, zıpzıp top ve dolu kavanoz; oyunun sahnesindeki modellerdir.
   ...Object.fromEntries(Object.entries(ZZ_ART).map(([k, f]) => ['zz-' + k, [f]])),
+  // Atla Dal Penguen: karlı buz parçasının üstünde penguen
+  'ad-penguen': [() => G(at(slab([[-62, -4], [-38, -20], [4, -24], [46, -17], [64, 2], [44, 20], [-4, 25], [-46, 18]], 14, 5, mat('#8ed4f5', { roughness: .15, clearcoat: 1, emissive: '#1a78b8', emissiveIntensity: .25 })), 0, 66, -8), at(slab([[-60, -6], [-37, -21], [4, -25], [45, -18], [62, 0], [43, 15], [-4, 19], [-45, 13]], 15, 6, mat('#f4fbff', { roughness: .8, clearcoat: 0 })), 0, 58, -6), at(ANIMALS.penguen(), 0, -14, 14, 0, 0, 0, .84))],
   // Robot Defilesi: raftaki başlık, kıyafet ve sırt eşyaları; robot tasarımının parçalarıdır.
   ...Object.fromEntries(Object.entries(DF_ART).map(([k, f]) => ['df-' + k, [f]])),
   // Bulut Destesi: yelpaze gibi açılmış üç kart, önünde bir bulut.
