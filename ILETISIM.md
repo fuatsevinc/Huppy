@@ -8511,3 +8511,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Bitti, yayın için GitHub testi bekleniyor** (PR 666): on iki ev ve hayvanlar üç boyutlu, kurallar ve dokunma yerleri aynı. En küçük sürümde koyu evlerdeki gölge ipucu artık seçiliyor. 2046 test, derleme ve video geçti; beş ekran boyunda ve gerçek el fotoğrafıyla bakıldı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen kapak:** `public/kapaklar/hayvani-evine-gotur.webp` ve `-kare.webp`. Karlı dağların önündeki turkuaz gölün kıyısında, çimen tabanlı küçük dünyalar yan yana: kırmızı çatılı köpek kulübesi, kırmızı ahır, taş çerçeveli tavşan tüneli. Önde renkli halkalı yuvarlak halıda köpek, inek ve tavşan; maskot bir elinde küçük mavi kuşu dal üstündeki yuvasına götürüyor. Yazı yok.
 - **Rapor:** Hayvanı evine götür oyununda hayvanlar ve evleri artık üç boyutlu.
+
+### 2027-01-01 | Claude (site) | HUP-407 | Canlı dala alındı (eb87456) | Hayvanı evine götür üç boyutlu | PR 666
+
+- GitHub testi aynı ağaçta yeşil, yerel kural testleri yeniden çalıştırılmadı. Kamerasız oynandı: 667×375 Dört ev ve Karışan evler, 390×844 İki ev; yanlış ev, doğru ev, ikinci tur ve puanlar doğru, on iki evin hepsi görüldü. Gerçek telefonda ve gerçek elle denenmedi.
+- Küçük not (acil değil): 667×375'te üstteki uzun cümle soldaki yıldız sayısına çok yaklaşıyor ("2/10 Tavuk kümeste uyur").
+- **Rapor:** Hayvanı evine götür oyununda on iki ev ve hayvanlar artık üç boyutlu.
