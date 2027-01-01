@@ -8826,6 +8826,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** kimlik `stitch`, adres `yildiz-terzisi`, simge `makara`. 25 şekil, üç zorluk, turda dört şekil. Kamerayla, dokunarak ve klavyeyle; on dil.
 - **Denenen:** kural ve yerleşim testleri, video kaydı, telefon ve bilgisayar boylarında görüntüler, gerçek el fotoğrafından sahte kamera. **Denenmeyen:** gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** iki yazısız kapak (`yildiz-terzisi.webp`, `yildiz-terzisi-kare.webp`) ve saydam simge (`makara.webp`, kenarı temiz). Sahne: morumsu gece göğü ve samanyolu, pofuduk altın yıldızlar, aralarında bükülü parlak altın ip, ipi iğneyle çeken beyaz ve turkuaz robotumuz, altta ay ve ahşap iplik makarası. Dikilen şekil tanınsın, örneğin balık.
+- **01.01.2027 · HUP-421 · Yıldız Terzisi kapakları ve makara simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.” `chatgpt/tasarim-yildiz-terzisi-421` · Hazırlanıyor.
 - **Rapor:** Yeni bulmaca Yıldız Terzisi hazır: çocuk yıldızları tek iple, hiçbir yoldan iki kez geçmeden dikiyor.
 
 ### 2027-01-01 | Claude (yastık savaşı konuşması) | HUP-423 | İncelemede | Yeni oyun: çok oyunculu yastık savaşı | `claude/project-thread-5v4ae5`
