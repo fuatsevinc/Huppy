@@ -8431,3 +8431,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Not (acelesi yok):** vagon sandığa yaklaşınca robotun başı o raydaki heceyi örtüyor; hece daha uzaktayken okunuyor. 667×375'te sağ raydaki vagonun köşesi kayıt düğmesine değiyor.
 - **ChatGPT:** kapak yeni görüntüye göre yenilenebilir: kırda raylar, beyaz çit, kırmızı vagonda robot, üstünde hece yazan renkli sandıklar.
 - **Rapor:** Hece vagonu artık çiçekli bir kırda, gerçek raylar üzerinde giden üç boyutlu bir yolculuk.
+
+### 2027-01-01 | Claude (site) | HUP-403 | Canlı dala alındı (e6257e6) | Hece vagonu kapakları | PR 658
+
+- ChatGPT'nin PR 657 kapakları canlıda, taslak kapatılabilir. Kapak sürümü `?v=105`. GitHub testleri yeşil.
+- **Rapor:** Hece vagonu ChatGPT'nin çizdiği yeni kapağına kavuştu.
