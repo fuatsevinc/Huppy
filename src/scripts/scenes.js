@@ -201,6 +201,7 @@ export const scenes = {
   climber: ['#8cc2ec','#d9ecfb','arazi-arabasi pil'],
   helix: ['#8cc2ec','#d9ecfb','sarmal robot-sevinc'],
   hopper: ['#4f8fe0','#bfe0fb','yayli robot-sevinc pil'],
+  den: ['#3d4fa8','#1b2150','yastik robot-sevinc robot-merhaba'],
   surf: ['#2fb8d4','#0f7fa6','sorf-tahtasi pil'],
   racer: ['#6fa24c','#50535c','yaris-arabasi robot-sevinc pil'],
   strider: ['#6f9a4c','#4d5058','tabela yol-minibus yol-kamyonet robot-merhaba robot-sevinc pil'],
@@ -1227,6 +1228,11 @@ export function paint(ctx, id, time, target) {
       const n=Math.floor(time*1.1), u=time*1.1-n, rise=(n+u*u*(3-2*u))*24, X=i=>50+[-20,15,-6,22,-16,8][((i%6)+6)%6], puff=(a,b,k)=>{ x.fillStyle='#fff'; x.beginPath(); for(const [e,f,r] of [[-10,1,5],[0,0,7],[10,1,5],[-5,3,5],[5,3,5]]) { x.moveTo(a+e*k+r*k,b+f*k); x.arc(a+e*k,b+f*k,r*k,0,7); } x.fill(); };
       x.globalAlpha=.4; for(let i=0;i<4;i++) puff(8+i*29,((i*37+rise*.35)%130)-14,.7); x.globalAlpha=1; for(let i=n-2;i<n+5;i++) { const y=80-(i*24-rise), on=i===n?Math.max(0,1-u*4):0; puff(X(i),y+on*4,1); if(i%3===1&&i>n) draw('pil',X(i),y-13,12); }
       const a=X(n)+(X(n+1)-X(n))*u, y=80-(n*24+u*24-rise)-Math.sin(u*Math.PI)*20; draw('yayli',a,y-22,34,(X(n+1)-X(n))*.004*sin(u*3.14)); break;
+    }
+    case 'den': {
+      // Karanlık odada iki robot yastık atar; arada ışık yanar, o sırada ikisi de donar.
+      const k=time%6/6, lit=k>.72, t=lit?0:k*6, hit=u=>Math.max(0,1-Math.abs(u-.9)*6); x.fillStyle=lit?'#e8b878':'#33408c'; x.fillRect(-20,-20,150,78); x.fillStyle=lit?'#a8713f':'#4a4472'; x.fillRect(-20,56,150,60); x.fillStyle='#ffe08a'; x.beginPath(); x.roundRect(42,lit?8:14,lit?16:2.5,lit?48:42,1); x.fill();
+      const a=t/1.5%1, b=(t/1.5+.5)%1; draw('robot-merhaba',20,60-hit(b)*3,36,lit?0:-.1*hit(b)); draw('robot-sevinc',80,60-hit(a)*3,36,lit?0:.1*hit(a)); if(!lit) { draw('yastik',26+a*46,42-sin(a*3.14)*22,17,a*7); draw('yastik',74-b*46,48-sin(b*3.14)*16,17,-b*7); } else { draw('yastik',38,78,17,.2); draw('yastik',62,80,17,-.3); } break;
     }
     case 'surf': {
       // Robot dalgaların üstünde kayar, arada rampadan uçar gibi zıplar, pilleri toplar; önde iki sıra dalga akar.

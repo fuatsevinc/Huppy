@@ -128,6 +128,7 @@ import '../engine/hedge.js';
 import '../engine/strider.js';
 import '../engine/racer.js';
 import '../engine/surf.js';
+import '../engine/den.js';
 import '../engine/hopper.js';
 import '../engine/helix.js';
 import '../engine/climber.js';
@@ -251,6 +252,7 @@ const CONTENT = {
   climber: { slug: 'tepe-arabasi', category: 'hizli', color: '#d9601a' },
   helix: { slug: 'sarmal-kule', category: 'hizli', color: '#4f8a3a' },
   hopper: { slug: 'yayli-robot', category: 'hizli', color: '#5a8fe0' },
+  den: { slug: 'yastik-firtinasi', category: 'hizli', color: '#4a5cc8' },
   surf: { slug: 'dalga-kupasi', category: 'hizli', color: '#0f8fb8' },
   racer: { slug: 'robot-rallisi', category: 'hizli', color: '#12a0b4' },
   strider: { slug: 'karsiya-gec', category: 'hizli', color: '#2f6fb5' },

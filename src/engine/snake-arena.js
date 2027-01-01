@@ -21,14 +21,14 @@ const recording = () => !!globalThis.document?.querySelector?.('#cam.kayit');
 const mix = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
 
 const turned = Game.prototype.turned;
-// Öbür ortak alanların kendi işlevleri, oyunun kimliğiyle: keep, fix, see, at, land ve isteğe bağlı hear, spot (haritadaki yeri), free (turbo hep açık), worn (robotlar görünür, oyuncunun tasarımı da gider), high (adlar ekranın üstüne kadar yazılır). Yoksa Robot Konvoyu'nunkiler çalışır.
+// Öbür ortak alanların kendi işlevleri, oyunun kimliğiyle: keep, fix, see, at, land ve isteğe bağlı hear, spot (haritadaki yeri), free (turbo hep açık), world (tek kişilik sürümün cihazdaki alanı), note (haritanın altındaki satırlar), worn (robotlar görünür, oyuncunun tasarımı da gider), high (adlar ekranın üstüne kadar yazılır). Yoksa Robot Konvoyu'nunkiler çalışır.
 export const KITS = {};
 Object.assign(Game.prototype, {
   // Ekran dönünce bağlantı ve alan sürer.
   turned(...a) { const g = turned.apply(this, a); if (this.arena_) g.arena_ = this.arena_; return g; },
   arenaOpen() {
     const A = this.arena_ = { food: new Map(), snaps: [], me: null, dir: undefined, happy: 9, t: 0, falls: null, got: null, top: [], map: [], names: new Map(), looks: new Map(), people: 0, total: 0, rank: 0, eye: null, clock: 0, lead: null, off: 0 };
-    A.link = new Link(m => this.arenaHear(A, m), address(), WORLDS[this.id]); A.link.keep = KITS[this.id] ? () => this[KITS[this.id].keep](A) : () => A.me && A.me.state === 'yuru' ? { x: A.me.x, y: A.me.y, n: A.me.n, got: A.got || 0, falls: A.falls || 0 } : { n: A.me?.n || 0, got: A.got || 0, falls: A.falls || 0 };
+    const own = KITS[this.id]?.world && this[KITS[this.id].world](); A.link = new Link(m => this.arenaHear(A, m), own ? '' : address(), own || WORLDS[this.id]); A.link.keep = KITS[this.id] ? () => this[KITS[this.id].keep](A) : () => A.me && A.me.state === 'yuru' ? { x: A.me.x, y: A.me.y, n: A.me.n, got: A.got || 0, falls: A.falls || 0 } : { n: A.me?.n || 0, got: A.got || 0, falls: A.falls || 0 };
     this.arenaCall(A);
     // Oyundan çıkınca player.js arenaShut çağırır; bu da ekranı kapatılıp unutulan oyun içindir.
     A.seen = performance.now(); A.guard = setInterval(() => { if (performance.now() - A.seen > HOLD * 1000) this.arenaShut(A); }, 5000); A.guard.unref?.(); return A;
@@ -124,7 +124,7 @@ Object.assign(Game.prototype, {
     lines.forEach((p, i) => { const y = Y + z * .35 + row * (i + .5), me = p.id === A.id, c = me ? '#ffcb2e' : p.bot ? '#c9d4ee' : '#fff'; x.fillStyle = G.tone(p.id, me); x.beginPath(); x.arc(X + z * 1.9, y, z * .34, 0, TAU); x.fill(); text(p.i, X + z * 1.2, y, c, 'right'); text(this.arenaName(p), X + z * 2.5, y, c, 'left', wide - z * 4.9); text(p.n, X + wide - z * .5, y, c, 'right'); });
     const s = U * (H > W ? .17 : .19) * (this.id === 'snake' ? 1.3 : 1) * (G.w > G.h ? 1.25 : 1), side = !this.touch && W > H || this.kol && (W > H || H < U * 1.75), mx = side ? X + wide + z * .7 : X, my = side ? Y : Y + row * lines.length + z * 1.4, sh = s * G.h / G.w; x.fillStyle = G.color; x.beginPath(); x.roundRect(mx, my, s, sh, s * .08); x.fill(); x.strokeStyle = '#0d0a1699'; x.lineWidth = U * .005; x.stroke(); const k = s / G.w, dot = (p, r, c) => { x.fillStyle = c; x.beginPath(); x.arc(mx + clamp((p.x + G.ox) * k, 2, s - 2), my + clamp((p.y + G.oy) * k, 2, sh - 2), r, 0, TAU); x.fill(); };
     G.draw?.(x, mx, my, s, sh); for (const o of G.places) dot(o, o.r * k, o.c); for (const p of A.map) if (p.id !== A.id) dot(p, U * (p.bot ? .0035 : .006), p.bot ? G.dot : '#e0245e'); const own = KITS[this.id]?.spot?.(A.me) || A.me; dot(own, U * .0085, INK); dot(own, U * .006, '#ffb400');
-    x.font = `700 ${z * .92}px Rubik,system-ui,sans-serif`; x.lineJoin = 'round'; x.lineWidth = z * .25; x.strokeStyle = INK; const L = A.link.online ? [fill(w.people, { n: A.people }), ...(A.total > A.people ? [fill(w.bots, { n: A.total - A.people })] : [])] : [w.offline]; A.panel = { x: mx + Math.max(side ? s : wide, s) + z, y: my + sh + z * 2.6, top: Y - z }; L.forEach((l, i) => { const m = x.measureText(l).width, most = Math.max(wide, U * .42); x.save(); x.translate(mx, my + sh + z * (.9 + i * 1.15)); if (m > most) x.scale(most / m, 1); x.textAlign = 'left'; x.strokeText(l, 0, 0); x.fillStyle = i ? '#c9d4ee' : '#fff'; x.fillText(l, 0, 0); x.restore(); });
+    x.font = `700 ${z * .92}px Rubik,system-ui,sans-serif`; x.lineJoin = 'round'; x.lineWidth = z * .25; x.strokeStyle = INK; const L = KITS[this.id]?.note ? this[KITS[this.id].note]() : A.link.online ? [fill(w.people, { n: A.people }), ...(A.total > A.people ? [fill(w.bots, { n: A.total - A.people })] : [])] : [w.offline]; A.panel = { x: mx + Math.max(side ? s : wide, s) + z, y: my + sh + z * 2.6, top: Y - z }; L.forEach((l, i) => { const m = x.measureText(l).width, most = Math.max(wide, U * .42); x.save(); x.translate(mx, my + sh + z * (.9 + i * 1.15)); if (m > most) x.scale(most / m, 1); x.textAlign = 'left'; x.strokeText(l, 0, 0); x.fillStyle = i ? '#c9d4ee' : '#fff'; x.fillText(l, 0, 0); x.restore(); });
   },
   // Üç boyut açılamazsa: tam tepeden düz çizim.
   arenaFlat(x, A, P, mine, others, t) {
