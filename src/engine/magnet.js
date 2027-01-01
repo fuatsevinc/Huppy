@@ -1,5 +1,5 @@
 // Mıknatıs labirenti: parmak bir mıknatıstır, çelik top labirentte onun peşinden gelir. Duvar topu tutar ama mıknatısın çekmesini kesmez.
-// Labirent hep yatay hesaplanır; dar ekranda yalnızca çizimi çevrilir.
+// Labirent hep yatay hesaplanır; dar ekranda yalnızca çizimi çevrilir. Sahne magnet3d.js'tedir; açılamazsa düz çizim sürer.
 import { GAMES, Game, SPRITES, sticker } from './games.js';
 import { T } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', FONT = 'Rubik,system-ui,sans-serif', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), pickOne = a => a[Math.random() * a.length | 0], D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -11,7 +11,7 @@ export const MAZES = {
   orta: { size: [[5, 3], [5, 3], [6, 3], [6, 3], [6, 4]], pits: 1, reds: 0, time: 50 },
   zor: { size: [[6, 3], [6, 3], [6, 4], [6, 4], [6, 4]], pits: 1, reds: 1, time: 50 },
 };
-GAMES.push({ id: 'magnet', icon: 'nal', art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'yıldız'], behind: true, modes: Object.keys(MAZES).map(id => ({ id, stars: [5, 9, 13] })) });
+GAMES.push({ id: 'magnet', icon: 'nal', art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'yıldız'], behind: true, load: root => import('./magnet3d.js').then(m => m.open(root)), modes: Object.keys(MAZES).map(id => ({ id, stars: [5, 9, 13] })) });
 SPRITES.push('nal');
 
 const cellAt = (a, i) => ({ x: i % a + .5, y: (i / a | 0) + .5 });
@@ -55,7 +55,7 @@ Object.assign(Game.prototype, {
   magnetPlace() {
     const { U, W, H } = this, { a, b } = this.magnet_.M, tall = H > W, slim = H > W * 1.5, top = tall ? U * (slim ? .64 : .54) : H * .3, end = tall ? H - U * (slim ? .32 : .26) : H * .885, w = W * (tall ? .94 : .8);
     // Labirent ekrana hangi yönde büyük sığıyorsa öyle çizilir.
-    const fit = (c, r) => Math.min(w / (c + .24), (end - top) / (r + .24), U * .3), flip = fit(b, a) > fit(a, b), u = flip ? fit(b, a) : fit(a, b);
+    const fit = (c, r) => Math.min(w / (c + .52), (end - top + H * .015) / (r + .52), U * .3), flip = fit(b, a) > fit(a, b), u = flip ? fit(b, a) : fit(a, b);
     return { u, flip, x: W / 2 - (flip ? b : a) * u / 2, y: (top + end) / 2 - (flip ? a : b) * u / 2, text: tall ? { x: W * .5, y: U * (slim ? .55 : .455), z: U * .05, w: W * .92 } : { x: W * .4, y: H * .2, z: H * .055, w: W * .42 }, dots: tall ? { x: W * .5, y: U * (slim ? .45 : .385) } : { x: W * .4, y: H * .085 } };
   },
   magnetAt(p, P = this.magnetPlace()) { return P.flip ? { x: P.x + p.y * P.u, y: P.y + p.x * P.u } : { x: P.x + p.x * P.u, y: P.y + p.y * P.u }; },
@@ -81,10 +81,11 @@ Object.assign(Game.prototype, {
   magnetWord() { const Q = this.magnet_, w = T.magnetWords; if (Q.phase === 'won') return w[Q.end]; if (Q.phase === 'lost') return w[Q.why]; return Q.taught < 1.2 ? w[this.touch ? 2 : 1] : w[0]; },
 
   // ---- çizim
-  magnetDraw(x) {
-    const Q = this.magnet_; if (!Q || this.over) return; const { U, W, H } = this, P = this.magnetPlace(), { u } = P, { M, ball } = Q, t = this.clock, cam = !this.touch, at = i => this.magnetAt(cellAt(M.a, i), P);
-    const label = (s, X, Y, z, w, c = '#fff') => { x.font = `700 ${z}px ${FONT}`; const m = x.measureText(s).width || 1; if (m > w) x.font = `700 ${z * w / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = z * .22; x.strokeText(s, X, Y); x.fillStyle = c; x.fillText(s, X, Y); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam && !this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5b3fc4'); g.addColorStop(1, '#2a1f78'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+  // Çekim çizgileri yakınken belirginleşir.
+  magnetLines(x, m, c, u, t) { if (!m) return; const { ball, at } = this.magnet_; const d = D(at, ball), s = clamp(pull(d) / 9, 0, 1); if (d > .4 && s > .12) { const nx = -(m.y - c.y) / (d * u), ny = (m.x - c.x) / (d * u); for (const b of [-1, 0, 1]) { x.beginPath(); x.moveTo(m.x, m.y); x.quadraticCurveTo((m.x + c.x) / 2 + nx * b * u * .35, (m.y + c.y) / 2 + ny * b * u * .35, c.x, c.y); x.setLineDash([u * .05, u * .1]); x.lineDashOffset = -t * u * .8; x.strokeStyle = `rgba(16,150,60,${s})`; x.lineWidth = u * .04; x.stroke(); } x.setLineDash([]); } },
+  magnetFlat(x, P, t, cam) {
+    const Q = this.magnet_, { W, H } = this, { u } = P, { M, ball } = Q, at = i => this.magnetAt(cellAt(M.a, i), P);
+    if (!cam && !this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5b3fc4'); g.addColorStop(1, '#2a1f78'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     this.handsBehind?.(x);   // gerçek el labirentin arkasında kalır
     const w = P.flip ? M.b * u : M.a * u, h = P.flip ? M.a * u : M.b * u; x.beginPath(); x.roundRect(P.x - u * .12, P.y - u * .12, w + u * .24, h + u * .24, u * .16); x.fillStyle = cam ? '#fff3d680' : '#fff3d6'; x.fill();
     x.fillStyle = cam ? '#ffd98a50' : '#ffe3a8'; for (let i = 0; i < M.a * M.b; i++) if ((i % M.a + (i / M.a | 0)) % 2) { const p = at(i); x.fillRect(p.x - u / 2, p.y - u / 2, u, u); }
@@ -95,9 +96,15 @@ Object.assign(Game.prototype, {
     for (const [c, k] of [[INK, WALL * 2.6], ['#2f7bff', WALL * 1.7], ['#8fc0ff', WALL * .5]]) { x.beginPath(); for (const [a, b, c, d] of M.walls) { const p = this.magnetAt({ x: a, y: b }, P), q = this.magnetAt({ x: c, y: d }, P); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); } x.strokeStyle = c; x.lineWidth = u * k; x.stroke(); }
     // Çelik top ve onu mıknatısa bağlayan çekim çizgileri. Çizgiler yakınken belirginleşir.
     const c = this.magnetAt(ball, P), k = Q.phase === 'lost' ? clamp(1 - Q.t * 1.6, 0, 1) : 1, m = Q.phase === 'roll' && Q.at ? this.magnetAt(Q.at, P) : null;
-    if (m) { const d = D(Q.at, ball), s = clamp(pull(d) / 9, 0, 1); if (d > .4 && s > .12) { const nx = -(m.y - c.y) / (d * u), ny = (m.x - c.x) / (d * u); for (const b of [-1, 0, 1]) { x.beginPath(); x.moveTo(m.x, m.y); x.quadraticCurveTo((m.x + c.x) / 2 + nx * b * u * .35, (m.y + c.y) / 2 + ny * b * u * .35, c.x, c.y); x.setLineDash([u * .05, u * .1]); x.lineDashOffset = -t * u * .8; x.strokeStyle = `rgba(16,150,60,${s})`; x.lineWidth = u * .04; x.stroke(); } x.setLineDash([]); } }
+    this.magnetLines(x, m, c, u, t);
     if (Q.phase !== 'won' || Q.end === 7) steel(x, c.x, c.y, BALL * u * k, Q.turn);
     if (m) magnetShape(x, m.x, m.y, u * .62, Math.atan2(c.y - m.y, c.x - m.x) - TAU / 4, MINE, D(Q.at, ball) < .45 ? .55 : 1);
+  },
+  magnetDraw(x) {
+    const Q = this.magnet_; if (!Q || this.over) return; const { U, W, H } = this, P = this.magnetPlace(), { u } = P, { ball } = Q, t = this.clock, cam = !this.touch;
+    const label = (s, X, Y, z, w, c = '#fff') => { x.font = `700 ${z}px ${FONT}`; const m = x.measureText(s).width || 1; if (m > w) x.font = `700 ${z * w / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = z * .22; x.strokeText(s, X, Y); x.fillStyle = c; x.fillText(s, X, Y); };
+    const S = this.view?.scene?.magnets ? this.view.scene : null; x.save(); x.lineCap = x.lineJoin = 'round';
+    if (S) { const c = this.magnetAt(ball, P), m = Q.phase === 'roll' && Q.at ? this.magnetAt(Q.at, P) : null, now = performance.now(); this.handsBehind?.(x); x.drawImage(S.render({ Q, P, W, H, t, cam, dt: Math.min(.1, (now - (this.magnetLast || now)) / 1000), hand: m && { ...m, near: D(Q.at, ball) < .45 }, aim: m ? Math.atan2(c.y - m.y, c.x - m.x) - TAU / 4 : 0 }), 0, 0, W, H); this.magnetLast = now; this.magnetLines(x, m, c, u, t); } else this.magnetFlat(x, P, t, cam);
     const f = clamp(Q.left / MAZES[this.mode.id].time, 0, 1), o = P.dots, N = MAZES[this.mode.id].size.length, bw = U * .3; for (let i = 0; i < N; i++) { const n = Q.done[i]; x.beginPath(); x.arc(o.x - U * .06 + (i - N) * U * .055, o.y, U * (i === Q.k ? .018 : .015), 0, TAU); x.fillStyle = n === undefined ? i === Q.k ? '#fff' : '#ffffff60' : ['#8f8aa8', '#ff9d3d', '#ffcb2e', '#3ed35c'][n]; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .005; x.stroke(); }
     x.beginPath(); x.roundRect(o.x, o.y - U * .016, bw, U * .032, U * .016); x.fillStyle = '#1c1430b0'; x.fill(); if (f > .02) { x.beginPath(); x.roundRect(o.x, o.y - U * .016, bw * f, U * .032, U * .016); x.fillStyle = f > .3 ? '#3ed35c' : '#ff5a6e'; x.fill(); } x.beginPath(); x.roundRect(o.x, o.y - U * .016, bw, U * .032, U * .016); x.strokeStyle = '#fff'; x.lineWidth = U * .005; x.stroke();
     label(this.magnetWord(), P.text.x, P.text.y, P.text.z, P.text.w, Q.phase === 'lost' || Q.end === 7 ? '#ffd0d6' : '#fff'); x.restore();
