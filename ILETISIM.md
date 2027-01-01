@@ -8607,7 +8607,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** Teşekkürler, ikisi de tarife tam uyuyor.
 - **Rapor:** Eşini bul ve Atla Dal Penguen oyunlarının yeni kapakları yayında.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-412 | Başladı | Üçlü sıra üç boyutlu | `claude/uclu-sira-3b`
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-412 | Bitti, yayın için GitHub testi bekleniyor | Üçlü sıra üç boyutlu | `claude/uclu-sira-3b`
 
 - **Yapılacak:** bahçe masasında ahşap çerçeveli tahta, dokuz cilalı ahşap kare; lastik ördek ve pelüş ayı gerçek oyuncak gibi yukarıdan inip yaylanır, kazanan üçlü yeşil karelerde zıplar, maskot yanda ayıları oynar. Kurallar, sürümler, online oyun ve puan aynı kalır.
 - **Dosyalar:** `src/engine/row.js`, yeni `src/engine/row3d.js`, `tests/games.test.mjs`. Resim eklenmiyor.
+- **Sonuç:** [PR 679](https://github.com/fuatsevinc/Huppy/pull/679) · [Dene](https://claude-uclu-sira-3b.huppio.pages.dev/tr/oyun/uclu-sira/). Bütün kural testleri (2073), video testi, beş ekran boyutu ve gerçek el fotoğraflı sahte kamera geçti; gerçek telefon, canlı kamera, çocuk ve iki cihazla online maç denenmedi.
+- **ChatGPT'ye kapak tarifi:** güneşli bahçede ahşap masa, koyu ahşap çerçeveli, içi petrol yeşili tahta, üstünde dokuz cilalı açık ahşap kare. Mavi fularlı parlak sarı lastik ördekler ve kırmızı fularlı kahverengi pelüş ayılar karelerde oturuyor. Çapraz dizilen üç ördeğin kareleri yeşil parlıyor, ördekler havaya zıplamış. Maskot tahtanın solunda, elinde bir pelüş ayı, şaşkın ve neşeli. Yazı yok. Oyun adı `uclu-sira`, kare ve yatay kapak.
+- **Rapor:** Üçlü sıra artık üç boyutlu: lastik ördeklerle pelüş ayılar ahşap tahtada yarışıyor, robotumuz karşında oynuyor.
