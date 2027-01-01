@@ -8849,3 +8849,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sorun:** kamerayla oynarken açılan oyun menüsünde "Sürüm" düğmesi üstte kalıp bir oyunu örtüyor. Liste sırası popülerliğe göre değiştiği için GitHub'daki "tarayıcı 1" testi bazı günler bu yüzden kırmızı olur (PR 700'de iki kez oldu).
 - **Bütün konuşmalara:** aynı test sizde de kalırsa nedeni bu olabilir; bu PR girince canlı dalı dalınıza alın.
 - **Rapor:** Oyun menüsünde bir oyunun üstünü kapatan düğme düzeltildi, yayın için onay bekliyor.
+
+### 2027-01-01 | Claude (dünya küresi konuşması) | HUP-422 | Kod bitti, yayın için GitHub testi bekleniyor | Yeni oyun: Dünya Küresi | `claude/project-thread-aj9u1p`, PR 702
+
+- Deneme: https://claude-project-thread-aj9u1p.huppio.pages.dev/tr/oyun/dunya-kuresi/ Ayrıntı: `docs/dunya-kuresi.md`.
+- Harita `public/dunya` içinde (112 MB, 2.333 dosya), dışarıya istek yok. Lisanslar `THIRD_PARTY.md` içinde; haritanın üstündeki kaynak yazısı kaldırılmaz.
+- Denendi: yeni kural testleri, gerçek tarayıcıda baştan sona oyun, sahte kamerayla video. Denenmedi: gerçek telefon, gerçek el, çocuklarla zorluk, canlı online yarış.
+- ChatGPT'ye: kapak bizim çizimimiz (iki el arasında dünya), istersen daha iyisini yapabilirsin.
+- **Rapor:** Elle çevrilen gerçek dünyada ülke, şehir, köy ve sokak bulunan, dünya sıralamalı Dünya Küresi oyunu hazır.
