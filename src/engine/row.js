@@ -2,7 +2,7 @@
 import { GAMES, Game, SPRITES, sprite } from './games.js';
 import './seek.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), INK = '#1c1430', pickOne = a => a[Math.random() * a.length | 0];
-GAMES.push({ id: 'row', icon: 'üçlü', modes: [{ id: 'kolay', stars: [3, 6, 9] }, { id: 'zor', stars: [1, 3, 6] }, { id: 'kayan', stars: [3, 6, 9] }, { id: 'iki', stars: [1, 2, 3] }] });
+GAMES.push({ id: 'row', icon: 'üçlü', glass: true, load: root => import('./row3d.js').then(m => m.open(root)), modes: [{ id: 'kolay', stars: [3, 6, 9] }, { id: 'zor', stars: [1, 3, 6] }, { id: 'kayan', stars: [3, 6, 9] }, { id: 'iki', stars: [1, 2, 3] }] });
 SPRITES.push('üçlü');
 const TEAM = ['#1e7bff', '#ff3d5a'], TILE = ['#cfe6ff', '#ffd3da'], TOY = ['ördek', 'ayı'], HOLD = .5, WINS = 3, ROUNDS = 5;
 export const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
@@ -22,7 +22,7 @@ export function robotMove(mode, B, who = 1, order = [[], []]) {
 }
 
 Object.assign(Game.prototype, {
-  rowPlace() { const { U, W, H } = this, tall = H > W, S = tall ? Math.min(W * .88, H * .5) : H * .64, x = W / 2 - S / 2, y = tall ? H * .57 - S / 2 : H * .235, s = S / 3; return { S, s, x, y, at: Array.from({ length: 9 }, (_, i) => ({ x: x + (i % 3 + .5) * s, y: y + ((i / 3 | 0) + .5) * s })), chips: tall ? { x: W / 2, y: U * .45 } : { x: W * (this.duel ? .37 : .44), y: H * .115 } }; },
+  rowPlace() { const { U, W, H } = this, tall = H > W, S = tall ? Math.min(W * .84, H * .5) : H * .64, x = W / 2 - S / 2, y = tall ? H * .57 - S / 2 : H * .235, s = S / 3; return { S, s, x, y, at: Array.from({ length: 9 }, (_, i) => ({ x: x + (i % 3 + .5) * s, y: y + ((i / 3 | 0) + .5) * s })), chips: tall ? { x: W * .64, y: U * .45 } : { x: W * (this.duel ? .37 : .4), y: H * .115 }, bot: tall ? { x: W * .19, y: y - U * .05, s: U * .25 } : { x: (W / 2 - S / 2) * .47, y: H * .66, s: Math.min(H * .28, W * .15) } }; },
   rowSpots() { const P = this.rowPlace(); return P.at.map((p, i) => ({ ...p, i, r: P.s * .5 })); },
   // Elin başlayanı her turda değişir.
   rowDeal() { const o = this.row_, round = (o?.round ?? -1) + 1; this.row_ = { B: Array(9).fill(null), age: Array(9).fill(0), hold: Array(9).fill(0), order: [[], []], round, turn: (round + (this.duel?.first === false ? 1 : 0)) % 2, wins: o?.wins || [0, 0], line: null, think: 1, end: 0, moves: 0, last: false }; },
@@ -48,15 +48,18 @@ Object.assign(Game.prototype, {
   rowDraw(x) {
     const Q = this.row_; if (!Q || this.over) return; const { U } = this, P = this.rowPlace(), { S, s } = P, t0 = this.clock;
     const box = (X, Y, w, h, q, c, line = INK, lw = U * .006) => { x.beginPath(); x.roundRect(X, Y, w, h, q); x.fillStyle = c; x.fill(); if (line) { x.strokeStyle = line; x.lineWidth = lw; x.stroke(); } };
-    x.save(); x.lineJoin = x.lineCap = 'round'; const m = s * .08; box(P.x - m, P.y - m + s * .05, S + m * 2, S + m * 2, s * .2, '#0006', null); box(P.x - m, P.y - m, S + m * 2, S + m * 2, s * .2, '#ffcb2e', INK, U * .008);
+    x.save(); x.lineJoin = x.lineCap = 'round'; const scene = this.view?.scene?.trio ? this.view.scene : null, ring = (p, i) => { if (Q.hold[i] > .04) { x.strokeStyle = TEAM[Q.turn]; x.lineWidth = U * .014; x.beginPath(); x.arc(p.x, p.y, s * .3, -TAU / 4, -TAU / 4 + TAU * clamp(Q.hold[i] / HOLD, 0, 1)); x.stroke(); } };
     const old = this.mode.id === 'kayan' && !Q.end && Q.order[Q.turn].length === 3 ? Q.order[Q.turn][0] : -1;
+    if (scene) { const now = performance.now(); scene.seat(P, this.W, this.H, !this.touch); const art = scene.render({ Q, old, bot: this.mode.id !== 'iki' && (!this.duel || !!this.duel.robot), duo: this.mode.id === 'iki', t: t0, dt: Math.min(.1, (now - (this.rowLast || now)) / 1000) }); this.rowLast = now; x.globalAlpha = this.touch ? 1 : .92; x.drawImage(art, 0, 0, this.W, this.H); x.globalAlpha = 1; P.at.forEach(ring); } else {
+    const m = s * .08; box(P.x - m, P.y - m + s * .05, S + m * 2, S + m * 2, s * .2, '#0006', null); box(P.x - m, P.y - m, S + m * 2, S + m * 2, s * .2, '#ffcb2e', INK, U * .008);
     P.at.forEach((p, i) => {
       const v = Q.B[i], q = s * .9, win = Q.line?.includes(i); box(p.x - q / 2, p.y - q / 2, q, q, s * .15, v === null ? '#fff8e6' : TILE[v], v === null ? '#e0a82a' : TEAM[v], s * (win ? .06 : .03));
       // Kayan taşlarda sırada kalkacak olan taş soluklaşıp yanıp söner.
       if (v !== null) { const a = Math.min(1, Q.age[i] * 5), k = (1 + .35 * Math.sin(a * Math.PI) * (1 - a * .5)) * a * (win ? 1 + .06 * Math.sin(t0 * 9) : 1), d = q * .94 * k; x.globalAlpha = i === old ? .4 + .2 * Math.sin(t0 * 7) : 1; x.drawImage(sprite(TOY[v]), p.x - d / 2, p.y - d / 2, d, d); x.globalAlpha = 1; }
-      if (Q.hold[i] > .04) { x.strokeStyle = TEAM[Q.turn]; x.lineWidth = U * .014; x.beginPath(); x.arc(p.x, p.y, s * .3, -TAU / 4, -TAU / 4 + TAU * clamp(Q.hold[i] / HOLD, 0, 1)); x.stroke(); }
+      ring(p, i);
     });
     if (Q.line) { const a = P.at[Q.line[0]], b = P.at[Q.line[2]], f = clamp((2 - Q.end) * 3, 0, 1); for (const [c, w] of [[INK, .1], ['#7dff9b', .06]]) { x.strokeStyle = c; x.lineWidth = s * w; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f); x.stroke(); } }
+    }
     // Oyuncular ve kazandıkları eller. Sırası gelen büyür, robotun anteni vardır.
     for (const i of [0, 1]) {
       const on = Q.end > 0 ? Q.line && Q.B[Q.line[0]] === i : Q.turn === i, w = U * .25, h = U * .12 * (on ? 1.1 + .03 * Math.sin(t0 * 6) : .9), cx = P.chips.x + (i ? 1 : -1) * U * .14, Y = P.chips.y, q = h * 1.02, bot = i && this.mode.id !== 'iki' && (!this.duel || this.duel.robot); x.globalAlpha = on ? 1 : .65;

@@ -1169,6 +1169,16 @@ test('üçlü sıra: kamerada üstünden geçmek taş koymaz, durmak koyar; dön
   const g = new Game('row', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }; g.wait = 0; g.update(1 / 60, [h]); const S = g.rowSpots(); for (let i = 0; i < 50; i++) { h.l[8] = { x: i * 26, y: S[4].y }; g.update(1 / 60, [h]); } assert.ok(g.row_.B.every(v => v === null)); h.l[8] = { x: S[4].x, y: S[4].y }; for (let i = 0; i < 40; i++) g.update(1 / 60, [h]); assert.equal(g.row_.B[4], 0); assert.equal(g.turned(390, 844).row_, g.row_);
 });
 
+test('üçlü sıra: üç boyutlu sahneye kurallar gider, yerler aynı kalır, sahnesiz çizim de hatasızdır', () => {
+  const ctx = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ctx, set: (o, k, v) => (o[k] = v, true) }), was = globalThis.document; globalThis.document ??= { createElement: () => ({ getContext: () => ctx }) };
+  try { for (const mode of ['kolay', 'zor', 'kayan', 'iki']) for (const [W, H] of [[1280, 720], [720, 1280], [1280, 591], [640, 960]]) {
+    const { g } = rower(mode, W, H), Q = g.row_, before = g.rowSpots().map(p => [p.x, p.y]), P = g.rowPlace(), got = []; for (const [i, w] of [[0, 0], [1, 1], [2, 0], [3, 1], [4, 0], [5, 1]]) { Q.turn = w; g.rowPut(i); } Q.hold[8] = .2; g.rowDraw(ctx); g.view = { scene: { trio: true, seat: (...a) => got.push(a), render: o => (got.push(o), {}) } }; g.rowDraw(ctx);
+    assert.equal(got[0][0].at.length, 9); assert.equal(got[1].Q, Q); assert.equal(got[1].bot, mode !== 'iki'); assert.equal(got[1].old, mode === 'kayan' ? 0 : -1); assert.ok(got[1].dt >= 0); assert.deepEqual(g.rowSpots().map(p => [p.x, p.y]), before);
+    // Maskot tahtanın üstüne binmez.
+    const B = P.bot; assert.ok(W > H ? B.x + B.s * .35 < P.x && B.x - B.s * .35 > 0 : B.y < P.y && B.x - B.s * .35 > 0, `${W}x${H}: maskot tahtanın üstünde`);
+  } } finally { globalThis.document = was; }
+});
+
 // --- Hava hokeyi ---
 const icer = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('hockey', W, H, null, { touch, mode }), t = new Touch(); g.wait = 0; const step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; step(1); return { g, t, step, Q: g.hockey_ }; };
 
