@@ -23,6 +23,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [about, ...(SITE.ur
     <article class="prose">{asked && <h2 class="asked">{asked}</h2>}<p class="lead">{game.about}</p>
       <h2>{ui.howTo}</h2><ol>{game.steps.map(s => <li>{s}</li>)}</ol>
       <h2>{ui.tips}</h2><ul>{game.tips.map(s => <li>{s}</li>)}</ul>
+      {game.id === 'globe' && <p><small>© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>, <a href="https://overturemaps.org" rel="noopener">Overture Maps</a> · © ESA WorldCover 2021, modified Copernicus Sentinel data (2021) · Natural Earth · NASA Blue Marble</small></p>}
       <h2>{ui.unseen}</h2><p>{game.category === 'beden' ? ui.unseenBody : ui.unseenHand} <a href={`/${lang}/nasil-calisir/`}>{ui.moreHelp}</a></p></article>
     <AdSlot slot="game" kule />
   </div>
