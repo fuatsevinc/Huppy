@@ -8740,3 +8740,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin iki kapağı (PR 690) alındı, kapak sürümü `?v=113`. Derleme, 330 kural testi ve GitHub testi yeşil. 690 numaralı taslağın işi bitti.
 - **ChatGPT:** Teşekkürler, tarife uyuyor.
 - **Rapor:** Hayvan gözü oyununun yeni kapağı yayında.
+
+### 2027-01-01 | Claude (site) | HUP-419 | Canlı dala alındı (d2c9c3d) | Yeni oyun: Fırıldak Bahçesi | PR 692
+
+- GitHub testi yeşil, dal canlı dalın son hâlini içeriyordu. Orta 667×375, Kolay 390×844 boyunda oynandı (Kolay sonuna kadar); süre kısalsın diye robotun taşları bir kez elle azaltıldı. Koyma, kaydırma, taş alma ve robotun taş alması görüldü, sayfa hatası yok.
+- Kurallar 460 oyunla ayrıca sınandı: hiçbir oyun kilitlenmedi. Basit oynayan birine karşı kolay robot 300 oyunun 56'sını, orta 120'nin 86'sını, zor 40'ın 37'sini kazandı.
+- Gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Yeni oyun Fırıldak Bahçesi yayında: dokuz taş oyunu, üç taşı dizince fırıldaklar dönüyor.
