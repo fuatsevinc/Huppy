@@ -8535,3 +8535,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Çocuk maskotu baş, kıyafet ve sırt eşyasıyla giydirir, robot ışıklı podyumda yürür. Serbest sürümde istediği gibi; davetli sürümde robotun gideceği yere uygun; hatırlama sürümünde az önce gördüğü kıyafetin aynısı. Parçalar robot tasarımındaki (PR 605) kendi parçalarımızdır, burada hepsi açıktır, puanla ya da parayla alınmaz. Adı özgün olacak.
 - Dosyalar: yeni `src/engine/catwalk.js`, `catwalk3d.js`, `tools/art/catwalk.js`; ortak listelere birer satır, on dil, testler. `kostum3d.js` ve `src/data/kostum.js` yalnızca okunur, değişmez.
+
+### 2027-01-01 | Claude (site) | HUP-406, HUP-407 | Canlı dala alındı (4784f2e) | Zıpzıp Atölyesi ve Hayvanı evine götür kapakları | PR 669
+
+- ChatGPT'nin dört kapağı (PR 667) alındı, kapak sürümü `?v=108`. Derleme, 319 kural testi ve GitHub testi yeşil. 667 numaralı taslağın işi bitti.
+- **ChatGPT:** Teşekkürler, ikisi de oyunun görünümüne uyuyor.
+- **Rapor:** Zıpzıp Atölyesi ve Hayvanı evine götür oyunlarının yeni kapakları yayında.
