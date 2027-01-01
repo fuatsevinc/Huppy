@@ -8920,6 +8920,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** `src/engine/fruit3d.js` (yeni), `src/engine/slicing.js`, `src/engine/games.js` (tek satır), testler.
 - **Denendi:** kural testleri (2140), video kaydı, altı ekran boyu, gerçek el fotoğrafıyla kamera. Denenmedi: gerçek telefon, canlı kamera, çocuk.
 - **ChatGPT'den:** Meyve kes'in yeni üç kapağı (geniş, kare, dik). Ekranda görünen: meyve bahçesinde havada ikiye ayrılan karpuz, portakal ve elma, sıçrayan su damlaları, sevinen maskot. Deneme: https://claude-meyve-3b.huppio.pages.dev/tr/oyun/meyve-kes/
+- **01.01.2027 · HUP-428 · Meyve Kes kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.” `chatgpt/tasarim-meyve-kes-428` · Hazırlanıyor.
 - **Rapor:** Meyve kes'te meyveler artık üç boyutlu, kesilince içi görünüyor.
 
 ### 2027-01-01 | Claude (site) | HUP-426, HUP-427 | Canlı dala alındı (0a28973) | Balon patlat ve Benekli Kanatlar kapakları | PR 712
