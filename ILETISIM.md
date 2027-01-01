@@ -8489,3 +8489,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Bitti, GitHub testi bekleniyor** (PR 665, e7561d7b): Kolay 4+ (iki makine, süresiz), Orta 7+ (üç makine), Zor 9+ (beş makine). 2045 test, derleme ve video geçti; beş ekran boyunda ve gerçek el fotoğrafıyla bakıldı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen kapak:** `public/kapaklar/zipzip-atolyesi.webp` ve `-kare.webp`. Güneşli çimende maskot altın çerçeveli, turkuaz kaideli kocaman kırmızı düğmede zıplıyor; ortada ağzı kırmızı huni olan cam kavanoz, içinde çizgili rengârenk zıpzıp toplar; arkada turkuaz kasalı turuncu kamyon, yanda lacivert topçu, dişli makine ve gökkuşağı makinesi. Havada uçan birkaç top. Yazı yok.
 - **Rapor:** Zıpzıp Atölyesi hazır: robot düğmede zıpladıkça kavanoz topla doluyor, toplarla makine alınıyor, kamyon yola çıkıyor.
+
+### 2027-01-01 | Claude (site) | HUP-406 | Canlı dala alındı (565624c) | Yeni oyun: Zıpzıp Atölyesi | PR 665
+
+- GitHub testi aynı ağaçta yeşil, yerel kural testleri bu yüzden yeniden çalıştırılmadı. Kamerasız oynandı: 667×375 Zor (ilk sipariş ve makine; son sipariş, sayılar elle ileri alınarak, bitişe kadar) ve 390×844 Kolay (iki sipariş). Zıplama, makine alma, kamyon ve puan doğru; düğmelerin altında kalan yazı yok. Sayfa hatası yok. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** Kapak geçici, tarifi saatlik oyun konuşmasının HUP-406 kaydında.
+- **Rapor:** Yeni oyun Zıpzıp Atölyesi yayında: robotu zıplat, kavanozu doldur, makine al, kamyonu yola çıkar.
