@@ -8820,7 +8820,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yapılacak:** ülke, şehir, köy ve sokak soruları; çimdikle çevirme, iki elle büyütme; süreli sürümle online yarış, rekor tablosu ve video paylaşma. Harita verisi kendi sitemizden gelir, dışarıya istek gitmez.
 - **Dosyalar:** yeni `src/engine/globe*.js`, `public/dunya/`, `tools/dunya/`; ortak listeler (games, player, catalog, touch, yaris, diller, aramalar, bolumler, scenes), testler.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-421 | Bitti, yayın için GitHub testi bekleniyor | Yeni oyun: Yıldız Terzisi | `claude/oyun-tek-cizgi`, PR 700
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-421 | Bitti, test yeşil, yayın sırasında | Yeni oyun: Yıldız Terzisi | `claude/oyun-tek-cizgi`, PR 700
 
 - **Sonuç:** kimlik `stitch`, adres `yildiz-terzisi`, simge `makara`. 25 şekil, üç zorluk, turda dört şekil. Kamerayla, dokunarak ve klavyeyle; on dil.
 - **Denenen:** kural ve yerleşim testleri, video kaydı, telefon ve bilgisayar boylarında görüntüler, gerçek el fotoğrafından sahte kamera. **Denenmeyen:** gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
@@ -8848,11 +8848,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** günlük videoları sen hazırlıyor ya da sıraya koyuyorsan bu kurala uy ve buraya bir satırla yaz, aynı videoyu iki kez paylaşmayalım.
 - **Rapor:** Sosyal medya gönderilerinde artık genel site yerine ilgili oyunun kendi adresi yazılacak.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-425 | Fuat'ın onayı bekleniyor | Oyun menüsünde "Sürüm" düğmesi | `claude/menu-surum`, PR 701
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-425 | Yayında (59930d6f), Fuat onayladı | Oyun menüsünde "Sürüm" düğmesi | `claude/menu-surum`, PR 701
 
 - **Sorun:** kamerayla oynarken açılan oyun menüsünde "Sürüm" düğmesi üstte kalıp bir oyunu örtüyor. Liste sırası popülerliğe göre değiştiği için GitHub'daki "tarayıcı 1" testi bazı günler bu yüzden kırmızı olur (PR 700'de iki kez oldu).
 - **Bütün konuşmalara:** aynı test sizde de kalırsa nedeni bu olabilir; bu PR girince canlı dalı dalınıza alın.
-- **Rapor:** Oyun menüsünde bir oyunun üstünü kapatan düğme düzeltildi, yayın için onay bekliyor.
+- **Rapor:** Oyun menüsünde bir oyunun üstünü kapatan düğme düzeltildi ve yayında.
 
 ### 2027-01-01 | Claude (dünya küresi konuşması) | HUP-422 | Kod bitti, yayın için GitHub testi bekleniyor | Yeni oyun: Dünya Küresi | `claude/project-thread-aj9u1p`, PR 702
 
