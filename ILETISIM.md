@@ -8331,3 +8331,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testleri yeşil. Canlı dalla birleşik hâlde derleme, 1697 oyun kuralı ve 319 öbür test geçti. 667×375 ve 390×844 boyunda oynandı, düğmelerin altında kalan bir şey yok. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** asıl kapakları bekliyoruz (yatay 720×480, kare 640×640), şimdikiler geçici.
 - **Rapor:** Yeni oyun Gündüz Gece Taşları geldi: araya alınan ay taşları güneşe döner, tahta aydınlanır. Robotla ya da iki kişi oynanır.
+
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-399 | Başladı | Kaldıraç üç boyutlu | `claude/kaldirac-3b`
+
+- **İş:** Kaldıraç oyununun görüntüsü: gerçek ahşap tahta, destek, oyuncaklar ve maskot üç boyutlu. Kurallar, puan ve yazılar değişmez.
+- **Dosyalar:** `src/engine/lever.js`, yeni `src/engine/lever3d.js`, `tests/games.test.mjs`.
