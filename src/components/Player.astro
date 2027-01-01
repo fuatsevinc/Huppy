@@ -12,7 +12,7 @@ const SOCIAL = [['Instagram', 'https://www.instagram.com/'], ['TikTok', 'https:/
   <div id="stage">
     <video id="src" playsinline muted autoplay></video><canvas id="out"></canvas><canvas id="hud"></canvas>
     <div id="hint" role="status"><span></span></div>
-    <div id="again2" hidden><button id="replay" data-h>{t.again}</button><button id="other" data-h>{t.other}</button><button id="film" data-h>{t.film}</button><button id="siralar" data-h hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.5 5M17 6h3c0 3-1 5-3.5 5M12 14v4M8 20h8"/></svg>{rec.board}</button></div>
+    <div id="again2" hidden><button id="replay" data-h>{t.again}</button><button id="other" data-h>{t.other}</button><button id="film" data-h>{t.film}</button><button id="meydan" data-h hidden>{t.globeWords.meydan}</button><button id="siralar" data-h hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.5 5M17 6h3c0 3-1 5-3.5 5M12 14v4M8 20h8"/></svg>{rec.board}</button></div>
     <div id="kazanc" role="status" data-yazi={JSON.stringify(win)} hidden><b></b><p></p><small></small><button id="kartac" data-h>{win.open}</button><em id="siram"></em></div>
     <button id="ver" data-h hidden></button>
     <div id="time" hidden>0:00</div>

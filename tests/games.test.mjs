@@ -8043,3 +8043,42 @@ test('meyve yakala: üç boyutlu bahçe oyunun yerlerini alır, sahne yokken dü
     }
   } finally { globalThis.document = old; }
 });
+
+// Dünya Küresi: gerçek harita dosyalarıyla (public/dunya), ekran kartı olmadan.
+const atlasOf = async lang => { const { Atlas } = await import('../src/engine/globe-data.js'), { createReadStream } = await import('node:fs'), { Readable } = await import('node:stream'); return new Atlas('/', lang, async u => { const f = new URL('../public' + u.split('?')[0], import.meta.url); return existsSync(f) ? { ok: true, json: async () => JSON.parse(readFileSync(f, 'utf8')), body: Readable.toWeb(createReadStream(f)) } : { ok: false, status: 404 }; }).open(); };
+const globeGame = (A, mode, o = {}) => { const g = new Game('globe', ...(o.size || [1280, 720]), null, { touch: !o.cam, mode }); g.wait = 0; g.view = { scene: { globe: true, atlas: A, alive: false, flat() {}, map() {}, net: { tags: [] } } }; return g; };
+const globeWait = async g => { for (let i = 0; i < 400 && g.globe_?.phase !== 'sor' && !g.over; i++) { g.update(1 / 30, g.touch ? [] : [{ id: 9, hs: 100, l: handAt('open', 300, 650, 200) }]); await new Promise(r => setTimeout(r, 1)); } assert.ok(g.over || g.globe_.phase === 'sor', 'soru gelmedi'); };
+test('dünya küresi: sorular haritada gerçekten var, Ostdorf bulunur, bağlantı aynı soruları açar', async () => {
+  const { far, toLines, TYPES, HOME, TOWNS } = await import('../src/engine/globe-data.js');
+  for (const l of LANGS) { const A = await atlasOf(l), w = texts(l).play.globeWords; assert.equal(Object.keys(w).length, 26, l); assert.ok(A.lands.filter(c => c.ask).length > 150); for (const id of TOWNS[l]) assert.ok(A.streets[id], id); for (const c of HOME[l]) assert.ok(A.index.ulke[c], c); }
+  const A = await atlasOf('de'), pick = dice(4711), used = new Set(), all = []; for (const t of Object.keys(TYPES)) for (let i = 0; i < 12; i++) { const q = await A.ask(t, used, pick); assert.ok(q.name && Math.abs(q.x) <= 180 && Math.abs(q.y) <= 90, JSON.stringify(q)); if (t === 'ulke') assert.ok(A.landAt(q.x, q.y)?.cc === q.cc || A.lands.some(l => l.cc === q.cc && l.rings.some(r => r.some((x, i) => i % 2 === 0 && x === q.x && r[i + 1] === q.y))), q.name); if (t === 'sokak') assert.ok(toLines(q.lines, q.x, q.y) < .01, q.name); all.push(q); }
+  const [k] = A.seen([8.83, 48.29, 8.85, 48.31], true), T = await A.need(k), o = T.places.find(p => p.name === 'Ostdorf'); assert.ok(o?.ask && far(o.x, o.y, 8.84, 48.302) < 1, 'Ostdorf haritada');
+  const list = [{ type: 'koy', name: 'Ostdorf', x: o.x, y: o.y }, ...[0, 12, 24, 36].map(i => all[i])], code = A.pack(list, 137), back = await A.unpack(code); assert.ok(code.length < 120); assert.equal(back.score, 137); assert.deepEqual(back.list.map(q => q.type + q.name), list.map(q => q.type + q.name)); for (const bad of ['', 'x', 'u1~', '<b>~1', 'k' + 'z'.repeat(9) + '~5', code + '0000']) assert.equal(await A.unpack(bad), null, bad);
+  assert.ok(Object.keys(A.index.ulke).length > 200); for (const s of A.index.yaprak) assert.ok(existsSync(new URL(`../public/dunya/k/y${s}.sik`, import.meta.url)), s); for (const s of A.index.orta) assert.ok(existsSync(new URL(`../public/dunya/k/o${s}.sik`, import.meta.url)), s);
+});
+test('dünya küresi: bütün sürümler sonuna kadar oynanır, puan doğru, ekran dönünce sürer', async () => {
+  const A = await atlasOf('tr'), { reward } = await import('../src/engine/globe.js'), modes = GAMES.find(g => g.id === 'globe').modes; assert.ok(reward('koy', 0, 1) > reward('koy', 0, .2)); assert.ok(reward('koy', 1, .5) < reward('koy', 0, .5));
+  for (const m of modes) {
+    let g = globeGame(A, m.id, { size: m.id === 'koy' ? [720, 1280] : [1280, 720] }), asked = 0; for (let guard = 0; guard < 60 && !g.over; guard++) {
+      await globeWait(g); if (g.over) break; const Q = g.globe_, q = Q.q; asked++; if (asked === 2) { const n = g.turned(g.H, g.W, { touch: true }); if (n) { n.view = g.view; n.wait = 0; g = n; } assert.equal(g.globe_.q, q); }
+      if (asked === 3) { const was = g.score; Object.assign(g.globe_.v, { lon: q.x > 0 ? q.x - 150 : q.x + 150, lat: -q.y / 2, z: 3 }); g.globePad = { pts: [], taps: [], wheel: 0, keys: { x: 0, y: 0, z: 0 }, go: true }; g.update(1 / 30, []); assert.equal(g.score, was); assert.notEqual(g.globe_.phase, 'bildi'); }
+      if (asked === 4) { g.globe_.left = .01; g.update(1 / 30, []); assert.equal(g.globe_.phase, 'kacti'); assert.equal(g.globe_.got.at(-1), 0); } else { g.globe_.fly = null; Object.assign(g.globe_.v, { lon: q.x, lat: q.y, z: { ulke: 6, sehir: 20, koy: 400, sokak: 9000 }[q.type] }); g.globePad = { pts: [], taps: [], wheel: 0, keys: { x: 0, y: 0, z: 0 }, go: true }; g.update(1 / 30, []); assert.equal(g.globe_.phase, 'bildi', `${m.id} ${q.type} ${q.name}`); }
+      const end = g.globe_.n; for (let i = 0; i < 200 && g.globe_.n === end && g.globe_.phase !== 'yukle' && !g.over; i++) g.update(1 / 30, []);
+    }
+    assert.ok(g.over, m.id); assert.equal(g.score, g.globe_.got.reduce((a, b) => a + b, 0)); if (g.globe_.total) { assert.equal(asked, g.globe_.total); const back = await A.unpack(g.globeCode()); assert.equal(back.score, g.score); assert.equal(back.list.length, asked); } else { assert.ok(asked > 10); assert.equal(g.globeCode(), ''); } const best = g.globe_.got.length * 40; assert.ok(m.stars[2] <= best, m.id);
+  }
+});
+test('dünya küresi: el küreyi tutup çevirir, iki el büyütür, işaret parmağı cevap verir', async () => {
+  const A = await atlasOf('tr'), g = globeGame(A, 'ulke', { cam: true }); await globeWait(g); const Q = g.globe_, P = g.globePlace(), step = (n, f) => { for (let i = 0; i < n; i++) g.update(1 / 30, f(i)); }, rest = () => step(3, () => []); Q.fly = null; const a = { id: 1 }, b = { id: 2 };
+  let was = Q.v.lon; step(4, () => [pinchAt(a, 500, 420, false)]); step(20, i => [pinchAt(a, 500 + i * 8, 420, true)]); assert.ok(Q.v.lon < was - 10, 'sağa çekince batı gelir'); assert.ok(Math.abs(Q.vx) > 5); const went = Q.v.lon; rest(); step(20, () => []); assert.notEqual(Q.v.lon, went, 'bırakınca dönmeyi sürdürür');
+  Q.vx = Q.vy = 0; was = Q.v.z; step(4, () => [pinchAt(a, 560, 420, false), pinchAt(b, 720, 420, false)]); step(20, i => [pinchAt(a, 560 - i * 8, 420, true), pinchAt(b, 720 + i * 8, 420, true)]); assert.ok(Q.v.z > was * 2, 'iki el açılınca büyür'); rest();
+  const q = Q.q; Object.assign(Q.v, { lon: q.x, lat: q.y, z: 6 }); Q.vx = Q.vy = 0; const tip = () => { const l = handAt('point', 0, 0, 200), d = { x: P.X - l[8].x, y: P.Y - l[8].y }; return [{ id: 3, hs: 100, l: l.map(p => ({ x: p.x + d.x, y: p.y + d.y })) }]; }; step(20, tip); assert.equal(Q.phase, 'sor', 'hemen cevap sayılmaz'); step(20, tip); assert.equal(Q.phase, 'bildi');
+});
+test('dünya küresi: dokunma, fare tekerleği ve tuşlar', async () => {
+  const A = await atlasOf('en'), g = globeGame(A, 'ulke'), t = new Touch(), go = n => { for (let i = 0; i < n; i++) g.update(1 / 30, t.hands(g, 1 / 30)); }; await globeWait(g); const Q = g.globe_, { v } = Q; Q.fly = null;
+  let was = v.lon; t.press(1, 600, 400); go(1); for (let i = 1; i < 10; i++) { t.move(1, 600 + i * 12, 400); go(1); } t.release(1); go(1); assert.ok(v.lon < was - 10); assert.equal(Q.tries, 0, 'sürüklemek cevap değildir'); Q.vx = Q.vy = 0;
+  was = v.z; t.press(1, 560, 400); t.press(2, 700, 400); go(1); for (let i = 1; i < 10; i++) { t.move(1, 560 - i * 10, 400); t.move(2, 700 + i * 10, 400); go(1); } t.release(1); t.release(2); go(2); assert.ok(v.z > was * 1.8); assert.equal(Q.tries, 0);
+  was = v.z; assert.ok(t.roll(-200, g)); go(1); assert.ok(v.z > was); was = v.z; const plus = g.globePlace().plus[0]; t.press(1, plus.x, plus.y); go(10); t.release(1); go(1); assert.ok(v.z > was); assert.equal(Q.tries, 0); was = v.lon; t.key('ArrowRight', true, g); go(5); t.key('ArrowRight', false, g); assert.ok(v.lon > was);
+  Object.assign(v, { lon: Q.q.x, lat: Q.q.y, z: 6 }); Q.vx = Q.vy = 0; const P = g.globePlace(); t.press(1, P.X, P.Y); t.release(1); go(1); assert.equal(Q.phase, 'bildi', 'iki kare arasına sığan dokunuş da sayılır');
+  for (const [W, H] of [[390, 844], [844, 390], [1280, 720], [768, 1024]]) { const k = new Game('globe', W, H, null, { touch: true }), L = k.globePlace(); for (const b of L.plus) assert.ok(b.x + L.r < W && b.y + L.r < H && b.y - L.r > 0); assert.ok(L.text.x - L.text.w / 2 > 0 && L.text.x + L.text.w / 2 < W); }
+});
