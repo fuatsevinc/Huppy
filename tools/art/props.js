@@ -8,6 +8,7 @@ import { WASTE_ART } from './waste.js';
 import { SEA_ART } from './sea.js';
 import { BREW_ART, kettle } from './brew.js';
 import { EVE_ART } from './eve.js';
+import { ZZ_ART } from './boing.js';
 import { RUNNER_ART } from './runner.js';
 import { PLANET_ART } from './planets.js';
 import { GROWTH } from './growth.js';
@@ -415,6 +416,8 @@ export const PROPS = {
   kazan: [kettle],
   // Robotlar Eve Dönüyor: yola konan parçalar, minik robot ve ev; oyunun sahnesindeki modellerdir.
   ...Object.fromEntries(Object.entries(EVE_ART).map(([k, f]) => ['ev-' + k, [f]])),
+  // Zıpzıp Atölyesi: beş makine, zıpzıp top ve dolu kavanoz; oyunun sahnesindeki modellerdir.
+  ...Object.fromEntries(Object.entries(ZZ_ART).map(([k, f]) => ['zz-' + k, [f]])),
   // Bulut Destesi: yelpaze gibi açılmış üç kart, önünde bir bulut.
   'bulut-kart': [() => {
     const g = G(), W = 92, H = 128, card = (h, v, X, y, Z, r) => { const [c, k] = cv(368, 512), box = new THREE.Mesh(new RoundedBoxGeometry(W, H, 7, 6, 3.4), mat('#ffffff', { roughness: .4 })); skyFace(k, h * 20 + v, 368); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const f = new THREE.Mesh(new THREE.PlaneGeometry(W, H * (368 * 1.36 / 512) ), new THREE.MeshPhysicalMaterial({ map: t, transparent: true, roughness: .35, clearcoat: .6 })); f.position.z = 3.8; t.repeat.set(1, 368 * 1.36 / 512); t.offset.set(0, 1 - 368 * 1.36 / 512); const o = G(); o.add(box, f); o.position.set(X, y, Z); o.rotation.z = r; g.add(o); }; card(1, 3, -46, 12, 0, .34); card(3, 7, 46, 12, 10, -.34); card(0, 5, 0, 26, 24, 0);
