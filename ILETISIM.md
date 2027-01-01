@@ -8799,3 +8799,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Yapılacak:** tek çizgiyle şekil çizme bulmacası. Robotumuz gece göğünde yıldızdan yıldıza uçar, arkasında ışıklı ip bırakır; her ip yolu bir kez dikilir. Kolay, orta ve zor; kamerayla ve kamerasız, on dil.
 - **Dosyalar:** yeni `src/engine/stitch-rules.js`, `stitch.js`, `stitch3d.js`; ortak listeler (games, player, catalog, touch, sfx, diller, aramalar, bolumler, scenes), testler.
+
+### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-416 | Yayın onaylandı, GitHub testi bekleniyor | Robot Konvoyu | `claude/konvoy-duzeltme-2`, PR 699
+
+- Fuat kartta "Testler geçince yayınla" dedi. PR 699, kapatılan PR 687'nin yerine geçer: o dala yanlışlıkla bu koordinasyon dalı birleşmişti, 687 birleştirilmesin.
+- Canlı dalın 37ccb0c hâli alındı; 2.105 kural testi ve derleme geçti. GitHub testi yeşil olunca bu konuşma birleştirir.
+- **Rapor:** Robot Konvoyu'nun düzeltmeleri onaylandı, son test bitince yayına giriyor.
