@@ -52,6 +52,7 @@ import { skyBack, skyFace } from '../engine/cirrus.js';
 import { PAINT as SKIFF, drawGleam, drawMist, drawSkiff } from '../engine/fog.js';
 import { drawPlot, drawTwin } from '../engine/daynight.js';
 import { drawScoop, drawWaffle, drawLove } from '../engine/gelato.js';
+import { drawKettle } from '../engine/brew.js';
 import { drawDie, drawPawn, drawRoad } from '../engine/clover.js';
 import { STONES } from '../engine/clover-rules.js';
 import { drawLotus } from '../engine/lotus.js';
@@ -104,6 +105,7 @@ export const scenes = {
   decoy: ['#2fb5a8','#1c2a6e','h-kedi h-kopek h-tavsan h-ayi robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  brew: ['#ffc46b','#a8481c','kz-su kz-gunes kz-bulut kz-yagmur kz-gokkusagi kz-toprak kz-tohum y-filiz robot-sevinc'],
   gelato: ['#ffc3d2','#c2447a','robot-dusun robot-sevinc'],
   daynight: ['#ffb14a','#4a3fb5','robot-sevinc robot-dusun'],
   fog: ['#2b9fd0','#0f5f9c','robot-sevinc robot-dusun'],
@@ -695,6 +697,13 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'brew': {
+      // İki şey kazana düşer, yenisi parlayarak çıkar.
+      const S=[['kz-su','kz-gunes','kz-bulut'],['kz-yagmur','kz-gunes','kz-gokkusagi'],['kz-tohum','kz-toprak','y-filiz']], t=time%3, [a,b,c]=S[Math.floor(time/3)%3], X=42, Y=70; drawKettle(x,X,Y,19,time*(t>1&&t<1.6?4:1));
+      if(t<1.1) [a,b].forEach((k,i)=>{ const u=Math.min(1,Math.max(0,(t-.35-i*.2)*2.4)), s=20*(1-u*.5); draw(k,X+(i?15:-15)*(1-u*.6),26+u*u*34,s); });
+      if(t>1.5){ const u=Math.min(1,(t-1.5)*3.5), s=32*u*(1+.25*Math.sin(u*Math.PI)); x.save(); x.globalAlpha=.55*u; x.translate(X,32); x.rotate(time*.6); for(let i=0;i<8;i++){ x.rotate(Math.PI/4); x.beginPath(); x.moveTo(0,0); x.lineTo(-4,-27); x.lineTo(4,-27); x.fillStyle='#fff3b0'; x.fill(); } x.restore(); draw(c,X,60-28*u,s); }
+      draw('robot-sevinc',86,60-(t>1.6?Math.abs(Math.sin(time*6))*3:0),40); break;
     }
     case 'gelato': {
       // Toplar sırayla külaha düşer, robot tadına bakar, kalpler çıkar.
