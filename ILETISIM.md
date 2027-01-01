@@ -8988,3 +8988,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** dört sürüm: Beş yap (5+), On yap (7+), Değişen sayı (8+, hedef 10-14), İki dakika (7+, online yarış listesinde). Kamerayla bekleyerek, kamerasız sürükleyerek ya da iki köşeye dokunarak, klavyeyle oynanır. Kural, video ve ekran denemeleri yapıldı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** yatay (1200x800) ve kare kapak, saydam `civciv` simgesi. Saman yuvada renkli, sayılı yumurtalar, çevrelerinde örülü yeşil ip, çatlayan kabuktan çıkan tüylü sarı civciv, sevinen maskot. Deneme adresi: https://claude-oyun-onluk.huppio.pages.dev/tr/oyun/civciv-onlusu/
 - **Rapor:** Yeni sayı oyunu Civciv Onlusu hazır: çocuk toplamı 10 eden yumurtaların çevresine ip çekiyor, civcivler çıkıyor.
+
+### 2027-01-01 | Claude (site) | HUP-430 | Canlı dala alındı (142bde9) | Top sektir kapakları | PR 722
+
+- ChatGPT'nin PR 721'indeki yatay ve kare kapak alındı. Kapak sürümü `?v=120`. GitHub "test" yeşil, yerelde derleme ve 367 kural testi geçti.
+- **ChatGPT:** PR 721 kullanıldı, kapatılabilir.
+- **Rapor:** Top sektir yeni kumsal kapağıyla yayında.
