@@ -7848,3 +7848,45 @@ test('hayvanı evine götür: üç boyutlu sahneye bilgi gider, her evin yeri va
     for (const mode of Object.keys(SIZE)) { const s = village(mode), { g } = s; let got; g.homesDraw(pen, []); g.view = { scene: { village: true, render: q => (got = q, {}) } }; for (const won of [false, true]) { if (won) g.homes_.won = 1; g.homesDraw(pen, []); assert.equal(got.S, g.homes_, mode); assert.equal(got.at.length, SIZE[mode], mode); assert.ok(got.at.every(p => p.s > 40 && Number.isFinite(p.x + p.y)), mode); assert.ok(Number.isFinite(got.dt) && got.P.tray && got.P.bot, mode); assert.equal(got.minik, mode === 'minik'); assert.equal(got.mix, mode === 'karisik'); } assert.equal(got.mood, 'sevinc', mode); }
   } finally { globalThis.document = doc; }
 });
+
+const dice = s => () => (s = s * 16807 % 2147483647) / 2147483647, defile = (mode, W, H, touch) => { const g = new Game('catwalk', W, H, null, { touch, mode }); g.wait = 0; return g; };
+test('robot defilesi: davette yakışan parça hep rafta ve tek, hatırlamada örnek rafta', async () => {
+  const { MODES, PLACES, RECALL, answer, code, fits, plan, points, ready, wrong } = await import('../src/engine/catwalk-rules.js'), { valid } = await import('../src/data/kostum.js');
+  for (let s = 1; s <= 40; s++) for (const mode of Object.keys(MODES)) {
+    const l = plan(mode, dice(s * 7919)); assert.equal(l.length, MODES[mode].rounds);
+    l.forEach((R, k) => {
+      for (const [row, v] of Object.entries(R.rack)) { assert.equal(new Set(v).size, v.length, `${mode} ${k} ${row}: aynı parça iki kez`); if (mode !== 'serbest') assert.equal(v.filter(a => fits(R, row, a)).length, 1, `${mode} ${R.place} ${row}: ${v}`); if (R.place) for (const a of v) assert.ok(!PLACES[R.place].near.includes(a), `${R.place}: ${a} kararsız bırakır`); }
+      if (mode === 'serbest') return; const good = answer(R); assert.ok(ready(R, good)); assert.deepEqual(wrong(R, good), []); assert.equal(valid(code(good)), code(good)); if (R.look) { assert.deepEqual(good, R.look); assert.equal(Object.keys(good).length, RECALL[k][0]); }
+      const row = Object.keys(R.rack)[0], bad = { ...good, [row]: R.rack[row].find(v => v !== good[row]) }; assert.deepEqual(wrong(R, bad), [row]); assert.ok(!ready(R, { [row]: good[row] }));
+    }); if (mode === 'davet') assert.equal(new Set(l.map(r => r.place)).size, 6);
+  }
+  assert.equal(points({ place: 'kar' }, {}, 0), 3); assert.equal(points({ place: 'kar' }, {}, 1), 2); assert.equal(points({ place: 'kar' }, {}, 5), 1); assert.equal(points({}, { bas: 'tac' }, 0), 1); assert.equal(points({}, { bas: 'tac', kiyafet: 'tutu', sirt: 'kelebek', renk: '#ff4fa0' }, 0), 3); assert.equal(code({}), '');
+});
+
+test('robot defilesi: kamerasız ve kamerayla baştan sona oynanır, yanlış parça geri alınır', async () => {
+  const { MODES, answer, fits } = await import('../src/engine/catwalk-rules.js');
+  for (const [touch, W, H] of [[true, 1280, 720], [true, 720, 1280], [false, 1280, 720], [false, 720, 1280]]) for (const mode of Object.keys(MODES)) {
+    const g = defile(mode, W, H, touch); g.catwalkStart(dice(7919)); const Q = g.catwalk_, hand = posyTip({ x: 20, y: H - 20 }), idle = { x: 20, y: H * .97 }; let erred = false, n = 0, aim = null;
+    const point = p => { for (const q of hand.l) { q.x = p.x; q.y = p.y; } };
+    while (!g.over && Q.phase !== 'end' && n++ < 9000) {
+      aim = null; if (Q.phase === 'dress') { const S = g.catwalkSpots(), R = Q.round, row = Object.keys(R.rack).find(r => !Q.wear[r]); if (!row) aim = S.find(s => s.id === 'go'); else { const bad = !erred && mode !== 'serbest' && Q.k === 1, v = bad ? R.rack[row].find(v => !fits(R, row, v)) : mode === 'serbest' ? R.rack[row][1] : answer(R)[row]; aim = S.find(s => s.id === `${row}:${R.rack[row].indexOf(v)}`); if (bad && Q.stay !== aim?.id) erred = Q.tries > 0 || row !== Object.keys(R.rack)[0] || erred; } assert.ok(aim, 'düğme yok'); }
+      if (touch) { if (aim && n % 6 === 0) g.catwalkTaps = [{ x: aim.x, y: aim.y }]; g.update(1 / 30, []); } else { point(aim || idle); g.update(1 / 30, [hand]); }
+      if (mode !== 'serbest' && Q.k === 1 && Q.tries) erred = true;
+    }
+    assert.equal(Q.sent.length, MODES[mode].rounds, `${touch} ${mode}: ${Q.sent} ${Q.phase}`); assert.equal(g.score, Q.sent.reduce((a, b) => a + b, 0)); if (mode === 'serbest') assert.equal(g.score, 15); else { assert.equal(Q.sent[1], 2); assert.equal(g.score, 17); }
+  }
+});
+
+test('robot defilesi: kartlar ve düğmeler her ekranda içeride, birbirine değmez, klavyeyle gezilir', async () => {
+  const { MODES } = await import('../src/engine/catwalk-rules.js');
+  for (const touch of [true, false]) for (const [W, H] of [[1280, 720], [1280, 591], [1280, 720 * 1280 / 1334], [720, 1280], [591, 1280]]) for (const mode of Object.keys(MODES)) {
+    const g = defile(mode, W, H, touch); g.catwalkStart(dice(15838)); const Q = g.catwalk_; for (let k = 0; k < Q.list.length; k++) { if (k) g.catwalkDeal(); Q.phase = 'dress'; for (const r in Q.round.rack) Q.wear[r] = Q.round.rack[r][0]; const S = g.catwalkSpots(), P = g.catwalkPlace(); assert.ok(S.some(s => s.id === 'go')); for (const s of S) { const a = (s.w || s.r * 2) / 2, b = (s.h || s.r * 2) / 2; assert.ok(s.x - a >= 0 && s.x + a <= W && s.y - b > 0 && s.y + b < H * (touch ? 1 : .87), `${W}x${H} ${mode} ${s.id}`); for (const o of S) if (o !== s) assert.ok(Math.abs(s.x - o.x) >= a + (o.w || o.r * 2) / 2 - 1 || Math.abs(s.y - o.y) >= b + (o.h || o.r * 2) / 2 - 1, `${s.id} ve ${o.id} üst üste ${W}x${H}`); } assert.ok(P.man.h > Math.min(W, H) * .33, `robot küçük ${W}x${H} ${mode} ${P.man.h}`); }
+  }
+  const g = defile('serbest', 1280, 720, true); g.catwalkStart(dice(7919)); const Q = g.catwalk_, seen = new Set(), press = a => { g.catwalkPad = [a]; g.update(1 / 30, []); if (Q.pad) seen.add(Q.pad); }; press([1, 0]); press('sec'); assert.ok(Object.values(Q.wear).some(Boolean)); for (const a of [[0, 1], [0, 1], [0, 1], [1, 0], [1, 0], [1, 0], [0, -1], [0, -1], [0, -1], [-1, 0], [-1, 0], [-1, 0], [-1, 0], [0, 1], [0, 1]]) press(a); assert.ok(seen.size >= 12 && seen.has('go'), [...seen].join());
+});
+
+test('robot defilesi: sahne açılamazsa düz çizim bütün hallerde sürer', async () => {
+  const { PLACES } = await import('../src/engine/catwalk-rules.js'), { backdrop } = await import('../src/engine/catwalk.js'), x = new Proxy({}, { get: (t, k) => t[k] ?? (k === 'measureText' ? s => ({ width: String(s).length * 9 }) : k.startsWith?.('create') ? () => ({ addColorStop() {} }) : () => {}), set: (t, k, v) => { t[k] = v; return true; } });
+  for (const p of [...Object.keys(PLACES), null]) backdrop(x, 640, 320, p, 1);
+  const was = globalThis.document; globalThis.document = { documentElement: { lang: 'tr' }, createElement: () => ({ width: 0, height: 0, getContext: () => x }) }; try { for (const touch of [true, false]) for (const mode of ['serbest', 'davet', 'hatirla']) { const g = defile(mode, 720, 1280, touch); g.catwalkStart(dice(7919)); const Q = g.catwalk_; for (const phase of ['look', 'dress', 'oops', 'walk', 'end']) { if (phase === 'look' && !Q.round.look) continue; Q.phase = phase; Q.at = .2; Q.miss = ['bas']; for (const r in Q.round.rack) Q.wear[r] = Q.round.rack[r][0]; g.catwalkDraw(x); assert.ok(g.catwalkWord(), phase); } } } finally { globalThis.document = was; }
+});
