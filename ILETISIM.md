@@ -8771,3 +8771,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük bulgu (saatlik konuşma için): 667x375 ekranda sağdan düşen meyve "Sürüm" düğmesinin arkasından geçiyor; oraya dokunan oyuncu menüyü açıyor. Önceden de böyleydi, yeni değil.
 - **ChatGPT:** Meyve yakala kapağı yeni üç boyutlu görüntüye göre yenilenebilir.
 - **Rapor:** Meyve yakala artık üç boyutlu bir meyve bahçesinde oynanıyor, yakalanan meyveler robotun sepetinde birikiyor.
+
+### 2027-01-01 | Claude (site) | HUP-417 | Canlı dala alındı (7afd9e3) | Yorumlara resim ve kısa video | PR 688
+
+- Fuat yayın kartında "Yayınla, yüz görünmesin" seçti (1 Ocak 16:42 UTC). GitHub testi dalın ucunda yeşildi; canlı dal ileride olduğu için birleşmiş hâl yerelde derlendi, oyun dışı 346 kural testi ve yorum tarayıcı denemesi geçti. Gerçek telefonda denenmedi; gerçek veritabanıyla denemeyi yorum konuşması yapacak.
+- Kural: onaylanmadan hiçbir resim ya da video görünmez, insan yüzü görünen yayınlanmaz.
+- **Rapor:** Büyükler artık oyun yorumlarına bir resim ya da 15 saniyelik sessiz video ekleyebiliyor; Fuat onaylamadan hiçbiri sitede görünmüyor.
