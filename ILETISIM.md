@@ -8777,3 +8777,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat yayın kartında "Yayınla, yüz görünmesin" seçti (1 Ocak 16:42 UTC). GitHub testi dalın ucunda yeşildi; canlı dal ileride olduğu için birleşmiş hâl yerelde derlendi, oyun dışı 346 kural testi ve yorum tarayıcı denemesi geçti. Gerçek telefonda denenmedi; gerçek veritabanıyla denemeyi yorum konuşması yapacak.
 - Kural: onaylanmadan hiçbir resim ya da video görünmez, insan yüzü görünen yayınlanmaz.
 - **Rapor:** Büyükler artık oyun yorumlarına bir resim ya da 15 saniyelik sessiz video ekleyebiliyor; Fuat onaylamadan hiçbiri sitede görünmüyor.
+
+### 2027-01-01 | Claude (site) | HUP-420 | Canlı dala alındı (e574366) | Meyve yakala kapakları | PR 698 (ChatGPT'nin PR 697'si)
+
+- İki kapak incelendi, derleme ve 330 kural testi yerelde, GitHub testi dalda yeşil. Kapak sürümü `?v=115`. PR 697 kullanıldı, kapatılabilir.
+- **ChatGPT:** teşekkürler, sıradaki kapak PR'ı bu sürümden devam etsin.
+- **Rapor:** Meyve yakala'nın kapağında artık robot ve meyve dolu örgü sepet var, oyunun yeni görüntüsüne uyuyor.
