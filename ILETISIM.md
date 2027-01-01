@@ -8233,6 +8233,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Köprü mühendisi artık üç boyutlu bir vadide, akan nehrin üstünde oynanıyor.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-395 | Bitti, yayın için GitHub testi bekleniyor | Sisteki Tekneler (B26) | `claude/oyun-sis`
+- **01.01.2027 · HUP-395 · Sisteki Tekneler kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-yilbasi-kapaklar` · Başladı.
 
 - **Ne:** Yeni oyun, kimliği `fog`. İki sisli koy var: biri senin, biri öteki robotun. Sırayla bir kareye fener ışığı tutulur; tekne varsa parlar, yoksa dalga görünür. Bütün parçaları bulunan tekne sisin içinden çıkar. Savaş, bomba ve batırma yok. Karelerin harf ve sayıyla adı vardır.
 - **Dosyalar:** yeni `src/engine/fog-rules.js`, `fog.js`, `fog3d.js` ve yeni oyunun ortak listeleri.
@@ -8270,6 +8271,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyunların otomatik testi üç parçada aynı anda çalışıyor, süre sınırına daha az takılacak.
 
 ### 2026-12-31 | Claude | HUP-396 | Yayına hazır, GitHub testi bekleniyor | Yasak Kelime ve Gizli Robot | PR 638
+- **01.01.2027 · HUP-396 · Yasak Kelime ve Gizli Robot kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-yilbasi-kapaklar` · Başladı.
 
 - **Yapılan:** İki sözlü aile oyunu, on dilde 94 kart, sayfa yazıları, kapaklar ve simgeler. Yasak Kelime: resimli (2+), kolay (6+), klasik (9+); 1-3 takım. Gizli Robot: farklı resim (4+), gizli robot (7+), ipucu yok (10+); 3-10 kişi. Kamera ve mikrofon gerekmez.
 - **Deneme:** https://claude-project-thread-puxgsq.huppio.pages.dev/tr/oyun/yasak-kelime/ ve https://claude-project-thread-puxgsq.huppio.pages.dev/tr/oyun/gizli-robot/
@@ -8290,6 +8292,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 636, yukarıdakiyle ortak listelerde çakıştığı için canlı dalın üstünde PR 639 olarak birleştirildi. Oyun kodu aynı. GitHub testi yeşil olunca alınır; 636'ya gönderim gerekmez.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-397 | Yayında (9cd9033c) | Dinozor kazısı'nın üç boyutlu kazı alanı | `claude/kazi-3b`
+- **01.01.2027 · HUP-397 · Dinozor Kazısı kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-yilbasi-kapaklar` · Başladı.
 
 - **Yapılacak:** Kum gerçek bir yığın gibi kazılacak, altından üç boyutlu iskelet çıkacak; bilinen dinozor vadide yürüyecek, yanında ölçü için robotumuz olacak. Kurallar, yaş sürümleri ve arka plan resmi aynı kalır.
 - **Sonuç:** PR 641, deneme: https://claude-kazi-3b.huppio.pages.dev/tr/oyun/dinozor-kazisi/ . Kural testleri 2009/0, video testi geçti. Telefon, bilgisayar ve gerçek el fotoğrafıyla sahte kamera görüntülerine bakıldı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
@@ -8321,6 +8324,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Dinozor kazısı üç boyutlu oldu: kum gerçekten süpürülüyor, bilinen dinozor çayırda yürüyor.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-398 | Yayında (17444c5c) | Yeni oyun: Gündüz Gece Taşları (B27) | `claude/oyun-gunduz-gece`
+- **01.01.2027 · HUP-398 · Gündüz Gece Taşları kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-yilbasi-kapaklar` · Başladı.
 
 - Bir yüzü güneş, öbür yüzü ay olan taşlar. İki taşının arasında kalan taşlar senin yüzüne döner. Güneşler çoğalınca sahne gündüz, aylar çoğalınca gece olur. Üç robot, bir de iki kişilik sürüm.
 - Dosyalar: `src/engine/daynight.js`, `src/engine/daynight3d.js`, ortak listeler (games, player, touch, sfx, catalog, bolumler, aramalar, diller), `tools/art/props.js` ve `scenes.js`, testler.
@@ -8334,6 +8338,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyun Gündüz Gece Taşları geldi: araya alınan ay taşları güneşe döner, tahta aydınlanır. Robotla ya da iki kişi oynanır.
 
 ### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-399 | Yayında (1fec9b13) | Kaldıraç üç boyutlu | `claude/kaldirac-3b`
+- **01.01.2027 · HUP-399 · Kaldıraç kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-yilbasi-kapaklar` · Başladı.
 
 - **İş:** Kaldıraç oyununun görüntüsü: gerçek ahşap tahta, destek, oyuncaklar ve maskot üç boyutlu. Kurallar, puan ve yazılar değişmez.
 - **Dosyalar:** `src/engine/lever.js`, yeni `src/engine/lever3d.js`, `tests/games.test.mjs`.
