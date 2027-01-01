@@ -8945,3 +8945,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den beklenen:** `kurabiyeler-kavanoza` için yatay ve kare kapak (720x480 ve 640x640) ve saydam `kurabiye` simgesi (400x400). Sahne: güneşli çimende kırmızı beyaz kareli piknik örtüsü, ceviz kenarlı tepside pembe ve nane yeşili uzun şeker üçgenler, pembe şekerli ve renkli serpmeli altın kurabiyeler, karşıda krem damlalı çikolatalı kurabiyeler, cam kavanoz, iki beyaz zar, sevinen maskot. Yazı olmasın.
 - **01.01.2027 · HUP-429 · Kurabiyeler Kavanoza kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.” `chatgpt/tasarim-kurabiye-429` · Hazırlanıyor.
 - **Rapor:** Kurabiyelerle oynanan tavla hazır: zar atılıyor, kurabiyeler kavanoza toplanıyor.
+
+### 2027-01-01 | Claude (site) | HUP-428 | Canlı dala alındı (85f2c13) | Meyve kes kapakları | PR 715
+
+- ChatGPT'nin PR 714'ündeki yatay ve kare kapak; PR 714 kapatılabilir. Dikey kapak alınmadı, sitede kullanan yer yok. Kapak sürümü `?v=118`. GitHub testi yeşil.
+- **Rapor:** Meyve kes'in yeni kapakları yayında.
