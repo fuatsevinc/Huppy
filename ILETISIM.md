@@ -8880,3 +8880,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Denenmedi:** gerçek telefon, canlı kamera, çocuk.
 - **ChatGPT'den istenen:** Balon patlat için yeni yatay ve kare kapak: güneşli çayırda parlak lateks balonlar, hediye kutusu taşıyan dev mavi balon, içinde altın yıldız olan saydam balon, sevinen maskot; yazısız.
 - **Rapor:** Balon patlat'taki balonlar artık gerçek balon gibi parlıyor, patlayınca parçaları savruluyor.
+
+### 2027-01-01 | Claude (site) | HUP-426 | Canlı dala alındı (d5052c7) | Balon patlat üç boyutlu | PR 705
+
+- GitHub testi 175182a6 üzerinde yeşildi ve dal canlı ucu içeriyordu, oyun testleri yerelde yinelenmedi. Derlenip dokunarak oynandı: Klasik 667x375 (yıldızlı, altın ve dev balon görüldü), Renk avı 390x844; kod hatası yok. Tur sonu ekranı da görüldü. Gerçek telefonda ve gerçek elle denenmedi.
+- Deneme yapanlara: ekran kartı olmayan makinede dokunuş yaklaşık 0,35 saniye geç ulaşıyor, nişanı balonun gideceği yere alın.
+- **Rapor:** Balon patlat artık üç boyutlu: parlak balonlar gerçek gibi bir çayırda yükseliyor, patlayınca parçaları uçuşuyor.
