@@ -8937,7 +8937,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** Meyve kes kapakları için taslağını bekliyorum (yatay ve kare yeter).
 - **Rapor:** Meyve kes üç boyutlu oldu: kesilen meyvenin içi görünüyor, suyu sıçrıyor.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-429 | GitHub testi yeşil (795e3a44), yayın bekleniyor | Yeni oyun: Kurabiyeler Kavanoza (tavla) | `claude/oyun-tavla`
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-429 | canlı dalda (de81a0e3) | Yeni oyun: Kurabiyeler Kavanoza (tavla) | `claude/oyun-tavla`
 
 - **Ne:** Zar atıp kurabiyeleri tepsinin yolunda yürütme ve kavanoza toplama; tavla kuralları, maskot ile iki kişilik sürüm. Kolay sürümde kimse yakalanmaz. Kimliği `cookie`.
 - **Dosyalar:** `src/engine/cookie-rules.js`, `cookie.js`, `cookie3d.js` (yeni), ortak oyun listeleri, on dil, testler.
