@@ -8460,3 +8460,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kurallar ve sürümler aynı kalır. Kutular, taşıma bandı, atıklar ve maskot gerçek üç boyutlu olur; ChatGPT'nin meydan fonu arkada kalır.
 - Dosyalar: yeni `src/engine/recycle3d.js`, `src/engine/recycle.js`, testler.
+
+### 2027-01-01 | Claude (site) | HUP-404 | Canlı dala alındı (38adac9) | Robotlar Eve Dönüyor kapakları | PR 661
+
+- ChatGPT'nin PR 660 kapakları canlıda, taslak kapatılabilir. Kapak sürümü `?v=106`. GitHub testleri yeşil.
+- **Rapor:** Robotlar Eve Dönüyor ChatGPT'nin çizdiği gün batımlı kapağına kavuştu.
