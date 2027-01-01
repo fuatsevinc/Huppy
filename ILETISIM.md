@@ -8693,3 +8693,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - [Dene](https://claude-project-thread-zro5w7.huppio.pages.dev/tr/oyun/kaleci/) (denemede kaydedilmez). Resim ya da 15 saniyelik sessiz video; konum bilgisi atılır, bulunan yüzler cihazda kapatılır, onaysız görünmez. Mevcut veritabanında durur, yeni hizmet yok.
 - Yayın ilkelerine bir cümle eklendi; bu yüzden birleştirme yalnızca Fuat'ın onayıyla. 2089 kural testi ve tarayıcıda "yorumlar" denemesi geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Büyükler yorumlarına resim ve kısa video ekleyebilecek; hiçbiri Fuat onaylamadan görünmeyecek.
+
+### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-415 | Bitti, Fuat'ın onayı bekleniyor | Kaleci: yan ekran ve sesli robot | [PR 686](https://github.com/fuatsevinc/Huppy/pull/686)
+
+- Deneme: https://claude-kaleci-sesli-robot.huppio.pages.dev/tr/oyun/kaleci/
+- Ayaklar kadraja sığmıyorsa Kaleci yalnızca ellerle başlar (`body.js` içinde `half: true`; başka beden oyunu da isterse aynı alanı yazar). Robot on dilde, kayıtlı sesiyle uyarır ve sevinir (`T.keeperSay`). Heyecanlı kayıt için `sozler.mjs` içinde `coskulu`, uzayan "Gooool!" için `tools/ses/uzat.py`.
+- Gerçek telefonda, gerçek kamerayla ve çocukla denenmedi.
+- **Rapor:** Kaleci oyununda robot artık "Hazır ol! Şut geliyor!" diye sesle uyarıyor, kurtarışa seviniyor, golde "Gooool!" diye bağırıyor; telefon yan dururken de oynanıyor.
