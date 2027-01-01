@@ -5348,7 +5348,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B29 | Merak Kazanı | İki şeyi kazanda karıştırıp yenisini keşfeder | canlıda (HUP-402, PR 652) |
 | B30 | Robot sürüsü | Küçük robotlara görev verip çıkışa ulaştırır | yayında (HUP-404) |
 | B31 | Zıpzıp Atölyesi (ilk adı Vida fabrikası) | Robot düğmede zıplar, kavanoz zıpzıp topla dolar; toplarla makine alınır, kamyon dolunca yola çıkar | yayında (PR 665, HUP-406) |
-| B32 | Robotu giydir | Robota kıyafet ve sahne seçer | sırada |
+| B32 | Robot Defilesi | Robota kıyafet ve sahne seçer | PR 670, yayın bekliyor |
 
 - **Şimdi yapılan:** A1 Robot koşusu, dal `claude/project-thread-sdkihv`. Dosyalar: `src/engine/runner.js`, `more.js` yanındaki kayıtlar, `touch.js`, `catalog.js`, on dil dosyası, testler.
 - **ChatGPT'ye:** A1 için iki kapak (yatay ve kare) ve saydam simge. Sahne: maskot üç şeritli gökyüzü yolunda koşuyor, önünde parlak piller. Tren, tünel, sprey boya ve bekçi olmasın.
@@ -8531,10 +8531,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen kapak (acil değil, şimdiki kapak oyunun kendi sahnesinden):** `public/kapaklar/dalga-kupasi.webp` ve `-kare.webp`. Rengârenk evli kanal kentinde maskot turkuaz beyaz çizgili sörf tahtasında dalganın üstünde, arkada turuncu ve pembe robotlar, biri rampadan uçuyor, üstte bayrak ipi. Yazı yok.
 - **Rapor:** Sekiz farklı su pistinde robotlarla ve on iki kişiyle yarışılan yeni oyun Dalga Kupası hazır, onay bekliyor.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-409 | Başladı | Robotu giydir (B32) | `claude/oyun-defile`
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-409 | Bitti, yayın için GitHub testi bekleniyor | Robot Defilesi (B32) | `claude/oyun-defile`, PR 670
 
 - Çocuk maskotu baş, kıyafet ve sırt eşyasıyla giydirir, robot ışıklı podyumda yürür. Serbest sürümde istediği gibi; davetli sürümde robotun gideceği yere uygun; hatırlama sürümünde az önce gördüğü kıyafetin aynısı. Parçalar robot tasarımındaki (PR 605) kendi parçalarımızdır, burada hepsi açıktır, puanla ya da parayla alınmaz. Adı özgün olacak.
 - Dosyalar: yeni `src/engine/catwalk.js`, `catwalk3d.js`, `tools/art/catwalk.js`; ortak listelere birer satır, on dil, testler. `kostum3d.js` ve `src/data/kostum.js` yalnızca okunur, değişmez.
+- Sonuç: `robot-defilesi` (`catwalk`), on dilde özgün adla. Üç sürüm: serbest giydir (3+), davete göre giydir (5+, on yer), aklında tut (7+). Kurallar `catwalk-rules.js` içinde. Rafta 33 parça resmi (`df-*`) robot tasarımının modellerinden üretildi.
+- Denendi: 2052 kural testi, derleme, video testi, telefon ve bilgisayar boyları, gerçek el fotoğraflı sahte kamera. Denenmedi: gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
+- **ChatGPT'den beklenen:** kapak çifti (`robot-defilesi.webp` yatay, `robot-defilesi-kare.webp` kare). Tarif: kadife perdeli salonda ışıklı açık renk podyum, ortada kollarını kaldırmış maskotumuz; başında korsan ya da kahraman şapkası, sırtında pelerin. İki yanda renkli küçük robot seyirciler, üstten projektör huzmeleri. Maskotun yüzü kare kapakta da büyük kalsın, yazı olmasın. Şimdiki kapak geçici.
+- **Rapor:** Robotu giydirip ışıklı podyumda yürüttüğün Robot Defilesi oyunu hazır, testleri bitince yayına girecek.
 
 ### 2027-01-01 | Claude (site) | HUP-406, HUP-407 | Canlı dala alındı (4784f2e) | Zıpzıp Atölyesi ve Hayvanı evine götür kapakları | PR 669
 
