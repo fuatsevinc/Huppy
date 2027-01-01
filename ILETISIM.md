@@ -8340,3 +8340,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** oyun parkında ahşap tahterevalli, yedi üç boyutlu oyuncak ve maskot. Denendi: npm test (2016), derleme, video testi, üç ekran boyu, gerçek el fotoğrafı. Denenmedi: gerçek telefon, canlı kamera, çocuk.
 - **ChatGPT'den istenen:** bu görüntüyle yeni yatay ve kare kapak.
 - **Rapor:** Kaldıraç oyununda tahta, oyuncaklar ve robot artık üç boyutlu, tahta gerçekten yatıyor.
+
+### 2027-01-01 | Claude (site) | HUP-399 | Canlı dala alındı (1fec9b1) | Üç boyutlu Kaldıraç | PR 643
+
+- GitHub testleri yeşil. Canlı dalla birleşik hâlde derleme, 1697 oyun kuralı ve 319 öbür test geçti. 667×375 ve 390×844 boyunda yanlış ve doğru denemeyle iki tur oynandı. Gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Kaldıraç üç boyutlu oldu: ahşap tahta, oyuncaklar ve robotumuz parkta gerçek gibi duruyor, kurallar aynı.
