@@ -41,6 +41,7 @@ import { drawBoard as drawSow } from '../engine/sow.js';
 import { drawBoard as drawWhirl } from '../engine/whirl.js';
 import { drawStar as drawSewStar, drawStitch } from '../engine/stitch.js';
 import { drawTile as drawBugTile } from '../engine/ladybug.js';
+import { drawCookie } from '../engine/cookie.js';
 import { drawFig } from '../engine/iq-cizim.js';
 import { cut as cutPuzzle, drawJig, scene as meadow } from '../engine/jigsaw.js';
 import { drawStone } from '../engine/tiles.js';
@@ -111,6 +112,7 @@ export const scenes = {
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
   globe: ['#1c3f9c','#070b24','robot-sevinc'],
+  cookie: ['#ffd9e6','#c2466f','robot-dusun robot-sevinc'],
   ladybug: ['#9be27a','#2f7f35','robot-dusun robot-sevinc'],
   stitch: ['#1b1658','#5a48b8','robot-merhaba robot-sevinc h-balik'],
   whirl: ['#a8dcff','#7a4a26','robot-merhaba robot-sevinc'],
@@ -719,6 +721,12 @@ export function paint(ctx, id, time, target) {
       const u=(time*.22)%1, k=u<.45?0:Math.min(1,(u-.45)*4), r=30+k*9; for(let i=0;i<26;i++){ x.fillStyle=`rgba(255,255,255,${.3+.5*Math.sin(time*2+i)**2})`; x.beginPath(); x.arc((i*37)%100,(i*61)%100,.5+i%3*.25,0,7); x.fill(); }
       if(!earthPic){ earthPic=new Image(); import('./root.js').then(m=>{ earthPic.src=m.ROOT+'dunya/kucuk.webp'; }); } x.save(); x.beginPath(); x.arc(46,52,r,0,7); x.fillStyle='#1b5fa8'; x.fill(); x.clip(); if(earthPic.complete&&earthPic.naturalWidth){ const w=r*4.4, s=((time*9)%w); for(const q of [0,-w]) x.drawImage(earthPic,46-r-s+w+q,52-r*1.1,w,r*2.2); } const g=x.createRadialGradient(46-r*.4,52-r*.45,r*.2,46,52,r); g.addColorStop(0,'#ffffff30'); g.addColorStop(.7,'#00000010'); g.addColorStop(1,'#00000a90'); x.fillStyle=g; x.fillRect(0,0,100,100); x.restore(); x.strokeStyle='#7ec8ff'; x.lineWidth=1.2; x.beginPath(); x.arc(46,52,r+.6,0,7); x.stroke();
       if(k>0){ const y=46-(1-k)*26; x.fillStyle='#ff3b5c'; x.beginPath(); x.moveTo(48,y); x.bezierCurveTo(44,y-9,40,y-11,40,y-16); x.arc(48,y-16,8,Math.PI,0); x.bezierCurveTo(56,y-11,52,y-9,48,y); x.fill(); x.fillStyle='#fff'; x.beginPath(); x.arc(48,y-16,3,0,7); x.fill(); } draw('robot-sevinc',84,80-k*Math.abs(Math.sin(time*6))*4,30); break;
+    }
+    case 'cookie': {
+      // Pembe kurabiye dilimlerin üstünden zıplayıp sıradaki yerine gider.
+      for(let i=0;i<5;i++){ x.fillStyle=i%2?'#86d8b4':'#ff9cc0'; x.beginPath(); x.moveTo(6+i*13,72); x.lineTo(12+i*13,34); x.lineTo(18+i*13,72); x.fill(); }
+      const u=(time*.5)%1.4,e=Math.min(1,u),k=e*4,f=k%1,n=Math.floor(k),X=12+(n+(e>=1?0:f*f*(3-2*f)))*13,Y=60-(e>=1?0:Math.sin(f*Math.PI)*16); drawCookie(x,12+2*13,24,7,1); drawCookie(x,X,Y,8,0);
+      draw(u>1?'robot-sevinc':'robot-dusun',84,44+(u>1?-Math.abs(Math.sin(time*7))*5:0),26); break;
     }
     case 'ladybug': {
       // Taşlar sırayla yanaşır: her yeni böcek ucundakiyle aynıdır.

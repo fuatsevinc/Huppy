@@ -120,6 +120,7 @@ import '../engine/whirl.js';
 import '../engine/globe.js';
 import '../engine/stitch.js';
 import '../engine/ladybug.js';
+import '../engine/cookie.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -355,6 +356,7 @@ const CONTENT = {
   whirl: { slug: 'firildak-bahcesi', category: 'zihin', color: '#c2482f' },
   stitch: { slug: 'yildiz-terzisi', category: 'zihin', color: '#3a2f9e' },
   ladybug: { slug: 'benekli-kanatlar', category: 'zihin', color: '#2f7f35' },
+  cookie: { slug: 'kurabiyeler-kavanoza', category: 'zihin', color: '#c2466f' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },
