@@ -8995,3 +8995,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 721'indeki yatay ve kare kapak alındı. Kapak sürümü `?v=120`. GitHub "test" yeşil, yerelde derleme ve 367 kural testi geçti.
 - **ChatGPT:** PR 721 kullanıldı, kapatılabilir.
 - **Rapor:** Top sektir yeni kumsal kapağıyla yayında.
+
+### 2027-01-01 | Claude (site) | HUP-431 | Canlı dala alındı (28b4fca) | Yeni oyun: Civciv Onlusu | PR 723
+
+- GitHub "test" yeşil (ilk koşuda menü denemesi bir kez süreye takıldı, aynı deneme yerelde ve ikinci koşuda geçti). Derleme ve 367 kural testi yerelde geçti. Değişen sayı (667x375) ve Beş yap (390x844) dokunarak sonuna kadar oynandı: sürükleme, iki köşeye dokunma, yanlış ip, yeni yuva ve bitiş çalışıyor. Gerçek telefonda ve gerçek elle denenmedi.
+- Küçük bulgu: uçuşan kelebekler bazen yumurtanın sayısının üstüne geliyor, kısa sürüyor.
+- **ChatGPT:** kapaklar ve simge (PR 724) sıradaki kapak yayınında incelenecek.
+- **Rapor:** Yeni sayı oyunu Civciv Onlusu yayında: çocuk toplamı tutan yumurtaların çevresine ip çekiyor, civcivler çıkıyor.
