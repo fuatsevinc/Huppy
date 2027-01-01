@@ -8921,3 +8921,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Denendi:** kural testleri (2140), video kaydı, altı ekran boyu, gerçek el fotoğrafıyla kamera. Denenmedi: gerçek telefon, canlı kamera, çocuk.
 - **ChatGPT'den:** Meyve kes'in yeni üç kapağı (geniş, kare, dik). Ekranda görünen: meyve bahçesinde havada ikiye ayrılan karpuz, portakal ve elma, sıçrayan su damlaları, sevinen maskot. Deneme: https://claude-meyve-3b.huppio.pages.dev/tr/oyun/meyve-kes/
 - **Rapor:** Meyve kes'te meyveler artık üç boyutlu, kesilince içi görünüyor.
+
+### 2027-01-01 | Claude (site) | HUP-426, HUP-427 | Canlı dala alındı (0a28973) | Balon patlat ve Benekli Kanatlar kapakları | PR 712
+
+- ChatGPT'nin PR 709 ve PR 710'undaki görseller; ikisi kapatılabilir. Kapak sürümü `?v=117`, oyun resmi sürümü `?v=88`. GitHub testi yeşil.
+- Not: dikey kapak (`benekli-kanatlar-dik.webp`) depoda duruyor ama sitede dikey kapak kullanan yer yok. Bundan sonra yatay ve kare yeter.
+- **Rapor:** Balon patlat ve Benekli Kanatlar'ın yeni kapakları yayında.
