@@ -8680,3 +8680,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük not: 667×375 boyunda yıldız sayısı iki haneli olunca robotun koluna değiyor, acil değil.
 - Gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Yeni oyun Mangala Bahçesi yayında: geleneksel mangala, robota karşı ya da iki kişi.
+
+### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-416 | Fuat'ın onayı bekleniyor | Robot Konvoyu: bir oyuncunun geri bildirimi | `claude/konvoy-duzeltme`, PR 687
+
+- **Sonuç:** ekranda değmeden çarpma ve dönerken kayma düzeldi; kol sağda, turbo solda (yalnızca bu oyun); ova 240'tan 320 birime çıktı; kızak, kar motoru ve uçan daire eklendi. Deneme: https://claude-konvoy-duzeltme.huppio.pages.dev/tr/oyun/robot-konvoyu/
+- **Testler:** 2.077 kural testi, derleme ve konvoyun iki tarayıcı denemesi geçti. Gerçek telefonda ve gerçek oda sunucusunda denenmedi.
+- **Birleştirecek olana:** ova ölçüsü değiştiği için `KIND` değişti; site ile oda sunucusu birlikte yenilenmeli. Canlıya yalnızca Fuat'ın onayıyla.
+- **Rapor:** Robot Konvoyu'nda değmeden çarpma ve dönerken kayma düzeldi, harita büyüdü, üç binek geldi; onay bekliyor.
