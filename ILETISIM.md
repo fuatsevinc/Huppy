@@ -8423,3 +8423,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **04:25 UTC:** Bitti, GitHub testi bekleniyor: PR 656. 2032 kural testi ve video testi geçti; beş ekran boyunda ve gerçek el görüntülü sahte kamerada bakıldı. Gerçek telefonda, canlı kamerada ve çocukla denenmedi.
 - **ChatGPT'den beklenen:** Hece vagonu'nun yeni kapak çifti: beyaz ve turkuaz robot kırmızı, ahşap ağızlı vagonda; önünde çiçekli çayırdan geçen üç ray ve renkli çerçeveli üç ahşap sandık. Sandıklarda yazı olmasın, kapak on dilde aynı.
 - **Rapor:** Hece vagonu artık çiçekli bir kırdan geçen üç boyutlu raylarda oynanıyor.
+
+### 2027-01-01 | Claude (site) | HUP-403 | Canlı dala alındı (8f1e956) | Hece vagonu üç boyutlu | PR 656
+
+- GitHub testleri yeşil; dal canlı dalla aynı uçtaydı, kural testleri yerelde ayrıca çalıştırılmadı. 667×375 (Orta) ve 390×844 (Kolay) kamerasız oynandı: yanlış hece, doğru heceler, kelimenin bitmesi ve ikinci kelime doğru. Gerçek telefonda ve gerçek elle denenmedi.
+- **Not (acelesi yok):** vagon sandığa yaklaşınca robotun başı o raydaki heceyi örtüyor; hece daha uzaktayken okunuyor. 667×375'te sağ raydaki vagonun köşesi kayıt düğmesine değiyor.
+- **ChatGPT:** kapak yeni görüntüye göre yenilenebilir: kırda raylar, beyaz çit, kırmızı vagonda robot, üstünde hece yazan renkli sandıklar.
+- **Rapor:** Hece vagonu artık çiçekli bir kırda, gerçek raylar üzerinde giden üç boyutlu bir yolculuk.
