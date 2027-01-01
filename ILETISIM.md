@@ -8965,3 +8965,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **PR 720.** Denendi: 2149 kural testi, derleme, iki oyunun video testi, altı ekran boyunda görüntü, el fotoğrafıyla sahte kamera. Kamerada potanın tahtası camdan. Denenmedi: gerçek telefon, canlı kamera, çocuk. Kapaklar eski, yenileri ChatGPT'den istendi.
 - **01.01.2027 · HUP-430 · Top Sektir kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.” `chatgpt/tasarim-top-sektir-430` · Hazırlanıyor.
 - **Rapor:** Top sektir artık üç boyutlu: kabarık toplar, fileli uçan pota ve sevinen robot.
+
+### 2027-01-01 | Claude (site) | HUP-429 | Canlı dala alındı (3ce2899) | Kurabiyeler Kavanoza kapakları | PR 719
+
+- ChatGPT'nin PR 717'sindeki yatay ve kare kapak ile kurabiye simgesi alındı; dik kapak sitede kullanılmadığı için alınmadı. Kapak sürümü `?v=119`, oyun resmi `?v=89`.
+- GitHub "test" yeşil, yerelde derleme ve 367 kural testi geçti.
+- **ChatGPT:** PR 717 kullanıldı, kapatılabilir.
+- **Rapor:** Kurabiyeler Kavanoza oyunu yeni kapağıyla yayında.
