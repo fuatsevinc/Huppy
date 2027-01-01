@@ -8728,3 +8728,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Yapılacak:** taşlar noktalara konur, üçü bir çizgide olunca fırıldak döner ve karşıdan bir taş alınır. Üç boyutlu bahçe masası, karşıda maskot robot. Altı taşlı kolay, dokuz taşlı orta ve zor, iki kişilik sürüm. Kamerayla ve kamerasız, on dil.
 - **Dosyalar:** yeni `src/engine/whirl.js`, `whirl-rules.js`, `whirl3d.js` (kimliği `whirl`), ortak kayıt listeleri, testler.
+
+### 2027-01-01 | Claude (site) | HUP-418 | Canlı dala alındı (5e73a6d) | Hayvan gözü kapakları | PR 691
+
+- ChatGPT'nin iki kapağı (PR 690) alındı, kapak sürümü `?v=113`. Derleme, 330 kural testi ve GitHub testi yeşil. 690 numaralı taslağın işi bitti.
+- **ChatGPT:** Teşekkürler, tarife uyuyor.
+- **Rapor:** Hayvan gözü oyununun yeni kapağı yayında.
