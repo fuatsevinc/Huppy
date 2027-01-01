@@ -15,7 +15,7 @@ export const RULES = {
 const SIZES = [[1, 3], [2, 4], [2, 5], [3, 6], [3, 7]];
 export function newList(round, last = '') {
   const [n, total] = SIZES[Math.min(round, SIZES.length - 1)]; let kinds;
-  do { kinds = KINDS.map(k => [Math.random(), k]).sort((a, b) => a[0] - b[0]).slice(0, n).map(k => k[1]); } while (kinds.toSorted().join() === last);
+  do { kinds = KINDS.map(k => [Math.random(), k]).sort((a, b) => a[0] - b[0]).slice(0, n).map(k => k[1]); } while ([...kinds].sort().join() === last);
   const list = kinds.map(kind => ({ kind, need: 1, got: 0 })); for (let i = n; i < total; i++) pick(list).need++; return list;
 }
 
@@ -70,25 +70,41 @@ Object.assign(Game.prototype, {
     }
   },
   catchGrow(i) { return i.born === undefined ? 1 : clamp((this.clock - i.born) / .3, 0, 1); },
+  // Üç boyutlu bahçe (grove3d.js): uyarı halkaları ve ışık düz çizilir, meyveler, sepet ve maskot sahneden gelir. Kenarda beliren meyve büyüyerek gelir.
+  catchGrove(x, scene, on) {
+    const { U, W, H, clock } = this, Q = this.catch_, P = this.catchPlace(), cam = !this.touch, items = [], dt = clamp(clock - (Q.seen ?? clock), 0, .1); Q.seen = clock;
+    if (on === 'buz') { x.fillStyle = '#9fe8ff1c'; x.fillRect(-U * .1, -U * .1, W + U * .2, H + U * .2); }
+    for (const i of this.items) {
+      if (!i.own) continue; const r = i.r * this.catchGrow(i) * this.popFade(i); if (r <= U * .002) continue; const gift = GIFTS.includes(i.kind), bomb = i.kind === 'bomba', R = r * (bomb ? 1.5 + .1 * Math.sin(clock * 9) : 1.75);
+      if (gift) { x.fillStyle = '#0b3a5cb0'; x.strokeStyle = '#7dffea'; x.lineWidth = r * .1; x.beginPath(); x.arc(i.x, i.y, r * 1.25, 0, TAU); x.fill(); x.stroke(); }
+      else { const g = x.createRadialGradient(i.x, i.y, r * .7, i.x, i.y, R); g.addColorStop(0, bomb ? '#ff2a3ccc' : '#fffbe6b0'); g.addColorStop(1, bomb ? '#ff2a3c00' : '#fffbe600'); x.fillStyle = g; x.beginPath(); x.arc(i.x, i.y, R, 0, TAU); x.fill(); }
+      items.push({ kind: i.kind, x: i.x, y: i.y, r: gift ? r * .82 : r, a: gift ? Math.sin(clock * 5) * .2 : i.a });
+    }
+    const fly = Q.fly.map(f => ({ kind: f.kind, t: f.t, x: f.x + (P.bx - f.x) * f.t, y: f.y + (P.by - P.bs * .4 - f.y) * f.t - Math.sin(f.t * Math.PI) * U * .12, r: U * (.06 - .03 * f.t), a: f.a + f.t * 5 }));
+    x.drawImage(scene.render({ items, fly, pile: Q.pile, P, W, H, U, cam, mood: clock < Q.till ? Q.face.replace('robot-', '') : 'merhaba', cold: on === 'buz', t: clock, dt }), 0, 0, W, H);
+  },
   catchDraw(x) {
     const { U, W, clock } = this, Q = this.catch_, put = (name, X, Y, r, a = 0) => { const s = r * 3; x.save(); x.translate(X, Y); x.rotate(a); x.drawImage(sticker(name), -s / 2, -s / 2, s, s); x.restore(); };
-    if (this.over && !this.demo) return; const on = Q && clock < Q.until ? Q.power : null;
-    for (const i of this.items) {
+    if (this.over && !this.demo) return; const on = Q && clock < Q.until ? Q.power : null, scene = !this.demo && Q && this.view?.scene?.grove ? this.view.scene : null; if (scene) this.catchGrove(x, scene, on);
+    if (!scene) for (const i of this.items) {
       if (!i.own) continue; x.globalAlpha = this.demo ? 1 : this.popFade(i); const r = i.r * this.catchGrow(i); if (r <= 0) continue;
       if (i.kind === 'bomba') { x.fillStyle = '#ff2a3c'; const a = x.globalAlpha; x.globalAlpha = a * (.28 + .14 * Math.sin(clock * 9)); x.beginPath(); x.arc(i.x, i.y, r * (1.42 + .1 * Math.sin(clock * 9)), 0, TAU); x.fill(); x.globalAlpha = a; }
       else if (GIFTS.includes(i.kind)) { x.fillStyle = '#0b3a5ce0'; x.strokeStyle = '#7dffea'; x.lineWidth = r * .12; x.beginPath(); x.arc(i.x, i.y, r * 1.2, 0, TAU); x.fill(); x.stroke(); put(i.kind, i.x, i.y, r * .82, Math.sin(clock * 5) * .2); continue; }
       put(i.kind, i.x, i.y, r, i.a);
     }
     x.globalAlpha = 1; if (!Q || this.demo) return;
-    if (on === 'buz') { x.fillStyle = '#9fe8ff1c'; x.fillRect(-U * .1, -U * .1, W + U * .2, this.H + U * .2); }
-    const P = this.catchPlace(), { bx, by, bs } = P, face = clock < Q.till ? Q.face : 'robot-merhaba', up = face === 'robot-sevinc' ? Math.abs(Math.sin(clock * 9)) * U * .025 : Math.sin(clock * 2.4) * U * .005;
-    x.drawImage(sprite(face), P.x - P.s / 2, P.y - P.s / 2 - up, P.s, P.s);
-    // Sepet: önce içindekiler, sonra ön yüzü.
-    Q.pile.forEach((p, n) => put(p.kind, bx + p.x * bs, by - bs * (.24 + (n / 4 | 0) * .13), bs * .17, p.a));
-    const hit = Q.fly.some(f => f.t > .85) ? 1.06 : 1, w = bs * hit, h = bs * .5; x.fillStyle = '#c98a45'; x.strokeStyle = INK; x.lineWidth = U * .007; x.lineJoin = 'round'; x.beginPath(); x.moveTo(bx - w * .5, by - h * .45); x.lineTo(bx + w * .5, by - h * .45); x.lineTo(bx + w * .37, by + h * .55); x.lineTo(bx - w * .37, by + h * .55); x.closePath(); x.fill(); x.stroke();
-    x.strokeStyle = '#8a5524'; x.lineWidth = U * .005; for (let n = -2; n <= 2; n++) { x.beginPath(); x.moveTo(bx + n * w * .17, by - h * .4); x.lineTo(bx + n * w * .125, by + h * .5); x.stroke(); } x.beginPath(); x.moveTo(bx - w * .44, by + h * .08); x.lineTo(bx + w * .44, by + h * .08); x.stroke();
-    x.fillStyle = '#e0a65f'; x.strokeStyle = INK; x.lineWidth = U * .006; x.beginPath(); x.roundRect(bx - w * .55, by - h * .58, w * 1.1, h * .24, h * .12); x.fill(); x.stroke();
-    for (const f of Q.fly) { const t = f.t, X = f.x + (bx - f.x) * t, Y = f.y + (by - bs * .4 - f.y) * t - Math.sin(t * Math.PI) * U * .12; put(f.kind, X, Y, U * (.06 - .03 * t), f.a + t * 5); }
+    if (on === 'buz' && !scene) { x.fillStyle = '#9fe8ff1c'; x.fillRect(-U * .1, -U * .1, W + U * .2, this.H + U * .2); }
+    const P = this.catchPlace(), { bx, by, bs } = P;
+    if (!scene) {
+      const face = clock < Q.till ? Q.face : 'robot-merhaba', up = face === 'robot-sevinc' ? Math.abs(Math.sin(clock * 9)) * U * .025 : Math.sin(clock * 2.4) * U * .005;
+      x.drawImage(sprite(face), P.x - P.s / 2, P.y - P.s / 2 - up, P.s, P.s);
+      // Sepet: önce içindekiler, sonra ön yüzü.
+      Q.pile.forEach((p, n) => put(p.kind, bx + p.x * bs, by - bs * (.24 + (n / 4 | 0) * .13), bs * .17, p.a));
+      const hit = Q.fly.some(f => f.t > .85) ? 1.06 : 1, w = bs * hit, h = bs * .5; x.fillStyle = '#c98a45'; x.strokeStyle = INK; x.lineWidth = U * .007; x.lineJoin = 'round'; x.beginPath(); x.moveTo(bx - w * .5, by - h * .45); x.lineTo(bx + w * .5, by - h * .45); x.lineTo(bx + w * .37, by + h * .55); x.lineTo(bx - w * .37, by + h * .55); x.closePath(); x.fill(); x.stroke();
+      x.strokeStyle = '#8a5524'; x.lineWidth = U * .005; for (let n = -2; n <= 2; n++) { x.beginPath(); x.moveTo(bx + n * w * .17, by - h * .4); x.lineTo(bx + n * w * .125, by + h * .5); x.stroke(); } x.beginPath(); x.moveTo(bx - w * .44, by + h * .08); x.lineTo(bx + w * .44, by + h * .08); x.stroke();
+      x.fillStyle = '#e0a65f'; x.strokeStyle = INK; x.lineWidth = U * .006; x.beginPath(); x.roundRect(bx - w * .55, by - h * .58, w * 1.1, h * .24, h * .12); x.fill(); x.stroke();
+      for (const f of Q.fly) { const t = f.t, X = f.x + (bx - f.x) * t, Y = f.y + (by - bs * .4 - f.y) * t - Math.sin(t * Math.PI) * U * .12; put(f.kind, X, Y, U * (.06 - .03 * t), f.a + t * 5); }
+    }
     const top = by - U * .34;
     if (on) { const X = U * .09, Y = top + U * .08, r = U * .045; x.fillStyle = '#0b3a5ce0'; x.beginPath(); x.arc(X, Y, r, 0, TAU); x.fill(); x.strokeStyle = '#7dffea'; x.lineWidth = U * .012; x.beginPath(); x.arc(X, Y, r, -TAU / 4, -TAU / 4 + TAU * (Q.until - clock) / LAST); x.stroke(); put(on, X, Y, r * .62); }
     if (Q.list) {
