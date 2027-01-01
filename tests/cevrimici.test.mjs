@@ -4,8 +4,8 @@ import { Touch } from '../src/engine/touch.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BURN, cars, D, Field, FULL, PLACES, SEATS, SIZE, speed, TICK, walk } from '../src/net/field.js';
-import { call, called, hear, hello, looks, names, pack, rules, say, unpack, wear, worn } from '../src/net/wire.js';
+import { BURN, cars, D, Field, FULL, PLACES, SEATS, SIZE, speed, TICK, touched, walk } from '../src/net/field.js';
+import { call, called, hear, hello, KIND, looks, names, pack, rules, say, unpack, wear, worn } from '../src/net/wire.js';
 import { invite, Link, meet } from '../src/net/link.js';
 import { decent } from '../cevrimici/suzgec.js';
 import { Oda } from '../cevrimici/oda.js';
@@ -29,7 +29,7 @@ test('çevrimiçi alan: 40 kişi aynı alana sığar, robotlar yer açar ve çı
 });
 test('çevrimiçi alan: 40 kişi bir dakika oynar, kimse alanın dışına ya da engelin içine girmez', () => {
   for (const seed of [7919, 15838]) { const F = new Field(seed), all = Array.from({ length: FULL }, () => F.join()); let ate = 0, fell = 0; run(F, 60, i => { for (const p of all) if ((i + p.id) % 20 === 0) F.steer(p.id, F.rnd() * 6 - 3); });
-    for (const p of all) { ate += p.got; fell += p.falls || 0; assert.ok(p.x >= 0 && p.x <= SIZE && p.y >= 0 && p.y <= SIZE); assert.ok(p.state !== 'yuru' || PLACES.every(o => o.kind === 'gölet' || D(o, p) > o.r - .6), 'engelin içinde'); } assert.ok(ate > 40 && fell > 5, `${ate} ${fell}`); assert.equal(F.people, FULL); }
+    for (const p of all) { ate += p.got; fell += p.falls || 0; assert.ok(p.x >= 0 && p.x <= SIZE && p.y >= 0 && p.y <= SIZE); assert.ok(p.state !== 'yuru' || PLACES.every(o => o.stems.every(q => D(q, p) > q.r - .1) || p.ride === 3), 'engelin içinde'); } assert.ok(ate > 40 && fell > 5, `${ate} ${fell}`); assert.equal(F.people, FULL); }
 });
 test('çevrimiçi alan: çarpınca konvoyun yarısı gider, sonra korumalı başlar; kendi kuyruğu zarar vermez', () => {
   const F = new Field(7919, false), a = F.join({ x: 60, y: 60, n: 10 }), b = F.join({ x: 80, y: 60, n: 6 }); a.falls = b.falls = 0;
@@ -54,6 +54,27 @@ test('çevrimiçi alan: tanıdığının bağlantısıyla gelen onun yakınında
   for (let s = 1; s < 9; s++) { const F = new Field(s * 7919), far = F.join({ x: 30, y: 30 }), pal = F.join({ x: 190, y: 190 }), p = F.join({ by: pal.id }); assert.ok(D(p, pal) < 75, D(p, pal)); assert.ok(F.join({ by: 47 })); assert.ok(far); }
 });
 test('çevrimiçi alan: robotlar ağaçtan, taştan ve çitten kaçar', () => { const F = new Field(7919); let n = 0, all = 0; const was = F.crash.bind(F); F.crash = p => { all++; if (p.x < 2 || p.y < 2 || p.x > SIZE - 2 || p.y > SIZE - 2 || PLACES.some(o => o.kind !== 'gölet' && D(o, p) < o.r + .7)) n++; was(p); }; run(F, 120); assert.ok(n < all * .1, `${all} çarpışmanın ${n} tanesi engele`); });
+test('çevrimiçi alan: korulukta yalnızca görünen ağaca çarpılır, ağaçların arasındaki boş kar geçilir', () => {
+  const groves = PLACES.filter(o => o.kind === 'koru'); assert.ok(groves.length > 15); let free = 0;
+  for (const o of groves) { assert.equal(o.stems.length, 7); assert.ok(o.stems.every(s => D(s, o) + s.r <= o.r + .8)); assert.ok(touched(o.stems[0])); for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2, q = { x: o.x + Math.cos(a) * (o.r + .3), y: o.y + Math.sin(a) * (o.r + .3) }; if (!touched(q)) free++; else assert.ok(o.stems.some(s => D(s, q) < 1.5)); } } assert.ok(free > groves.length * 15, free);
+});
+test('çevrimiçi alan: ekranda henüz görünmeyen konvoy başına çarpılmaz, görünen gövdesine çarpılır', () => {
+  // b hızla sağa gider, ekranda başı LAG kadar geride görünür. a, başın biraz arkasından geçerken ekranda önü boştur; gövdenin ortasından geçen ise çarpar.
+  const go = at => { const F = new Field(7919, false), b = F.join({ x: 140, y: 160, n: 20 }), a = F.join({ x: 140 - at, y: 160.9, n: 9 }); F.food.clear(); F.meals = () => []; Object.assign(b, { ang: 0, aim: 0, want: 0, v: 18, turbo: true, burn: 9, safe: 0, trail: Array.from({ length: 90 }, (_, i) => ({ x: 140 - i * .5, y: 160 })) }); Object.assign(a, { ang: -Math.PI / 2, v: 8, safe: 0, aim: -Math.PI / 2, want: -Math.PI / 2, trail: [] }); F.step(TICK); return a.falls || 0; };
+  assert.equal(go(2.6), 0, 'baş daha oraya gelmemiş görünür'); assert.equal(go(12), 1, 'gövde');
+});
+test('çevrimiçi alan: binekler; kızak hızlandırır, kar motorunda turbo bedavadır, uçan daire engelin üstünden geçer', () => {
+  const F = new Field(7919, false), carts = () => [...F.food.values()].filter(f => f.ride).length, n0 = carts(); assert.ok(n0 >= 12); for (const k of [1, 2, 3]) assert.ok([...F.food.values()].some(f => f.ride === k), k);
+  const c = [...F.food.values()].find(f => f.ride === 1), p = F.join({ x: c.x, y: c.y, n: 5 }); for (const f of [...F.food.values()]) if (f !== c && D(f, c) < 4) F.food.delete(f.id); F.step(TICK); assert.equal(p.ride, 1); assert.equal(p.n, 5, 'binek robot sayılmaz'); assert.equal(carts(), n0, 'alınanın yerine yenisi gelir');
+  const m = unpack(pack(F)(p.id)).near.find(q => q.id === p.id); assert.equal(m.ride, 1); assert.equal(m.ends, false); F.meals = () => []; run(F, 8.5); assert.equal(unpack(pack(F)(p.id)).near.find(q => q.id === p.id).ends, true); run(F, 2); assert.equal(p.ride, 0);
+  const w = (ride, turbo) => { const q = { x: 20, y: 160, ang: 0, aim: 0, v: 0, n: 0, trail: [], ride, turbo }; for (let i = 0; i < 40; i++) walk({ ...q, x: 20 }, TICK) || (q.x = 20, walk(q, TICK)); return q.v; }; assert.ok(Math.abs(w(1) / w(0) - 1.35) < .03); assert.ok(Math.abs(w(2, true) / w(0) - 2) < .03); assert.ok(Math.abs(w(0, true) / w(0) - 1) < .03);
+  const G = new Field(3, false), q = G.join({ x: 160, y: 160, n: 6 }); G.meals = () => []; Object.assign(q, { ride: 2, left: 99, safe: 99 }); run(G, 6, i => G.steer(q.id, i * .3, true)); assert.equal(q.n, 6, 'turbo robot eksiltmez');
+  const o = PLACES.find(o => o.kind === 'kaya'); for (const ride of [0, 3]) { const H = new Field(3, false), r = H.join({ x: o.x + o.r + 6, y: o.y, n: 6 }); H.meals = () => []; Object.assign(r, { ride, left: 9, safe: 0, ang: Math.PI }); run(H, 1.2, () => H.steer(r.id, Math.PI)); assert.equal(r.falls || 0, ride ? 0 : 1); if (ride) assert.ok(r.x < o.x + o.r, 'kayanın üstünde'); }
+});
+test('çevrimiçi alan: kendi etrafında dönerken kamera durur, düz giderken robot ortada kalır', () => {
+  const g = new Game('snake', 390, 844, null, { mode: 'arena', touch: true }), look = aim => { const A = {}, p = { x: 160, y: 160, ang: 0, v: 0, n: 30, trail: [] }, out = []; for (let i = 0; i < 360; i++) { p.aim = aim(p); walk(p, 1 / 60); const e = g.arenaGaze(A, p, i / 60); if (i > 200) out.push([e, D(e, p)]); } return out; };
+  const spin = look(p => p.ang + 1.5), span = k => Math.max(...spin.map(([e]) => e[k])) - Math.min(...spin.map(([e]) => e[k])); assert.ok(span('x') < .3 && span('y') < .3, `${span('x')} ${span('y')}`); assert.ok(look(() => 0).every(([, d]) => d < .1));
+});
 test('takma ad süzgeci: olağan adlar geçer; kötü söz, numara ve adres geçmez', () => {
   for (const n of ['Fuat', 'Tilki 482', 'Işık', 'Ömer', 'Amina', 'Malik', 'Nazım', 'Cassie', 'Matilda', 'Đức', 'Zoé', 'さくら', 'ドラゴン']) assert.equal(decent(n), n);
   for (const n of ['', '482', '05321234567', 'fuuuck', 'f u c k', 'S1kt1r', 'site www', 'amk', 'Arschloch', '😀', null]) assert.equal(decent(n), '', String(n)); assert.equal(decent('<b>Ali</b>').includes('<'), false); assert.ok([...decent('Abcdefghijklmnopqrstuvwxyz')].length <= 16);
@@ -77,11 +98,11 @@ test('robot tasarımı: geçerli kod odaya yayılır, bozuk kod boş sayılır, 
   const R = globalThis.Response, made = []; globalThis.WebSocketPair = class { constructor() { this[0] = {}; this[1] = new Sock(); made.push(this[1]); } }; globalThis.Response = class { constructor(b, o) { Object.assign(this, o); } }; const o = new Oda(), join = () => o.fetch({ url: 'https://oda/?no=1&yan=' }), last = s => [...s.out.filter(m => m.looks).at(-1).looks.values()]; try {
     join(); join(); const [a, b] = made; assert.equal(a.out[0].wear, 1); a.say(wear('012b81')); assert.deepEqual(last(b), ['012b81']); join(); assert.deepEqual(last(made[2]), ['012b81']); a.on.close(); assert.deepEqual(last(b), []); for (let i = 0; i < 8; i++) b.say(wear('012b81')); assert.ok(b.shut, 'tasarım değiştirme sınırı');
   } finally { clearInterval(o.clock); globalThis.Response = R; delete globalThis.WebSocketPair; }
-  return faked(() => { const F = new Field(7919), p = F.join(), go = b => { const L = new Link(() => {}, 'ws://deneme'), w = Fake.all.at(-1); L.wear('012b81'); w.readyState = 1; w.onmessage({ data: new Uint8Array(b).buffer }); w.open(F, p.id); L.close(); return w.sent.map(worn).filter(Boolean); }; assert.deepEqual(go([3, 1, 2]), []); assert.deepEqual(go([3, 1, 2, 1]), ['012b81']); });
+  return faked(() => { const F = new Field(7919), p = F.join(), go = b => { const L = new Link(() => {}, 'ws://deneme'), w = Fake.all.at(-1); L.wear('012b81'); w.readyState = 1; w.open(F, p.id, new Uint8Array(b)); L.close(); return w.sent.map(worn).filter(Boolean); }; assert.deepEqual(go([3, KIND, 2]), []); assert.deepEqual(go([3, KIND, 2, 1]), ['012b81']); });
 });
 test('çevrimiçi iletiler: oyuncudan yön, turbo ve izinli ad gider, bozuk ileti sayılmaz', () => {
   for (const a of [-3.1, -1, 0, .5, 3.1]) { const b = say(a); assert.equal(b.length, 3); assert.ok(Math.abs(hear(b).a - a) < .001); } assert.deepEqual([...say(null)], [2]); assert.deepEqual(hear(say(null)), { a: null, turbo: false }); assert.equal(hear(say(1, true)).turbo, true); assert.equal(hear(say(1)).turbo, false);
-  assert.equal(called(call('Tilki ğ')), 'Tilki ğ'); assert.equal(called(call('')), ''); assert.equal(called(say(1)), null); assert.deepEqual([...unpack(names(new Map([[7, 'Ayşe'], [9, 'さくら']]))).names], [[7, 'Ayşe'], [9, 'さくら']]); assert.deepEqual(unpack(rules(3)), { kind: 'rules', turbo: true, room: 3 });
+  assert.equal(called(call('Tilki ğ')), 'Tilki ğ'); assert.equal(called(call('')), ''); assert.equal(called(say(1)), null); assert.deepEqual([...unpack(names(new Map([[7, 'Ayşe'], [9, 'さくら']]))).names], [[7, 'Ayşe'], [9, 'さくら']]); assert.deepEqual(unpack(rules(3)), { kind: 'rules', turbo: true, v: KIND, room: 3 });
   for (const b of [[], [1], [1, 2], [1, 2, 3, 4], [2, 0], [3], [4], [9, 9, 9]]) assert.equal(hear(new Uint8Array(b)), null); assert.equal(hear(null), null);
 });
 test('çevrimiçi iletiler: alan aynı biçimde açılır, ileti küçük kalır', () => {
@@ -91,7 +112,7 @@ test('çevrimiçi iletiler: alan aynı biçimde açılır, ileti küçük kalır
   assert.throws(() => unpack(pack(F)(p.id).slice(0, 40)), RangeError); assert.equal(pack(F)(SEATS - 1), null);
 });
 
-class Fake { static all = []; constructor(url) { this.url = url; this.readyState = 0; this.sent = []; Fake.all.push(this); } send(b) { this.sent.push(b); } close() { this.readyState = 3; this.onclose?.(); } open(F, id) { this.readyState = 1; this.onmessage({ data: hello(F, id).buffer }); this.onmessage({ data: pack(F)(id).slice().buffer }); } }
+class Fake { static all = []; constructor(url) { this.url = url; this.readyState = 0; this.sent = []; Fake.all.push(this); } send(b) { this.sent.push(b); } close() { this.readyState = 3; this.onclose?.(); } open(F, id, first = rules(0)) { this.readyState = 1; if (first) this.onmessage({ data: first.slice().buffer }); this.onmessage({ data: hello(F, id).buffer }); this.onmessage({ data: pack(F)(id).slice().buffer }); } }
 const faked = async f => { const was = globalThis.WebSocket; globalThis.WebSocket = Fake; Fake.all = []; try { await f(); } finally { globalThis.WebSocket = was; } };
 test('çevrimiçi bağlantı: sunucu yoksa alan cihazda robotlarla açılır, hiçbir istek gitmez', () => faked(() => {
   const got = [], L = new Link(m => got.push(m)); assert.equal(Fake.all.length, 0); assert.equal(L.online, false); assert.deepEqual(got.map(m => m.kind), ['hello', 'step']); assert.equal(got[1].people, 1); L.step(.1, 0, 0); assert.ok(got.length > 2); L.close(); const n = got.length; L.step(.1, 0, 0); assert.equal(got.length, n);
@@ -100,8 +121,8 @@ test('çevrimiçi bağlantı: bağlanınca yalnızca yön gönderir, kopunca kon
   const F = new Field(7919), p = F.join(), got = [], L = new Link(m => got.push(m), 'ws://deneme'); L.keep = () => ({ x: 50, y: 50, n: 12, got: 20, falls: 1 }); const ws = Fake.all[0]; assert.equal(L.online, false); ws.open(F, p.id); assert.equal(L.online, true);
   for (let t = 0; t < 2000; t += 16) L.step(.016, t / 500, 1000 + t); assert.ok(ws.sent.length > 5 && ws.sent.length <= 21, ws.sent.length); assert.ok(ws.sent.every(b => hear(b)));
   ws.close(); assert.equal(L.online, false); const last = got.at(-1), me = last.near.find(q => q.id === L.me); assert.equal(me.n, 12); assert.equal(last.got, 20); assert.equal(last.falls, 1); L.close();
-  const N = new Link(() => {}, 'ws://deneme'), y = Fake.all[1]; N.call('Ali'); y.open(F, p.id); assert.equal(y.sent.length, 0, 'eski sunucuya ad ve turbo gitmez'); N.step(.1, 1, 9e3, true); assert.equal(y.sent[0][0], 1); N.close();
-  meet.at = { room: 3, seat: 17 }; try { const G = new Link(() => {}, 'ws://deneme'), z = Fake.all[2]; assert.equal(z.url, 'ws://deneme?oda=3&yan=17'); G.call('Ali'); z.readyState = 1; z.onmessage({ data: rules(4).buffer }); z.open(F, p.id); assert.equal(called(z.sent[0]), 'Ali'); G.step(.1, 1, 9e3, true); assert.equal(z.sent[1][0], 3); assert.equal(G.spot(), `4-${p.id}`); z.close(); assert.ok(G.field); G.step(.1, 1, 1e4); G.step(.1, 1, 19e3); assert.equal(Fake.all[3].url, 'ws://deneme?oda=4', 'kopunca aynı odaya döner'); Fake.all[3].open(F, p.id); assert.equal(G.field, null); G.close(); } finally { meet.at = null; }
+  const N = new Link(() => {}, 'ws://deneme'), y = Fake.all[1]; N.call('Ali'); y.open(F, p.id, new Uint8Array([3, 1, 2])); assert.equal(y.sent.length, 0, 'eski sunucuya ad gitmez'); assert.ok(N.field && !N.online && y.readyState === 3, 'ovası başka ölçüde olan eski sunucuda oynanmaz'); N.close();
+  meet.at = { room: 3, seat: 17 }; try { const G = new Link(() => {}, 'ws://deneme'), z = Fake.all[2]; assert.equal(z.url, 'ws://deneme?alan=snake&oda=3&yan=17'); G.call('Ali'); z.readyState = 1; z.open(F, p.id, rules(4)); assert.equal(called(z.sent[0]), 'Ali'); G.step(.1, 1, 9e3, true); assert.equal(z.sent[1][0], 3); assert.equal(G.spot(), `4-${p.id}`); z.close(); assert.ok(G.field); G.step(.1, 1, 1e4); G.step(.1, 1, 19e3); assert.equal(Fake.all[3].url, 'ws://deneme?alan=snake&oda=4', 'kopunca aynı odaya döner'); Fake.all[3].open(F, p.id, rules(4)); assert.equal(G.field, null); G.close(); } finally { meet.at = null; }
   const M = new Link(() => {}, 'ws://deneme'), w = Fake.all.at(-1); w.open(F, p.id); M.close(); assert.equal(w.readyState, 3); assert.ok(!M.field, 'oyundan çıkınca yeniden kurulmaz');
 }));
 
@@ -137,15 +158,15 @@ for (const l of LANGS) test(`${l} çevrimiçi metinleri eksiksiz`, () => {
 test('yön kolu: kol sürer, düğme turbodur, ikisi birbirine karışmaz, ekranın kalanı eskisi gibidir', () => {
   for (const [W, H] of [[1280, 720], [640, 1280], [720, 960], [667, 375]]) {
     const g = { id: 'snake', W, H, U: Math.min(W, H) }, s = new Stick(false), R = stickPlace(g), B = actPlace(g), pts = new Map(), press = (id, x, y) => pts.set(id, { x, y, x0: x, y0: y, on: true, fresh: true }), feed = () => { const o = s.feed(pts, g, true); for (const p of pts.values()) p.fresh = false; return o; };
-    assert.ok(R.x - R.r > 0 && R.y + R.r < H && B.x + B.r < W && B.y + B.r < H && B.x - B.r - R.x - R.r > g.U * .2, `${W}x${H} arada kayıt düğmesine yer kalır`);
+    assert.ok(B.x - B.r > 0 && R.y + R.r < H && R.x + R.r < W && B.y + B.r < H && R.x - R.r - B.x - B.r > g.U * .2, `${W}x${H} arada kayıt düğmesine yer kalır`);
     press(1, R.x + R.r * .7, R.y); let o = feed(); assert.ok(o.dir.x > .99 && s.finger); Object.assign(pts.get(1), { x: R.x, y: R.y - R.r * 3 }); o = feed(); assert.ok(o.dir.y < -.95);
     // Parmak uzaklaşınca kol arkasından gelir: geri dönmek için bütün yolu geri gitmek gerekmez.
     pts.get(1).y += R.r * 1.5; assert.ok(feed().dir.y > .9); press(2, B.x, B.y); o = feed(); assert.ok(o.push && o.dir && !o.rest.length); pts.get(2).x = W / 2; pts.get(2).y = H / 3; assert.ok(feed().push, 'kayan parmak turboyu bırakmaz');
-    pts.delete(2); assert.equal(feed().push, false); pts.delete(1); assert.equal(feed().dir, null); press(3, W * .7, H * .3); o = feed(); assert.equal(o.dir, null); assert.equal(o.rest.length, 1);
-    pts.clear(); press(4, W * .38, H * .65); assert.equal(feed().dir, null); Object.assign(pts.get(4), { on: false, tapped: true, gone: true }); assert.deepEqual(feed().tap, { x: W * .38, y: H * .65 }); pts.clear(); pts.set(5, { x: R.x + 9, y: R.y, x0: R.x, y0: R.y, on: true, fresh: true, mouse: true }); assert.equal(feed().dir, null, 'farede kol yok');
+    pts.delete(2); assert.equal(feed().push, false); pts.delete(1); assert.equal(feed().dir, null); press(3, W * .3, H * .3); o = feed(); assert.equal(o.dir, null); assert.equal(o.rest.length, 1);
+    pts.clear(); press(4, W * .62, H * .65); assert.equal(feed().dir, null); Object.assign(pts.get(4), { on: false, tapped: true, gone: true }); assert.deepEqual(feed().tap, { x: W * .62, y: H * .65 }); pts.clear(); pts.set(5, { x: R.x + 9, y: R.y, x0: R.x, y0: R.y, on: true, fresh: true, mouse: true }); assert.equal(feed().dir, null, 'farede kol yok');
   }
 });
-test('yön kolu: konvoy alanında kol yön verir, bırakınca yön kalır, sağdaki düğme turbo yapar', () => {
+test('yön kolu: konvoy alanında kol yön verir, bırakınca yön kalır, karşıdaki düğme turbo yapar', () => {
   Object.assign(T, playTexts('tr')); const g = new Game('snake', 640, 1280, null, { mode: 'arena', touch: true }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; g.met = true; step(3); const A = g.arena_, R = stickPlace(g), B = actPlace(g); A.me.n = 9;
   t.press(1, R.x - R.r * .6, R.y); step(2); assert.ok(g.kol); assert.ok(Math.abs(Math.abs(A.dir) - Math.PI) < .01); t.press(2, B.x, B.y); step(1); assert.equal(g.boost, true); assert.ok(Math.abs(Math.abs(A.dir) - Math.PI) < .01, 'turbo yönü değiştirmez'); t.release(2); step(2); assert.equal(g.boost, false); t.release(1); step(2); assert.ok(Math.abs(Math.abs(A.dir) - Math.PI) < .01); assert.equal(g.arrow, null); g.arenaShut();
 });
