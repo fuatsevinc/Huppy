@@ -8623,3 +8623,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Online maç: canlı sunucuya bağlanmadan, yan yana açılan iki sayfanın hamleleri birbirine elle bağlandı (740×360 ve 390×844). 16 hamlede iki tahta hep aynı kaldı, kazanılan eller iki yanda da doğru sayıldı. Gerçek sunucuyla ve iki ayrı cihazla denenmedi.
 - Gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Üçlü sıra artık üç boyutlu: ahşap tahtada lastik ördekler ve pelüş ayılar yarışıyor, robotumuz masanın başında oynuyor.
+
+
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-413 | Başladı | Yeni oyun: mangala (geleneksel taş ekme oyunu) | `claude/oyun-mangala`
+
+- **Yapılacak:** ahşap mangala tahtasında parlak çakıllar; kuyudan alınan taşlar sırayla dağıtılır, son taş hazineye düşerse bir daha oynanır, çift yapan ve boş kuyuya düşüren taş toplar. Kolay, orta ve zor robota karşı ya da iki kişi. Adı on dilde özgün seçilecek.
+- **Dosyalar:** yeni `src/engine/sow-rules.js`, `sow.js`, `sow3d.js`; kimlik `sow`; kayıt listeleri, on dil, testler, yeni simge ve geçici kapaklar.
