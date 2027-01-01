@@ -8044,6 +8044,20 @@ test('fırıldak bahçesi: yerleşim, tuşlar, korunan taş ve düz çizim', () 
   const before = JSON.stringify(h.whirl_.S), q = h.turned(720, 1280, { mode: h.mode, touch: true }); assert.equal(JSON.stringify((q || h).whirl_.S), before);
 });
 
+test('meyve kes: üç boyutlu sahneye meyveler, yarımlar ve damlalar gider; sahne yoksa düz çizilir', () => {
+  const was = globalThis.document, x = new Proxy({}, { get: (_, k) => k === 'createRadialGradient' || k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : k === 'measureText' ? () => ({ width: 9 }) : () => {}, set: () => true }); globalThis.document = { createElement: () => ({ getContext: () => x }) };
+  try {
+    for (const [mode, W, H, touch] of [['klasik', 720, 1280, true], ['sure', 1280, 720, true], ['sakin', 720, 1280, false]]) {
+      const g = new Game('slice', W, H, null, { touch, mode }), U = g.U, seen = [], scene = { slices: true, render: v => (seen.push(v), {}) }; g.wait = 0; g.update(.016, touch ? [] : [posyTip({ x: 20, y: 700 })]); const S = g.slice_;
+      g.items = [{ kind: 'elma', r: U * .09, x: W * .3, y: H * .5, vx: 0, vy: 0, a: 0, spin: 0 }, { kind: 'karpuz', giant: true, held: true, left: 3, r: U * .2, x: W * .6, y: H * .5, vx: 0, vy: 0, a: 0, spin: 0 }]; g.view = { scene }; const score = g.score;
+      g.sliceDraw(x); assert.deepEqual(seen[0].items.map(i => [i.kind, i.giant, i.x]), [['elma', false, W * .3], ['karpuz', true, W * .6]]); assert.equal(seen[0].cam, !touch); assert.equal(g.score, score, 'çizim puan vermez'); assert.ok(g.items.every(i => i.own), 'düz resim ayrıca çizilmez'); assert.notEqual(seen[0].items[0].n, seen[0].items[1].n, 'her meyvenin kendi derinliği');
+      g.sliceCut(g.items[0], .4); g.confetti(); g.gain(1, 50, 50); S.frost = g.t + 2; g.clock += .1; g.sliceDraw(x); const v = seen[1]; assert.equal(v.items.length, 1, 'kesilen meyve çizilmez'); assert.deepEqual(v.fresh.filter(b => b.half).map(b => [b.half, b.kind, b.cut]), [[1, 'elma', .4], [-1, 'elma', .4]]); assert.ok(v.fresh.some(b => !b.half)); assert.ok(g.bits.length && g.bits.every(b => b.paper), 'konfeti düz kalır, yarımlar iki kez çizilmez'); assert.ok(v.joy && v.cold && v.slow < 1);
+      g.sliceDraw(x); assert.equal(seen[2].fresh.length, 0, 'yarım bir kez verilir');
+      g.view = null; g.sliceDraw(x); assert.equal(seen.length, 3); assert.ok(g.items.every(i => !i.own), 'sahne yokken eski resimler görünür');
+    }
+  } finally { globalThis.document = was; }
+});
+
 test('meyve yakala: üç boyutlu bahçe oyunun yerlerini alır, sahne yokken düz çizim sürer', () => {
   const old = globalThis.document, fake = () => new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) }); globalThis.document = { createElement: () => ({ getContext: fake, width: 0, height: 0 }) };
   try {

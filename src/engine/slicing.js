@@ -81,7 +81,18 @@ Object.assign(Game.prototype, {
       this.sliceCut(i, ang); this.combo = this.t - this.lastHit < .45 ? this.combo + 1 : 1; this.lastHit = this.t; this.bestSeries = Math.max(this.bestSeries, this.combo); this.gain(this.combo > 1 ? 2 : 1, clamp(i.x, U * .08, W - U * .08), i.y); if (this.combo >= 3) this.pops.push({ t: fill(T.series, { n: this.combo }), x: clamp(i.x, U * .2, W - U * .2), y: i.y - U * .1, age: 0, c: '#fff' }); this.say('slice', 1 + Math.min(6, this.combo - 1) * .06);
     }
   },
+  // Üç boyutlu sahne (fruit3d.js): meyveler, yarımlar, su damlaları ve maskot oradan gelir; lekeler, ışıklar ve süre çubukları düz çizilir.
+  sliceScene(x, scene, S) {
+    const { U, W, H, clock } = this, dt = clamp(clock - (S.seen ?? clock), 0, .1); S.seen = clock; if (this.lives < (S.had ?? 0)) S.sad = clock + 1.4; S.had = this.lives; if (this.score > (S.pts ?? 0)) S.joy = clock + .9; S.pts = this.score;
+    const wet = b => b.half || b.c && !b.ring && !b.shred && !b.paper && !b.ball, fresh = this.bits.filter(wet); if (fresh.length) this.bits = this.bits.filter(b => !wet(b));
+    const items = this.items.filter(i => !i.dead).map(i => ({ kind: i.kind, x: i.x, y: i.y, r: i.r, a: i.a, giant: !!i.giant, n: i.n ??= S.n = (S.n ?? -1) + 1 })), frozen = this.t < S.frost;
+    x.drawImage(scene.render({ items, fresh, W, H, U, cam: !this.touch, joy: clock < S.joy, sad: clock < S.sad, cold: frozen, slow: frozen ? .4 : 1, man: !this.over, t: clock, dt }), 0, 0, W, H);
+  },
   sliceDraw(x) {
+    const S = this.slice_, scene = !this.demo && S && this.view?.scene?.slices ? this.view.scene : null; for (const i of this.items) i.own = !!scene;
+    this.sliceLights(x); if (scene) this.sliceScene(x, scene, S);
+  },
+  sliceLights(x) {
     const { U, W, H, clock } = this, S = this.slice_; if (this.demo || this.over) return;
     if (S) {
       S.stains = S.stains.filter(s => clock - s.t < 2.6); for (const s of S.stains) { x.globalAlpha = .5 * Math.min(1, (2.6 - clock + s.t) / 1.2); x.fillStyle = s.c; x.save(); x.translate(s.x, s.y + (clock - s.t) * U * .012); x.rotate(s.a); x.beginPath(); s.n.forEach((k, n) => { const a = n / 9 * TAU, q = (n + .5) / 9 * TAU; x.quadraticCurveTo(Math.cos(a) * s.r * k * 1.1, Math.sin(a) * s.r * k * 1.1, Math.cos(q) * s.r * .62, Math.sin(q) * s.r * .62); }); x.closePath(); x.fill(); for (let n = 0; n < 4; n++) { x.beginPath(); x.arc(Math.cos(n * 1.7) * s.r * 1.25, Math.sin(n * 1.7) * s.r * 1.25, s.r * (.06 + n % 3 * .04), 0, TAU); x.fill(); } x.restore(); } x.globalAlpha = 1;
@@ -90,7 +101,7 @@ Object.assign(Game.prototype, {
     }
     for (const i of this.items) {
       const glow = i.kind === 'bomba' ? '#ff2a3c' : i.kind === 'buz' ? '#7dffea' : i.kind === 'yıldız' ? '#ffcb2e' : i.giant ? '#ffffff' : ''; if (!glow) continue;
-      x.fillStyle = glow; x.globalAlpha = .28 + .14 * Math.sin(clock * 9); x.beginPath(); x.arc(i.x, i.y, i.r * (1.42 + .1 * Math.sin(clock * 9)), 0, TAU); x.fill(); x.globalAlpha = 1;
+      const R = i.r * (1.62 + .1 * Math.sin(clock * 9)), g = x.createRadialGradient(i.x, i.y, i.r * .8, i.x, i.y, R); g.addColorStop(0, glow + 'd0'); g.addColorStop(1, glow + '00'); x.fillStyle = g; x.beginPath(); x.arc(i.x, i.y, R, 0, TAU); x.fill();
       if (i.giant && i.held) { x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .014; x.lineCap = 'round'; x.beginPath(); x.arc(i.x, i.y, i.r * 1.45, -TAU / 4, -TAU / 4 + TAU * Math.max(0, i.left / GIANT)); x.stroke(); }
     }
   },
