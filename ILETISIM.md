@@ -8501,3 +8501,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - On iki hayvanın evi gerçek birer küçük dünya olur (kulübe, ahır, tünel, mağara, buz, gölet, kümes, yuva, akvaryum, kovan, ağ, karınca tepesi), hayvanlar canlı modellerle durur. Kurallar, yazılar ve dokunma yerleri aynı kalır.
 - Dosyalar: yeni `src/engine/homes3d.js`, `src/engine/homes.js`, testler.
+
+### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-408 | Başladı | Yeni oyun: Dalga Kupası, çok oyunculu su yarışı | `claude/oyun-dalga-kupasi`
+
+- Fuat'ın isteği: "Böyle bir oyun yapsak çoklu oyun ile oynansa" (örnek: tarayıcıda 3B su yarışı) ve "Birçok farklı pist de hazırla".
+- Robotlar sörf tahtasıyla dalgalı kanalda yarışır: sekiz pist, rampa, hız kapısı, turbo. Tek başına robotlara karşı ya da online ortak yarış (12 kişi, ortak alan `?alan=surf`). Kimlik `surf`.
+- Dosyalar: yeni `src/net/course.js`, `src/net/surge.js`, `src/engine/surf.js`, `src/engine/surf3d.js`, testler; `racer.js` içindeki `measure` ve `where` ortak dosyaya taşınır; ortak listelere birer satır, on dil.
