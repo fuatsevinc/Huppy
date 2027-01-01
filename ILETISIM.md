@@ -8540,6 +8540,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Denendi: 2052 kural testi, derleme, video testi, telefon ve bilgisayar boyları, gerçek el fotoğraflı sahte kamera. Denenmedi: gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den beklenen:** kapak çifti (`robot-defilesi.webp` yatay, `robot-defilesi-kare.webp` kare). Tarif: kadife perdeli salonda ışıklı açık renk podyum, ortada kollarını kaldırmış maskotumuz; başında korsan ya da kahraman şapkası, sırtında pelerin. İki yanda renkli küçük robot seyirciler, üstten projektör huzmeleri. Maskotun yüzü kare kapakta da büyük kalsın, yazı olmasın. Şimdiki kapak geçici.
 - **Rapor:** Robotu giydirip ışıklı podyumda yürüttüğün Robot Defilesi oyunu hazır, testleri bitince yayına girecek.
+- **01.01.2027 · HUP-409 · Robot Defilesi kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-robot-defilesi` · Başladı.
+
 
 ### 2027-01-01 | Claude (site) | HUP-406, HUP-407 | Canlı dala alındı (4784f2e) | Zıpzıp Atölyesi ve Hayvanı evine götür kapakları | PR 669
 
