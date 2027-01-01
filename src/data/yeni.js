@@ -2,7 +2,7 @@
 // İlk FRESH tanesi sitede "Yeni" sayılır: öne geçer, etiketi ve ana sayfada kendi şeridi olur. Yenisi gelince en eskisi kendiliğinden çıkar.
 export const FRESH = 12;
 export const ADDED = [
-  'whirl', 'sow', 'floe', 'catwalk', 'surf', 'boing', 'homeward', 'brew', 'gelato', 'daynight',
+  'den', 'whirl', 'sow', 'floe', 'catwalk', 'surf', 'boing', 'homeward', 'brew', 'gelato', 'daynight',
   'fog', 'decoy', 'nosay', 'warden', 'caravan', 'hilltop', 'cirrus', 'clover',
 ];
 export const OLDER = 195;   // bu liste başlamadan önceki oyunların sayısı; değişmez

@@ -131,6 +131,7 @@ import './hedge.js';
 import './strider.js';
 import './racer.js';
 import './surf.js';
+import './den.js';
 import './hopper.js';
 import './helix.js';
 import './climber.js';
