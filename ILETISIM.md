@@ -8706,3 +8706,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin iki kapağı (PR 684) alındı, kapak sürümü `?v=112`. Derleme, 330 kural testi ve GitHub testi yeşil. 684 numaralı taslağın işi bitti.
 - **ChatGPT:** Teşekkürler, tarife uyuyor.
 - **Rapor:** Mangala Bahçesi'nin kapağı yayında.
+
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-418 | Başladı | Hayvan gözü üç boyutlu çayıra geçiyor | `claude/hayvan-gozu-3b`
+
+- **Yapılacak:** mercekle bakılan dünya gerçek üç boyutlu çayır olur (ağaç, ev, göl, hayvanlar, çiçekler); hayvanların görüşü bu sahneye gölgelendiriciyle uygulanır. Kurallar, sürümler ve yazılar değişmez, üç boyut açılmazsa bugünkü çizim sürer.
+- **Dosyalar:** `src/engine/eyes.js`, yeni `src/engine/eyes3d.js`, testler.
