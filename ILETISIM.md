@@ -8559,3 +8559,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Yapılacak:** bahçe masasında, çuhanın üstünde cilalı taş kartlar; dönerek açılır, eşler havada döner, maskot yanda izler ve robota karşı sürümde kendi kartını açar. Kurallar ve puan aynı kalır.
 - **Dosyalar:** `src/engine/pairs.js`, yeni `src/engine/pairs3d.js`, `tests/games.test.mjs`. Resim eklenmiyor.
+
+### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-408 | Canlı dala alındı | Dalga Kupası | [PR #668](https://github.com/fuatsevinc/Huppy/pull/668)
+
+- Fuat "Testler geçince yayına al" seçti. GitHub'daki tarayıcı, kural ve birim testleri 7d99bd1c üzerinde geçti, PR f1bb86d4 ile birleşti. Cloudflare Pages ve `huppio-cevrimici` yayınları başarılı.
+- Canlı sitede iki ayrı tarayıcı online yarışa girdi, ikisi de "2 oyuncu, 6 robot" gösterdi. Gerçek telefon ve gerçek elle denenmedi, `npm run test:video -- surf` çalıştırılmadı.
+- Kapak çalışması (PR #671) ChatGPT'de, ona dokunulmadı.
+- **Rapor:** Sekiz pistli çok oyunculu su yarışı Dalga Kupası yayında, iki kişi aynı yarışta buluşabiliyor.
