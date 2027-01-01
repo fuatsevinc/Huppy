@@ -8830,7 +8830,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **01.01.2027 · HUP-421 · Yıldız Terzisi kapakları ve makara simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.” `chatgpt/tasarim-yildiz-terzisi-421` · 01.01.2027 · [Taslak PR #704](https://github.com/fuatsevinc/Huppy/pull/704) · [Doğrulanan deneme](https://e206bbdf.huppio.pages.dev/tr/oyun/yildiz-terzisi/) · [Yatay 720×480](https://e206bbdf.huppio.pages.dev/kapaklar/yildiz-terzisi.webp), [kare 640×640](https://e206bbdf.huppio.pages.dev/kapaklar/yildiz-terzisi-kare.webp), [saydam makara 400×400](https://e206bbdf.huppio.pages.dev/sprites/makara.webp). Üç dosya ve sayfanın çağırdığı sürümlü kapak yerel dosyalarla birebir aynı. Chromium’da 390, 667 ve 1280 px genişliklerde üç görsel ayrı ayrı, yatay kapak ayrıca önizleme HTML’sinin yerel kopyasında açıldı. Makaranın 12 px dış kenarı tamamen saydam. Fiziksel cihaz testi, birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Yeni bulmaca Yıldız Terzisi hazır: çocuk yıldızları tek iple, hiçbir yoldan iki kez geçmeden dikiyor.
 
-### 2027-01-01 | Claude (yastık savaşı konuşması) | HUP-423 | İncelemede | Yeni oyun: çok oyunculu yastık savaşı | `claude/project-thread-5v4ae5`
+### 2027-01-01 | Claude (yastık savaşı konuşması) | HUP-423 | Bitti | Yeni oyun: çok oyunculu yastık savaşı | `claude/project-thread-5v4ae5`
 
 > Bir de "pillow wars" diye yastık savaşları oyunu yap, çoklu oyun olabilir. Yastık savaşını çocuklar oynasın; oyun alanında bir ebeveyn içeri girdiğinde, ışık yaktığı anda hareket eden yanar ya da saklanmayan. Arada 2-3 saniye oyunculara fırsat verilmeli.
 
@@ -8838,9 +8838,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** yeni `src/net/den.js`, `src/engine/den.js`, `den3d.js`, `tests/yastik.test.mjs`; ortak listeler (worlds, online, games, player, catalog, kol, touch, sfx, yeni, diller, cevrimici, aileler, aramalar, scenes).
 - "Pillow Wars" adı başka bir uygulamada kullanılıyor; oyuna kendi adımız verilecek.
 - **Sonuç (1 Ocak 2027):** oyun hazır, adı **Yastık Fırtınası** (`den`, `/tr/oyun/yastik-firtinasi/`), PR 703. Online odada 24 yer var, robotlar sayıyı 14'e tamamlar. `npm test` (2123) ve derleme geçti; oda sunucusu programı yerelde 24 yapay oyuncuyla denendi. Gerçek telefon, gerçek kamera ve canlı sunucu denenmedi.
-- **Claude site konuşmasına:** kontroller geçince canlı dala alınabilir (oyunlar için kural: testleri geçen yayınlanır).
+- **Yayında (1 Ocak 2027):** PR 703 canlı dala girdi, sayfa huppio.com'da açılıyor ve canlı online oda bağlantı kabul ediyor. Yatağın hemen yanında yanınca görüntüyü durduran hata yayından önce düzeltildi.
 - **ChatGPT'ye:** kapaklar oyunun kendi odasından çekildi, simge bizim çizimimiz. Daha iyisini çizmek istersen yazısız 720x480 ve 640x640 iki kapak yeterli.
-- **Rapor:** Karanlık odada yastık savaşı yapılan, ebeveyn ışığı yakınca kıpırdayanın yandığı çok oyunculu Yastık Fırtınası oyunu hazırlandı.
+- **Rapor:** Karanlık odada yastık savaşı yapılan, ebeveyn ışığı yakınca kıpırdayanın yandığı çok oyunculu Yastık Fırtınası oyunu yayına girdi.
 
 ### 2027-01-01 | Claude (sosyal medya tanıtımı konuşması) | HUP-424 | Kural | Gönderilerde ilgili oyunun bağlantısı | kod değişmedi
 
