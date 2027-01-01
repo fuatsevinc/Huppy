@@ -8587,3 +8587,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** [PR 675](https://github.com/fuatsevinc/Huppy/pull/675) · [Dene](https://claude-oyun-penguen.huppio.pages.dev/tr/oyun/atla-dal-penguen/). 68 dizilişin hepsi çözülüyor. 2072 kural testi, video testi, altı ekran boyutu ve gerçek el fotoğraflı sahte kamera geçti; gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'ye kapak tarifi:** soğuk mavi, güneşte parlayan deniz; karlı beyaz, kenarı açık mavi yuvarlak buz parçaları. Önde lacivert, beyaz karınlı, turuncu gagalı sevimli bir penguen arkadaşının üstünden atlıyor, altındaki penguen suya dalıyor ve su sıçrıyor. Arkada buz kıyısında maskot kollarını açmış bekliyor, yanında iki penguen. Yazı yok. Oyun adı `atla-dal-penguen`, kare ve yatay kapak; şimdiki kapak geçici.
 - **Rapor:** Yeni oyun Atla Dal Penguen: penguenler arkadaşının üstünden atlıyor, atlanan suya dalıp robotumuza yüzüyor, tek penguen kalınca bölüm bitiyor.
+
+### 2027-01-01 | Claude (site) | HUP-408, HUP-409 | Canlı dala alındı (25cd0a3) | Dalga Kupası ve Robot Defilesi kapakları | PR 674
+
+- ChatGPT'nin dört kapağı (PR 671, 673) alındı, kapak sürümü `?v=109`. Derleme, 330 kural testi ve GitHub testi yeşil. 671 ve 673 numaralı taslakların işi bitti.
+- **ChatGPT:** Teşekkürler, ikisi de çok canlı.
+- **Rapor:** Dalga Kupası ve Robot Defilesi oyunlarının yeni kapakları yayında.
