@@ -23,7 +23,9 @@ export const WORDS = Object.fromEntries(Object.entries(LISTS).map(([l, s]) => [l
 // lanes: ray sayısı. time: hecenin yolda geçirdiği saniye. show: heceler vagonların üstünde soluk yazar.
 export const RULES = { kolay: { lanes: 2, time: 4.6, show: true, fits: n => n === 2 }, orta: { lanes: 3, time: 4.2, fits: n => n === 2 || n === 3 }, zor: { lanes: 3, time: 3.1, fits: n => n > 2 } };
 export const ROUNDS = 6;
-GAMES.push({ id: 'syllables', icon: 'vagon', art: [...new Set(Object.values(WORDS).flat().map(w => w.pic)), 'robot-sevinc', 'robot-tamam'], behind: true, modes: Object.keys(RULES).map(id => ({ id, stars: [8, 12, 16] })) });
+// Yol gerçek uzaklıkla çizilir: hece eşit hızla gelir, uzaktaki SMALL kadar küçüktür. AWAY: yolun başı, kameraya olan uzaklığın kaç katı ileride. LIFT: sandığın ortasının yerden yüksekliği.
+const SMALL = .36; export const AWAY = 1 / SMALL - 1, LIFT = .42, CRATES = ['#ff9d3d', '#4fb3ff', '#b98bff'];
+GAMES.push({ id: 'syllables', icon: 'vagon', art: [...new Set(Object.values(WORDS).flat().map(w => w.pic)), 'robot-sevinc', 'robot-tamam'], behind: true, load: root => import('./syllables3d.js').then(m => m.open(root)), modes: Object.keys(RULES).map(id => ({ id, stars: [8, 12, 16] })) });
 SPRITES.push('vagon');
 
 // Sürümün kelimeleri; uygun kelimesi az olan dilde (Vietnamca) en uzunlarla tamamlanır.
@@ -38,13 +40,15 @@ export function newRow(word, k, lanes, lang) {
 const { stop } = Game.prototype;
 Object.assign(Game.prototype, {
   stop(...a) { if (this.syllables_) hush(); return stop.apply(this, a); },
-  syllablesPlace() {
+  syllablesPlace() { const P = this.syllablesRoom(); P.sky = (P.far - SMALL * P.near) / (1 - SMALL); return P; },   // sky: ufkun yüksekliği
+  syllablesRoom() {
     const { U, W, H } = this, n = RULES[this.mode.id].lanes, tall = H > W, slim = H > W * 1.5;
-    if (!tall) { const lane = Math.min(W * .52 / n, H * .34); return { slim, tall, cx: W * .63, lane, far: H * .345, near: H * .7, card: { x: W * .045, y: H * .3, w: W * .27, h: H * .56 }, text: { x: W * .4, y: H * .2, z: H * .055, w: W * .42 }, dots: { x: W * .4, y: H * .085 } }; }
-    const top = U * (slim ? .61 : .5), h = U * (slim ? .3 : .17), lane = Math.min(W * .9 / n, U * .4); return { slim, tall, cx: W / 2, lane, far: top + h + U * (slim ? .1 : .06), near: H - U * (slim ? .5 : .32), card: { x: W * .04, y: top, w: W * .92, h }, text: { x: W * .5, y: U * (slim ? .55 : .445), z: U * .048, w: W * .92 }, dots: { x: W * .5, y: U * (slim ? .45 : .38) } };
+    if (!tall) { const lane = Math.min(W * .52 / n, H * .34); return { slim, tall, cx: W * .63, lane, far: H * .345, near: H * .66, card: { x: W * .045, y: H * .3, w: W * .27, h: H * .56 }, text: { x: W * .4, y: H * .2, z: H * .055, w: W * .42 }, dots: { x: W * .4, y: H * .085 } }; }
+    const top = U * (slim ? .61 : .5), h = U * (slim ? .3 : .17), lane = Math.min(W * .82 / n, U * .4); return { slim, tall, cx: W / 2, lane, far: top + h + U * (slim ? .1 : .06), near: H - U * (slim ? .5 : .32), card: { x: W * .04, y: top, w: W * .92, h }, text: { x: W * .5, y: U * (slim ? .55 : .445), z: U * .048, w: W * .92 }, dots: { x: W * .5, y: U * (slim ? .45 : .38) } };
   },
   // z: 0 uzakta, 1 vagonun önünde.
-  syllablesAt(i, z) { const P = this.syllablesPlace(), n = RULES[this.mode.id].lanes, f = Math.max(0, z) ** 1.4, s = .5 + .5 * f; return { x: P.cx + (i - (n - 1) / 2) * P.lane * s, y: mix(P.far, P.near, f), s }; },
+  syllablesAt(i, z) { return this.syllablesRail(i - (RULES[this.mode.id].lanes - 1) / 2, z, this.syllablesPlace()); },
+  syllablesRail(o, z, P) { const s = 1 / (1 + AWAY * (1 - Math.max(0, z))); return { x: P.cx + o * P.lane * s, y: P.sky + (P.near - P.sky) * s, s }; },
   syllablesSpots() { return Array.from({ length: RULES[this.mode.id].lanes }, (_, i) => this.syllablesAt(i, 1)); },
   // Kartın içindeki resim ve hecelerin dizildiği vagonlar.
   syllablesCard() { const P = this.syllablesPlace(), c = P.card, n = this.syllables_.word.parts.length, pic = P.tall ? { x: c.x + c.h * .52, y: c.y + c.h * .5, s: c.h * .86 } : { x: c.x + c.w / 2, y: c.y + c.h * .33, s: Math.min(c.h * .54, c.w * .8) }, x0 = P.tall ? c.x + c.h * 1.05 : c.x + c.w * .04, w = P.tall ? c.w - c.h * 1.1 : c.w * .92, gap = Math.min(w / n, c.h * (P.tall ? .8 : .45)), y = P.tall ? c.y + c.h * .47 : c.y + c.h * .78; return { pic, slots: Array.from({ length: n }, (_, i) => ({ x: x0 + w / 2 + (i - (n - 1) / 2) * gap, y, w: gap * .92, h: Math.min(gap * .72, c.h * (P.tall ? .5 : .24)) })) }; },
@@ -69,17 +73,23 @@ Object.assign(Game.prototype, {
   // ---- çizim
   syllablesDraw(x) {
     const Q = this.syllables_; if (!Q || this.over) return; const { U, W, H } = this, P = this.syllablesPlace(), r = RULES[this.mode.id], t = this.clock, cam = !this.touch, won = Q.phase === 'won', n = r.lanes; x.save(); x.lineCap = x.lineJoin = 'round';
+    const scene = this.view?.scene?.railway ? this.view.scene : null, R = Q.row, hit = !!R && R.hit >= 0 && Q.no > 2 && R.parts[R.hit] === Q.word.parts[Q.got - 1];
+    if (scene) { this.handsBehind?.(x); const now = performance.now(); x.drawImage(scene.render({ Q, P, W, H, n, cam, t, hit, go: Q.roll / r.time, dt: Math.min(.1, (now - (this.syllablesLast || now)) / 1000) }), 0, 0, W, H); this.syllablesLast = now; } else this.syllablesFlat(x, P, r, n, cam, t, won, hit);
+    this.syllablesPanel(x, P, r, cam, t);
+    const o = P.dots; for (let i = 0; i < ROUNDS; i++) { const n = Q.done[i]; x.beginPath(); x.arc(o.x + (i - (ROUNDS - 1) / 2) * U * .055, o.y, U * (i === Q.k ? .018 : .015), 0, TAU); x.fillStyle = n === undefined ? i === Q.k ? '#fff' : '#ffffff80' : ['', '#ff9d3d', '#ffcb2e', '#3ed35c'][n]; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .005; x.stroke(); }
+    const b = P.text, w = this.syllablesWord(); x.font = `800 ${b.z}px ${FONT}`; const m = x.measureText(w).width || 1; if (m > b.w) x.font = `800 ${b.z * b.w / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = b.z * .22; x.strokeText(w, b.x, b.y); x.fillStyle = Q.no < 2.2 && !won ? '#ffd0d6' : '#fff'; x.fillText(w, b.x, b.y); x.restore();
+  },
+  syllablesFlat(x, P, r, n, cam, t, won, hit) {
+    const Q = this.syllables_, R = Q.row, { U, W, H } = this;
     if (!cam && !this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, P.far); g.addColorStop(0, '#3f8cf0'); g.addColorStop(1, '#bfe9ff'); x.fillStyle = g; x.fillRect(0, 0, W, P.far + 1); const e = x.createLinearGradient(0, P.far, 0, H); e.addColorStop(0, '#8fdc6a'); e.addColorStop(1, '#3f9a45'); x.fillStyle = e; x.fillRect(0, P.far, W, H - P.far); x.fillStyle = '#6cc457'; for (const [a, b] of [[.1, .16], [.42, .2], [.8, .17]]) { x.beginPath(); x.ellipse(W * a, P.far + 2, W * b, U * .07, 0, Math.PI, TAU); x.fill(); } }
     // Raylar: uzakta dar, yakında geniş. Seçili ray parlar.
-    const at = (o, z) => { const f = Math.max(0, z) ** 1.4, s = .5 + .5 * f; return { x: P.cx + o * P.lane * s, y: mix(P.far, P.near, f), s }; }, quad = (o, w, a, b, c) => { const p = at(o - w, a), q = at(o + w, a), u = at(o + w, b), v = at(o - w, b); x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.lineTo(u.x, u.y); x.lineTo(v.x, v.y); x.closePath(); x.fillStyle = c; x.fill(); }, end = 1.36;
+    const at = (o, z) => this.syllablesRail(o, z, P), quad = (o, w, a, b, c) => { const p = at(o - w, a), q = at(o + w, a), u = at(o + w, b), v = at(o - w, b); x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.lineTo(u.x, u.y); x.lineTo(v.x, v.y); x.closePath(); x.fillStyle = c; x.fill(); }, end = 1.25;
     // Gerçekçi manzarada raylar havada durmasın: altında çimenli bir set var.
     if (this.view?.fon) for (const [w, c] of [[.42, '#2f6b2c'], [.24, '#58a03e']]) { const p = at(n / 2 + w, 0), e = at(n / 2 + w, end), l = 2 * P.cx; x.beginPath(); x.moveTo(l - e.x, e.y); x.quadraticCurveTo(l - p.x - U * .03, p.y + U * .12, l - p.x + U * .05, p.y - U * .012); x.quadraticCurveTo(P.cx, p.y - U * .035, p.x - U * .05, p.y - U * .012); x.quadraticCurveTo(p.x + U * .03, p.y + U * .12, e.x, e.y); x.closePath(); x.fillStyle = c; x.fill(); }
     for (let i = 0; i < n; i++) { const o = i - (n - 1) / 2; quad(o, .47, 0, end, i === Q.lane ? cam ? '#ffd83d88' : '#ffe58a' : cam ? '#1c143088' : '#d9b98a'); for (let k = 0; k < 9; k++) { const z = ((k / 9 + Q.roll / r.time) % 1) * end; quad(o, .36, z, z + .035, '#8a5a3a'); } for (const s of [-.24, .24]) quad(o + s, .03, 0, end, '#5b6478'); }
     this.handsBehind?.(x);
-    const R = Q.row; if (R) R.parts.forEach((part, i) => { if (R.hit >= 0 && part === Q.word.parts[Q.got - 1] && i === R.hit && Q.no > 2) return; const p = this.syllablesAt(i, R.z), out = R.hit >= 0 ? R.t / .5 : 0, bad = i === R.hit; x.globalAlpha = clamp(1 - out, 0, 1) * clamp(R.z * 8, 0, 1); drawCrate(x, p.x + (bad ? Math.sin(out * 30) * U * .012 : 0), p.y - (bad ? out * U * .16 : 0), P.lane * .82 * p.s, part, bad ? '#ff7a7a' : ['#ff9d3d', '#4fb3ff', '#b98bff'][i]); x.globalAlpha = 1; });
-    const c = at(Q.x - (n - 1) / 2, 1.22), hop = won ? Math.abs(Math.sin(t * 6)) * U * .02 : Math.sin(t * 16) * U * .002; drawWagon(x, c.x, c.y - hop, P.lane * .74, sticker(won ? 'robot-sevinc' : 'robot-tamam'));
-    this.syllablesPanel(x, P, r, cam, t); const o = P.dots; for (let i = 0; i < ROUNDS; i++) { const n = Q.done[i]; x.beginPath(); x.arc(o.x + (i - (ROUNDS - 1) / 2) * U * .055, o.y, U * (i === Q.k ? .018 : .015), 0, TAU); x.fillStyle = n === undefined ? i === Q.k ? '#fff' : '#ffffff80' : ['', '#ff9d3d', '#ffcb2e', '#3ed35c'][n]; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .005; x.stroke(); }
-    const b = P.text, w = this.syllablesWord(); x.font = `800 ${b.z}px ${FONT}`; const m = x.measureText(w).width || 1; if (m > b.w) x.font = `800 ${b.z * b.w / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = b.z * .22; x.strokeText(w, b.x, b.y); x.fillStyle = Q.no < 2.2 && !won ? '#ffd0d6' : '#fff'; x.fillText(w, b.x, b.y); x.restore();
+    if (R) R.parts.forEach((part, i) => { if (hit && i === R.hit) return; const p = this.syllablesAt(i, R.z), out = R.hit >= 0 ? R.t / .5 : 0, bad = i === R.hit; x.globalAlpha = clamp(1 - out, 0, 1) * clamp(R.z * 8, 0, 1); drawCrate(x, p.x + (bad ? Math.sin(out * 30) * U * .012 : 0), p.y - (bad ? out * U * .16 : 0), P.lane * .82 * p.s, part, bad ? '#ff7a7a' : CRATES[i]); x.globalAlpha = 1; });
+    const c = at(Q.x - (n - 1) / 2, 1.08), hop = won ? Math.abs(Math.sin(t * 6)) * U * .02 : Math.sin(t * 16) * U * .002; drawWagon(x, c.x, c.y - hop, P.lane * .74, sticker(won ? 'robot-sevinc' : 'robot-tamam'));
   },
   syllablesPanel(x, P, r, cam, t) {
     const Q = this.syllables_, { U } = this, c = P.card, C = this.syllablesCard(), won = Q.phase === 'won'; x.beginPath(); x.roundRect(c.x, c.y, c.w, c.h, U * .03); x.fillStyle = won ? '#1f7a43ee' : cam ? '#1c1430c8' : '#1c1430d0'; x.fill(); x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .006; x.stroke();
