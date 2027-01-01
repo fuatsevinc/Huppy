@@ -9,6 +9,8 @@ Oyunların okuduğu cümleler robotun sesiyle önceden kaydedilir: `public/ses/<
 3. Azsa kendi makinende üret: `bash tools/ses/kur.sh ~/ses`, sonra `bash tools/ses/soyle.sh ~/ses sozler.json cikti tr` (her dil ayrı çalıştırılır). Çoksa dalında `istek.txt` dosyasını değiştirip gönder: GitHub'daki "Maskotun sesi" işi hepsini üretir, paketleri bırakır.
 4. `python3 tools/ses/al.py cikti...` geçen kayıtları `public/ses/` içine koyar, zayıfları yazar. GitHub'da üretildiyse bunu elle yapma: işin numarasını `topla.txt` içine yazıp gönder, geçenler dalına kendiliğinden eklenir, zayıflar `zayif.txt` içinde listelenir.
 
+Heyecanla söylenecek cümle `sozler.mjs` içinde `coskulu` ile eklenir (Kaleci'nin sözleri gibi). "Gooool!" gibi uzayan söz: model bunu kısa söylüyor, `uzat.py` kısa kaydın ünlüsünü uzatır. Çıktısını da `al.py` alır.
+
 Tek cümle, örneğin video için: `bash tools/ses/soyle.sh ~/ses --soyle tr "Merhaba, ben Huppio!" cikti.wav`
 
 ## Nasıl çalışır
