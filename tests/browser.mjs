@@ -654,9 +654,9 @@ const jobs = {
 let bad = 0;
 // Ortak alanların büyük üç boyutlu sahneleri (HEAVY) önce ve tek başına açılır: yanında başka deneme olursa ekran kartı olmayan makine dolar, sayfalar tıklamaya cevap veremez.
 // Aynı anda en çok iki sahne: el ve beden takibi işlemciyi doldurur, yavaş makinede oyun saati ilerleyemez ve süre dolar.
-// PARCA=1/3: denemelerin yalnızca bir bölümü çalışır. GitHub'da parçalar aynı anda çalışır, birlikte hepsini kapsar.
+// PARCA=1/4: denemelerin yalnızca bir bölümü çalışır. GitHub'da parçalar aynı anda çalışır, birlikte hepsini kapsar.
 const [part, parts] = (process.env.PARCA || '1/1').split('/').map(Number);
-if (!(part >= 1 && part <= parts)) throw new Error('PARCA 1/3 gibi olmalı');
+if (!(part >= 1 && part <= parts)) throw new Error('PARCA 1/4 gibi olmalı');
 const queue = Object.entries(jobs).filter(([n], i) => n.includes(process.argv[2] || '') && i % parts === part - 1);
 const HEAVY = /yan tutulan|çoklu oyun|paylaşılan bağlantı|ekran kartı/, heavy = queue.filter(([n]) => HEAVY.test(n)), light = queue.filter(([n]) => !HEAVY.test(n));
 const run = async list => {
