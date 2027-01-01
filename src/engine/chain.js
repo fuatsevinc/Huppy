@@ -1,4 +1,5 @@
 // Besin zinciri: canlılar, yenenden yiyene doğru sıraya dizilir. Zincir bitkiyle başlar.
+import { paintSide } from './fon.js';
 import { GAMES, Game, SPRITES, sticker } from './games.js';
 import './more.js';   // stop() orada tanımlı, burada genişletilir
 import { T } from '../i18n/oyun.js';
@@ -97,7 +98,7 @@ Object.assign(Game.prototype, {
   // ---- çizim
   chainDraw(x) {
     const Q = this.chain_; if (!Q || this.over) return; const { U, W, H } = this, P = this.chainPlace(), t = this.clock, cam = !this.touch, won = Q.phase === 'won', sea = SEA.includes(Q.line[0]), txt = (s, X, Y, z, c, w = 0) => { x.font = `700 ${z}px ${FONT}`; if (w) { const m = x.measureText(s).width || 1; if (m > w) x.font = `700 ${z * w / m}px ${FONT}`; } x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = c; x.fillText(s, X, Y); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .45 : 1; const g = x.createLinearGradient(0, 0, 0, H); for (const [k, c] of (sea ? cam ? [[0, '#0f4a80'], [1, '#07203f']] : [[0, '#bdf0ff'], [1, '#3f9fe0']] : cam ? [[0, '#1f5a3a'], [1, '#0e2c22']] : [[0, '#d8f5ff'], [.5, '#e6fbd0'], [1, '#8fd672']])) g.addColorStop(k, c); if (sea || !this.view?.fon) { x.fillStyle = g; x.fillRect(0, 0, W, H); } x.globalAlpha = 1;
+    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .45 : 1; const g = x.createLinearGradient(0, 0, 0, H); for (const [k, c] of (sea ? cam ? [[0, '#0f4a80'], [1, '#07203f']] : [[0, '#bdf0ff'], [1, '#3f9fe0']] : cam ? [[0, '#1f5a3a'], [1, '#0e2c22']] : [[0, '#d8f5ff'], [.5, '#e6fbd0'], [1, '#8fd672']])) g.addColorStop(k, c); if (sea ? cam || !paintSide(x, 'chain', W, H) : !this.view?.fon) { x.fillStyle = g; x.fillRect(0, 0, W, H); } x.globalAlpha = 1;
     this.handsBehind?.(x);   // kamerada gerçek el kartların arkasında
     const creature = (k, X, Y, z, wag = 0) => { const s = z * 1.2; x.save(); x.translate(X, Y); x.rotate(Math.sin(t * 2.2 + BEINGS.indexOf(k)) * .04 + wag); x.drawImage(sticker('h-' + k), -s / 2, -s / 2, s, s); x.restore(); }, named = (k, b, y = b.y) => { const nh = b.h * .2, z = Math.min(b.w * .92, b.h * .74); creature(k, b.x, y - b.h * .1, z); txt(T.beings[BEINGS.indexOf(k)], b.x, y + b.h * .5 - nh * .62, nh * .74, INK, b.w * .92); };
     // Azalan canlı küçülür ve solar, çoğalan üç tane olur; köşedeki ok yönü renge bakmadan da anlatır.

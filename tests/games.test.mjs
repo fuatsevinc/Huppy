@@ -4446,6 +4446,16 @@ test('hayvan gözü: kamerada mercek parmağı izler, kart bekleyerek seçilir, 
   for (const mode of ['kolay', 'orta', 'zor']) { const { g, spot } = peek(mode, 1280, 720, false), h = { hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, p) => { for (let i = 0; i < n; i++) { const q = { x: p.x + Math.random() * 12 - 6, y: p.y + Math.random() * 12 - 6 }; h.l = Array.from({ length: 21 }, () => q); h.c = q; g.update(1 / 60, [h]); } }, off = { x: 12, y: 12 }; go(1, off); g.wait = 0; go(80, off); const Q = g.eyes_, R = Q.plan[0]; if (R.kind === 'find') { h.lost = true; go(100, spot()); assert.equal(Q.phase, 'plan'); h.lost = false; go(80, spot()); } else { for (const p of g.eyesSpots()) go(25, p); assert.equal(Q.wrong, 0); const p = g.eyesSpots()[R.opts.indexOf(R.who)]; h.lost = true; go(120, p); assert.equal(Q.phase, 'plan'); h.lost = false; go(200, g.eyesSpots()[R.opts.findIndex(o => o !== R.who)]); assert.equal(Q.wrong, 1); go(80, p); } assert.equal(Q.phase, 'won', mode); }
 });
 
+test('hayvan gözü: üç boyutlu sahne düz dünyanın yerlerini ve sahibini alır, sahne yokken düz resim çizilir', () => {
+  const calls = [], stub = () => new Proxy({}, { get: (o, k) => k === 'measureText' ? () => ({ width: 50 }) : k === 'getTransform' ? () => ({ a: 1 }) : /^create/.test(String(k)) ? () => ({ addColorStop() {} }) : k in o ? o[k] : () => {}, set: (o, k, v) => (o[k] = v, true) }), old = globalThis.document; globalThis.document = new Proxy({}, { get: (_, k) => k === 'createElement' ? () => ({ width: 1, height: 1, getContext: stub }) : undefined });
+  try {
+    for (const mode of ['kolay', 'zor']) { const { g, step } = peek(mode), Q = g.eyes_, R = Q.plan[0]; g.eyesDraw(stub()); g.view = { scene: { world: o => (calls.push(['world', o]), {}), pair: (...o) => (calls.push(['pair', ...o]), {}) } }; step(5); g.eyesDraw(stub());
+      if (mode === 'kolay') { const [n, o] = calls.pop(), V = g.eyesView(); assert.equal(n, 'world'); assert.equal(o.S, Q.S); assert.equal(o.who, R.who); assert.equal(o.top, V.top); assert.ok(Math.abs(o.w / o.h - 160 / (100 - V.top)) < .001); assert.ok(o.lens.r > 18 && o.lens.x === Q.lens.x); }
+      else { assert.equal(calls.length, R.opts.length); calls.forEach(([n, S, who, i], k) => { assert.equal(n, 'pair'); assert.equal(S, Q.each[k]); assert.equal(who, R.opts[k]); assert.equal(i, k); }); } calls.length = 0; }
+    for (let i = 0; i < 60; i++) { const S = eyeScene(3, true); for (const it of S.items) if (it.s < .5) assert.ok(it.x < 120 && it.x > 45, 'uzaktaki şey evin ya da ağacın arkasında kalmaz'); }
+  } finally { globalThis.document = old; }
+});
+
 test('hayvan gözü: resim, kartlar ve aranan şey her ekrana sığar, on dilin yazıları tamdır', async () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const kind of ['find', 'guess', 'pick']) for (const n of kind === 'find' ? [1] : [3, 4]) { const { g } = peek('orta', W, H), Q = g.eyes_, opts = [0, 1, 2, 3].slice(0, n), m = `${W}x${H} ${kind} ${n}`, U = g.U; Q.plan[0] = { kind, who: 0, opts }; const P = g.eyesPlace(), low = W > H ? H * .89 : H - U * .22; for (const [i, a] of P.cells.entries()) { assert.ok(a.x - a.s * .5 > 0 && a.x + a.s * .5 < W * (W > H ? .915 : 1) && a.y - a.s * .5 > P.text.y + P.text.z * .5 && a.y + a.s * .5 < low, `${m} kart`); assert.ok(a.s > U * .17, `${m} boy ${a.s / U}`); if (P.box) assert.ok(a.x - a.s * .5 >= P.box.x + P.box.w || a.y - a.s * .5 >= P.box.y + P.box.h, `${m} resim`); for (const b of P.cells.slice(i + 1)) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= (a.s + b.s) / 2, `${m} üst üste`); }
     if (P.box) { const B = P.box, V = g.eyesView(P); assert.ok(B.x > 0 && B.x + B.w < W && B.y > P.text.y + P.text.z * .5 && B.y + B.h < low, `${m} kutu`); for (let who = 0; who < 5; who++) for (let i = 0; i < 10; i++) { const G = eyeScene(who, true).goal; assert.ok(G.y > V.top + 6 && G.y < 100 && G.x > 8 && G.x < 152, `${m} hedef ${who}`); } } assert.equal(g.turned(H, W).eyes_, g.eyes_); }
@@ -7965,4 +7975,47 @@ test('mangala: yerleşim, tuşlar, düz çizim ve sahneye giden bilgi', () => {
   const old = globalThis.document; globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) }), width: 0, height: 0 }) };
   try { const x = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) }); for (let i = 0; i < 200; i++) { g.sow(.05, []); g.sowDraw(x); } const seen = []; g.view = { scene: { sows: true, seat() {}, render: v => (seen.push(v), {}) } }; g.sowDraw(x); assert.ok(seen[0].Q && seen[0].P.at.length === 14); } finally { globalThis.document = old; }
   const before = JSON.stringify(g.sow_.B), q = g.turned(720, 1280, { mode: g.mode, touch: true }); assert.equal(JSON.stringify((q || g).sow_.B), before);
+});
+
+test('fırıldak bahçesi: kurallar, robot ve bütün sürümler sonuna kadar', async () => {
+  const R = await import('../src/engine/whirl-rules.js'), b3 = R.boardOf(3), put = (rings, o) => { const S = R.start(rings, rings * 3); for (const [who, l] of Object.entries(o)) for (const i of l) S.B[i] = +who; S.hand = [0, 0]; return S; };
+  assert.equal(b3.lines.length, 16); assert.equal(b3.near.flat().length, 64); assert.equal(R.boardOf(2).lines.length, 8);
+  // Çizgideki taş korunur; hepsi çizgideyse hepsi alınabilir. Üç taşlı uçar, kımıldayamayan kaybeder.
+  assert.deepEqual(R.prey(put(3, { 0: [10], 1: [0, 1, 2, 12] }), 0), [12]); assert.deepEqual(R.prey(put(3, { 0: [10], 1: [0, 1, 2] }), 0), [0, 1, 2]);
+  assert.equal(R.reach(put(3, { 0: [0, 1, 2], 1: [8, 9, 10, 11] }), 0).length, 17); assert.deepEqual(R.reach(put(3, { 0: [0, 1, 2, 5], 1: [8, 9, 10] }), 0), [7]);
+  assert.equal(R.ended(put(2, { 0: [0, 2, 4, 6], 1: [1, 3, 5, 7] })), 1); assert.equal(R.ended(put(3, { 0: [0, 1], 1: [8, 9, 10] })), 1);
+  for (const l of LANGS) { const d = texts(l).play; assert.equal(d.whirlWords.length, 15); assert.ok(d.whirlWords[0].length <= 50); }
+  for (const mode of ['kolay', 'orta', 'zor', 'iki']) for (const touch of [true, false]) seeded(7919 * (touch ? 3 : 5) + mode.length, () => {
+    const g = new Game('whirl', 1280, 720, null, { touch, mode }); g.wait = 0; const pick = dice(7919), n = mode === 'kolay' ? 6 : 9, off = () => touch ? [] : [posyTip({ x: 20, y: 700 })]; let rest = 0, moves = 0, goal = null, held = 0;
+    const hands = () => { const Q = g.whirl_; if (!Q || g.over) return off(); const on = Q.where.filter(w => typeof w === 'number'); assert.equal(new Set(on).size, on.length); assert.equal(on.length, R.count(Q.S, 0) + R.count(Q.S, 1)); Q.where.forEach((w, id) => { if (typeof w === 'number') assert.equal(Q.S.B[w], id < n ? 0 : 1); }); assert.equal(on.length + Q.S.hand[0] + Q.S.hand[1] + Q.got[0] + Q.got[1], n * 2); if (!g.whirlMine() || rest-- > 0) { goal = null; return off(); }
+      if (goal === null) { const S = g.whirlSpots().filter(s => Q.sel === null || Q.S.B[s.id] < 0); if (!S.length) return off(); goal = S[pick() * S.length | 0]; held = 0; moves++; } if (++held > (touch ? 1 : 24)) { goal = null; rest = 3; return off(); } return [posyTip(goal)]; };
+    for (let i = 0; i < 60 * 900 && !g.over; i++) g.update(1 / 30, hands()); assert.ok(g.over, `${mode} ${touch} bitti`); assert.ok(moves > 6); const Q = g.whirl_; assert.equal(g.score, mode === 'iki' ? Math.max(...Q.got) : Q.got[0] * 2 + (Q.won === 0 ? R.count(Q.S, 0) : 0));
+  });
+  // Zor robot rastgele oynayanı yener; ipuçlarını izleyen kolay robotu çoğunlukla yener.
+  const win = (rings, n, mode, hint, many) => { let k = 0; for (let i = 1; i <= many; i++) seeded(7919 * i, () => { let S = R.start(rings, n), e; while ((e = R.ended(S)) === null) { let m; if (S.turn) m = R.robot(S, mode); else { const h = hint ? R.tips(S) : [], all = R.moves(S), c = h.length ? all.filter(m => h.some(q => q.from === m.from && q.to === m.to)) : all; m = c[Math.random() * c.length | 0]; } S = m.N; } if (e === 0) k++; }); return k / many; };
+  const hard = win(3, 9, 'zor', false, 14), easy = win(2, 6, 'kolay', true, 30); assert.ok(hard < .2, `zor ${hard}`); assert.ok(easy > .45, `kolay ${easy}`);
+});
+
+test('fırıldak bahçesi: yerleşim, tuşlar, korunan taş ve düz çizim', () => {
+  for (const mode of ['kolay', 'zor']) for (const [W, H] of [[390, 844], [844, 390], [1280, 720], [667, 375], [740, 360], [375, 667], [720, 1280]]) for (const touch of [true, false]) {
+    const k = 1280 / Math.max(W, H), g = new Game('whirl', W * k, H * k, null, { touch, mode }); g.wait = 0; g.whirlStart(); const P = g.whirlPlace(), S = g.whirlSpots(), at = `${mode} ${W}x${H} ${touch}`; assert.equal(S.length, mode === 'kolay' ? 16 : 24); assert.ok(P.X - P.w / 2 > 0 && P.X + P.w / 2 < g.W && P.Y - P.h / 2 > P.text.y && P.Y + P.h / 2 < g.H, at);
+    for (const a of S) for (const b of S) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= P.c * .999, at); for (const l of P.tray) for (const p of l) assert.ok(p.x - P.chip > 0 && p.x + P.chip < g.W && p.y + P.chip < g.H && (Math.abs(p.x - P.X) > P.w / 2 || Math.abs(p.y - P.Y) > P.h / 2), at); assert.ok(P.c * 1.24 / k > (touch ? 36 : 28), `${at} ${P.c / k}`);
+  }
+  const g = new Game('whirl', 1280, 720, null, { touch: true, mode: 'kolay' }), Q = () => g.whirl_; g.wait = 0; g.whirl(.02, []); g.whirlPad = [[1, 0], [1, 0], 'sec']; g.whirl(.02, []); assert.equal(Q().S.B[1], 0); assert.equal(Q().phase, 'bekle');
+  const S = Q().S; S.B.fill(-1); for (const i of [8, 9, 10]) S.B[i] = 1; S.B[4] = 1; S.turn = 0; Object.assign(Q(), { phase: 'al', press: false }); g.whirl(.02, [posyTip(g.whirlPlace().at[8])]); assert.equal(Q().word, 14); assert.equal(S.B[8], 1);
+  const h = new Game('whirl', 1280, 720, null, { touch: true, mode: 'kolay' }); h.wait = 0; const old = globalThis.document, fake = () => new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) }); globalThis.document = { createElement: () => ({ getContext: fake, width: 0, height: 0 }) };
+  try { const x = fake(); for (let i = 0; i < 200; i++) { h.whirl(.05, []); h.whirlDraw(x); } const seen = []; h.view = { scene: { whirls: true, seat() {}, render: v => (seen.push(v), {}) } }; h.whirlDraw(x); assert.ok(seen[0].Q && seen[0].P.at.length === 16); } finally { globalThis.document = old; }
+  const before = JSON.stringify(h.whirl_.S), q = h.turned(720, 1280, { mode: h.mode, touch: true }); assert.equal(JSON.stringify((q || h).whirl_.S), before);
+});
+
+test('meyve yakala: üç boyutlu bahçe oyunun yerlerini alır, sahne yokken düz çizim sürer', () => {
+  const old = globalThis.document, fake = () => new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) }); globalThis.document = { createElement: () => ({ getContext: fake, width: 0, height: 0 }) };
+  try {
+    for (const [W, H, touch] of [[1280, 720, true], [390, 844, true], [720, 1280, false]]) {
+      const g = catcher('klasik', W, H, touch), hand = [palm(W / 2, H * .5)], x = fake(); g.update(1 / 60, hand); dropFruit(g, 'elma', W / 2, H * .5); g.update(1 / 60, hand); assert.equal(g.score, 1); const pear = dropFruit(g, 'erik', W * .3, H * .6), bomb = dropFruit(g, 'bomba', W * .7, H * .6); g.update(1 / 60, hand); g.catchDraw(x);
+      g.catch_.face = 'robot-sevinc'; g.catch_.till = g.clock + 1; const seen = []; g.view = { scene: { grove: true, render: v => (seen.push(v), {}) } }; const score = g.score; g.catchDraw(x); const v = seen[0], P = g.catchPlace();
+      assert.equal(seen.length, 1); assert.equal(v.cam, !touch); assert.equal(v.mood, 'sevinc'); assert.deepEqual(v.P, P); assert.equal(v.fly.length, 1); for (const i of [pear, bomb]) assert.ok(v.items.some(q => q.kind === i.kind && q.x === i.x && q.y === i.y && q.r > 0), i.kind); assert.equal(g.score, score);
+      g.catch_.power = 'buz'; g.catch_.until = g.clock + 5; g.catchDraw(x); assert.equal(seen[1].cold, true); g.over = true; g.catchDraw(x); assert.equal(seen.length, 2);
+    }
+  } finally { globalThis.document = old; }
 });

@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, statSync } from 'node:fs';
-import { FON, fonBox, fonUrl } from '../src/engine/fon.js';
+import { FON, fonBox, fonUrl, sideUrl } from '../src/engine/fon.js';
 import { CATALOG } from '../src/data/catalog.js';
 
 const SCREENS = [[390, 844], [844, 390], [1280, 720], [768, 1024], [1280, 548], [720, 720]];
 test('manzarası olan her oyun sitede var, yatay ve dik resmi yerinde ve küçük', () => {
   for (const id of Object.keys(FON)) {
     assert.ok(CATALOG.some(g => g.id === id), id);
-    for (const [W, H] of [[16, 9], [9, 16]]) { const f = new URL('../public/' + fonUrl(id, W, H).split('?')[0], import.meta.url); assert.ok(existsSync(f), f.pathname); assert.ok(statSync(f).size < 300e3, f.pathname); }
+    for (const [W, H] of [[16, 9], [9, 16]]) for (const u of [fonUrl(id, W, H), sideUrl(id, W, H)].filter(Boolean)) { const f = new URL('../public/' + u.split('?')[0], import.meta.url); assert.ok(existsSync(f), f.pathname); assert.ok(statSync(f).size < 300e3, f.pathname); }
   }
-  assert.equal(fonUrl('yok', 9, 16), '');
+  assert.equal(fonUrl('yok', 9, 16), ''); assert.match(sideUrl('chain', 9, 16), /deniz-dikey/); assert.equal(sideUrl('pop', 9, 16), '');
 });
 test('manzara her ekranı boşluksuz kaplar, resmin oranı bozulmaz', () => {
   for (const id of Object.keys(FON)) for (const [W, H] of SCREENS) {

@@ -13,7 +13,7 @@ export function planFor(mode) {
   if (mode === 'kolay') { const s = mixed(all.slice(0, FINDERS)).slice(0, 3), [a, b, c] = s; return [['find', a], ['find', b], ['guess', a], ['find', c], ['guess', c], ['guess', b]].map(([kind, who]) => ({ kind, who, opts: kind === 'find' ? [who] : mixed(s) })); }
   return mixed(all).slice(0, ROUNDS).map((who, i) => ({ kind: mode === 'zor' && i % 2 === 0 ? 'pick' : 'guess', who, opts: others(who, all, 4) }));
 }
-GAMES.push({ id: 'eyes', icon: 'goz', art: ['robot-sevinc', 'robot-dusun', ...BEASTS.map(b => b.art)], behind: true, modes: ['kolay', 'orta', 'zor'].map(id => ({ id, stars: [9, 13, 16] })) });
+GAMES.push({ id: 'eyes', icon: 'goz', art: ['robot-sevinc', 'robot-dusun', ...BEASTS.map(b => b.art)], behind: true, load: root => import('./eyes3d.js').then(m => m.open(root)), modes: ['kolay', 'orta', 'zor'].map(id => ({ id, stars: [9, 13, 16] })) });
 SPRITES.push('goz', 'h-kedi', 'h-salyangoz');
 
 // ---- görüşler: rengi, sıcaklığı (t) ve mor ötesi parlaklığı (uv) o gözün gördüğüne çevirir.
@@ -43,7 +43,7 @@ const THINGS = {
 export function sceneFor(who, hunt) {
   const dark = !!BEASTS[who].dark, S = { who, dark, seed: Math.random() * 9, items: [], goal: null }, put = (k, x, y, o = {}) => { const it = { k, x, y, s: 1, ...o }; S.items.push(it); return it; }, spots = mixed([[34, 72], [63, 82], [88, 88], [116, 80], [138, 88], [18, 90], [48, 94]]);
   const goal = (it, y) => { S.goal = { x: it.x, y: it.y - y }; it.goal = true; }, id = BEASTS[who].id;
-  if (id === 'kartal') { const far = mixed([[52, 47], [80, 45.5], [104, 47], [139, 46]]); far.forEach(([x, y], i) => { const it = put(i ? 'tas' : 'fare', x + any(-3, 3), y, { s: .34 }); if (!i) goal(it, 1); }); }
+  if (id === 'kartal') { const far = mixed([[52, 47], [80, 45.5], [104, 47], [115, 46]]); far.forEach(([x, y], i) => { const it = put(i ? 'tas' : 'fare', x + any(-3, 3), y, { s: .34 }); if (!i) goal(it, 1); }); }
   if (hunt && id === 'kopek') { const it = spots.splice(0, 5).map(([x, y], i) => put('top', x, y, { c: ['#2f6bff', '#e8402f', '#ff6a2b', '#4caf3a', '#e8402f'][i] })); goal(it[0], 4); }
   if (hunt && id === 'ari') { const it = spots.splice(0, 6).map(([x, y], i) => put('cicek', x, y, { c: '#ffd21f', nectar: !i, s: 1.35 })); goal(it[0], 12); }
   if (hunt && id === 'yilan') { const it = spots.splice(0, 4).map(([x, y], i) => put('cali', x, y, { mouse: !i, s: 1.15 })); goal(it[0], 5); }
@@ -75,8 +75,9 @@ export const drawWorld = (x, S, t) => paint(x, S, S.dark ? 'gece' : 'insan', t);
 export function drawPair(x, S, who, X, Y, R, t) {
   const far = BEASTS[who].id === 'kartal', cx = far ? S.goal.x : 78, cy = far ? S.goal.y : 63, k = R / 32; x.save(); x.beginPath(); x.arc(X, Y, R, 0, TAU); x.clip();
   for (const m of [-1, 1]) { x.save(); x.beginPath(); x.rect(X + (m < 0 ? -R : 0), Y - R, R, R * 2); x.clip(); x.translate(X + m * R * .46, Y); x.scale(k, k); x.translate(-cx, -cy); if (m < 0) drawWorld(x, S, t); else drawEye(x, S, who, cx, cy, t, 32); x.restore(); }
-  x.restore(); x.beginPath(); x.moveTo(X, Y - R); x.lineTo(X, Y + R); x.strokeStyle = '#fff'; x.lineWidth = R * .05; x.stroke();
+  x.restore(); parting(x, X, Y, R);
 }
+const parting = (x, X, Y, R) => { x.beginPath(); x.moveTo(X, Y - R); x.lineTo(X, Y + R); x.strokeStyle = '#fff'; x.lineWidth = R * .05; x.stroke(); };
 
 Object.assign(Game.prototype, {
   eyesPlace() {
@@ -110,21 +111,24 @@ Object.assign(Game.prototype, {
   eyesFact(i) { return `${T.eyesNames[i]}: ${T.eyesFacts[i]}`; },
   eyesWord() { const Q = this.eyes_, R = Q.plan[Q.k], w = T.eyesWords; if (Q.phase === 'won') return this.eyesFact(R.who); if (Q.no < 1.8) return w[FINDERS + 2]; if (R.kind === 'find') return w[R.who]; if (R.kind === 'pick') return Q.wrong ? this.eyesFact(R.who) : w[FINDERS + 1].replace('{a}', T.eyesNames[R.who]); return Q.wrong || this.mode.id === 'orta' && Q.t > 4 ? `? ${T.eyesFacts[R.who]}` : w[FINDERS]; },
 
+  eyesPace(t) { const d = t - (this.eyesAt ?? t); this.eyesAt = t; return d; },
+
   // ---- çizim
   eyesDraw(x) {
     const Q = this.eyes_; if (!Q || this.over) return; const { U, W, H } = this, P = this.eyesPlace(), t = this.clock, cam = !this.touch, R = Q.plan[Q.k], won = Q.phase === 'won', hint = this.eyesHint(), enter = clamp(Q.t * 2.5 + (won ? 9 : 0), 0, 1);
     const txt = (v, X, Y, z, f, max, l = .22) => { x.font = `800 ${z}px ${FONT}`; const m = x.measureText(v).width || 1; if (m > max) x.font = `800 ${z * max / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; if (l) { x.strokeStyle = INK; x.lineWidth = z * l; x.strokeText(v, X, Y); } x.fillStyle = f; x.fillText(v, X, Y); }, ring = (X, Y, r, k, f, w) => { for (const [g, m] of [[INK, w * 1.7], [f, w]]) { x.beginPath(); x.arc(X, Y, r, -TAU / 4, -TAU / 4 + TAU * k); x.strokeStyle = g; x.lineWidth = m; x.stroke(); } };
     x.save(); x.lineCap = x.lineJoin = 'round'; x.save(); x.globalAlpha *= cam ? .4 : 1; if (!this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3a2a8c'); g.addColorStop(1, '#148a8f'); x.fillStyle = g; x.fillRect(0, 0, W, H); } x.restore(); this.handsBehind?.(x);
     if (P.box) {
-      const B = P.box, V = this.eyesView(P), L = Q.lens, rad = B.w * .02, lx = V.x + L.x * V.k, ly = V.y + L.y * V.k, lr = LENS * V.k * enter; x.save(); x.beginPath(); x.roundRect(B.x, B.y, B.w, B.h, rad); x.clip(); x.save(); x.translate(V.x, V.y); x.scale(V.k, V.k); drawWorld(x, Q.S, t); x.restore();
-      if (lr > 1) { x.save(); x.beginPath(); x.arc(lx, ly, lr, 0, TAU); x.clip(); x.translate(V.x, V.y); x.scale(V.k, V.k); drawEye(x, Q.S, R.who, L.x, L.y, t); x.restore(); } x.restore();
+      const B = P.box, V = this.eyesView(P), L = Q.lens, rad = B.w * .02, lx = V.x + L.x * V.k, ly = V.y + L.y * V.k, lr = LENS * V.k * enter; x.save(); x.beginPath(); x.roundRect(B.x, B.y, B.w, B.h, rad); x.clip(); const scene = this.view?.scene?.world && this.view.scene, px = scene && Math.abs(x.getTransform().a) || 1;
+      if (scene) x.drawImage(scene.world({ S: Q.S, who: R.who, lens: { ...L, r: LENS * enter }, top: V.top, w: B.w * px, h: B.h * px, t, dt: this.eyesPace(t) }), B.x, B.y, B.w, B.h); else { x.save(); x.translate(V.x, V.y); x.scale(V.k, V.k); drawWorld(x, Q.S, t); x.restore(); }
+      if (lr > 1 && !scene) { x.save(); x.beginPath(); x.arc(lx, ly, lr, 0, TAU); x.clip(); x.translate(V.x, V.y); x.scale(V.k, V.k); drawEye(x, Q.S, R.who, L.x, L.y, t); x.restore(); } x.restore();
       x.beginPath(); x.roundRect(B.x, B.y, B.w, B.h, rad); x.strokeStyle = INK; x.lineWidth = U * .016; x.stroke(); x.strokeStyle = '#fff'; x.lineWidth = U * .008; x.stroke();
-      if (lr > 1) { x.save(); x.beginPath(); x.rect(B.x - U * .01, B.y - U * .01, B.w + U * .02, B.h + U * .02); x.clip(); const a = .8; for (const [f, w] of [[INK, .034], ['#8a4dff', .022]]) { x.beginPath(); x.moveTo(lx + Math.cos(a) * lr, ly + Math.sin(a) * lr); x.lineTo(lx + Math.cos(a) * lr * 1.5, ly + Math.sin(a) * lr * 1.5); x.strokeStyle = f; x.lineWidth = U * w; x.stroke(); } ring(lx, ly, lr, 1, '#ffcb2e', U * .012); if (Q.stay > 0 && !won) ring(lx, ly, lr, clamp(Q.stay / HOLD, 0, 1), '#3ed35c', U * .014); x.restore(); }
+      if (lr > 1) { x.save(); x.beginPath(); x.rect(B.x - U * .01, B.y - U * .01, B.w + U * .02, B.h + U * .02); x.clip(); const a = .8; const X = lx + Math.cos(a) * lr * 1.25, Y = ly + Math.sin(a) * lr * 1.25, wood = x.createLinearGradient(X - U * .01, Y + U * .01, X + U * .01, Y - U * .01), gold = x.createLinearGradient(lx - lr, ly - lr, lx + lr, ly + lr); for (const [k, v] of [[0, '#5a27b8'], [.45, '#8a4dff'], [.75, '#d3b8ff'], [1, '#8a4dff']]) wood.addColorStop(k, v); for (const [k, v] of [[0, '#fff3b8'], [.3, '#ffcb2e'], [.55, '#c98a12'], [.75, '#ffd95a'], [1, '#a86c08']]) gold.addColorStop(k, v); for (const [f, w] of [[INK, .034], [wood, .024]]) { x.beginPath(); x.moveTo(lx + Math.cos(a) * lr, ly + Math.sin(a) * lr); x.lineTo(lx + Math.cos(a) * lr * 1.5, ly + Math.sin(a) * lr * 1.5); x.strokeStyle = f; x.lineWidth = U * w; x.stroke(); } ring(lx, ly, lr, 1, gold, U * .014); if (Q.stay > 0 && !won) ring(lx, ly, lr, clamp(Q.stay / HOLD, 0, 1), '#3ed35c', U * .014); x.restore(); }
       if (R.kind === 'find' && (hint || won)) { const G = Q.S.goal; ring(V.x + G.x * V.k, V.y + G.y * V.k, (9 + Math.sin(t * 5) * 1.2) * V.k, 1, won ? '#3ed35c' : '#ffe14d', U * .009); }
     }
     if (P.who) { const z = P.who; x.beginPath(); x.arc(z.x, z.y, z.s * .5, 0, TAU); x.fillStyle = '#ffffff40'; x.fill(); const s = z.s * (.92 + (won ? Math.abs(Math.sin(t * 6)) * .1 : 0)); x.drawImage(sticker(BEASTS[R.who].art), z.x - s / 2, z.y - s / 2, s, s); }
     P.cells.forEach((p, i) => { const who = R.opts[i], right = who === R.who, gone = won && !right, k = clamp((Q.t - .15 - i * .08) * 4 + (won ? 9 : 0), 0, 1); if (!k) return; const bad = Q.bad === i && Q.no < .5 ? Math.sin(Q.no * 45) * p.s * .04 : 0, X = p.x + bad, Y = p.y, r = p.s * .48 * k, col = won && right ? '#3ed35c' : hint && right ? '#ffe14d' : Q.bad === i && Q.no < 1 ? '#ff5a6e' : '#ffffff'; x.save(); if (gone) x.globalAlpha *= .35;
-      if (R.kind === 'pick') drawPair(x, Q.each[i], who, X, Y, r, t); else { x.beginPath(); x.arc(X, Y, r, 0, TAU); x.fillStyle = hint && right ? '#fff0a0' : '#e9fbff'; x.fill(); const s = r * 1.6, up = won && right ? Math.abs(Math.sin(t * 6)) * r * .12 : Math.sin(t * 2 + i) * r * .02; x.drawImage(sticker(BEASTS[who].art), X - s / 2, Y - s / 2 - up, s, s); }
+      if (R.kind === 'pick') { const v = this.view?.scene?.pair && this.view.scene.pair(Q.each[i], who, i, P.cells.length, t); if (v) { x.save(); x.beginPath(); x.arc(X, Y, r, 0, TAU); x.clip(); x.drawImage(v, X - r, Y - r, r * 2, r * 2); x.restore(); parting(x, X, Y, r); } else drawPair(x, Q.each[i], who, X, Y, r, t); } else { x.beginPath(); x.arc(X, Y, r, 0, TAU); x.fillStyle = hint && right ? '#fff0a0' : '#e9fbff'; x.fill(); const s = r * 1.6, up = won && right ? Math.abs(Math.sin(t * 6)) * r * .12 : Math.sin(t * 2 + i) * r * .02; x.drawImage(sticker(BEASTS[who].art), X - s / 2, Y - s / 2 - up, s, s); }
       ring(X, Y, r, 1, col, p.s * .035); if (Q.hold[i]) ring(X, Y, r, clamp(Q.hold[i], 0, 1), '#ffcb2e', p.s * .05); x.restore(); });
     if (cam && Q.at && !won) ring(Q.at.x, Q.at.y, U * .022, 1, '#ffcb2e', U * .008);
     const o = P.dots; for (let i = 0; i < ROUNDS; i++) { const n = Q.done[i]; x.beginPath(); x.arc(o.x + (i - (ROUNDS - 1) / 2) * U * .055, o.y, U * (i === Q.k ? .018 : .015), 0, TAU); x.fillStyle = n === undefined ? i === Q.k ? '#fff' : '#ffffff70' : ['', '#ff9d3d', '#ffcb2e', '#3ed35c'][n]; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .005; x.stroke(); }
