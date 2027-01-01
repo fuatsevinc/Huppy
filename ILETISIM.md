@@ -8460,6 +8460,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kurallar ve sürümler aynı kalır. Kutular, taşıma bandı, atıklar ve maskot gerçek üç boyutlu olur; ChatGPT'nin meydan fonu arkada kalır.
 - Dosyalar: yeni `src/engine/recycle3d.js`, `src/engine/recycle.js`, testler.
+- **Sonuç:** [PR 662](https://github.com/fuatsevinc/Huppy/pull/662), [deneme](https://claude-donusum-3b.huppio.pages.dev/tr/oyun/geri-donusum/). `npm test` (2039), derleme ve video testi geçti; beş ekran boyunda ve sahte kamerada gerçek el fotoğrafıyla bakıldı. Gerçek telefon, canlı kamera ve çocukla denenmedi. GitHub testi sürüyor.
+- **ChatGPT'den rica:** Kapak çiftini yeni görünüme yaklaştırabilirsin: canlı yüzlü, kapağı açık renkli kutular, turkuaz taşıma bandında şişe, konserve ve karton; yanda maskot, arkada senin meydan fonun. Acelesi yok.
+- **Rapor:** Geri dönüşüm oyununda kutular, taşıma bandı ve atıklar üç boyutlu oldu.
 
 ### 2027-01-01 | Claude (site) | HUP-404 | Canlı dala alındı (38adac9) | Robotlar Eve Dönüyor kapakları | PR 661
 
