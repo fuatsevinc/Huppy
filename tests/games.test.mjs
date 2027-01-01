@@ -157,7 +157,7 @@ import { ATOMS, GUESSES as MOLGUESSES, MOLECULES, counts as molCounts, guessList
 import { kindOf, newPool, THINGS } from '../src/engine/float.js';
 import { newTrain, same, WAGONS } from '../src/engine/train.js';
 import { LEVELS, PULL, REST, SEEN, advance, build, power, shoot as launch } from '../src/engine/sling.js';
-import '../src/engine/balloons.js';
+import { COLORS as COLORS_OF } from '../src/engine/balloons.js';
 import { newList as fruitList, RULES as CATCHING } from '../src/engine/catching.js';
 import { RULES as SLICING } from '../src/engine/slicing.js';
 import { BONUS, numbersFor, RULES as MOLES } from '../src/engine/moles.js';
@@ -4629,6 +4629,18 @@ test('balon patlat: renk avında üst üste duran balonlarda dokunuş istenen re
   for (const wrongFirst of [true, false]) { const g = popGame('renk'); g.update(.016, []); const Q = g.pop_; Q.safe = 0; const put = c => airball(g, { c }), bad = (Q.want + 1) % 5; let a, b; if (wrongFirst) { b = put(bad); a = put(Q.want); } else { a = put(Q.want); b = put(bad); }
     g.update(.016, [finger(a.x, a.y)]); assert.ok(a.dead); assert.ok(!b.dead); assert.equal(g.lives, 3); assert.equal(g.score, 1); }
   for (const [W, H] of [[390, 844], [1280, 720]]) { const g = popGame('renk', W, H); g.update(.016, []); const Q = g.pop_, S = g.popSign(); Q.safe = 0; airball(g, { c: (Q.want + 1) % 5, x: S.X, y: S.Y }); g.update(.016, [finger(S.X, S.Y)]); assert.equal(g.lives, 3); }
+});
+test('balon patlat: üç boyutlu gökyüzüne balonların yeri, rengi ve kopan parçalar gider; sahne yoksa düz çizilir', () => {
+  const was = globalThis.document, x = new Proxy({}, { get: (_, k) => k === 'createRadialGradient' || k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : k === 'measureText' ? () => ({ width: 9 }) : () => {}, set: () => true }); globalThis.document = { createElement: () => ({ getContext: () => x }) };
+  try {
+    for (const [mode, W, H, touch] of [['klasik', 1280, 720, true], ['renk', 720, 1280, true], ['sakin', 720, 1280, false]]) {
+      const g = popGame(mode, W, H, touch), U = g.U, put = (c, X, o = {}) => g.items.push({ own: true, kind: 'balon' + c, type: '', gold: false, c, col: COLORS_OF[c], r: U * .1, x: X, y: H * .55, vy: 0, w: 0, a: 0, left: 1, hitAt: -9, ...o }); g.update(.016, touch ? [] : [posyTip({ x: 20, y: 700 })]);
+      g.items = []; put(0, W * .3); put(1, W * .7); const seen = [], icons = []; g.view = { scene: { sky: true, icon: (c, col) => (icons.push(col), {}), render: v => (seen.push(v), {}) } }; const score = g.score; g.popDraw(x);
+      const v = seen[0]; assert.deepEqual(v.items.map(i => i.col), [COLORS_OF[0], COLORS_OF[1]]); assert.equal(v.cam, !touch); assert.equal(g.score, score, 'çizim puan vermez'); assert.ok(Math.abs(v.items[0].y - (H * .55 - U * .014)) < 1e-6, 'balonun ortası'); assert.notEqual(v.items[0].n, v.items[1].n, 'her balonun kendi derinliği'); assert.deepEqual(v.items.map(i => i.mark), mode === 'renk' ? [0, 1] : [-1, -1]); assert.equal(icons.length > 0, mode === 'renk');
+      g.popBurst(g.items[0]); g.clock += .1; g.popDraw(x); assert.equal(seen[1].items.length, 1, 'patlayan balon çizilmez'); assert.ok(seen[1].rags.length > 5 && !g.bits.some(b => b.shred), 'parçalar sahneye geçer, iki kez çizilmez'); assert.ok(seen[1].joy); assert.equal(seen[1].gifts.length, mode === 'sakin' ? 1 : 0);
+      g.view = null; g.popDraw(x); assert.equal(seen.length, 2);
+    }
+  } finally { globalThis.document = was; }
 });
 test('balon patlat: sakin sürümde balonları çabuk bitiren çocuk uzun süre boş ekrana bakmaz', () => {
   const g = popGame('sakin'); g.update(.016, []); for (let i = 0; i < 60; i++) g.update(.016, []); assert.ok(g.items.length >= 3);

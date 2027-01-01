@@ -87,24 +87,30 @@ Object.assign(Game.prototype, {
       this.popBurst(i); if (R.need) { Q.safe = Math.max(Q.safe, .3); if (--Q.left <= 0) this.popNext(); }
     }
   },
+  // Üç boyutlu gökyüzü (balloon3d.js): balonlar, kopan parçalar, armağanlar ve maskot sahneden gelir; halka ve ışıklar düz çizilir.
+  popSky(x, scene, R, Q) {
+    const { U, W, H, clock } = this, dt = clamp(clock - (Q.seen ?? clock), 0, .1); Q.seen = clock; if (this.lives < (Q.had ?? 0)) Q.sad = clock + 1.4; Q.had = this.lives; if (this.score > (Q.pts ?? 0)) Q.joy = clock + .9; Q.pts = this.score;
+    const items = this.items.filter(i => i.own && !i.dead).map(i => { const t = clock - i.hitAt, c = middle(i); return { x: c.x, y: c.y, r: i.r, a: i.a, w: i.w, col: i.col, type: i.type, left: i.left, mark: R.need ? i.c : -1, fade: this.popFade(i), n: i.n ??= Q.n = (Q.n ?? -1) + 1, k: t < .5 ? 1 + .16 * Math.exp(-t * 7) * Math.cos(t * 30) : 1 }; }).filter(i => i.fade > .01), rags = this.bits.filter(b => b.shred); if (rags.length) this.bits = this.bits.filter(b => !b.shred);
+    if (R.need) scene.icon(Q.want, COLORS[Q.want]); x.drawImage(scene.render({ items, rags, gifts: Q.gifts, W, H, U, cam: !this.touch, joy: clock < Q.joy, sad: clock < Q.sad, t: clock, dt }), 0, 0, W, H);
+  },
   popDraw(x) {
-    const { U, W, H, clock } = this, R = this.popRules(), Q = this.pop_;
+    const { U, W, H, clock } = this, R = this.popRules(), Q = this.pop_, scene = !this.demo && Q && this.view?.scene?.sky ? this.view.scene : null; if (scene) this.popSky(x, scene, R, Q);
     const put = (name, X, Y, r, a, k = 1) => { const s = r * 3; x.save(); x.translate(X, Y); x.rotate(a); x.scale(k, 2 - k); x.drawImage(sticker(name), -s / 2, -s / 2, s, s); x.restore(); };
-    for (const g of Q?.gifts || []) put(g.art, g.x, g.y, g.r, g.a);
-    for (const i of this.items) {
+    if (!scene) for (const g of Q?.gifts || []) put(g.art, g.x, g.y, g.r, g.a);
+    if (!scene) for (const i of this.items) {
       if (!i.own) continue; const t = clock - i.hitAt, k = t < .5 ? 1 + .16 * Math.exp(-t * 7) * Math.cos(t * 30) : 1, c = middle(i);
       x.globalAlpha = this.popFade(i); string(x, i.x, i.y, i.r, i.a, i.w); put(i.kind, i.x, i.y, i.r, i.a, k);
       const kind = R.need ? MARKS[i.c] : i.type === 'yıldızlı' ? 'yıldız' : ''; if (kind) { const z = i.r * (R.need ? .36 : .44 + .05 * Math.sin(clock * 8)); x.save(); x.translate(c.x, c.y); x.rotate(i.a); mark(x, kind, z); x.lineJoin = 'round'; x.strokeStyle = R.need ? '#1c143060' : INK; x.lineWidth = z * .2; x.stroke(); x.fillStyle = R.need ? '#fff' : GOLD; x.fill(); x.restore(); }
       if (i.type === 'yıldızlı') { x.fillStyle = '#fff'; for (let n = 0; n < 5; n++) { const a = clock * 1.8 + n / 5 * TAU, d = i.r * (1.25 + .1 * Math.sin(clock * 5 + n)); x.beginPath(); x.arc(c.x + Math.cos(a) * d, c.y + Math.sin(a) * d, i.r * .06, 0, TAU); x.fill(); } }
       if (i.type === 'dev') for (let n = 0; n < 3; n++) { x.beginPath(); x.arc(c.x + (n - 1) * i.r * .34, c.y + i.r * .1, i.r * .11, 0, TAU); x.fillStyle = n < i.left ? '#fff' : '#ffffff40'; x.fill(); x.strokeStyle = '#1c143070'; x.lineWidth = i.r * .03; x.stroke(); }
     }
-    x.globalAlpha = 1; if (R.need && Q && !this.over) this.popWanted(x, Q, put);
+    x.globalAlpha = 1; if (R.need && Q && !this.over) this.popWanted(x, Q, put, scene);
   },
   // İstenen balon: üstte, altında kalan sayı kadar nokta.
-  popWanted(x, Q, put) {
+  popWanted(x, Q, put, scene) {
     const { U, clock } = this, { X, Y, w, h } = this.popSign(), r = U * .062 * (1 + Math.max(0, Q.safe) * .28 + .03 * Math.sin(clock * 6));
     x.fillStyle = '#0d0a16b0'; x.strokeStyle = '#fff'; x.lineWidth = U * .006; x.beginPath(); x.roundRect(X - w / 2, Y - h / 2, w, h, U * .05); x.fill(); x.stroke();
-    put('balon' + Q.want, X - U * .06, Y + U * .005, r, 0); x.save(); x.translate(X - U * .06, Y - r * .1); mark(x, MARKS[Q.want], r * .38); x.fillStyle = '#fff'; x.fill(); x.restore();
+    if (scene) { const s = r * 3; x.drawImage(scene.icon(Q.want, COLORS[Q.want]), X - U * .06 - s / 2, Y - s / 2, s, s); } else { put('balon' + Q.want, X - U * .06, Y + U * .005, r, 0); x.save(); x.translate(X - U * .06, Y - r * .1); mark(x, MARKS[Q.want], r * .38); x.fillStyle = '#fff'; x.fill(); x.restore(); }
     for (let i = 0; i < RULES.renk.need; i++) { x.beginPath(); x.arc(X + U * (.04 + i % 2 * .042), Y + U * (-.045 + (i / 2 | 0) * .042), U * .014, 0, TAU); x.fillStyle = i < RULES.renk.need - Q.left ? '#3ed35c' : '#ffffff50'; x.fill(); }
   },
 });
