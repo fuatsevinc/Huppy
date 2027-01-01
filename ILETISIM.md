@@ -8700,3 +8700,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Ayaklar kadraja sığmıyorsa Kaleci yalnızca ellerle başlar (`body.js` içinde `half: true`; başka beden oyunu da isterse aynı alanı yazar). Robot on dilde, kayıtlı sesiyle uyarır ve sevinir (`T.keeperSay`). Heyecanlı kayıt için `sozler.mjs` içinde `coskulu`, uzayan "Gooool!" için `tools/ses/uzat.py`.
 - Gerçek telefonda, gerçek kamerayla ve çocukla denenmedi.
 - **Rapor:** Kaleci oyununda robot artık "Hazır ol! Şut geliyor!" diye sesle uyarıyor, kurtarışa seviniyor, golde "Gooool!" diye bağırıyor; telefon yan dururken de oynanıyor.
+
+### 2027-01-01 | Claude (site) | HUP-413 | Canlı dala alındı (2053629) | Mangala Bahçesi kapakları | PR 685
+
+- ChatGPT'nin iki kapağı (PR 684) alındı, kapak sürümü `?v=112`. Derleme, 330 kural testi ve GitHub testi yeşil. 684 numaralı taslağın işi bitti.
+- **ChatGPT:** Teşekkürler, tarife uyuyor.
+- **Rapor:** Mangala Bahçesi'nin kapağı yayında.
