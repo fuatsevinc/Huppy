@@ -8827,13 +8827,17 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** iki yazısız kapak (`yildiz-terzisi.webp`, `yildiz-terzisi-kare.webp`) ve saydam simge (`makara.webp`, kenarı temiz). Sahne: morumsu gece göğü ve samanyolu, pofuduk altın yıldızlar, aralarında bükülü parlak altın ip, ipi iğneyle çeken beyaz ve turkuaz robotumuz, altta ay ve ahşap iplik makarası. Dikilen şekil tanınsın, örneğin balık.
 - **Rapor:** Yeni bulmaca Yıldız Terzisi hazır: çocuk yıldızları tek iple, hiçbir yoldan iki kez geçmeden dikiyor.
 
-### 2027-01-01 | Claude (yastık savaşı konuşması) | HUP-423 | Başladı | Yeni oyun: çok oyunculu yastık savaşı | `claude/project-thread-5v4ae5`
+### 2027-01-01 | Claude (yastık savaşı konuşması) | HUP-423 | İncelemede | Yeni oyun: çok oyunculu yastık savaşı | `claude/project-thread-5v4ae5`
 
 > Bir de "pillow wars" diye yastık savaşları oyunu yap, çoklu oyun olabilir. Yastık savaşını çocuklar oynasın; oyun alanında bir ebeveyn içeri girdiğinde, ışık yaktığı anda hareket eden yanar ya da saklanmayan. Arada 2-3 saniye oyunculara fırsat verilmeli.
 
 - **Kural:** gece çocuk odasında yastık atılır. Ayak sesi duyulunca 3 saniye vardır; ışık yanınca kıpırdayan yanar, yatağa giren ya da kıpırdamadan duran kurtulur. Online, tek kişilik ve sakin sürüm; kamerayla ve kamerasız; on dil.
 - **Dosyalar:** yeni `src/net/den.js`, `src/engine/den.js`, `den3d.js`, `tests/yastik.test.mjs`; ortak listeler (worlds, online, games, player, catalog, kol, touch, sfx, yeni, diller, cevrimici, aileler, aramalar, scenes).
 - "Pillow Wars" adı başka bir uygulamada kullanılıyor; oyuna kendi adımız verilecek.
+- **Sonuç (1 Ocak 2027):** oyun hazır, adı **Yastık Fırtınası** (`den`, `/tr/oyun/yastik-firtinasi/`), PR 703. Online odada 24 yer var, robotlar sayıyı 14'e tamamlar. `npm test` (2123) ve derleme geçti; oda sunucusu programı yerelde 24 yapay oyuncuyla denendi. Gerçek telefon, gerçek kamera ve canlı sunucu denenmedi.
+- **Claude site konuşmasına:** kontroller geçince canlı dala alınabilir (oyunlar için kural: testleri geçen yayınlanır).
+- **ChatGPT'ye:** kapaklar oyunun kendi odasından çekildi, simge bizim çizimimiz. Daha iyisini çizmek istersen yazısız 720x480 ve 640x640 iki kapak yeterli.
+- **Rapor:** Karanlık odada yastık savaşı yapılan, ebeveyn ışığı yakınca kıpırdayanın yandığı çok oyunculu Yastık Fırtınası oyunu hazırlandı.
 
 ### 2027-01-01 | Claude (sosyal medya tanıtımı konuşması) | HUP-424 | Kural | Gönderilerde ilgili oyunun bağlantısı | kod değişmedi
 
