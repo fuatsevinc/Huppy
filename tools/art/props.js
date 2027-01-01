@@ -6,6 +6,7 @@ import { cut, outline } from '../../src/engine/jigsaw.js';
 import { ANIMALS } from './animals.js';
 import { WASTE_ART } from './waste.js';
 import { SEA_ART } from './sea.js';
+import { BREW_ART, kettle } from './brew.js';
 import { RUNNER_ART } from './runner.js';
 import { PLANET_ART } from './planets.js';
 import { GROWTH } from './growth.js';
@@ -179,6 +180,7 @@ export const PROPS = {
   ...Object.fromEntries(Object.entries(ANIMALS).map(([k, f]) => ['h-' + k, [f]])),
   ...Object.fromEntries(Object.entries(WASTE_ART).map(([k, f]) => ['a-' + k, [f]])),
   ...Object.fromEntries(Object.entries(SEA_ART).map(([k, f]) => [k, [f]])),
+  ...Object.fromEntries(Object.entries(BREW_ART).map(([k, f]) => ['kz-' + k, [f]])),
   ...Object.fromEntries(Object.entries(RUNNER_ART).map(([k, f]) => [k, [f]])),
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
@@ -408,6 +410,8 @@ export const PROPS = {
     const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#eaa955'; x.fillRect(0, 0, 512, 256); x.lineWidth = 10; x.strokeStyle = '#a5651f'; for (let i = -8; i < 24; i++) { x.beginPath(); x.moveTo(i * 32, 0); x.lineTo(i * 32 + 128, 256); x.moveTo(i * 32, 0); x.lineTo(i * 32 - 128, 256); x.stroke(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = mat('#ffffff', { roughness: .6 }); m.map = t; const cone = new THREE.Mesh(new THREE.LatheGeometry([[1, -98], [5, -97], [36, -14], [41, -4], [39, 2], [33, 0]].map(q => new THREE.Vector2(...q)), 64), m); g.add(cone);
     scoop(1, '#6fdcaa', 14, 38, 26, '#4a2410'); scoop(2, '#ff77a4', 50, 34, 22, '#d9265e'); scoop(3, '#fff0cf', 80, 29, 0, '#000'); const q = new THREE.Mesh(new THREE.TorusGeometry(9, 4, 16, 40, Math.PI * 1.35), mat('#7a3fe0', { roughness: .3 })); q.rotation.z = -Math.PI * .42; q.position.set(0, 84, 30); g.add(q); const l = new THREE.Mesh(new THREE.CapsuleGeometry(4, 4, 8, 16), mat('#7a3fe0', { roughness: .3 })); l.position.set(0, 71, 31); g.add(l); const d = new THREE.Mesh(new THREE.SphereGeometry(4.6, 20, 14), mat('#7a3fe0', { roughness: .3 })); d.position.set(0, 60, 36); g.add(d); g.scale.setScalar(.88); g.position.y = -7; g.rotation.z = -.14; return g;
   }],
+  // Merak Kazanı: bakır kazan, içinde fokurdayan çorba, altında ateş.
+  kazan: [kettle],
   // Bulut Destesi: yelpaze gibi açılmış üç kart, önünde bir bulut.
   'bulut-kart': [() => {
     const g = G(), W = 92, H = 128, card = (h, v, X, y, Z, r) => { const [c, k] = cv(368, 512), box = new THREE.Mesh(new RoundedBoxGeometry(W, H, 7, 6, 3.4), mat('#ffffff', { roughness: .4 })); skyFace(k, h * 20 + v, 368); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const f = new THREE.Mesh(new THREE.PlaneGeometry(W, H * (368 * 1.36 / 512) ), new THREE.MeshPhysicalMaterial({ map: t, transparent: true, roughness: .35, clearcoat: .6 })); f.position.z = 3.8; t.repeat.set(1, 368 * 1.36 / 512); t.offset.set(0, 1 - 368 * 1.36 / 512); const o = G(); o.add(box, f); o.position.set(X, y, Z); o.rotation.z = r; g.add(o); }; card(1, 3, -46, 12, 0, .34); card(3, 7, 46, 12, 10, -.34); card(0, 5, 0, 26, 24, 0);

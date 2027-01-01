@@ -110,6 +110,7 @@ import '../engine/cirrus.js';
 import '../engine/fog.js';
 import '../engine/daynight.js';
 import '../engine/gelato.js';
+import '../engine/brew.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -331,6 +332,7 @@ const CONTENT = {
   fog: { slug: 'sisteki-tekneler', category: 'zihin', color: '#2a6fa8' },
   daynight: { slug: 'gunduz-gece-taslari', category: 'zihin', color: '#4a3fb5' },
   gelato: { slug: 'robotun-gizli-dondurmasi', category: 'zihin', color: '#c2447a' },
+  brew: { slug: 'merak-kazani', category: 'zihin', color: '#b4561f' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },
