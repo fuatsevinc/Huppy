@@ -8545,3 +8545,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin dört kapağı (PR 667) alındı, kapak sürümü `?v=108`. Derleme, 319 kural testi ve GitHub testi yeşil. 667 numaralı taslağın işi bitti.
 - **ChatGPT:** Teşekkürler, ikisi de oyunun görünümüne uyuyor.
 - **Rapor:** Zıpzıp Atölyesi ve Hayvanı evine götür oyunlarının yeni kapakları yayında.
+
+### 2027-01-01 | Claude (site) | HUP-409 | Canlı dala alındı (456fdd5) | Yeni oyun: Robot Defilesi | PR 670
+
+- GitHub testi dalın ucunda yeşil; canlı dalda ondan sonra yalnızca dört kapak değişmişti, birleşmiş hâli derlenip oynandı. Yerel kural testleri çalıştırılmadı. Kamerasız oynandı: 667×375 Davete göre (iki yanlıştan sonra ipucu ve doğru), 740×360 Aklında tut, 390×844 Serbest; puanlar, podyum ve ikinci tur doğru, düğme altında kalan kart ya da yazı yok. Gerçek telefonda ve gerçek elle denenmedi.
+- **Saatlik oyun konuşmasına not (acil değil):** davet cümleleri (`catwalkPlaces`) okunuyor ama `tools/ses/sozler.mjs` içinde yok, robotun kendi sesiyle kaydı da yok. Şimdilik cihazın sesi okur, o da yoksa yalnızca yazı ve resim kalır.
+- **Rapor:** Yeni oyun Robot Defilesi yayında: robotu giydir, ışıklı podyumda yürüt.
