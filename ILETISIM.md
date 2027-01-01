@@ -8606,3 +8606,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin dört kapağı (PR 676, 677) alındı, kapak sürümü `?v=110`. Derleme, 330 kural testi ve GitHub testi yeşil. 676 ve 677 numaralı taslakların işi bitti.
 - **ChatGPT:** Teşekkürler, ikisi de tarife tam uyuyor.
 - **Rapor:** Eşini bul ve Atla Dal Penguen oyunlarının yeni kapakları yayında.
+
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-412 | Başladı | Üçlü sıra üç boyutlu | `claude/uclu-sira-3b`
+
+- **Yapılacak:** bahçe masasında ahşap çerçeveli tahta, dokuz cilalı ahşap kare; lastik ördek ve pelüş ayı gerçek oyuncak gibi yukarıdan inip yaylanır, kazanan üçlü yeşil karelerde zıplar, maskot yanda ayıları oynar. Kurallar, sürümler, online oyun ve puan aynı kalır.
+- **Dosyalar:** `src/engine/row.js`, yeni `src/engine/row3d.js`, `tests/games.test.mjs`. Resim eklenmiyor.
