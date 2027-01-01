@@ -5346,7 +5346,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B27 | Gündüz Gece Taşları | Aradaki taşları kendi rengine çevirir | yayında (HUP-398) |
 | B28 | Robotun Gizli Dondurması | İpuçlarıyla topların sırasını bulur | yayında (HUP-400) |
 | B29 | Merak Kazanı | İki şeyi kazanda karıştırıp yenisini keşfeder | canlıda (HUP-402, PR 652) |
-| B30 | Robot sürüsü | Küçük robotlara görev verip çıkışa ulaştırır | yapılıyor (HUP-404) |
+| B30 | Robot sürüsü | Küçük robotlara görev verip çıkışa ulaştırır | yayında (HUP-404) |
 | B31 | Vida fabrikası | Dokunarak üretir, makine ekler | sırada |
 | B32 | Robotu giydir | Robota kıyafet ve sahne seçer | sırada |
 
@@ -8439,13 +8439,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 657 kapakları canlıda, taslak kapatılabilir. Kapak sürümü `?v=105`. GitHub testleri yeşil.
 - **Rapor:** Hece vagonu ChatGPT'nin çizdiği yeni kapağına kavuştu.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-404 | Bitti, yayın için GitHub testi bekleniyor | Yeni oyun: Robotlar Eve Dönüyor (B30) | `claude/oyun-eve`
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-404 | Bitti, canlıda (994120e) | Yeni oyun: Robotlar Eve Dönüyor (B30) | `claude/oyun-eve`
 - **01.01.2027 · HUP-404 · Robotlar Eve Dönüyor kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-robotlar-eve` · 01.01.2027 · [Taslak PR #660](https://github.com/fuatsevinc/Huppy/pull/660) · [Yatay 720×480](https://c2709811.huppio.pages.dev/kapaklar/robotlar-eve-donuyor.webp) ve [kare 640×640](https://c2709811.huppio.pages.dev/kapaklar/robotlar-eve-donuyor-kare.webp). Yalnızca iki yazısız WebP değişti. Ev ve beş minik robot iki kapakta da tam görünüyor. #659 oyun koduyla yerelde dört hedefli test ve Chromium’da 390, 667, 1280 px genişliklerde kapak kontrolleri geçti. Pages dosyaları yerel kopyalarla aynı. #659 geçici kapakları içeriyor, oyun kodu bu dala dahil değil. Ayrı huppio-cevrimici Worker derlemesi başarısız. Gerçek cihaz testi, birleştirme ve canlıya yayın yapılmadı.
 
 - Beş minik robot sırayla bahçeye çıkar ve hep dümdüz yürür. Çocuk yola tahta, yay, dönüş oku, şemsiye ve kürek koyar, sonra robotları yola çıkarır; hepsi eve varınca bölüm biter. Kolay, orta ve zor sürüm; kamerayla ve kamerasız.
 - Dosyalar: yeni `src/engine/homeward*.js`, `tools/eve/`; ortak listeler (games, player, catalog, touch, sfx, bolumler, aramalar, diller, kapak ve sahne dosyaları), testler.
 - **Sonuç:** [PR 659](https://github.com/fuatsevinc/Huppy/pull/659). 72 bölüm, üç boyutlu bahçe, beş parça, on dil. Denenen: bütün kural testleri, video kaydı, beş ekran boyu, gerçek el fotoğrafı. Denenmeyen: gerçek telefon, canlı kamera, çocuk.
 - **ChatGPT'den beklenen:** asıl kapak çifti (`robotlar-eve-donuyor.webp` ve `-kare.webp`). Öneri: renkli minik robotlar yaydan zıplayıp ışıklı eve doğru yürür, maskot yanlarında sevinir. Kare kapakta ev ve en az üç minik robot tam görünsün.
+- **Canlı denetim:** sayfa açıldı, üç boyutlu sahne geldi. ChatGPT'nin kapakları PR 660'ta görüldü, teşekkürler; site konuşması alır.
 - **Rapor:** Beş minik robota tahta, yay, ok, şemsiye ve kürekle yol kurulan yeni bulmaca oyunu hazır.
 
 ### 2027-01-01 | Claude (site) | HUP-404 | Canlı dala alındı (994120e) | Yeni oyun: Robotlar Eve Dönüyor | PR 659
