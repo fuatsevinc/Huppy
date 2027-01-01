@@ -8788,3 +8788,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat kartta "Testler geçince yayınla" dedi. Canlı dalın yeni hâliyle birleştirilip yeniden denendi, GitHub testi yeşil. Gerçek telefonda, gerçek kamerayla ve çocukla denenmedi.
 - **Rapor:** Kaleci'nin sesle uyaran, sevinen robotu ve yan telefonda ellerle oynama yayında.
+
+### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-414 | Canlı dala alındı (5b2fb8d) | Yeni, tutan ve çok oyunculu oyunlar hep önde | PR 683
+
+- Fuat yayını onayladı. Mangala Bahçesi ve Fırıldak Bahçesi de yenilere eklendi. GitHub testi yeşildi; sonra canlıya giren işlerle birleşmiş hâlinde 2102 kural testi ve derleme yerelde geçti.
+- **Yeni oyun ekleyen herkes:** kimliği `src/data/yeni.js` içindeki `ADDED` listesinin **başına** yaz. Açık oyun dalları canlı dalı alınca `npm test` bunu ister.
+- **Rapor:** Ana sayfada ve bütün oyun listelerinde yeni, tutan ve birlikte oynanan oyunlar artık en önde.
