@@ -42,6 +42,7 @@ import { drawBoard as drawWhirl } from '../engine/whirl.js';
 import { drawStar as drawSewStar, drawStitch } from '../engine/stitch.js';
 import { drawTile as drawBugTile } from '../engine/ladybug.js';
 import { drawCookie } from '../engine/cookie.js';
+import { drawEgg, drawChick } from '../engine/chick.js';
 import { drawFig } from '../engine/iq-cizim.js';
 import { cut as cutPuzzle, drawJig, scene as meadow } from '../engine/jigsaw.js';
 import { drawStone } from '../engine/tiles.js';
@@ -112,6 +113,7 @@ export const scenes = {
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
   globe: ['#1c3f9c','#070b24','robot-sevinc'],
+  chick: ['#a5df74','#b9741a','robot-dusun robot-sevinc'],
   cookie: ['#ffd9e6','#c2466f','robot-dusun robot-sevinc'],
   ladybug: ['#9be27a','#2f7f35','robot-dusun robot-sevinc'],
   stitch: ['#1b1658','#5a48b8','robot-merhaba robot-sevinc h-balik'],
@@ -721,6 +723,12 @@ export function paint(ctx, id, time, target) {
       const u=(time*.22)%1, k=u<.45?0:Math.min(1,(u-.45)*4), r=30+k*9; for(let i=0;i<26;i++){ x.fillStyle=`rgba(255,255,255,${.3+.5*Math.sin(time*2+i)**2})`; x.beginPath(); x.arc((i*37)%100,(i*61)%100,.5+i%3*.25,0,7); x.fill(); }
       if(!earthPic){ earthPic=new Image(); import('./root.js').then(m=>{ earthPic.src=m.ROOT+'dunya/kucuk.webp'; }); } x.save(); x.beginPath(); x.arc(46,52,r,0,7); x.fillStyle='#1b5fa8'; x.fill(); x.clip(); if(earthPic.complete&&earthPic.naturalWidth){ const w=r*4.4, s=((time*9)%w); for(const q of [0,-w]) x.drawImage(earthPic,46-r-s+w+q,52-r*1.1,w,r*2.2); } const g=x.createRadialGradient(46-r*.4,52-r*.45,r*.2,46,52,r); g.addColorStop(0,'#ffffff30'); g.addColorStop(.7,'#00000010'); g.addColorStop(1,'#00000a90'); x.fillStyle=g; x.fillRect(0,0,100,100); x.restore(); x.strokeStyle='#7ec8ff'; x.lineWidth=1.2; x.beginPath(); x.arc(46,52,r+.6,0,7); x.stroke();
       if(k>0){ const y=46-(1-k)*26; x.fillStyle='#ff3b5c'; x.beginPath(); x.moveTo(48,y); x.bezierCurveTo(44,y-9,40,y-11,40,y-16); x.arc(48,y-16,8,Math.PI,0); x.bezierCurveTo(56,y-11,52,y-9,48,y); x.fill(); x.fillStyle='#fff'; x.beginPath(); x.arc(48,y-16,3,0,7); x.fill(); } draw('robot-sevinc',84,80-k*Math.abs(Math.sin(time*6))*4,30); break;
+    }
+    case 'chick': {
+      // 7 ile 3 iple çevrilir, çatlar; iki civciv maskota koşar.
+      const u=(time*.42)%1.5,pull=Math.min(1,u/.35),out=u>.5,run=Math.max(0,Math.min(1,(u-.7)/.5)); [[16,26,4],[38,26,6],[16,62,7],[38,62,3]].forEach(([X,Y,v],i)=>{ if(i<2||!out) drawEgg(x,X,Y,11,v,i>1&&pull>=1?1.08:1); else drawChick(x,X+(74-X)*run,Y-Math.abs(Math.sin(u*16+i))*6,8,Math.sin(time*18)*.4); });
+      if(!out){ x.strokeStyle=pull>=1?'#22d455':'#fff'; x.lineWidth=3; x.beginPath(); x.roundRect(4,48,24+22*pull,28,6); x.stroke(); }
+      draw(out?'robot-sevinc':'robot-dusun',84,44+(out?-Math.abs(Math.sin(time*7))*5:0),26); break;
     }
     case 'cookie': {
       // Pembe kurabiye dilimlerin üstünden zıplayıp sıradaki yerine gider.

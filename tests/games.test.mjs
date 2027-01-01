@@ -8212,3 +8212,39 @@ test('kurabiyeler: klavye bitirir, iki kişi sırayla oynar, yerler ekrandan ta�
   const g = cookieSet('kolay'); for (let i = 0; i < 40000 && g.cookie_.phase !== 'son'; i++) { if (g.cookieMine()) (g.cookiePad ||= []).push('sec'); g.update(1 / 30, []); } assert.equal(g.cookie_.phase, 'son'); const d = cookieSet('iki'); d.cookieDo('zar'); for (let i = 0; i < 3000 && d.cookie_.S.turn === 0; i++) { if (d.cookie_.phase === 'sec') d.cookieGo(d.cookie_.M[0]); d.update(1 / 60, []); } assert.equal(d.cookie_.S.turn, 1); assert.ok(d.cookieMine()); assert.equal(d.cookieSpots()[0].i, 'zar');
   for (const [W, H] of [[1280, 720], [1280, 591], [720, 1280], [592, 1280]]) for (const touch of [true, false]) { const g = cookieSet('klasik', { W, H, touch }), P = g.cookiePlace(), all = [0, 1].flatMap(w => Array.from({ length: 26 }, (_, d) => Cookie.spot(w, d, 4))).map(p => g.cookieSee(p, P)).concat(P.undo, [-1, 1].map(k => ({ x: P.die.x + k * P.die.r, y: P.die.y, r: P.die.r * .9 }))); for (const p of all) assert.ok(p.x - p.r > -1 && p.x + p.r < W + 1 && p.y - p.r > 0 && p.y + p.r < H + 1, `${W}x${H} ${touch} ${JSON.stringify(p)}`); g.cookie_.phase = 'sec'; g.cookieList(); }
 });
+
+// ---- Civciv Onlusu
+const Chick = await import('../src/engine/chick-rules.js');
+const chickSet = (mode, { W = 1280, H = 720, touch = true } = {}) => { const g = new Game('chick', W, H, null, { touch, mode }); g.wait = 0; for (let i = 0; i < 40; i++) g.update(1 / 30, touch ? [] : [posyTip({ x: 5, y: 5 })]); return g; };
+const chickMove = g => { const Q = g.chick_, m = Chick.moves(g.chickGrid(), Q.c, Q.T)[0]; return { a: m.q.y * Q.c + m.q.x, b: (m.q.y + m.q.h - 1) * Q.c + m.q.x + m.q.w - 1, n: m.cells.length, two: m.q.w * m.q.h > 1 }; };
+test('civciv onlusu: dikdörtgen seçim, boş gözler sıfır sayılır, bütün hamleler doğru bulunur', () => {
+  assert.deepEqual(Chick.box(4, 6, 1), { x: 1, y: 0, w: 2, h: 2 }); const G = [7, 0, 0, 3, 5, 2, 4, 1], L = Chick.moves(G, 4, 10); assert.ok(L.some(m => m.cells.join() === '0,3')); for (const m of L) assert.equal(Chick.total(G, Chick.inside(G, 4, m.q)), 10); assert.equal(new Set(L.map(m => m.cells.join())).size, L.length);
+  const all = new Set(); for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) { const c = Chick.inside(G, 4, Chick.box(4, a, b)); if (Chick.total(G, c) === 10) all.add(c.join()); } assert.equal(all.size, L.length); assert.equal(Chick.turnCell(Chick.turnCell(13, 8, 5), 5, 8), 13);
+});
+test('civciv onlusu: her sürümde yuva boşalır, toplam hedefin katı kalır', () => {
+  for (const [id, N] of Object.entries(Chick.NESTS)) for (let n = 1; n < 9; n++) seeded(7919 * n, () => { let G = Chick.deal(N.w, N.h, N.T), left = 400; assert.ok(G.every(v => v > 0 && v < 10)); assert.ok(Chick.moves(G, N.w, N.T).length >= 4, id); while (G.filter(Boolean).length > 1 && left--) { const m = Chick.moves(G, N.w, N.T)[0]; if (m) { for (const i of m.cells) G[i] = 0; continue; } const s = Chick.stir(G, N.w, N.T), F = G.map(() => 0); assert.ok(s, id); for (const e of s) F[e.to] = e.v; assert.equal(F.filter(Boolean).length, G.filter(Boolean).length); G = F; } assert.ok(left > 0, id); });
+});
+test('civciv onlusu: sürüklemek çatlatır, yanlış ip bir şey götürmez, iki dokunuş da olur', () => {
+  seeded(7919, () => {
+    const g = chickSet('on'), at = i => posyTip(g.chickCell(i, g.chickPlace())), up = () => g.update(1 / 30, []); let m = chickMove(g), k = g.chick_.eggs.length; g.update(1 / 30, [at(m.a)]); g.update(1 / 30, [at(m.b)]); assert.equal(g.chickRope().sum, 10); up(); assert.equal(g.chick_.eggs.length, k - m.n); assert.equal(g.score, 2 * Math.max(1, m.n - 1)); k = g.chick_.eggs.length;
+    const s = g.score, G = g.chickGrid(), i = G.findIndex((v, i) => v && G[i + 1] && i % 8 < 7 && v + G[i + 1] !== 10); g.update(1 / 30, [at(i)]); g.update(1 / 30, [at(i + 1)]); up(); assert.equal(g.chick_.eggs.length, k); assert.equal(g.score, s); assert.ok(g.chickWord().includes(String(G[i] + G[i + 1])));
+    m = chickMove(g); g.update(1 / 30, [at(m.a)]); up(); assert.equal(g.chick_.eggs.length, k); assert.equal(g.chick_.anchor, m.a); g.update(1 / 30, [at(m.b)]); up(); assert.equal(g.chick_.eggs.length, k - m.n);
+  });
+});
+test('civciv onlusu: klavyeyle bütün sürümler biter, puan hedefi tutturulabilir', () => {
+  for (const id of Object.keys(Chick.NESTS)) seeded(7919 * 3, () => {
+    const g = chickSet(id); for (let n = 0; n < 9000 && !g.over; n++) { const Q = g.chick_; if (Q.phase === 'oyna' && Q.swap > 1 && n % 12 === 0) { const m = chickMove(g), pad = (to, from) => { const d = [to % Q.c - from % Q.c, (to / Q.c | 0) - (from / Q.c | 0)]; return [...Array(Math.abs(d[0])).fill([Math.sign(d[0]), 0]), ...Array(Math.abs(d[1])).fill([0, Math.sign(d[1])])]; }; if (Q.pad === null) Q.pad = m.a; g.chickPad = [...pad(m.a, Q.pad), 'sec', ...pad(m.b, m.a), 'sec']; } g.update(1 / 30, []); }
+    assert.ok(g.over, id); assert.ok(g.score >= g.stars[1], id + ' ' + g.score); if (id !== 'sure') assert.equal(g.chick_.eggs.length, 0);
+  });
+});
+test('civciv onlusu: kamerada bekle, çek, yeşilde bekle; el giderse ip bırakılır', () => {
+  seeded(7919 * 2, () => {
+    const g = chickSet('on', { touch: false }), P = g.chickPlace(), hold = (i, s) => { for (let n = 0; n < s * 30; n++) g.update(1 / 30, [posyTip(g.chickCell(i, P))]); }, m = chickMove(g), k = g.chick_.eggs.length; hold(m.a, .9); assert.equal(g.chick_.from, m.a); hold(m.b, .9); assert.equal(g.chick_.eggs.length, k - m.n); assert.equal(g.chick_.from, null);
+    const e = g.chick_.eggs[0].i; hold(e, .2); assert.equal(g.chick_.from, null); hold(e, .8); assert.equal(g.chick_.from, e); hold(e, 1); assert.equal(g.chick_.from, e); const o = e % 8 ? e - 1 : e + 1; g.update(1 / 30, [posyTip(g.chickCell(o, P))]); if (g.chickRope().sum !== 10) { hold(e, 1.4); assert.equal(g.chick_.from, null); }
+  });
+});
+test('civciv onlusu: değişen hedef hep yapılabilir, ekran dönünce yuva korunur, hiçbir şey taşmaz', () => {
+  seeded(7919 * 5, () => { const g = chickSet('degisen'), seen = new Set(); for (let n = 0; n < 12; n++) { const Q = g.chick_; if (Q.phase !== 'oyna') break; while (Q.swap < .9) g.update(1 / 30, []); seen.add(Q.T); assert.ok(Q.T >= 10 && Q.T <= 14); const m = chickMove(g); Q.from = m.a; Q.to = m.b; g.chickShut(); } assert.ok(seen.size > 2);
+    const h = g.turned(720, 1280, {}); const sum = Chick.total(g.chickGrid(), [...g.chickGrid().keys()]); h.wait = 0; h.update(1 / 30, []); assert.equal(h.chick_.c, 5); assert.equal(Chick.total(h.chickGrid(), [...h.chickGrid().keys()]), sum); });
+  for (const id of ['kolay', 'on', 'sure']) for (const [W, H] of [[1280, 720], [1280, 591], [720, 1280], [592, 1280]]) for (const touch of [true, false]) { const g = chickSet(id, { W, H, touch }), P = g.chickPlace(); assert.ok(P.x >= 0 && P.x + P.w <= W && P.y >= 0 && P.y + P.h <= H, `${id} ${W}x${H}`); assert.ok(P.s > 50, `${id} ${W}x${H} ${P.s}`); assert.ok(P.sign.y + P.sign.r < H); }
+});
