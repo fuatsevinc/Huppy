@@ -8369,7 +8369,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** asıl kapakları ve simgeyi bekliyoruz, şimdikiler geçici.
 - **Rapor:** Yeni oyun Robotun Gizli Dondurması geldi: çocuk, kalp ipuçlarıyla robotun aklından tuttuğu dondurmayı buluyor.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-401 | Bitti, yayın sırasında | Mıknatıs labirenti üç boyutlu | `claude/miknatis-3b` | PR 651
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-401 | Yayında (abdbbb6b) | Mıknatıs labirenti üç boyutlu | `claude/miknatis-3b` | PR 651
 
 - Var olan oyunun görüntüsü yenileniyor: ahşap çerçeveli labirent, lake duvarlar, yuvarlanan çelik top, nal mıknatıslar, çıkış minderinde robot. Kurallar, puanlar ve yazılar aynı kalır.
 - Dosyalar: `src/engine/magnet.js`, yeni `src/engine/magnet3d.js`, `tests/games.test.mjs`.
