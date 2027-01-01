@@ -8416,6 +8416,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Mıknatıs labirenti ve Merak Kazanı ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
 
 ### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-403 | Başladı | Hece vagonu'nun üç boyutlu görüntüsü | `claude/hece-3b`
+- **01.01.2027 · HUP-403 · Hece Vagonu kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-hece-vagonu` · Başladı.
 
 - Oyun üç boyutlu bir kır demiryoluna geçiyor: ray, travers, çimen, ağaç ve tepeler akıyor, robot vagonda gidiyor, heceler rayın üstündeki sandıklarda geliyor. Hece bölmeleri ve puan kuralı değişmiyor.
 - Dosyalar: yeni `src/engine/syllables3d.js`, `src/engine/syllables.js`, `tests/games.test.mjs`.
