@@ -194,6 +194,7 @@ export const scenes = {
   climber: ['#8cc2ec','#d9ecfb','arazi-arabasi pil'],
   helix: ['#8cc2ec','#d9ecfb','sarmal robot-sevinc'],
   hopper: ['#4f8fe0','#bfe0fb','yayli robot-sevinc pil'],
+  surf: ['#2fb8d4','#0f7fa6','sorf-tahtasi pil'],
   racer: ['#6fa24c','#50535c','yaris-arabasi robot-sevinc pil'],
   strider: ['#6f9a4c','#4d5058','tabela yol-minibus yol-kamyonet robot-merhaba robot-sevinc pil'],
   hedge: ['#7fae55','#d9c59c','simsir robot-merhaba robot-sevinc pil'],
@@ -1194,6 +1195,11 @@ export function paint(ctx, id, time, target) {
       const n=Math.floor(time*1.1), u=time*1.1-n, rise=(n+u*u*(3-2*u))*24, X=i=>50+[-20,15,-6,22,-16,8][((i%6)+6)%6], puff=(a,b,k)=>{ x.fillStyle='#fff'; x.beginPath(); for(const [e,f,r] of [[-10,1,5],[0,0,7],[10,1,5],[-5,3,5],[5,3,5]]) { x.moveTo(a+e*k+r*k,b+f*k); x.arc(a+e*k,b+f*k,r*k,0,7); } x.fill(); };
       x.globalAlpha=.4; for(let i=0;i<4;i++) puff(8+i*29,((i*37+rise*.35)%130)-14,.7); x.globalAlpha=1; for(let i=n-2;i<n+5;i++) { const y=80-(i*24-rise), on=i===n?Math.max(0,1-u*4):0; puff(X(i),y+on*4,1); if(i%3===1&&i>n) draw('pil',X(i),y-13,12); }
       const a=X(n)+(X(n+1)-X(n))*u, y=80-(n*24+u*24-rise)-Math.sin(u*Math.PI)*20; draw('yayli',a,y-22,34,(X(n+1)-X(n))*.004*sin(u*3.14)); break;
+    }
+    case 'surf': {
+      // Robot dalgaların üstünde kayar, arada rampadan uçar gibi zıplar, pilleri toplar; önde iki sıra dalga akar.
+      const hop=Math.max(0,sin(time*1.6)-.35)*20, wave=(y,a,v,c)=>{ x.fillStyle=c; x.beginPath(); x.moveTo(-20,110); for(let i=-20;i<=124;i+=4) x.lineTo(i,y+a*sin(i*.09+time*v)+a*.4*sin(i*.21-time*v*.6)); x.lineTo(124,110); x.fill(); }; x.fillStyle='#bfeaf8'; x.fillRect(-20,-20,150,70); x.fillStyle='#ffffffc0'; for(let i=0;i<3;i++) { const X=((i*48-time*3)%144+144)%144-22; x.beginPath(); x.ellipse(X,10+i%2*9,13,4,0,0,tau); x.ellipse(X-4,7+i%2*9,6,4,0,0,tau); x.fill(); }
+      wave(40,2.4,1.6,'#5fd0e2'); for(let i=0;i<2;i++) { const u=((time*.34+i*.5)%1), X=118-u*140; if(X>56) draw('pil',X,40+i*5-hop*.5,10); } wave(57,3,2.3,'#22acc9'); draw('sorf-tahtasi',45+4*sin(time*.9),45-hop+1.6*sin(time*2.3),50,-.05+.07*sin(time*2.3)-hop*.012); wave(72,3,3,'#1490b2'); x.strokeStyle='#ffffffb0'; x.lineWidth=1.6; x.lineCap='round'; for(let i=0;i<5;i++) { const X=((i*29-time*34)%150+150)%150-20; x.beginPath(); x.moveTo(X,80+i%3*6); x.lineTo(X+10,79+i%3*6); x.stroke(); } break;
     }
     case 'racer': {
       // Yarış arabası virajlı yolda sağa sola kayar, pilleri toplar, rakip arabayı geçer.
