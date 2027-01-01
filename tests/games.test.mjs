@@ -808,6 +808,16 @@ test('top sektir: sakin sürümde balon yavaş iner, düşünce can gitmez; eski
   const store = new Map([['rekor-ball', '27']]), old = globalThis.localStorage; Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) } });
   try { assert.equal(bouncer('klasik').g.best, 27); assert.equal(bouncer('pota').g.best, 0); } finally { Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: old }); }
 });
+test('top sektir: üç boyutlu sahneye toplar, pota ve balonlar kurallardaki yerleriyle gider', () => {
+  const ctx = new Proxy({}, { get: (_, k) => k in { globalAlpha: 1 } ? 1 : () => ({ addColorStop() {} }), set: () => true });
+  for (const mode of ['klasik', 'pota', 'cok', 'sakin']) for (const [W, H] of [[1280, 720], [390, 844]]) for (const touch of [true, false]) {
+    const g = new Game('ball', W, H, null, { touch, mode }), seen = []; g.wait = 0; g.view = { scene: { bounces: true, render: v => (seen.push(v), {}) } }; for (let i = 0; i < 90; i++) { g.update(1 / 60, touch ? [] : [posyTip({ x: -900, y: -900 })]); g.ballDraw(ctx); }
+    const v = seen.at(-1), b = g.items[0], i = v.items[0], at = [mode, W, touch].join(); assert.ok(b && i, at); assert.deepEqual([i.x, i.y, i.r, i.kind], [b.x, b.y, b.r, b.kind], at); assert.equal(v.cam, !touch); assert.equal(v.items.length, g.items.filter(i => !i.dead).length); assert.ok(v.items.every(i => [i.x, i.y, i.r, i.a, i.w, i.hit, i.to].every(Number.isFinite)), at);
+    assert.equal(!!v.hoops[1], mode === 'pota', at); if (mode !== 'pota') continue;
+    // Top geçince eski pota kısa süre durur, yenisi açılır.
+    const P = g.ball_.hoop; g.ball_.hits++; g.score = 0; Object.assign(b, { x: P.x, y: P.y - 2, vx: 0, vy: 200, cool: 9 }); g.update(1 / 60, touch ? [] : [posyTip({ x: -900, y: -900 })]); g.ballDraw(ctx); const w = seen.at(-1); assert.equal(g.score, 5); assert.equal(w.hoops[0].x, P.x); assert.equal(w.hoops[0].k, 1); assert.ok(w.joy); assert.notEqual(w.hoops[1].x, P.x);
+  }
+});
 test('top sektir: bütün sürümler oynanır, yazılar on dilde var', async () => {
   for (const mode of Object.keys(BOUNCE)) for (const [W, H] of [[1280, 720], [390, 844], [844, 390]]) {
     const s = bouncer(mode, W, H), { g } = s; g.next = 0; let x = 5, y = H * .9; const sum = []; for (let n = 0; n < 60 * 90 && !g.over; n++) { const b = g.items.filter(b => b.vy > 0).sort((a, b) => b.y - a.y)[0], P = g.ball_.hoop, v = g.U * 2.2 / 60; if (b) { const side = P ? clampTo((b.x - P.x) / g.U, .5) * b.r * .8 : (b.x - W / 2) / W * b.r, tx = b.x + side, ty = b.y > H * .5 ? b.y + b.r : H * .85; x += clampTo((tx - x) / v, 1) * v; y += clampTo((ty - y) / v, 1) * v; } s.go(x, y); assert.ok(g.items.every(b => b.x > 0 && b.x < W)); }
