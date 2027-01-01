@@ -3,7 +3,7 @@ import { fill, T } from '../i18n/oyun.js';
 import { GAMES, Game, SPRITES, sprite } from './games.js';
 import { TOYS } from './seek.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), INK = '#1c1430', mixed = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]), pickOne = a => a[Math.random() * a.length | 0];
-GAMES.push({ id: 'pairs', icon: 'eş', modes: [{ id: 'resim', stars: [15, 19, 25] }, { id: 'sayi', stars: [15, 19, 25] }, { id: 'robot', stars: [2, 4, 6] }, { id: 'iki', stars: [1, 5, 6] }] });
+GAMES.push({ id: 'pairs', icon: 'eş', glass: true, load: root => import('./pairs3d.js').then(m => m.open(root)), modes: [{ id: 'resim', stars: [15, 19, 25] }, { id: 'sayi', stars: [15, 19, 25] }, { id: 'robot', stars: [2, 4, 6] }, { id: 'iki', stars: [1, 5, 6] }] });
 SPRITES.push('eş');
 // Tek kişilik oyunda üç masa art arda gelir; iki oyunculu sürümlerde tek masa vardır; dokuz eş olduğu için berabere bitmez.
 const BOARDS = [3, 4, 6], DUEL = 9, HOLD = .5, PEEK = 2.2, TEAM = ['#1e7bff', '#ff3d5a'];
@@ -11,11 +11,11 @@ const BOARDS = [3, 4, 6], DUEL = 9, HOLD = .5, PEEK = 2.2, TEAM = ['#1e7bff', '#
 Object.assign(Game.prototype, {
   pairsDuel() { return this.mode.id === 'robot' || this.mode.id === 'iki'; },
   pairsPlace() {
-    const { U, W, H } = this, tall = H > W, n = this.pairs_?.cards.length || 6, x0 = W * (tall ? .03 : .1), x1 = W * (tall ? .97 : .9), y0 = tall ? U * .54 : H * .235, y1 = H * (tall ? .9 : .87);
+    const { U, W, H } = this, tall = H > W, n = this.pairs_?.cards.length || 6, x0 = W * (tall ? .035 : .17), x1 = W * (tall ? .965 : .9), y0 = tall ? U * (H > W * 1.9 ? .64 : .56) : H * .315, y1 = H * (tall ? .875 : .9);
     // En büyük kartı veren sütun sayısı seçilir; yarım kalan sıra olmaz.
     let best = null; for (let c = 2; c <= n / 2; c++) if (n % c === 0) { const r = n / c, s = Math.min((x1 - x0) / c, (y1 - y0) / r); if (!best || s > best.s) best = { c, r, s }; }
     const { c, r, s } = best, X = (x0 + x1) / 2 - c * s / 2, Y = (y0 + y1) / 2 - r * s / 2;
-    return { s, at: Array.from({ length: n }, (_, i) => ({ x: X + (i % c + .5) * s, y: Y + ((i / c | 0) + .5) * s })), chips: tall ? { x: W / 2, y: U * .43 } : { x: W * .44, y: H * .115 } };
+    return { s, at: Array.from({ length: n }, (_, i) => ({ x: X + (i % c + .5) * s, y: Y + ((i / c | 0) + .5) * s })), chips: tall ? { x: W * .64, y: U * (H > W * 1.9 ? .5 : .45) } : { x: W * .44, y: H * .115 }, bot: tall ? { x: W * .19, y: y0 - U * .03, s: U * (H > W * 1.9 ? .25 : .19) } : { x: W * .115, y: H * .66, s: Math.min(H * .25, W * .14) } };
   },
   pairsSpots() { const P = this.pairsPlace(); return (this.pairs_?.cards || []).map((c, i) => ({ c, i, ...P.at[i], r: P.s * .5 })); },
   pairsDeal() {
@@ -63,7 +63,10 @@ Object.assign(Game.prototype, {
     const Q = this.pairs_; if (!Q || this.over) return; const { U } = this, P = this.pairsPlace(), duel = this.pairsDuel(), t0 = this.clock;
     const box = (X, Y, w, h, q, c, line = INK, lw = U * .006) => { x.beginPath(); x.roundRect(X, Y, w, h, q); x.fillStyle = c; x.fill(); if (line) { x.strokeStyle = line; x.lineWidth = lw; x.stroke(); } }, text = (t, X, Y, s, c) => { x.font = `800 ${s}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = c; x.fillText(t, X, Y); };
     x.save(); x.lineJoin = x.lineCap = 'round';
-    for (const { c, x: X, y: Y } of this.pairsSpots()) {
+    const scene = this.view?.scene?.memo ? this.view.scene : null, ring = (c, X, Y, s) => { if (c.hold > .04) { x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .014; x.beginPath(); x.arc(X, Y, s * .34, -TAU / 4, -TAU / 4 + TAU * clamp(c.hold / HOLD, 0, 1)); x.stroke(); } };
+    if (scene) {
+      const now = performance.now(); scene.seat(P, this.W, this.H, !this.touch); const art = scene.render({ Q, duel, bot: this.mode.id === 'robot', t: t0, dt: Math.min(.1, (now - (this.pairsLast || now)) / 1000) }); this.pairsLast = now; x.globalAlpha = this.touch ? 1 : .92; x.drawImage(art, 0, 0, this.W, this.H); x.globalAlpha = 1; for (const { c, x: X, y: Y } of this.pairsSpots()) ring(c, X, Y, P.s * .9);
+    } else for (const { c, x: X, y: Y } of this.pairsSpots()) {
       const s = P.s * .9, k = Math.abs(Math.cos(c.up * Math.PI)), face = c.up > .5, lift = Math.sin(c.up * Math.PI) * s * .06; x.save(); x.translate(X, Y - lift); x.scale(Math.max(.03, k), 1); x.fillStyle = '#0006'; x.beginPath(); x.roundRect(-s / 2, -s / 2 + s * .05 + lift, s, s, s * .13); x.fill();
       if (!face) {
         box(-s / 2, -s / 2, s, s, s * .13, '#7a4dff'); box(-s * .41, -s * .41, s * .82, s * .82, s * .09, '#9470ff', '#b9a2ff'); x.fillStyle = '#b9a2ff'; for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { x.beginPath(); x.arc(a * s * .3, b * s * .3, s * .035, 0, TAU); x.fill(); } const q = s * .5; x.drawImage(sprite('yıldız'), -q / 2, -q / 2, q, q);
@@ -73,7 +76,7 @@ Object.assign(Game.prototype, {
         else if (c.form === 'nesne') { const n = c.k, w = n < 2 ? 1 : n < 5 ? 2 : 3, h = Math.ceil(n / w), g = s * .84 / Math.max(w, h, 1.6); for (let i = 0; i < n; i++) { const row = i / w | 0, m = Math.min(w, n - row * w); x.drawImage(sprite('elma'), (i % w - (m - 1) / 2) * g - g / 2, (row - (h - 1) / 2) * g - g / 2, g, g); } }
         else { const q = s * .92; x.drawImage(sprite(c.k), -q / 2, -q / 2, q, q); }
       }
-      x.restore(); if (c.hold > .04) { x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .014; x.beginPath(); x.arc(X, Y, s * .34, -TAU / 4, -TAU / 4 + TAU * clamp(c.hold / HOLD, 0, 1)); x.stroke(); }
+      x.restore(); ring(c, X, Y, s);
     }
     // Oyuncular: sırası gelen büyür; bitince kazanan yıldız alır.
     const { x: X, y: Y } = P.chips; if (duel) for (const i of [0, 1]) {
