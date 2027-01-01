@@ -16,6 +16,7 @@ export default {
     ad: '広告', ads: '広告', adSample: '見本：ここに広告が表示されます',
     hero: 'カメラをオンにして、手や全身であそぼう。無料で、ダウンロードもいりません。',
     motionStop: '動きを止める', motionStart: '動きを再生',
+    newGames: '新しいゲーム', newTag: '新作',
     featured: 'おすすめのゲーム', featuredNote: 'はじめてならここから', back: '前へスクロール', forward: '次へスクロール',
     tvBand: 'テレビの前で、全身であそぼう', tvBandText: 'カメラ付きのパソコンをテレビにつないで、少しはなれて立ちます。手や矢印キーを使って、はなれた場所からゲームを選べます。', tvBandButton: 'テレビ画面を開く',
     start: 'カメラをオンにしてあそぶ', startTouch: 'カメラなしであそぶ', playName: '{name}であそぶ', free: '自由にあそぶ', seconds: '{n}秒', lives: 'ライフ{n}', wholeBody: '全身がうつる必要があります',

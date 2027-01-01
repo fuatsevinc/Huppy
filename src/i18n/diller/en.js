@@ -16,6 +16,7 @@ export default {
     ad: 'Advertisement', ads: 'Advertisements', adSample: 'Sample: an ad will appear here',
     hero: 'Turn on your camera and play with your hands or your whole body. Free, nothing to download.',
     motionStop: 'Stop motion', motionStart: 'Start motion',
+    newGames: 'New games', newTag: 'New',
     featured: 'Featured games', featuredNote: 'The best ones to start with', back: 'Scroll back', forward: 'Scroll forward',
     tvBand: 'Play with your whole body in front of the TV', tvBandText: 'Connect a computer with a camera to your TV and step back. Choose games from a distance with your hand or with the arrow keys.', tvBandButton: 'TV view',
     start: 'Turn on camera and play', startTouch: 'Play without a camera', playName: 'Play {name}', free: 'Free play', seconds: '{n} seconds', lives: '{n} lives', wholeBody: 'Your whole body must be visible',

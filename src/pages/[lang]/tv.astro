@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro'; import Player from '../../components/Player.astro'; import Start from '../../components/Start.astro';
 import Languages from '../../components/Languages.astro';
-import { catalog } from '../../data/catalog.js'; import { SITE } from '../../config/site.js'; import { texts, langPaths } from '../../i18n/index.js';
+import { catalog } from '../../data/catalog.js'; import { popular, order } from '../../data/populer.js'; import { SITE } from '../../config/site.js'; import { texts, langPaths } from '../../i18n/index.js';
 export const getStaticPaths = langPaths;
-const { lang } = Astro.params, { tv: t, ui } = texts(lang), CATALOG = catalog(lang);
+const { lang } = Astro.params, { tv: t, ui } = texts(lang), CATALOG = order(catalog(lang), await popular());
 const far = CATALOG.filter(g => !g.fingers), near = CATALOG.filter(g => g.fingers);
 ---
 <Base title={ui.playOnTv} description={t.description} wide>

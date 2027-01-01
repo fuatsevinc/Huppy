@@ -6,8 +6,8 @@ import { Counter, counts } from '../src/scripts/sayac.js';
 import { parse, Visit } from '../src/scripts/kaynak.js';
 import { day, device, rank, read } from '../src/server/sayac.js';
 import { columns, time } from '../src/server/istatistik.js';
-import { front, order } from '../src/data/populer.js';
-import { CATALOG, FEATURED } from '../src/data/catalog.js';
+import { order } from '../src/data/populer.js';
+import { CATALOG, FEATURED } from '../src/data/catalog.js'; import { ADDED, FRESH, OLDER, fresh } from '../src/data/yeni.js'; import { ONLINE_MODE } from '../src/data/online.js';
 import { onRequestPost } from '../functions/api/sayac.js';
 import { onRequestGet as populer } from '../functions/api/populer.js';
 import { onRequestGet as ozet } from '../functions/api/ozet.js';
@@ -69,9 +69,16 @@ test('grafik sütunları dönemi eksiksiz kaplar', () => {
 });
 test('az veriyle sıra değişmez, yeterince veriyle popülerler öne geçer', async () => {
   const row = (oyun, tur) => ({ oyun, tur, saniye: tur }); assert.deepEqual(rank([row('kick', 199)]), []); assert.deepEqual(rank([row('kick', 150), row('scale', 300), row('pop', 19)]), ['scale', 'kick']);
-  assert.deepEqual(front(CATALOG, []).map(g => g.id), FEATURED); assert.deepEqual(order(CATALOG, []), CATALOG);
-  assert.deepEqual(front(CATALOG, ['scale', 'yok', 'kick']).map(g => g.id), ['scale', 'kick', 'sling', 'pop', 'sketch', 'keeper']); assert.deepEqual(order(CATALOG, ['scale']).map(g => g.id).slice(0, 2), ['scale', CATALOG[0].id]);
+  const ids = p => order(CATALOG, p).map(g => g.id); assert.equal(ids([])[1], FEATURED[0]); assert.equal(ids(['scale', 'yok', 'kick'])[1], 'scale'); assert.ok(ids(['scale', 'yok', 'kick']).indexOf('kick') < 7);
   const s = setup(); assert.deepEqual(await (await populer({ env: s.env })).json(), []); await s.post({ oyun: 'scale', tur: 200, saniye: 900 }); assert.deepEqual(await (await populer({ env: s.env })).json(), ['scale']); assert.deepEqual(await (await populer({ env: {} })).json(), []);
+});
+test('yeni, tutan ve online oyunlar önde karışık durur, hiçbir oyun kaybolmaz', () => {
+  assert.equal(CATALOG.length, OLDER + ADDED.length, 'yeni oyunun kimliğini src/data/yeni.js içindeki ADDED listesinin başına yaz'); for (const id of [...ADDED, ...FEATURED]) assert.ok(CATALOG.some(g => g.id === id), id);
+  const many = CATALOG.map(g => g.id).reverse();   // herkesin popüler olduğu günde de yeniler ve online oyunlar önde kalmalı
+  for (const p of [[], ['snake', 'slice', 'sling', 'pop', 'keeper', 'sax'], many]) {
+    const all = order(CATALOG, p), top = all.slice(0, 7), news = fresh(CATALOG); assert.equal(all.length, CATALOG.length); assert.equal(new Set(all).size, all.length);
+    assert.ok(top.filter(g => news.includes(g)).length >= 3); assert.ok(top.filter(g => ONLINE_MODE[g.id]).length >= 3); assert.ok(news.every(g => all.indexOf(g) < FRESH * 3)); assert.ok(news.includes(all[0]));
+  }
 });
 test('sayaç ve istatistik adresleri dil yönlendirmesine girmez', () => { for (const p of ['/api/sayac', '/api/populer', '/istatistik/']) assert.equal(onRequest({ request: new Request(HOST + p), next: () => 'geçti' }), 'geçti'); });
 test('gün Almanya saatine göredir', () => { const t = Date.parse('2026-12-23T23:30:00Z'); assert.equal(day(0, t), '2026-12-24'); assert.equal(day(27, t), '2026-11-27'); });

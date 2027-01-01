@@ -21,7 +21,7 @@ Bir oyun dört parçadan oluşur. Örnek: `kaleci`.
 
 **Hızlı açılış.** Oyun ekranı yalnızca o oyunun resimlerini bekler, takip dosyaları arkada iner. Oyunda kullandığın her resmi tanımdaki `art` listesine yaz; simge, `yıldız` ve `el` kendiliğinden gelir. Listede olmayan resim ilk kullanıldığında iner, o ana kadar yerinde renkli daire görünür.
 
-Öne çıkan altı oyun `src/data/catalog.js` içindeki `FEATURED` listesinden gelir; yeterince oynanma sayılınca yerlerini en çok oynananlar alır ([istatistik.md](istatistik.md)).
+**Sıra.** Yeni oyunun kimliğini `src/data/yeni.js` içindeki `ADDED` listesinin **başına** yaz: en yeni on iki oyun her listede öne geçer, "Yeni" etiketi alır ve ana sayfada kendi şeridinde durur. Tutacak oyunlar `src/data/catalog.js` içindeki `FEATURED` listesidir; yeterince oynanma sayılınca başlarına en çok oynananlar geçer ([istatistik.md](istatistik.md)). Online oyunlar `src/data/online.js` listesinden kendiliğinden öne gelir. Üçünü karıştıran kural: `src/data/populer.js`.
 
 Sayfa, menü, site haritası ve kural testi kendiliğinden oluşur. Eksik içerik `npm test` ve `npm run build` sırasında hata verir.
 

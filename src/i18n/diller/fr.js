@@ -16,6 +16,7 @@ export default {
     ad: 'Publicité', ads: 'Publicités', adSample: 'Exemple : une annonce s’affichera ici',
     hero: 'Allume ta caméra et joue avec les mains ou avec tout ton corps. Gratuit, rien à télécharger.',
     motionStop: 'Arrêter l’animation', motionStart: 'Lancer l’animation',
+    newGames: 'Nouveaux jeux', newTag: 'Nouveau',
     featured: 'Jeux à découvrir', featuredNote: 'Les meilleurs pour commencer', back: 'Faire défiler en arrière', forward: 'Faire défiler en avant',
     tvBand: 'Joue avec tout ton corps devant la télé', tvBandText: 'Branche un ordinateur avec caméra sur ta télé et recule. Tu choisis les jeux à distance avec la main ou avec les flèches du clavier.', tvBandButton: 'Affichage télé',
     start: 'Allumer la caméra et jouer', startTouch: 'Jouer sans caméra', playName: 'Jouer à {name}', free: 'Jeu libre', seconds: '{n} secondes', lives: '{n} vies', wholeBody: 'Tout ton corps doit être visible',

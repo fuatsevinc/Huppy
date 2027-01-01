@@ -16,6 +16,7 @@ export default {
     ad: 'Publicidade', ads: 'Anúncios', adSample: 'Exemplo: um anúncio vai aparecer aqui',
     hero: 'Ligue a câmera e jogue com as mãos ou com o corpo todo. Grátis, sem baixar nada.',
     motionStop: 'Parar movimento', motionStart: 'Ligar movimento',
+    newGames: 'Jogos novos', newTag: 'Novo',
     featured: 'Jogos em destaque', featuredNote: 'Os melhores para começar', back: 'Rolar para trás', forward: 'Rolar para a frente',
     tvBand: 'Jogue com o corpo todo na frente da TV', tvBandText: 'Ligue à TV um computador com câmera e dê uns passos para trás. Você escolhe os jogos de longe, com a mão ou com as setas do teclado.', tvBandButton: 'Modo TV',
     start: 'Ligar a câmera e jogar', startTouch: 'Jogar sem câmera', playName: 'Jogar {name}', free: 'Jogo livre', seconds: '{n} segundos', lives: '{n} vidas', wholeBody: 'Seu corpo todo precisa aparecer',

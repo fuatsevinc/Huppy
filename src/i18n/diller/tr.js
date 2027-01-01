@@ -17,6 +17,7 @@ export default {
     ad: 'Reklam', ads: 'Reklamlar', adSample: 'Örnek: reklam burada görünecek',
     hero: 'Kameranı aç, elinle ya da bütün vücudunla oyna. Ücretsiz, indirme yok.',
     motionStop: 'Hareketi durdur', motionStart: 'Hareketi başlat',
+    newGames: 'Yeni oyunlar', newTag: 'Yeni',
     featured: 'Öne çıkan oyunlar', featuredNote: 'Başlamak için en iyileri', back: 'Geri kaydır', forward: 'İleri kaydır',
     tvBand: 'Televizyonun karşısında bütün vücudunla oyna', tvBandText: 'Kameralı bilgisayarını televizyona bağla, geriye çekil. Oyunları uzaktan elinle ya da ok tuşlarıyla seçersin.', tvBandButton: 'Televizyon görünümü',
     start: 'Kamerayı aç ve oyna', startTouch: 'Kamerasız oyna', playName: '{name} oyna', free: 'Serbest oyun', seconds: '{n} saniye', lives: '{n} can', wholeBody: 'Bütün vücudun görünmeli',
