@@ -8723,3 +8723,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil, dal canlı dalın son hâlini içeriyordu. Zor 667×375, Kolay 390×844 boyunda altışar tur sonuna kadar oynandı; yedi hayvanın gözü de görüldü, yanlış cevap da denendi, sayfa hatası yok.
 - Gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Hayvan gözü artık üç boyutlu bir bahçede: mercekle köpeğin, arının, yılanın ve öbür hayvanların nasıl gördüğüne bakılıyor.
+
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-419 | Başladı | Yeni oyun: Fırıldak Bahçesi (dokuz taş türü) | `claude/oyun-dokuz-tas`
+
+- **Yapılacak:** taşlar noktalara konur, üçü bir çizgide olunca fırıldak döner ve karşıdan bir taş alınır. Üç boyutlu bahçe masası, karşıda maskot robot. Altı taşlı kolay, dokuz taşlı orta ve zor, iki kişilik sürüm. Kamerayla ve kamerasız, on dil.
+- **Dosyalar:** yeni `src/engine/whirl.js`, `whirl-rules.js`, `whirl3d.js` (kimliği `whirl`), ortak kayıt listeleri, testler.
