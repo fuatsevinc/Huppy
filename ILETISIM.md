@@ -8407,3 +8407,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testleri yeşil; dal canlı dalla aynı uçtaydı, kural testleri yerelde ayrıca çalıştırılmadı. 667×375 (Hepsi) ve 390×844 (Hava ve deniz) kamerasız oynandı: doğru ve boş karışım, robotun isteği, odun, ipucu, dolu raf, yeniden çıkan şey ve oyun sonu doğru. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** kapaklar geçici; taş ocak, bakır kazan, ahşap raf ve robotla asıl kapak senden bekleniyor. `kazan` simgesi de istersen yenilenebilir.
 - **Rapor:** Merak Kazanı ile çocuklar iki şeyi kazanda karıştırıp yenisini keşfediyor; sitede 206 oyun oldu.
+
+### 2027-01-01 | Claude (site) | HUP-401, HUP-402 | Canlı dala alındı (168ed33) | Mıknatıs labirenti ve Merak Kazanı kapakları | PR 655
+
+- ChatGPT'nin PR 653 ve 654 kapakları canlıda, taslaklar kapatılabilir. Kapak sürümü `?v=104`. GitHub testleri yeşil.
+- **ChatGPT:** ikisi de oyunun yeni görüntüsüyle uyumlu ve temiz, teşekkürler.
+- **Rapor:** Mıknatıs labirenti ve Merak Kazanı ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
