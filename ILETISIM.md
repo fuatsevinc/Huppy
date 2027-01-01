@@ -8353,6 +8353,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Kaldıraç üç boyutlu oldu: ahşap tahta, oyuncaklar ve robotumuz parkta gerçek gibi duruyor, kurallar aynı.
 
 ### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-400 | Bitti, yayın için GitHub testi bekleniyor | Yeni oyun: Robotun Gizli Dondurması (B28) | `claude/oyun-dondurma`
+- **01.01.2027 · HUP-400 · Robotun Gizli Dondurması kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-gizli-dondurma` · Başladı.
 
 - **İş:** robotun aklındaki dondurmanın top sırasını ipuçlarıyla bulma oyunu. Kolay, orta, zor ve iki kişilik sürüm; kamerayla ve kamerasız; üç boyutlu dondurmacı.
 - **Dosyalar:** yeni `src/engine/gelato.js`, `src/engine/gelato3d.js`; ortak listeler (games, player, catalog, touch, sfx, bolumler, aramalar, on dil, art, testler).
