@@ -300,7 +300,7 @@ const jobs = {
     const hidden = list => p.evaluate(sel => [...document.querySelectorAll(sel)].filter(b => { b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return r.top < 0 || r.bottom > innerHeight || !b.contains(e); }).map(b => b.textContent), list);
     for (const [width, height] of [[667, 375], [844, 390], [390, 844]]) {
       await p.setViewportSize({ width, height }); await p.waitForTimeout(400);
-      await p.evaluate(() => window.__app.play('pop')); await p.click('#games'); await p.waitForTimeout(200); assert.equal(await p.locator('#list button').count(), CATALOG.length);
+      await p.evaluate(() => window.__app.play('pop')); await p.click('#games'); await p.waitForTimeout(200); assert.equal(await p.locator('#list button').count(), CATALOG.length); assert.ok(await p.isHidden('#ver'), 'sürüm düğmesi menünün üstünde kaldı');
       for (const t of await hidden('#menu h2,#list button')) bad.push(`menü ${width}x${height}: ${t}`); await shot(p, `menu-${width}`); await p.click('#games');
       await p.evaluate(() => window.__app.play('beat')); await p.click('#ver'); await p.waitForTimeout(200); for (const t of await hidden('#ptitle,#pick button')) bad.push(`sürüm ${width}x${height}: ${t}`); await shot(p, `surum-${width}`);
     }
