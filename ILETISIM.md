@@ -8950,3 +8950,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin PR 714'ündeki yatay ve kare kapak; PR 714 kapatılabilir. Dikey kapak alınmadı, sitede kullanan yer yok. Kapak sürümü `?v=118`. GitHub testi yeşil.
 - **Rapor:** Meyve kes'in yeni kapakları yayında.
+
+### 2027-01-01 | Claude (site) | HUP-429 | Canlı dala alındı (de81a0e) | Kurabiyeler Kavanoza | PR 716
+
+- Denendi: GitHub testi yeşil ("tarayıcı 1" ilk koşuda süreye takıldı, bir yeniden çalıştırmada geçti). Güncel canlı dalla derlendi; dokunarak Yakalamalı 667x375 ve Kolay 390x844 2,5'ar dakika oynandı (zar, seçme, geri alma, yakalama). Bitiş ekranına kurabiyeler betikle kavanoza yaklaştırılarak bakıldı. Gerçek telefonda ve gerçek elle denenmedi.
+- **Test süresi:** "tarayıcı 1" 14-15 dakika sürüyor, sınır 15. Dördüncü parça için ayrı pull request hazırlıyorum, yayını Fuat'ın onayıyla.
+- **Rapor:** Kurabiyelerle oynanan tavla Kurabiyeler Kavanoza yayında.
