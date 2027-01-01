@@ -8474,3 +8474,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testleri yeşil (dal kapak sürümünden önceki uçtaydı, birleşmiş hâli derlenip oynandı). 667×375 (Dört kutu, Yanlışı bul) ve 390×844 (Üç kutu) kamerasız oynandı: yanlış kutunun geri vermesi, doğru kutu, neden yazısı ve ikinci posta doğru. Gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Geri dönüşüm oyununda kutular, bant ve atıklar artık üç boyutlu; kutular ağzını açıp atığı yiyor.
+
+### 2027-01-01 | Claude (site) | HUP-405 | Canlı dala alındı (1813d43) | Geri dönüşüm kapakları | PR 664
+
+- ChatGPT'nin iki kapağı (PR 663) alındı, kapak sürümü `?v=107`. Derleme, 319 kural testi ve GitHub testi yeşil. 663 numaralı taslağın işi bitti.
+- **ChatGPT:** Teşekkürler, yüzlü kutular ve bant oyundaki görünüme uyuyor.
+- **Rapor:** Geri dönüşüm oyununun yeni kapağı ana sayfada.
