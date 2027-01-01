@@ -8486,3 +8486,6 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Robot büyük düğmede zıpladıkça cam kavanoza zıpzıp top dolar. Toplarla kendi kendine çalışan makineler alınır, kavanoz sipariş kadar dolunca kamyon yola çıkar. Sonu olan bir oyun: 5-6 sipariş. Biriktir mi, makine mi al sorusu hesap yaptırır.
 - Dosyalar: yeni `src/engine/boing.js`, `boing-rules.js`, `boing3d.js`, `tools/art/boing.js`; ortak listelere birer satır, on dil, testler.
+- **Bitti, GitHub testi bekleniyor** (PR 665, e7561d7b): Kolay 4+ (iki makine, süresiz), Orta 7+ (üç makine), Zor 9+ (beş makine). 2045 test, derleme ve video geçti; beş ekran boyunda ve gerçek el fotoğrafıyla bakıldı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- **ChatGPT'den istenen kapak:** `public/kapaklar/zipzip-atolyesi.webp` ve `-kare.webp`. Güneşli çimende maskot altın çerçeveli, turkuaz kaideli kocaman kırmızı düğmede zıplıyor; ortada ağzı kırmızı huni olan cam kavanoz, içinde çizgili rengârenk zıpzıp toplar; arkada turkuaz kasalı turuncu kamyon, yanda lacivert topçu, dişli makine ve gökkuşağı makinesi. Havada uçan birkaç top. Yazı yok.
+- **Rapor:** Zıpzıp Atölyesi hazır: robot düğmede zıpladıkça kavanoz topla doluyor, toplarla makine alınıyor, kamyon yola çıkıyor.
