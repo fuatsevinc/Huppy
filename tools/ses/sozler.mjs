@@ -1,4 +1,4 @@
-// Oyunların sesli okuduğu bütün yazılar: phrases('tr') → [{ text, say? }]. say: ekrandaki yazıdan farklı okunması gereken hali.
+// Oyunların sesli okuduğu bütün yazılar: phrases('tr') → [{ text, say?, coskulu? }]. say: ekrandaki yazıdan farklı okunması gereken hali. coskulu: heyecanla söylenir.
 // Yeni bir oyun speak() kullanırsa cümleleri buraya da eklenir; tests/ses.test.mjs kayıtların tam olduğunu denetler.
 import { existsSync, readdirSync } from 'node:fs';
 import { setTexts } from '../../src/i18n/oyun.js';
@@ -14,7 +14,7 @@ const YABAN = new URL('../../src/i18n/yaban/', import.meta.url), wild = {};
 for (const f of readdirSync(YABAN).filter(f => f.endsWith('.js'))) wild[f] = (await import(new URL(f, YABAN))).default;
 const play = {}; for (const l of SPOKEN) play[l] = (await import(`../../src/i18n/diller/${l}.js`)).default.play;
 export function phrases(lang) {
-  const T = play[lang]; globalThis.document ??= undefined; setTexts(T); const out = new Map(), add = (text, say) => { if (text && !out.has(clipName(text))) out.set(clipName(text), { text, ...(say && { say }) }); };
+  const T = play[lang]; globalThis.document ??= undefined; setTexts(T); const out = new Map(), add = (text, say, coskulu) => { if (text && !out.has(clipName(text))) out.set(clipName(text), { text, ...(say && { say }), ...(coskulu && { coskulu }) }); };
   const up = s => s.replace(/(^|[.!?。] *)(\p{Ll})/gu, (_, a, b) => a + b.toLocaleUpperCase(lang));
   for (const o of NAMES[lang]) add(o.word); for (const w of Object.values(WORDS[lang])) add(w); for (const w of SYLLABLES[lang]) add(w.parts.join(lang === 'vi' ? ' ' : ''));
   for (const s of [T.weatherShift, ...T.weatherWords, ...Object.values(T.weatherWhy), ...T.shapeNames, ...T.paintNames, ...T.splitSay, ...T.circuitSay, ...Object.values(T.homesWhy), ...T.elements, ...T.elementsMore]) add(s);
@@ -24,6 +24,7 @@ export function phrases(lang) {
   BEINGS.forEach((k, i) => { { const t = up(M[4].replace('{x}', T.beings[i])); add(t, t.replace(/\s?[:：]\s?/, lang === 'ja' ? '。' : '... ')); } if (E.who[i]) for (const q of [0, 1]) add(up(M[q].replace('{a}', E.who[i]))); });
   // İki canlının aynı yerde yaşadığı bağlar; "yemez" cümleleri yalnızca bitki olmayan için kurulur.
   for (const a of BEINGS) if (!plant(a)) for (const b of BEINGS) if (a !== b && BEINGS.indexOf(a) < 10 === BEINGS.indexOf(b) < 10) { if (might(a, b)) { add(up(linkText(a, b))); for (const q of [2, 3]) add(up(linkText(a, b) + M[q])); } else add(up(linkText(a, b, false))); }
+  for (const s of Object.values(T.keeperSay).flat()) add(s, null, true);
   for (const s of [...T.molFacts, T.molSay[0], T.molSay[1]]) add(s);
   MOLECULES.forEach(m => add(`${Object.entries(counts(m)).map(([e, n]) => `${e}: ${n}`).join(',  ')}  =  ${m.f.replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d])}`, `${Object.entries(counts(m)).map(([e, n]) => `${T.elements[{ H: 1, C: 6, N: 7, O: 8 }[e] - 1]}, ${n}`).join('. ')}.`));
   const need = new Set(MOLECULES.flatMap(m => m.atoms.map((_, i) => lines(m, i)))); for (const n of need) for (const a of Object.values(ATOMS)) if (a.arms !== n) add(T.molSay[2].replace('{n}', n).replace('{m}', a.arms));

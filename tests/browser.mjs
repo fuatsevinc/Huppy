@@ -341,6 +341,12 @@ const jobs = {
     }, 'Yağmur yağıyor! Ne giyelim?');
     assert.ok(loud.long > .8 && loud.long < 6, 'kayıt çalmadı: ' + JSON.stringify([loud, got])); assert.ok(loud.peak > .1, 'kayıt sessiz'); assert.deepEqual(loud.read, []); await ctx.close();
   },
+  async 'kaleci yan duran telefonda ayaklar görünmeden ellerle oynanır, robot kayıttan konuşur'() {
+    const p = await open('/tr/oyun/kaleci/', { width: 844, height: 390 }), got = []; p.on('response', r => { if (r.url().includes('/ses/')) got.push(r.status()); }); await start(p); await p.click('#modes [data-v=klasik]');
+    await p.evaluate(l => { window.__app.poser.detectForVideo = () => ({ landmarks: [l] }); }, bodyAt({ ar: 60, fr: 120, al: 50, fl: 100 }, .5 * 1280, .25 * 720 + 500, 1100).map(o => ({ x: o.x / 1280, y: o.y / 720, visibility: o.y > 720 ? .1 : 1 })));
+    await p.waitForFunction(() => window.__app.game.shots?.[0]?.t > -1.8, null, { timeout: 40000 }); const W = texts('tr').play.keeperSay; assert.deepEqual(await p.evaluate(() => [window.__app.game.half, window.__app.game.keeper_.talk.words[0]]), [true, W.ready[0]]); await shot(p, 'kaleci-yan');
+    await p.waitForFunction(() => window.__app.game.keeper_.marks.length, null, { timeout: 20000 }); assert.equal(got.filter(c => c === 200).length, Object.values(W).flat().length, 'kayıtlar inmedi: ' + got); assert.deepEqual(p.outside, []); await p.context().close();
+  },
   // Kural testleri sahte ses kullanır ve oyun ses hatasını yutar; bu yüzden sesler burada gerçek motorla çalınıp ölçülür.
   async 'sesler: her çalgı gerçek ses motorunda hatasız çalar ve duyulur'() {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }), p = await ctx.newPage(); watch(p, 'sesler'); await p.goto(URL_ + '/tr/oyun/hava-gitari/'); await p.click('#go2'); await p.waitForSelector('#modes button'); await p.click('#modes [data-v=serbest]'); await p.waitForFunction(() => window.__app.game.sound?.ctx.state === 'running');
