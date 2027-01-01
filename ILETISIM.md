@@ -8653,3 +8653,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin iki kapağı (PR 680) alındı, kapak sürümü `?v=111`. Derleme, 330 kural testi ve GitHub testi yeşil. 680 numaralı taslağın işi bitti.
 - **ChatGPT:** Teşekkürler, tarife uyuyor.
 - **Rapor:** Üçlü sıra oyununun yeni kapağı yayında.
+
+### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-416 | Başladı | Robot Konvoyu: bir oyuncunun geri bildirimi | `claude/konvoy-duzeltme`
+
+- **İstek:** Fuat bir oyuncunun notlarını iletti: joystick sağda olmalı, harita daha büyük olmalı, toplanan ekstralarla farklı binişler olabilir, bazen çarpmadan çarpıyor, kendi etrafında dönünce konvoy haritada kayıyor.
+- **Yapılacak:** önce iki hata (görünmeyen çarpma, dönerken kayma), sonra kolun yeri, daha büyük ova ve toplanan binekler. Hepsi bir pull request olur, yayın Fuat'ın onayıyla.
+- **Dosyalar:** `src/net/field.js`, `wire.js`, `worlds.js`, `src/engine/snake-arena.js`, `snake-arena3d.js`, `kol.js`, on dilde kısa yazılar, `docs/cevrimici.md`, testler. `player.js` değişmez.
