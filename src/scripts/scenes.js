@@ -39,6 +39,7 @@ import { drawPeg, drawYarn } from '../engine/yarn.js';
 import { drawPanes, split } from '../engine/panes.js';
 import { drawBoard as drawSow } from '../engine/sow.js';
 import { drawBoard as drawWhirl } from '../engine/whirl.js';
+import { drawStar as drawSewStar, drawStitch } from '../engine/stitch.js';
 import { drawFig } from '../engine/iq-cizim.js';
 import { cut as cutPuzzle, drawJig, scene as meadow } from '../engine/jigsaw.js';
 import { drawStone } from '../engine/tiles.js';
@@ -108,6 +109,7 @@ export const scenes = {
   decoy: ['#2fb5a8','#1c2a6e','h-kedi h-kopek h-tavsan h-ayi robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  stitch: ['#1b1658','#5a48b8','robot-merhaba robot-sevinc h-balik'],
   whirl: ['#a8dcff','#7a4a26','robot-merhaba robot-sevinc'],
   sow: ['#bfe58a','#8a5a2a','robot-merhaba robot-sevinc'],
   floe: ['#8fdcff','#1f74c4','ad-penguen h-penguen robot-merhaba'],
@@ -707,6 +709,13 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'stitch': {
+      // Robot balığı yıldız yıldız diker, sonra gerçek balık belirir.
+      const at=[[14,58],[36,38],[36,78],[56,58],[76,40],[76,76]].map(([X,Y])=>({x:X,y:Y})), links=[[0,1],[1,3],[3,2],[2,0],[3,4],[4,5],[5,3]], way=[0,1,3,4,5,3,2,0], u=(time*.16)%1, n=Math.min(7,Math.floor(u*10)), f=Math.min(1,u*10-n), head=n<7?{x:at[way[n]].x+(at[way[n+1]].x-at[way[n]].x)*f,y:at[way[n]].y+(at[way[n+1]].y-at[way[n]].y)*f}:null;
+      const path=way.slice(0,n+(n<7?2:1)), used=path.slice(1).map((b,i)=>links.findIndex(l=>l.includes(b)&&l.includes(path[i])));
+      drawStitch(x,at,links,{path,used:n<7?used.slice(0,-1):used},8,'#ffd23c',head); at.forEach((p,i)=>drawSewStar(x,p.x,p.y,5,path.slice(0,n+1).includes(i)?'#ffd23c':'#cfc9ff'));
+      if(n>=7) draw('h-balik',42,58,34); else draw('robot-merhaba',head.x,head.y-13,24); break;
     }
     case 'whirl': {
       // Üçüncü mavi taş gelir, fırıldaklar döner, bir kırmızı taş alınır.
