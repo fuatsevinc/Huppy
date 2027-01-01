@@ -28,8 +28,8 @@ export default {
       for (const all of [false, true]) for (const i of list) { const r = await rooms.get(rooms.idFromName(`yaris-${game}-${i}`)).fetch(`https://oda/?no=${i}&yaris=${game}${all || i === want ? '&bekle=1' : ''}`, { headers: { Upgrade: 'websocket' } }); if (r.status === 101) return r; }
       return new Response('dolu', { status: 503 });
     }
-    // Ortak alan: her oyunun kendi odaları vardır; oyun yazmıyorsa Robot Konvoyu'dur.
-    const area = q.get('alan') || 'snake'; if (!Object.hasOwn(WORLDS, area)) return new Response('oyun yok', { status: 404 });
+    // Ortak alan: her oyunun kendi odaları vardır. Oyun yazmayan, ova büyümeden önce açılmış eski sayfadır: ölçüsü tutmaz, alanı kendi cihazında kurar.
+    const area = q.get('alan') || ''; if (!Object.hasOwn(WORLDS, area)) return new Response('oyun yok', { status: 404 });
     for (const i of list) { const by = i === want && q.get('yan') || '', r = await rooms.get(rooms.idFromName(WORLDS[area].room + i)).fetch(`https://oda/?no=${i}&yan=${by}&alan=${area}`, { headers: { Upgrade: 'websocket' } }); if (r.status === 101) return r; }
     return new Response('dolu', { status: 503 });
   },

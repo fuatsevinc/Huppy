@@ -1,14 +1,19 @@
-// Kamerasız oyunda baş parmakla kullanılan yön kolu ve sağdaki iş düğmesi. Yön verilen her oyun kullanabilir: STICK listesine oyunun kimliği eklenir.
-// Kol sol alttadır, ama parmak o köşede nereye basarsa ortası oraya gelir; parmak uzaklaşınca arkasından sürüklenir, böylece ters yöne dönmek hep kısa bir harekettir.
+// Kamerasız oyunda baş parmakla kullanılan yön kolu ve karşısındaki iş düğmesi. Yön verilen her oyun kullanabilir: STICK listesine oyunun kimliği eklenir.
+// Kol alt köşededir (çoğu oyunda sol), ama parmak o köşede nereye basarsa ortası oraya gelir; parmak uzaklaşınca arkasından sürüklenir, böylece ters yöne dönmek hep kısa bir harekettir.
 // Oyuna g.arrow olarak birim yön verir; bu, ok tuşlarının verdiği yönle aynıdır. Ekranın kalanına dokunmak eskisi gibi çalışır. Farede kol yoktur.
 export const STICK = new Set(['surf', 'snake', 'hilltop', 'caravan', 'warden']);
 // Ortak alanlarda (arena) kol her oyunda vardır.
 export const sticks = (id, mode) => STICK.has(id) || mode === 'arena';
 const TAU = Math.PI * 2, D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
-// Duran kolun ve sağdaki düğmenin yeri. Kayıt düğmesi ikisinin arasındadır (Player.astro, .kol).
-export const stickPlace = ({ U, W, H }) => { const tall = H > W; return { x: U * (tall ? .21 : .27), y: H - U * (tall ? .4 : .22), r: U * (tall ? .15 : .16) }; };
+// Kolu sağda olan oyunlar (Robot Konvoyu: oyuncudan gelen istek, HUP-416). Düğme o zaman soldadır.
+export const RIGHT = new Set(['snake']);
+// Duran kolun ve karşısındaki düğmenin yeri. Kayıt düğmesi ikisinin arasındadır (Player.astro, .kol).
+export const stickPlace = ({ id, U, W, H }) => { const tall = H > W, x = U * (tall ? .21 : .27); return { x: RIGHT.has(id) ? W - x : x, y: H - U * (tall ? .4 : .22), r: U * (tall ? .15 : .16) }; };
 export const actPlace = g => { const s = stickPlace(g), r = g.U * (g.H > g.W ? .115 : .12); return { x: g.W - s.x, y: s.y, r }; };
+
+// Kolun köşesi: parmak burada nereye basarsa kolun ortası oraya gelir.
+const corner = (p, g) => { const tall = g.H > g.W; return (RIGHT.has(g.id) ? g.W - p.x : p.x) < g.W * (tall ? .5 : .42) && p.y > g.H * (tall ? .62 : .5); };
 
 export class Stick {
   constructor(finger = !!globalThis.matchMedia?.('(pointer: coarse)').matches) { this.finger = finger; this.clear(); }
@@ -20,7 +25,7 @@ export class Stick {
     for (const [id, p] of points) {
       if (p.mouse) continue; this.finger = true; const from = { x: p.x0, y: p.y0 };
       // Görev, parmağın ilk bastığı yere göre bir kez verilir; parmak sonra nereye kayarsa kaysın değişmez.
-      if (p.fresh) p.key = many ? act.map(b => ({ b, d: D(from, b) / b.r })).filter(o => o.d < 1.3).sort((a, b) => a.d - b.d)[0]?.b.id : null; if (p.fresh) p.job = many ? p.key ? 'düğme' : from.x < g.W * (g.H > g.W ? .5 : .42) && from.y > g.H * (g.H > g.W ? .62 : .5) && (this.id == null || this.id === id) ? 'kol' : '' : act && D(from, B) < B.r * 1.6 ? 'düğme' : from.x < g.W * (g.H > g.W ? .5 : .42) && from.y > g.H * (g.H > g.W ? .62 : .5) && (this.id == null || this.id === id) ? 'kol' : '';
+      if (p.fresh) p.key = many ? act.map(b => ({ b, d: D(from, b) / b.r })).filter(o => o.d < 1.3).sort((a, b) => a.d - b.d)[0]?.b.id : null; if (p.fresh) p.job = many ? p.key ? 'düğme' : corner(from, g) && (this.id == null || this.id === id) ? 'kol' : '' : act && D(from, B) < B.r * 1.6 ? 'düğme' : corner(from, g) && (this.id == null || this.id === id) ? 'kol' : '';
       if (p.job === 'düğme') { push ||= p.on || p.fresh; if (p.key && (p.on || p.fresh)) acts.push([p.key, !!p.fresh]); continue; } if (p.job !== 'kol') { rest.push(p); continue; }
       if (p.fresh) { this.id = id; this.base = D(from, R) < R.r * 1.15 ? { x: R.x, y: R.y } : from; this.dir = null; }
       if (this.id !== id) continue; if (p.on) held = p; else if (p.tapped && !this.dir) tap = { x: p.x, y: p.y };
