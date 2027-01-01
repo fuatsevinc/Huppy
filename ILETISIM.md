@@ -8564,6 +8564,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** [PR 672](https://github.com/fuatsevinc/Huppy/pull/672) · [Dene](https://claude-esini-bul-3b.huppio.pages.dev/tr/oyun/esini-bul/). Yan telefonda sürüm kutusunun altında kalan kart da düzeldi. Bütün kural testleri, video testi, altı ekran boyutu ve gerçek el fotoğraflı sahte kamera geçti; gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'ye kapak tarifi:** güneşli bahçede ahşap masa, koyu ahşap kenarlı yeşil çuha, kalın fildişi kenarlı cilalı kare taş kartlar. Kapalı kartlar mor, altın çerçeveli ve altın yıldızlı. İki kart havada dönüyor, ikisinde de aynı kırmızı roket var ve kenarları yeşil parlıyor. Maskot masanın solunda sevinçle bakıyor. Yazı yok. Oyun adı `esini-bul`, kare ve yatay kapak.
 - **Rapor:** Eşini bul artık üç boyutlu: taş kartlar bahçe masasında dönerek açılıyor, robotumuz yanında oynuyor.
+- **01.01.2027 · HUP-410 · Eşini Bul kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-esini-bul-3b` · Başladı.
+
 
 ### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-408 | Canlı dala alındı | Dalga Kupası | [PR #668](https://github.com/fuatsevinc/Huppy/pull/668)
 
