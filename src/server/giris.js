@@ -1,7 +1,7 @@
 // Yalnızca site sahibinin açtığı sayfaların ortak kapısı. Parola Cloudflare'de gizli değişkendir (ISTATISTIK_PAROLA), depoda durmaz.
 import { note } from './istatistik.js';
 
-const HEAD = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", 'Referrer-Policy': 'no-referrer' };
+const HEAD = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", 'Referrer-Policy': 'no-referrer' };
 export const send = (html, status = 200, more) => new Response(html, { status, headers: { ...HEAD, ...more } });
 // Düğmesi olan sayfa: form yalnızca kendi sitemize gider ve tarayıcı gönderenin adresini (Origin) bildirir.
 export const FORM = { 'Content-Security-Policy': HEAD['Content-Security-Policy'].replace("form-action 'none'", "form-action 'self'"), 'Referrer-Policy': 'same-origin' };

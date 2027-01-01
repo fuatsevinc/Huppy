@@ -8,6 +8,7 @@ from scipy.signal import resample_poly
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); URL = os.environ.get('SES_SUNUCU', 'http://127.0.0.1:1919'); ASR = os.environ.get('SES_ASR', '/tmp/tts/asr/sherpa-onnx-whisper-turbo')
 VOICE = base64.b64encode(open(HERE + '/maskot-ses.npy', 'rb').read()).decode(); LIVELY = {'delivery.conversational': 2, 'mood.valence': 1.5}
+EXCITED = {'delivery.conversational': 2, 'mood.valence': 2.8, 'mood.arousal': 2.8}; _mood = threading.local()   # sozler.mjs 'coskulu' dediyse: maç anlatır gibi, heyecanlı
 TON = 1.1   # ses kimliği yetişkin sesidir; bu kadar inceltilip hızlanır, hız ayarı aynı oranda düşürülür
 CODE = {'en': 'en_us', 'fr': 'fr_fr', 'pt': 'pt_br'}
 # Tek kelime yalnız söyletilince model bazen uydurur: önce kısa bir cümle söyler, aradaki duraktan kesilir.
@@ -24,6 +25,7 @@ def hear(x, sr, lang):
 _kks = None
 def flat(s, lang):
     global _kks
+    s = re.sub(r'(\w)\1{2,}', r'\1', s)   # "Gooool" ile "Gol" aynı sözdür
     s = re.sub(r'\d+', lambda m: ' ' + words(int(m[0]), lang) + ' ', s)
     if lang == 'ja':
         import pykakasi; _kks = _kks or pykakasi.kakasi(); s = ''.join(p['hira'] for p in _kks.convert(s))
@@ -40,7 +42,7 @@ def match(text, heard, lang):
     if len(b) > 1.6 * len(a) and difflib.SequenceMatcher(None, b[:half], b[half:], autojunk=False).ratio() > .9: b = b[:half]   # dinleyici bazen aynı cümleyi iki kez yazar; fazla uzun kaydı score() ayrıca eler
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 def raw(text, lang, seed, pace=1):
-    body = dict(text=text, language=CODE.get(lang, lang), stream=False, format='wav', seed=seed, speaker_embedding_base64=VOICE, speaker_mode='embedding', controls=LIVELY, condition_values={'speaking_rate': PACE[lang] * pace / TON, 'loudness': -19}, silence_prefill_frames=0 if seed % 3 == 0 else 3, max_tokens=60 + len(text) * (4 if lang == 'ja' else 2))
+    body = dict(text=text, language=CODE.get(lang, lang), stream=False, format='wav', seed=seed, speaker_embedding_base64=VOICE, speaker_mode='embedding', controls=getattr(_mood, 'now', LIVELY), condition_values={'speaking_rate': PACE[lang] * pace / TON, 'loudness': -19}, silence_prefill_frames=0 if seed % 3 == 0 else 3, max_tokens=60 + len(text) * (4 if lang == 'ja' else 2))
     for k in range(3):
         try: return sf.read(io.BytesIO(urllib.request.urlopen(urllib.request.Request(URL + '/v2/generate', json.dumps(body).encode(), {'Content-Type': 'application/json'}), timeout=300).read()), dtype='float32')
         except urllib.error.HTTPError as e: raise RuntimeError(e.read()[:300])
@@ -107,7 +109,7 @@ def main():
         os.makedirs(f'{out}/{lang}', exist_ok=True); todo = [q for i, q in enumerate(data[lang]) if i % of == part and not os.path.exists(f'{out}/{lang}/{q["name"]}.mp3')]; note = open(f'{out}/{lang}-{part}.jsonl', 'a'); t0 = time.time()
         # Üretim ve dinleme birlikte sürer: üretilenler sırayla dinlenir, geçmeyen yeniden söyletilir.
         with ThreadPoolExecutor(int(os.environ.get('SES_IS', 3))) as pool:
-            for k, (q, (p, x, sr, h)) in enumerate(zip(todo, pool.map(lambda q: parted(q['text'], lang, q.get('say'), int(os.environ.get('SES_TUR', 6)), int(os.environ.get('SES_ILK', 1))), todo))):
+            for k, (q, (p, x, sr, h)) in enumerate(zip(todo, pool.map(lambda q: setattr(_mood, 'now', EXCITED if q.get('coskulu') else LIVELY) or parted(q['text'], lang, q.get('say'), int(os.environ.get('SES_TUR', 6)), int(os.environ.get('SES_ILK', 1))), todo))):
                 if x is not None: mp3(x, sr, f'{out}/{lang}/{q["name"]}.mp3'); sf.write(f'{out}/{lang}/{q["name"]}.wav', x, sr) if os.environ.get('SES_WAV') else None
                 note.write(json.dumps(dict(name=q['name'], text=q['text'], p=round(p, 3), heard=h, dur=round(len(x) / sr, 2) if x is not None else 0), ensure_ascii=False) + '\n'); note.flush()
                 if k % 20 == 19: print(lang, k + 1, '/', len(todo), round(time.time() - t0), 'sn', flush=True)

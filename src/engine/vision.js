@@ -65,9 +65,9 @@ export async function loadBody(progress) {
   return make('PoseLandmarker', module, () => ({ modelAssetBuffer: buf.slice() }), { runningMode: 'VIDEO', numPoses: 1 });
 }
 // Yüz noktaları yalnızca ailece oynanan oyunlarda kullanılır.
-export async function loadFaces(progress) {
+export async function loadFaces(progress, more) {
   const [module, buf] = await download(FACES, progress);
-  return make('FaceLandmarker', module, () => ({ modelAssetBuffer: buf.slice() }), { runningMode: 'VIDEO', numFaces: 4 });
+  return make('FaceLandmarker', module, () => ({ modelAssetBuffer: buf.slice() }), { runningMode: 'VIDEO', numFaces: 4, ...more });
 }
 // 0.10.35 sürümünde nesne ayırıcı modelAssetBuffer ile açılmıyor, yol verilmeli.
 export async function loadObjects() {

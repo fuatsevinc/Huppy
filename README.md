@@ -13,7 +13,7 @@ Huppio küçük çocuklar ve aileleri içindir. Siteyi bu kurallarla yayınları
 5. **Ödeme gönüllüdür.** Huppio’yu gönüllü ödemeler ve sponsorlukla yaşatmak istiyoruz. Gönüllü ödeme henüz açık değil. Açılınca tutarı ödeyen kişi seçer. Kimseye bir rakam dayatmayız, oyunun içinde para istemeyiz, çağrıyı çocuklara değil yetişkinlere yaparız.
 6. **Gelen parayı açıkça anlatırız.** Huppio bir hayır kurumu değil, bir işletmedir. Gönüllü ödeme bağış sayılmaz. Ödeme için fatura veririz ve geliri vergi kurallarına göre beyan ederiz.
 7. **Sponsor açıkça yazılır.** Sponsorumuz olursa adını oyunların dışında, “Sponsor” diye yazarız. Sponsor oyunların içeriğine karar veremez ve ziyaretçiler hakkında bilgi alamaz. Çocuklara uygun olmayan ürünlerin sponsorluğunu kabul etmeyiz.
-8. **Kamera görüntüsü cihazda kalır.** Kameranın görüntüsünü almayız ve kimseye göndermeyiz. Çektiğin videoyu paylaşıp paylaşmamak senin kararındır. Üyelik ve sohbet yoktur.
+8. **Kamera görüntüsü cihazda kalır.** Kameranın görüntüsünü almayız ve kimseye göndermeyiz. Çektiğin videoyu paylaşıp paylaşmamak senin kararındır. Bir yetişkin isterse yorumuna kendi seçtiği bir resmi ya da kısa videoyu ekleyip bize gönderebilir; onu incelemeden yayınlamayız. Üyelik ve sohbet yoktur.
 9. **Değişikliği saklamayız.** Bu ilkeler değişirse yenisini ve tarihini burada yazarız.
 
 Sayfası: [huppio.com/tr/ilkeler](https://huppio.com/tr/ilkeler/). English: [Our principles](https://huppio.com/en/ilkeler/).

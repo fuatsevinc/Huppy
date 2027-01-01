@@ -23,7 +23,7 @@ Ortak dosya: [`ILETISIM.md`, `koordinasyon` dalında](https://github.com/fuatsev
 ## Kod
 
 - Node 24. `npm ci`, sonra `npm test` ve `npm run build`. Oyun ya da kamera değiştiyse `npm run test:tarayici`, reklam yerleri değiştiyse `npm run test:reklam`. Çalıştırmadığın testi söyle.
-- Kamera görüntüsü, el ve vücut noktaları, ses ve video cihazdan çıkmaz. Dışarıya istek atan kod Fuat'a sorulmadan eklenmez.
+- Kamera görüntüsü, el ve vücut noktaları, ses ve video cihazdan çıkmaz. Tek istisna, bir yetişkinin yorumuna kendi seçip eklediği resim ya da sessiz videodur (`docs/yorumlar.md`). Dışarıya istek atan kod Fuat'a sorulmadan eklenmez.
 - Yayın ilkeleri (`src/i18n/ilkeler.js`, README'nin başı) bağlayıcıdır: reklam ağı, zorla yönlendirme ve çocuktan para isteyen ekran eklenmez. İlkeleri yalnızca Fuat değiştirir.
 - Site adı, adresi, reklam ve işletme bilgileri yalnızca `src/config/site.js` içindedir. Buradaki kişisel bilgileri başka yere kopyalama, tahminle doldurma.
 - Kapaklar ve oyun resimleri `tools/thumbs.html` ve `tools/art/` ile üretilir. `npm run thumbs` elle konan kapakların üstüne yazar.

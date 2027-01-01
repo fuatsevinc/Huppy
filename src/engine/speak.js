@@ -15,6 +15,8 @@ function clip(text, lang) {
   const path = clipPath(text, lang); if (kept.has(path)) return kept.get(path); const got = fetch(root + path).then(r => r.ok && !/html/.test(r.headers.get('content-type') || '') ? r.arrayBuffer() : null).then(b => b && new Promise((ok, no) => sound.ctx.decodeAudioData(b, ok, no))).catch(() => null);
   kept.set(path, got); got.then(b => { if (!b) kept.delete(path); }); if (kept.size > 40) kept.delete(kept.keys().next().value); return got;
 }
+// Birazdan gerekecek cümleleri önceden indirir: söz tam zamanında başlasın.
+export function warm(words, lang) { if (sound && !silent() && SPOKEN.includes(lang)) for (const w of words) clip(w, lang); }
 // Kaydı çalar, bitince döner. Konuşurken müzik biraz kısılır.
 function play(b, mine) {
   return new Promise(done => { const c = sound.ctx, s = c.createBufferSource(), g = c.createGain(); g.gain.value = LOUD; s.buffer = b; s.connect(g).connect(sound.bus); s.onended = () => { g.disconnect(); if (playing === s) playing = null; done(); }; playing = s; duck(.4); s.start(); if (mine !== turn) s.stop(); });
