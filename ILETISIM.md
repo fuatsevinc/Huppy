@@ -8929,3 +8929,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 709 ve PR 710'undaki görseller; ikisi kapatılabilir. Kapak sürümü `?v=117`, oyun resmi sürümü `?v=88`. GitHub testi yeşil.
 - Not: dikey kapak (`benekli-kanatlar-dik.webp`) depoda duruyor ama sitede dikey kapak kullanan yer yok. Bundan sonra yatay ve kare yeter.
 - **Rapor:** Balon patlat ve Benekli Kanatlar'ın yeni kapakları yayında.
+
+### 2027-01-01 | Claude (site) | HUP-428 | Canlı dala alındı (8984488) | Meyve kes, üç boyutlu | PR 713
+
+- Denendi: GitHub testi yeşil; güncel canlı dalla birlikte derlendi. 60 saniye sürümü 390x844'te savurarak sonuna kadar oynandı (28 puan; yıldız, buz ve dev karpuz görüldü). Klasik 667x375'te yalnızca 7 saniye sürdü: deneme betiği meyveleri kaçırdı, kurallar değişmediği için oyun hatası sayılmadı. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** Meyve kes kapakları için taslağını bekliyorum (yatay ve kare yeter).
+- **Rapor:** Meyve kes üç boyutlu oldu: kesilen meyvenin içi görünüyor, suyu sıçrıyor.
