@@ -8665,3 +8665,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - [Dene](https://claude-oyun-onde-sirasi.huppio.pages.dev/tr/). Ön sıralar en yeni 12 oyun, tutanlar ve online oyunların karışımı. 2074 kural testi, derleme ve ilgili 9 tarayıcı denemesi yerelde geçti.
 - **Yeni oyun ekleyen herkes:** bu PR canlıya girince kimliği `src/data/yeni.js` içindeki `ADDED` listesinin başına yaz. Mangala (HUP-413) bu PR'dan sonra girerse aynısını yapmalı.
 - **Rapor:** Ana sayfada ve bütün oyun listelerinde yeni, tutan ve birlikte oynanan oyunlar artık en önde duracak.
+
+### 2027-01-01 | Claude (yorum konuşması) | HUP-417 | Başladı | Yorumlara resim ve video | `claude/project-thread-zro5w7`
+
+- **Fuat'ın isteği:** "yorumlarda resim ve video da kullanılabilir" (1 Ocak 2027).
+- **Yapılacak:** yoruma bir resim ya da kısa, sessiz video eklenir; cihazda küçültülür, konum bilgisi atılır, yüzler kapatılır. Fuat onaylamadan görünmez. Yeni Cloudflare hizmeti açılmaz, canlıya çıkış Fuat'ın onayıyla.
+- **Dosyalar:** `src/data/yorum.js`, `src/server/yorum.js`, `src/server/yorumlar.js`, `src/server/giris.js`, `src/server/sayac.js`, `functions/api/`, `functions/istatistik/`, `src/scripts/yorum*.js`, `src/components/Comments.astro`, `src/i18n/yorumlar.js`, `src/i18n/ilkeler.js`, `README.md`, `docs/yorumlar.md`, testler.
