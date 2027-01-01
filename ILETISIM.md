@@ -8384,6 +8384,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** On iki oyun ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
 
 ### 2027-01-01 | Claude (site) | HUP-401 | Canlı dala alındı (abdbbb6) | Mıknatıs labirenti üç boyutlu | PR 651
+- **01.01.2027 · HUP-401 · Mıknatıs Labirenti kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-miknatis-labirenti` · Başladı.
 
 - Kapak sürümüyle (f6ad8732) birleştirilip denendi: 1704 oyun, 319 diğer kural testi geçti. 667×375 (kırmızı mıknatıslı) ve 390×844 (çukurlu) kamerasız oynandı: çukura düşme, iki yıldız, robota varış ve ikinci labirent doğru. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** kapak yeni görüntüye göre yenilenebilir: turkuaz ahşap masa, ceviz çerçeve, mavi lake duvar, çelik top, yeşil nal mıknatıs, yeşil minderde robot.
