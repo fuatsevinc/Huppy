@@ -1,0 +1,20 @@
+// Robotlar Eve Dönüyor'un bölümlerini üretir: node tools/eve/uret.mjs > src/engine/homeward-levels.js
+// Rastgele bahçeler kurulur; yalnızca eldeki bütün parçaları gerektiren, az çözümlü ve yolu dolambaçlı olanlar kalır.
+import { KINDS, march, solve } from '../../src/engine/homeward-rules.js';
+let seed; const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, int = (a, b) => a + Math.floor(rnd() * (b - a + 1)), pick = l => l[int(0, l.length - 1)];
+const SETS = { kolay: { w: 7, h: 5, count: 24, most: 3, trays: ['tahta', 'yay', 'don', 'tahta yay', 'tahta don', 'yay don', 'tahta tahta', 'yay yay'] }, orta: { w: 8, h: 6, count: 24, most: 3, trays: ['tahta semsiye', 'yay semsiye', 'don semsiye', 'tahta yay don', 'tahta tahta yay', 'yay don semsiye', 'tahta don semsiye', 'tahta yay semsiye'] }, zor: { w: 9, h: 6, count: 24, most: 3, trays: ['kurek semsiye', 'kurek don', 'kurek yay', 'kurek tahta don', 'kurek yay don', 'kurek don semsiye', 'kurek kurek don', 'kurek tahta yay don', 'kurek tahta don semsiye', 'kurek yay don semsiye'] } };
+function garden(w, h, hard) {
+  const g = Array.from({ length: h }, () => Array(w).fill('.')), put = (x, y, c) => { if (x >= 0 && x < w && y >= 0 && y < h) g[y][x] = c; }; for (let x = 0; x < w; x++) put(x, h - 1, '#');
+  for (let i = int(0, 2); i--;) { const a = int(1, w - 2), n = int(1, 2); for (let x = a; x < a + n; x++) put(x, h - 1, '~'); }
+  for (let i = int(1, 3); i--;) { const y = int(1, h - 2), a = int(0, w - 2), n = int(2, 5), c = hard && rnd() < .3 ? '=' : '#', deep = rnd() < .5 ? h - 2 : y; for (let x = a; x < a + n; x++) for (let v = y; v <= deep; v++) put(x, v, c); }
+  const stand = []; for (let y = 0; y < h - 1; y++) for (let x = 0; x < w; x++) if (g[y][x] === '.' && '#='.includes(g[y + 1][x])) stand.push([x, y]); if (stand.length < 8) return null; const a = pick(stand.filter(p => p[0] < w / 2)), b = pick(stand); if (!a || !b || Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) < 4) return null; g[a[1]][a[0]] = 'S'; g[b[1]][b[0]] = 'H'; return g.map(r => r.join(''));
+}
+const out = {}; for (const [id, S] of Object.entries(SETS)) { if (process.argv[2] && id !== process.argv[2]) continue;
+  seed = 20270101; const found = [], shapes = new Set(), per = new Map(); for (let tries = 0; found.length < S.count * 2 && tries < 900000; tries++) {
+    const L = garden(S.w, S.h, id !== 'kolay'); if (!L || march(L, [], 1).robots[0].out === 'ev') continue; const s = pick(S.trays), tray = {}; for (const k of s.split(' ')) tray[k] = (tray[k] || 0) + 1; if ((per.get(s) || 0) >= Math.ceil(S.count * 2 / S.trays.length)) continue; const full = s.split(' ').length, all = solve(L, tray, S.most + 1, full); if (!all.length || all.length > S.most || all[0].length < full) continue;
+    const r = march(L, all[0]), len = r.robots[0].acts.length, shape = L.join('').replace(/[SH]/g, '.'); if (len < S.w - 1 || len > 26 || shapes.has(shape)) continue; shapes.add(shape); per.set(s, (per.get(s) || 0) + 1); found.push({ L, tray: s, n: full, len, ways: all.length, hint: all[0] });
+  }
+  // Her parça takımından eşit sayıda, kolaydan zora
+  const by = new Map(); for (const f of found.sort((a, b) => a.len - b.len)) by.set(f.tray, [...(by.get(f.tray) || []), f]); const take = []; while (take.length < S.count && [...by.values()].some(l => l.length)) for (const l of by.values()) if (l.length && take.length < S.count) take.push(l.splice(l.length >> 1, 1)[0]); take.sort((a, b) => a.n - b.n || a.len - b.len); out[id] = take; process.stderr.write(`${id} ${found.length} ${take.length} ${take.map(f => f.n + ':' + f.len + ':' + f.ways).join(' ')}\n`);
+}
+console.log('// tools/eve/uret.mjs üretir, elle değiştirme. Her satır: harita, eldeki parçalar, bir çözüm.\nexport const LEVELS = {\n' + Object.entries(out).map(([id, l]) => `  ${id}: [\n${l.map(f => `    ['${f.L.join('/')}', '${f.tray}', '${f.hint.map(p => p.join(',')).join(' ')}'],`).join('\n')}\n  ],`).join('\n') + '\n};');

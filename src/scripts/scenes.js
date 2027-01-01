@@ -53,6 +53,7 @@ import { PAINT as SKIFF, drawGleam, drawMist, drawSkiff } from '../engine/fog.js
 import { drawPlot, drawTwin } from '../engine/daynight.js';
 import { drawScoop, drawWaffle, drawLove } from '../engine/gelato.js';
 import { drawKettle } from '../engine/brew.js';
+import { drawMini as drawHomer, TINTS as HOMERS } from '../engine/homeward.js';
 import { drawDie, drawPawn, drawRoad } from '../engine/clover.js';
 import { STONES } from '../engine/clover-rules.js';
 import { drawLotus } from '../engine/lotus.js';
@@ -105,6 +106,7 @@ export const scenes = {
   decoy: ['#2fb5a8','#1c2a6e','h-kedi h-kopek h-tavsan h-ayi robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  homeward: ['#a5dcff','#2f8f4e','ev-kulube ev-yay ev-tahta'],
   brew: ['#ffc46b','#a8481c','kz-su kz-gunes kz-bulut kz-yagmur kz-gokkusagi kz-toprak kz-tohum y-filiz robot-sevinc'],
   gelato: ['#ffc3d2','#c2447a','robot-dusun robot-sevinc'],
   daynight: ['#ffb14a','#4a3fb5','robot-sevinc robot-dusun'],
@@ -697,6 +699,12 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'homeward': {
+      // Minik robotlar sırayla yaydan zıplar, tahtadan geçer ve eve girer.
+      const step=(X,Y,w)=>{ x.fillStyle='#96603a'; x.fillRect(X,Y,w,100-Y); x.fillStyle='#4fae3c'; x.fillRect(X-1,Y,w+2,5); }; step(0,78,34); step(34,56,26); step(74,56,30); draw('ev-tahta',67,59,22); draw('ev-kulube',90,43,32); draw('ev-yay',27,73,14);
+      for(let i=0;i<3;i++){ const u=((time*.22+i/3)%1)*1.1, X=-8+u*102, j=Math.min(1,Math.max(0,(X-26)/14)), Y=X<26?78:78-22*Math.min(1,j*1.6)-Math.sin(j*Math.PI)*12; if(X>86) continue; x.save(); x.translate(X,Math.min(78,X>=40?56:Y)); drawHomer(x,22,HOMERS[(i*2)%5],time*12); x.restore(); }
+      break;
     }
     case 'brew': {
       // İki şey kazana düşer, yenisi parlayarak çıkar.
