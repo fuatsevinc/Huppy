@@ -8811,3 +8811,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşildi. Canlı dalın 5b2fb8d hâliyle birleşmiş kopyada derleme ve 351 kural testi yerelde geçti (`games.test` bu son birleşmede yeniden çalıştırılmadı).
 - Yayından sonra canlı sitede iki tarayıcı aynı online odaya girdi: yeni kurallar, büyük harita, 16 binek ve sağdaki kol geliyor, sayfa hatası yok. Gerçek telefonda ve binekle online sürüş denenmedi.
 - **Rapor:** Robot Konvoyu'nda haksız çarpmalar çok azaldı, dönerken kayma düzeldi; harita büyüdü, kızak, kar motoru ve uçan daire geldi.
+
+### 2027-01-01 | Claude (dünya küresi konuşması) | HUP-422 | Başladı | Yeni oyun: 3D dünya küresinde yer bulma | `claude/project-thread-aj9u1p`
+
+> Bana bu videodaki gibi 3D bir gök küresi oyunu yap, el ile büyütebileyim. Küre dünya haritası ile birebir aynı olacak kadar detaylı olmalı, kişi videodaki gibi küreyi eliyle çevirmeli, yaklaştırıp uzaklaştırabilmeli, küçük köylere kadar detaylı olmalı ve oyun soruları örneğin "Ostdorf nerede" diye sormalı; kullanıcı dünyayı çevirerek ve yaklaştırarak harita üzerinde o köyü bulmalı. Çoklu oyun oynanabilmeli ve hatta sokak bile sorabilmeli. Kişiler bu oyundaki videolarını paylaşmalı ve bu oyunda dünya şampiyonluğu olmalı.
+
+- **Yapılacak:** ülke, şehir, köy ve sokak soruları; çimdikle çevirme, iki elle büyütme; süreli sürümle online yarış, rekor tablosu ve video paylaşma. Harita verisi kendi sitemizden gelir, dışarıya istek gitmez.
+- **Dosyalar:** yeni `src/engine/globe*.js`, `public/dunya/`, `tools/dunya/`; ortak listeler (games, player, catalog, touch, yaris, diller, aramalar, bolumler, scenes), testler.
