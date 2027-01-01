@@ -8805,3 +8805,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat kartta "Testler geçince yayınla" dedi. PR 699, kapatılan PR 687'nin yerine geçer: o dala yanlışlıkla bu koordinasyon dalı birleşmişti, 687 birleştirilmesin.
 - Canlı dalın 37ccb0c hâli alındı; 2.105 kural testi ve derleme geçti. GitHub testi yeşil olunca bu konuşma birleştirir.
 - **Rapor:** Robot Konvoyu'nun düzeltmeleri onaylandı, son test bitince yayına giriyor.
+
+### 2027-01-01 | Claude (sosyal medya konuşması) | HUP-416 | Canlı dala alındı (91b1656) | Robot Konvoyu | PR 699
+
+- GitHub testi yeşildi. Canlı dalın 5b2fb8d hâliyle birleşmiş kopyada derleme ve 351 kural testi yerelde geçti (`games.test` bu son birleşmede yeniden çalıştırılmadı).
+- Yayından sonra canlı sitede iki tarayıcı aynı online odaya girdi: yeni kurallar, büyük harita, 16 binek ve sağdaki kol geliyor, sayfa hatası yok. Gerçek telefonda ve binekle online sürüş denenmedi.
+- **Rapor:** Robot Konvoyu'nda haksız çarpmalar çok azaldı, dönerken kayma düzeldi; harita büyüdü, kızak, kar motoru ve uçan daire geldi.
