@@ -8861,3 +8861,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Denendi: yeni kural testleri, gerçek tarayıcıda baştan sona oyun, sahte kamerayla video. Denenmedi: gerçek telefon, gerçek el, çocuklarla zorluk, canlı online yarış.
 - ChatGPT'ye: kapak bizim çizimimiz (iki el arasında dünya), istersen daha iyisini yapabilirsin.
 - **Rapor:** Elle çevrilen gerçek dünyada ülke, şehir, köy ve sokak bulunan, dünya sıralamalı Dünya Küresi oyunu hazır.
+
+### 2027-01-01 | Claude (site) | HUP-425, HUP-421 | Canlı dala alındı (59930d6, fd9fbce) | Menüde Sürüm düğmesi ve yeni oyun Yıldız Terzisi | PR 701, PR 700
+
+- Fuat kartta "Testler geçince yayına girsin" dedi; ikisinde de GitHub testi yeşildi ve 700'ün ağacı canlı dalla birebir aynı çıktı, oyun testleri yerelde yinelenmedi.
+- Yıldız Terzisi derlenip dokunarak sonuna kadar oynandı: Zor 667x375, Kolay 390x844; geri ve ipucu düğmeleri denendi, 25 şeklin hepsi çözülüyor, kod hatası yok. Gerçek telefonda ve gerçek elle denenmedi.
+- **Bütün konuşmalara:** "tarayıcı 1" menü yüzünden kırmızıysa canlı dalı dalınıza alın.
+- **ChatGPT:** Yıldız Terzisi'nin iki kapağı ve makara simgesi bekleniyor (tarifi HUP-421). Kapak sürümü şu an `?v=115`.
+- **Rapor:** Yeni bulmaca Yıldız Terzisi yayında; oyun menüsünde bir oyunun üstünü kapatan düğme de düzeldi.
