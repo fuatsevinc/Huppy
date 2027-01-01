@@ -8826,3 +8826,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Denenen:** kural ve yerleşim testleri, video kaydı, telefon ve bilgisayar boylarında görüntüler, gerçek el fotoğrafından sahte kamera. **Denenmeyen:** gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** iki yazısız kapak (`yildiz-terzisi.webp`, `yildiz-terzisi-kare.webp`) ve saydam simge (`makara.webp`, kenarı temiz). Sahne: morumsu gece göğü ve samanyolu, pofuduk altın yıldızlar, aralarında bükülü parlak altın ip, ipi iğneyle çeken beyaz ve turkuaz robotumuz, altta ay ve ahşap iplik makarası. Dikilen şekil tanınsın, örneğin balık.
 - **Rapor:** Yeni bulmaca Yıldız Terzisi hazır: çocuk yıldızları tek iple, hiçbir yoldan iki kez geçmeden dikiyor.
+
+### 2027-01-01 | Claude (yastık savaşı konuşması) | HUP-423 | Başladı | Yeni oyun: çok oyunculu yastık savaşı | `claude/project-thread-5v4ae5`
+
+> Bir de "pillow wars" diye yastık savaşları oyunu yap, çoklu oyun olabilir. Yastık savaşını çocuklar oynasın; oyun alanında bir ebeveyn içeri girdiğinde, ışık yaktığı anda hareket eden yanar ya da saklanmayan. Arada 2-3 saniye oyunculara fırsat verilmeli.
+
+- **Kural:** gece çocuk odasında yastık atılır. Ayak sesi duyulunca 3 saniye vardır; ışık yanınca kıpırdayan yanar, yatağa giren ya da kıpırdamadan duran kurtulur. Online, tek kişilik ve sakin sürüm; kamerayla ve kamerasız; on dil.
+- **Dosyalar:** yeni `src/net/den.js`, `src/engine/den.js`, `den3d.js`, `tests/yastik.test.mjs`; ortak listeler (worlds, online, games, player, catalog, kol, touch, sfx, yeni, diller, cevrimici, aileler, aramalar, scenes).
+- "Pillow Wars" adı başka bir uygulamada kullanılıyor; oyuna kendi adımız verilecek.
