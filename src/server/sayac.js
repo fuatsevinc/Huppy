@@ -24,6 +24,8 @@ const TABLES = ['CREATE TABLE IF NOT EXISTS oynanma (gun TEXT NOT NULL, oyun TEX
   'CREATE TABLE IF NOT EXISTS basvuru (id INTEGER PRIMARY KEY AUTOINCREMENT, gun TEXT NOT NULL, dil TEXT NOT NULL, marka TEXT NOT NULL, site TEXT NOT NULL, ad TEXT NOT NULL, eposta TEXT NOT NULL, metin TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS rekor (oyun TEXT NOT NULL, surum TEXT NOT NULL, dokunma INTEGER NOT NULL, kim TEXT NOT NULL, yuz TEXT NOT NULL, sayi INTEGER NOT NULL, ulke TEXT NOT NULL, sehir TEXT NOT NULL, puan INTEGER NOT NULL, gun TEXT NOT NULL, PRIMARY KEY (oyun, surum, dokunma, kim)) WITHOUT ROWID',
   'CREATE INDEX IF NOT EXISTS rekor_sirasi ON rekor (oyun, surum, dokunma, puan DESC)', 'CREATE INDEX IF NOT EXISTS rekor_kim ON rekor (kim)', 'CREATE INDEX IF NOT EXISTS rekor_gunu ON rekor (gun)',
+  // parca 0: resim ya da videonun kapağı; 1 ve sonrası videonun parçaları (D1'de bir satır en çok 2 MB). veri en sonda: boy okunurken taşınmaz.
+  'CREATE TABLE IF NOT EXISTS medya (yorum INTEGER NOT NULL, parca INTEGER NOT NULL, tur TEXT NOT NULL, boy INTEGER NOT NULL, veri TEXT NOT NULL, PRIMARY KEY (yorum, parca))',
   'CREATE INDEX IF NOT EXISTS yorum_yeri ON yorum (oyun, dil, durum)', 'CREATE INDEX IF NOT EXISTS yorum_sirasi ON yorum (durum, gun)'];
 // Tablolar ilk kullanımda kendiliğinden kurulur; veritabanını açmaktan başka hazırlık gerekmez.
 export async function query(db, sql, ...values) {

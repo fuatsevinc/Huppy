@@ -20,6 +20,9 @@ import { SPONSOR_TEXTS } from '../src/i18n/sponsorlar.js';
 import * as sponsor from '../functions/api/sponsor.js';
 import * as basvuru from '../functions/istatistik/sponsorlar.js';
 import * as onay from '../functions/istatistik/yorumlar.js';
+import * as medya from '../functions/api/medya.js';
+import * as onayMedya from '../functions/istatistik/medya.js';
+import { MEDIA } from '../src/i18n/yorum-medya.js';
 
 const srv = await preview({ root: new URL('..', import.meta.url).pathname, server: { host: 'localhost', port: 4399 }, logLevel: 'error' });
 const URL_ = `http://localhost:${srv.port}`, SHOTS = process.env.SHOTS;
@@ -534,9 +537,11 @@ const jobs = {
     const HOST = 'https://deneme.huppio.pages.dev', sql = new DatabaseSync(':memory:'), prepare = q => { let v = []; const s = { bind: (...a) => { v = a; return s; }, all: async () => ({ results: sql.prepare(q).all(...v) }), run: async () => sql.prepare(q).run(...v) }; return s; };
     const env = { DB: { prepare }, ISTATISTIK_PAROLA: 'deneme', ASSETS: { fetch: () => fetch(URL_ + '/oyunlar.json') } }, t = COMMENTS.tr, ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, userAgent: 'Mozilla/5.0 (iPhone)', httpCredentials: { username: '', password: 'deneme' }, extraHTTPHeaders: { authorization: 'Basic ' + Buffer.from(':deneme').toString('base64') } }), p = await ctx.newPage();
     p.on('pageerror', e => errors.push('yorum ' + e.message));
+    // Playwright, içinde dosya olan isteğin gövdesini vermez; form burada bayta çevrilip öyle gönderilir.
+    await ctx.addInitScript(() => { const send = fetch; window.fetch = async (u, o) => { if (!(o?.body instanceof FormData)) return send(u, o); const r = new Response(o.body); return send(u, { ...o, headers: { 'content-type': r.headers.get('content-type') }, body: await r.arrayBuffer() }); }; });
     await ctx.route(HOST + '/**', async r => {
-      const q = r.request(), u = new URL(q.url()), code = u.pathname === '/api/yorum' ? yorum : u.pathname === '/istatistik/yorumlar' ? onay : null;
-      const x = code ? await code[q.method() === 'POST' ? 'onRequestPost' : 'onRequestGet']({ env, request: new Request(q.url(), { method: q.method(), headers: await q.allHeaders(), body: q.postData() || undefined }) }) : u.pathname.startsWith('/api/') ? new Response(null, { status: 204 }) : await fetch(URL_ + u.pathname + u.search);
+      const q = r.request(), u = new URL(q.url()), code = u.pathname === '/api/yorum' ? yorum : u.pathname === '/istatistik/yorumlar' ? onay : u.pathname === '/api/medya' ? medya : u.pathname === '/istatistik/medya' ? onayMedya : null;
+      const x = code ? await code[q.method() === 'POST' ? 'onRequestPost' : 'onRequestGet']({ env, request: new Request(q.url(), { method: q.method(), headers: { ...await q.allHeaders(), ...(q.postDataBuffer() && { 'content-length': String(q.postDataBuffer().length) }) }, body: q.postDataBuffer() || undefined }) }) : u.pathname.startsWith('/api/') ? new Response(null, { status: 204 }) : await fetch(URL_ + u.pathname + u.search);
       const headers = Object.fromEntries(x.headers); delete headers['content-encoding']; delete headers['content-length'];
       if (x.status === 303) return r.fulfill({ status: 200, contentType: 'text/html', body: `<meta http-equiv="refresh" content="0;url=${headers.location}">` });   // Playwright yönlendirmeyi doldurulmuş cevaptan izlemez
       return r.fulfill({ status: x.status, headers, body: Buffer.from(await x.arrayBuffer()) });
@@ -552,7 +557,23 @@ const jobs = {
     await p.goto(HOST + '/istatistik/yorumlar'); assert.equal(await p.textContent('.said'), text); await shot(p, 'yorum-onay'); await p.click('button.yes'); await p.waitForFunction(() => document.body.textContent.includes('Bekleyen yorum yok')); assert.equal(rows()[0].durum, 'yayinda', 'düğme çalışmadı');
     await p.goto(HOST + page); await p.locator('#yorumlar').scrollIntoViewIfNeeded(); await p.waitForSelector('#yorum-liste li'); assert.equal(await p.textContent('#yorum-liste .metin'), text); await shot(p, 'yorum-yayinda');
     await p.click('.bildir'); await shot(p, 'yorum-bildir'); await p.click('.sikayet [value=kisisel]'); await p.waitForSelector('#yorum-bos:not([hidden])'); assert.equal(await p.textContent('#yorum-durum'), t.reported); assert.equal(rows()[0].durum, 'gizli');
-    await p.goto(HOST + page); await p.locator('#yorumlar').scrollIntoViewIfNeeded(); await p.waitForTimeout(500); assert.equal(await p.locator('#yorum-liste li').count(), 0); await ctx.close();
+    await p.goto(HOST + page); await p.locator('#yorumlar').scrollIntoViewIfNeeded(); await p.waitForTimeout(500); assert.equal(await p.locator('#yorum-liste li').count(), 0);
+    // Resim ve video: cihazda hazırlanır, onay sayfasında görünür, onaydan sonra oyun sayfasına gelir.
+    const M = MEDIA.tr, made = await p.evaluate(async () => {
+      const c = document.createElement('canvas'), x = c.getContext('2d'), paint = n => { x.fillStyle = '#39c'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#e33'; x.fillRect(n * 9 % 500, 90, 200, 200); }, b64 = async b => { let s = ''; for (const v of new Uint8Array(await b.arrayBuffer())) s += String.fromCharCode(v); return btoa(s); };
+      c.width = 1600; c.height = 1200; paint(0); const resim = await b64(await new Promise(ok => c.toBlob(ok, 'image/png'))); c.width = 640; c.height = 480; paint(0);
+      const a = new AudioContext(), o = a.createOscillator(), d = a.createMediaStreamDestination(); o.connect(d); o.start(); const m = new MediaRecorder(new MediaStream([...c.captureStream(20).getTracks(), ...d.stream.getTracks()]), { mimeType: 'video/webm' }), parts = []; m.ondataavailable = e => parts.push(e.data);
+      const end = new Promise(ok => { m.onstop = ok; }); m.start(); for (let i = 0; i < 30; i++) { paint(i); await new Promise(ok => setTimeout(ok, 50)); } m.stop(); await end; return { resim, video: await b64(new Blob(parts)) };
+    });
+    const write = async () => { await p.goto(HOST + page); await p.locator('#yorumlar').scrollIntoViewIfNeeded(); await p.click('#yorum-ac'); const [a, b] = (await p.textContent('#yorum-islem')).match(/\d+/g); await p.fill('#yorum-sonuc', String(a * b)); await p.keyboard.press('Enter'); }, choose = (name, mimeType, buffer) => p.setInputFiles('#yorum-dosya', { name, mimeType, buffer });
+    await write(); await choose('bozuk.png', 'image/png', Buffer.from('bozuk')); await p.waitForFunction(x => document.getElementById('yorum-dosya-durum').textContent === x, M.bad); assert.ok(await p.isEnabled('#yorum-form .btn'));
+    for (const [name, type, data, text] of [['resim.png', 'image/png', made.resim, 'Resimli yorum'], ['video.webm', 'video/webm', made.video, 'Videolu yorum']]) {
+      await write(); await p.fill('#yorum-metin', text); await choose(name, type, Buffer.from(data, 'base64')); await p.waitForFunction(() => !document.getElementById('yorum-on').hidden || document.querySelector('#yorum-dosya-durum.hata'), null, { timeout: 90000 }); assert.equal(await p.textContent('#yorum-dosya-durum'), M.ready);
+      await p.click('#yorum-form .btn'); assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM yorum WHERE metin = ?').get(text).n, 0, 'söz verilmeden gönderildi'); await p.check('#yorum-soz'); await shot(p, 'yorum-' + name); await p.click('#yorum-form .btn'); await p.waitForFunction(x => document.getElementById('yorum-durum').textContent === x, t.sent); assert.ok(await p.isHidden('#yorum-on'));
+    }
+    await p.goto(HOST + '/istatistik/yorumlar'); await p.waitForFunction(() => document.querySelector('.said-list img')?.naturalWidth === 1280); await p.evaluate(() => { const v = document.querySelector('.said-list video'); v.muted = true; return v.play(); }); await p.waitForFunction(() => document.querySelector('.said-list video').currentTime > .3); await shot(p, 'yorum-onay-resim');
+    for (const n of [1, 0]) { await p.click('button.yes'); await p.waitForFunction(n => document.querySelectorAll('button.yes').length === n, n); }
+    await p.goto(HOST + page); await p.locator('#yorumlar').scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelectorAll('#yorum-liste .ek').length === 2); await p.locator('#yorum-liste img.ek').scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelector('#yorum-liste img.ek').naturalWidth === 1280); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'yatay taşma'); await shot(p, 'yorum-resimli'); await ctx.close();
   },
   async 'rekor tablosu: oyun sonunda sıra, katılma, paylaşma, oyun sayfası, çıkma'() {
     const HOST = 'https://deneme.huppio.pages.dev', sql = new DatabaseSync(':memory:'), prepare = q => { let v = []; const s = { bind: (...a) => { v = a; return s; }, all: async () => ({ results: sql.prepare(q).all(...v) }), run: async () => sql.prepare(q).run(...v) }; return s; };
