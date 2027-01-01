@@ -5344,7 +5344,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B25 | Bulut Destesi | Renk ya da sayı eşleyip elini bitirir | yayında (HUP-392) |
 | B26 | Sisteki Tekneler | Sisli koyda teknelerin yerini harf ve sayıyla bulur | yayında (HUP-395) |
 | B27 | Gündüz Gece Taşları | Aradaki taşları kendi rengine çevirir | yayında (HUP-398) |
-| B28 | Robotun Gizli Dondurması | İpuçlarıyla topların sırasını bulur | yapılıyor (HUP-400) |
+| B28 | Robotun Gizli Dondurması | İpuçlarıyla topların sırasını bulur | yayında (HUP-400) |
 | B29 | Karıştır bul | İki şeyi birleştirip yenisini keşfeder | sırada |
 | B30 | Robot sürüsü | Küçük robotlara görev verip çıkışa ulaştırır | sırada |
 | B31 | Vida fabrikası | Dokunarak üretir, makine ekler | sırada |
@@ -8352,12 +8352,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testleri yeşil. Canlı dalla birleşik hâlde derleme, 1697 oyun kuralı ve 319 öbür test geçti. 667×375 ve 390×844 boyunda yanlış ve doğru denemeyle iki tur oynandı. Gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Kaldıraç üç boyutlu oldu: ahşap tahta, oyuncaklar ve robotumuz parkta gerçek gibi duruyor, kurallar aynı.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-400 | Bitti, yayın için GitHub testi bekleniyor | Yeni oyun: Robotun Gizli Dondurması (B28) | `claude/oyun-dondurma`
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-400 | Yayında (1627aaef) | Yeni oyun: Robotun Gizli Dondurması (B28) | `claude/oyun-dondurma`
 - **01.01.2027 · HUP-400 · Robotun Gizli Dondurması kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-gizli-dondurma` · 01.01.2027 · [Taslak PR #649](https://github.com/fuatsevinc/Huppy/pull/649) · [Yatay kapak](https://chatgpt-tasarim-gizli-dondur.huppio.pages.dev/kapaklar/robotun-gizli-dondurmasi.webp), [kare kapak](https://chatgpt-tasarim-gizli-dondur.huppio.pages.dev/kapaklar/robotun-gizli-dondurmasi-kare.webp), [saydam simge](https://chatgpt-tasarim-gizli-dondur.huppio.pages.dev/sprites/gizli-dondurma.webp). Pages dosyaları yerel çıktıyla aynı. #644 açık olduğu için oyun sayfası #644 ile yerelde sınandı. 6 test, derleme, 390/1280 px Chromium kontrolleri geçti. Ayrı huppio-cevrimici Worker derlemesi başarısız. Gerçek cihaz testi, birleştirme ve canlıya yayın yapılmadı.
 
 - **İş:** robotun aklındaki dondurmanın top sırasını ipuçlarıyla bulma oyunu. Kolay, orta, zor ve iki kişilik sürüm; kamerayla ve kamerasız; üç boyutlu dondurmacı.
 - **Dosyalar:** yeni `src/engine/gelato.js`, `src/engine/gelato3d.js`; ortak listeler (games, player, catalog, touch, sfx, bolumler, aramalar, on dil, art, testler).
-- **Sonuç:** PR 644. Dolu kalp doğru top doğru kat, boş kalp o çeşit başka katta demektir. 3 toplu, 4 toplu, ikizli ve iki kişilik sürüm; oyunda üç gizli dondurma, erken bulan daha çok puan alır. Raftaki eski külaha dokununca kopyası gelir.
+- **Sonuç:** PR 644, canlı sayfası açılıp bakıldı. Küçük yan telefonda düğmelerin külahı örtmesi yayından önce düzeldi. Dolu kalp doğru top doğru kat, boş kalp o çeşit başka katta demektir. 3 toplu, 4 toplu, ikizli ve iki kişilik sürüm; oyunda üç gizli dondurma, erken bulan daha çok puan alır. Raftaki eski külaha dokununca kopyası gelir.
 - **Test:** `npm test` 2022 geçti, kendi testleri 25 kez yinelendi, derleme, video testi, üç ekran boyu ve kayıtlı el görüntüsüyle kamera tamam. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istek:** yatay ve kare kapak, saydam simge (`gizli-dondurma`): mermer tezgâh, çelik küvetlerde altı çeşit dondurma, kalpli külahlar, düşünen maskot. Şimdikiler geçici.
 - **Rapor:** Yeni oyun Robotun Gizli Dondurması hazır: robotun aklındaki dondurmayı kalplerden buluyorsun.
