@@ -115,6 +115,8 @@ import '../engine/homeward.js';
 import '../engine/boing.js';
 import '../engine/catwalk.js';
 import '../engine/floe.js';
+import '../engine/sow.js';
+import '../engine/whirl.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -343,6 +345,8 @@ const CONTENT = {
   boing: { slug: 'zipzip-atolyesi', category: 'zihin', color: '#c93a3f' },
   catwalk: { slug: 'robot-defilesi', category: 'zihin', color: '#b02f86' },
   floe: { slug: 'atla-dal-penguen', category: 'zihin', color: '#1f74c4' },
+  sow: { slug: 'mangala-bahcesi', category: 'zihin', color: '#8a5a2a' },
+  whirl: { slug: 'firildak-bahcesi', category: 'zihin', color: '#c2482f' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },

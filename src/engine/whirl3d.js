@@ -1,0 +1,59 @@
+// Fırıldak Bahçesi'nin üç boyutlu sahnesi: bahçe masasında pirinç çizgili ceviz tahta, cilalı taşlar, üçlü olunca açılıp dönen fırıldaklar ve karşıda maskot.
+// Kamera ve masa Mangala Bahçesi'nden gelir (sow3d.js). Her nokta whirl.js'teki ekran yerinin tam altındadır, dokunma yerleri değişmez.
+import { BoxGeometry, BufferAttribute, BufferGeometry, Color, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group, InstancedMesh, LatheGeometry, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, Object3D, RepeatWrapping, RingGeometry, Shape, SphereGeometry, Vector2, Vector3 } from 'three';
+import { pose } from '../../tools/maskot/robot.js';
+import { Seeds } from './sow3d.js';
+import { wood } from './chess3d.js';
+import { paint } from './snake3d.js';
+import { boardOf } from './whirl-rules.js';
+import { SIDE, emblem } from './whirl.js';
+const CW = 2, PITCH = 1.05, FLAT = -Math.PI / 2, THICK = .8, TALL = .44, TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t), SQ = 1 / Math.sin(PITCH), TABLE = -.9;
+export async function open() { return new Mills(); }
+
+export class Mills extends Seeds {
+  board() {
+    this.whirls = true; const map = paint(1024, 1024, x => { for (let i = 0; i < 5; i++) wood(x, 0, i * 205, 1024, 206, ['#7d4a26', '#3a1c0b', '#b0743f'], i * 7 + 3); }); map.wrapS = map.wrapT = RepeatWrapping; map.repeat.set(.05, .05); map.offset.set(.5, .5); map.anisotropy = 8;
+    this.oak = new MeshPhysicalMaterial({ map, roughness: .36, clearcoat: .7, clearcoatRoughness: .2, envMapIntensity: .6 }); this.slab = new Mesh(new SphereGeometry(.1, 3, 2), this.oak); this.slab.castShadow = this.slab.receiveShadow = true; this.s.add(this.slab);
+    this.brass = new MeshStandardMaterial({ color: '#f5c565', metalness: .55, roughness: .34, emissive: '#a86c14', emissiveIntensity: .22 }); this.inlay = new Group(); this.s.add(this.inlay);
+    const cup = this.cup = new InstancedMesh(new CylinderGeometry(.34, .34, .05, 32), new MeshStandardMaterial({ color: '#2b160a', roughness: .8 }), 24), rim = this.cupRim = new InstancedMesh(new RingGeometry(.33, .43, 36).rotateX(FLAT), this.brass, 24); for (const o of [cup, rim]) { o.receiveShadow = true; o.frustumCulled = false; this.s.add(o); }
+    const ring = new RingGeometry(.92, 1.06, 48).rotateX(FLAT); this.rings = Array.from({ length: 24 }, () => { const m = new MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false }), o = new Mesh(ring, m); o.renderOrder = 4; this.s.add(o); return { o, m }; });
+  }
+  men() {
+    this.o3 = new Object3D(); this.at = []; const R = 1, prof = [[0, 0], [.80, 0], [.95, .05], [1, .16], [1, .27], [.95, .37], [.84, .43], [.74, .44], [.70, .40], [.001, .40]], body = new LatheGeometry(prof.map(([a, b]) => new Vector2(Math.max(.001, a * R), b)), 44), face = new CylinderGeometry(.705, .705, .012, 40);
+    this.sets = [0, 1].map(s => { const gloss = o => new MeshPhysicalMaterial({ roughness: .18, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: .9, ...o }), b = new InstancedMesh(body, gloss({ color: SIDE[s], side: DoubleSide }), 9), map = paint(256, 256, x => { const g = x.createRadialGradient(128, 110, 20, 128, 128, 128); g.addColorStop(0, s ? '#ff6f86' : '#4b9bff'); g.addColorStop(1, s ? '#e31f42' : '#1260dd'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); x.translate(128, 128); emblem(x, 112, s); }), f = new InstancedMesh(face, [gloss({ color: SIDE[s] }), gloss({ map }), gloss({ color: SIDE[s] })], 9); map.anisotropy = 8; map.center.set(.5, .5); for (const o of [b, f]) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; this.s.add(o); } return { b, f }; });
+    // Fırıldak: dört kıvrık kanat, çubuk ve düğme. Üçlü olunca taşların üstünde açılır.
+    const wing = new BufferGeometry(), V = [], C = [], curve = (a, c, b) => Array.from({ length: 11 }, (_, i) => { const t = i / 10, u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; });
+    const back = [...curve([.9, 0], [1.05, .58], [.58, .9]), ...curve([.58, .9], [.5, .35], [0, 0])], fold = curve([.58, .9], [.2, .78], [0, 0]), hue = ['#ffc21f', '#ff4f8b', '#17b98c', '#2f8bff'].map(c => new Color(c)), white = new Color('#ffffff');
+    for (let k = 0; k < 4; k++) { const a = k * TAU / 4, ca = Math.cos(a), sa = Math.sin(a), put = ([x, y], z, c) => { V.push(x * ca - y * sa, x * sa + y * ca, z); C.push(c.r, c.g, c.b); }, fan = (l, z, c) => { for (let i = 1; i < l.length; i++) { put([0, 0], z, c); put(l[i - 1], z, c); put(l[i], z, c); } }; fan(back, .02, hue[k]); fan(fold, .07, white); }
+    wing.setAttribute('position', new BufferAttribute(new Float32Array(V), 3)); wing.setAttribute('color', new BufferAttribute(new Float32Array(C), 3)); wing.setAttribute('normal', new BufferAttribute(new Float32Array(V.length).map((_, i) => i % 3 === 2 ? 1 : 0), 3)); const paper = new MeshPhysicalMaterial({ vertexColors: true, side: DoubleSide, roughness: .45, emissive: '#ffffff', emissiveIntensity: .06 }), stick = new MeshStandardMaterial({ color: '#fff3dc', roughness: .5 }), knob = new MeshPhysicalMaterial({ color: '#ff4a62', clearcoat: 1, roughness: .2 });
+    this.toys = Array.from({ length: 3 }, () => { const g = new Group(), w = new Mesh(wing, paper), s = new Mesh(new CylinderGeometry(.045, .045, 1.5, 12).translate(0, -.75, -.08), stick), k = new Mesh(new SphereGeometry(.12, 18, 14), knob); k.position.z = .12; w.castShadow = s.castShadow = true; g.add(w, s, k); g.wing = w; g.visible = false; this.s.add(g); return g; });
+  }
+  seat(P, W, H, cam) {
+    const key = [W, H, P.c, P.rings, cam].join(); if (key === this.key) return; this.key = key; this.W = W; this.H = H; this.P = P; const c = this.cam, f = this.f = H / 2 / Math.tan(c.fov * Math.PI / 360), w = this.w = P.c, d = f * CW / w; c.aspect = W / H; c.clearViewOffset(); c.near = Math.max(1, d * .3); c.far = d * 3.4; c.position.set(0, Math.sin(PITCH) * d, Math.cos(PITCH) * d); c.rotation.set(-PITCH, 0, 0); c.updateProjectionMatrix(); c.updateMatrixWorld(); this.top.visible = !cam;
+    const e = (u, v) => this.ground({ x: P.X + u * P.w / 2, y: P.Y + v * P.h / 2 }, 0), q = [e(-1, 1), e(1, 1), e(1, -1), e(-1, -1)].map(p => [p.x, -p.z]), s = new Shape(), cut = (i, j, t) => { const A = q[i], B = q[j], l = Math.hypot(B[0] - A[0], B[1] - A[1]); return [A[0] + (B[0] - A[0]) * t / l, A[1] + (B[1] - A[1]) * t / l]; };
+    for (let i = 0; i < 4; i++) { const A = cut(i, (i + 3) % 4, .6), B = cut(i, (i + 1) % 4, .6); if (i) s.lineTo(...A); else s.moveTo(...A); s.quadraticCurveTo(...q[i], ...B); } s.closePath(); this.slab.geometry.dispose(); this.slab.geometry = new ExtrudeGeometry(s, { depth: THICK - .08, bevelEnabled: true, bevelThickness: .08, bevelSize: .08, bevelOffset: -.08, bevelSegments: 4, curveSegments: 20 }).rotateX(FLAT).translate(0, -THICK, 0);
+    // Pirinç çizgiler ve yuvalar
+    const b = boardOf(P.rings); this.spots = P.at.map(p => this.seatAt(p, 0, P.r)); for (const o of this.inlay.children) o.geometry.dispose(); this.inlay.clear(); for (const l of b.lines) { const A = this.spots[l[0]], B = this.spots[l[2]], dx = B.x - A.x, dz = B.z - A.z, o = new Mesh(new BoxGeometry(Math.hypot(dx, dz), .03, .13), this.brass); o.position.set((A.x + B.x) / 2, .004, (A.z + B.z) / 2); o.rotation.y = -Math.atan2(dz, dx); o.receiveShadow = true; this.inlay.add(o); }
+    const o = this.o3; this.spots.forEach((p, i) => { o.rotation.set(0, 0, 0); o.position.set(p.x, .0, p.z); o.scale.set(p.k, 1, p.k * SQ); o.updateMatrix(); this.cup.setMatrixAt(i, o.matrix); o.position.y = .03; o.updateMatrix(); this.cupRim.setMatrixAt(i, o.matrix); const r = this.rings[i].o; r.position.set(p.x, .035, p.z); r.scale.set(p.k * 1.16, 1, p.k * 1.16 * SQ); }); for (const m of [this.cup, this.cupRim]) { m.count = this.spots.length; m.instanceMatrix.needsUpdate = true; } this.rings.forEach(({ o }, i) => { o.visible = i < this.spots.length; });
+    this.side = P.tray.map(l => l.map(p => this.seatAt(p, TABLE, P.chip))); const g = this.ground(P.bot, TABLE); this.home = { ...g, s: P.bot.s / w * .8 * this.far(g, TABLE) }; this.fresh = true;
+  }
+  // Ekran noktasının y yüksekliğindeki yeri; k: orada r pikselin dünyadaki boyu
+  seatAt(p, y, r) { const g = this.ground(p, y); return { x: g.x, y, z: g.z, k: r / this.w * CW * this.far(g, y) }; }
+  render({ Q, can, good, on, duo, t, dt }) {
+    if (dt > .036 && dt < .2) this.slow++; else this.slow = Math.max(0, this.slow - 2); if (this.slow > 45 && this.scale > .6) { this.scale -= .14; this.slow = 0; } this.size(this.W, this.H);
+    if (this.Q !== Q) { this.Q = Q; this.at = []; } const beat = .5 + .5 * Math.sin(t * 7), snap = this.fresh; this.fresh = false, this.n = Q.n;
+    this.rings.forEach(({ m }, i) => { const hot = i === on || good.includes(i) || i === Q.sel, live = can.includes(i); m.color.set(hot ? '#ffd428' : Q.phase === 'al' ? '#ff9db0' : '#ffffff'); m.opacity = hot ? .7 + .3 * beat : live ? .42 + .18 * beat : 0; });
+    const spinning = Q.spinT < 2.2, o = this.o3, n = Q.n; Q.where.forEach((w, id) => {
+      const s = id < n ? 0 : 1, here = typeof w === 'number', p = here ? this.spots[w] : this.side[w.side][w.slot], key = here ? 'b' + w : 'e' + w.side + '.' + w.slot, lift = here && w === Q.sel ? .5 + .08 * Math.sin(t * 5) : 0; let a = this.at[id]; if (!a) a = this.at[id] = { key, from: p, to: p, now: { ...p }, t: 9, hop: 0, up: 0, turn: (id * 1.7) % TAU }; else if (a.key !== key || snap) Object.assign(a, { from: { ...a.now }, to: p, t: snap ? 9 : 0, hop: here && a.key[0] === 'b' ? .9 : 2.2, key });
+      a.t += dt; const u = ease(clamp(a.t / .42, 0, 1)), q = a.now; for (const k of ['x', 'y', 'z', 'k']) q[k] = a.from[k] + (a.to[k] - a.from[k]) * u; a.up += (lift - a.up) * (1 - Math.exp(-dt * 14)); const air = Math.sin(u * Math.PI) * a.hop, want = here ? 0 : a.turn; a.rot = (a.rot ?? want) + (want - (a.rot ?? want)) * (1 - Math.exp(-dt * 9)); const j = id % n, h = q.k;
+      o.rotation.set(Math.sin(u * Math.PI) * .25, a.rot, 0); o.position.set(q.x, q.y + .01 + air + a.up, q.z); o.scale.set(h, Math.max(.5, h * 1.05), h * 1.08); o.updateMatrix(); this.sets[s].b.setMatrixAt(j, o.matrix); o.translateY(.405 * o.scale.y); if (spinning && here && Q.spin.includes(w)) o.rotateY(-Q.spinT * 7 * (1 - Q.spinT / 2.6)); o.updateMatrix(); this.sets[s].f.setMatrixAt(j, o.matrix);
+    }); for (const { b, f } of this.sets) { b.count = f.count = n; b.instanceMatrix.needsUpdate = f.instanceMatrix.needsUpdate = true; }
+    this.toys.forEach((g, i) => { g.visible = spinning && Q.spin.length > 0; if (!g.visible) return; const p = this.spots[Q.spin[i]], u = clamp(Q.spinT * 4 - i * .35, 0, 1), out = clamp((2.2 - Q.spinT) * 4, 0, 1), k = p.k * 1.35 * ease(u) * out; g.position.set(p.x, .5 + 1.5 * k, p.z); g.scale.setScalar(Math.max(.001, k)); g.rotation.x = -.55; g.wing.rotation.z = -Q.spinT * 9 - i; });
+    this.mascot(Q, duo, t); this.sway(t); this.r.render(this.s, this.cam); return this.r.domElement;
+  }
+  // Robot sırası gelince düşünür, taş koyarken kolunu uzatır, kazanınca zıplar.
+  mascot(Q, duo, t) {
+    const { x, z, s } = this.home, end = Q.phase === 'son', mine = !duo && Q.S.turn === 1 && !end, act = !duo && Q.phase === 'bekle' && Q.S.turn === 0, think = mine && !act, joy = end && (duo || Q.won !== 0), sad = end && !joy, jump = joy ? Math.abs(Math.sin(t * 6)) * .5 * s : 0, reachR = [-.62, .0, .6];
+    this.bot.set(pose({ x, y: 1.42 * s + TABLE + Math.sin(t * 2.2) * .06 * s + jump, z, s, yaw: -.3, pitch: -.5, roll: 0, hy: Math.sin(t * .7) * .1 - .2, hp: .2, hr: think ? .14 : 0, face: joy ? 'sevinc' : sad ? 'saskin' : think ? 'dusun' : 'gulumse', look: [-.5, -.5], R: joy ? [-.75, .55, .3] : act ? reachR : [-.62, -.55, .42], L: joy ? [.75, .55, .3] : think ? [.42, .05, .55] : [.62, -.55, .42] }), t, { blink: t % 4.3 < .13 ? 1 : 0 });
+  }
+}
