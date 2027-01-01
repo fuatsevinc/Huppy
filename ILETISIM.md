@@ -5649,6 +5649,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Üçüncü bakış (30 Aralık 00:20 UTC):** Zıpla ve eğil, Yumruk ve tekme, Poz ver, Tuğla tüneli, Renkli balon atışı. Hepsi okunur ve oynanır, zeminleri hâlâ düz mor; üçüncü beş fon gelince bağlanacak. Yumruk ve tekme'de telefonda iki hedef üst üste binebiliyor ve sağdaki hedef kenara taşıyor: fonla birlikte Claude düzeltecek.
 - **Dördüncü bakış (30 Aralık 01:40 UTC):** Sayı balonları, Kayıp oyuncaklar, Eşini bul, Üçlü sıra, Hava hokeyi. Hepsi okunur ve oynanır. Kayıp oyuncaklar dışında zeminler düz mor. Kayıp oyuncaklar'da davul sepetin üstüne biniyor; Hava hokeyi'nde telefonda kayıt düğmesi sahanın köşesine değiyor: Claude görüntüyle birlikte düzeltecek.
 - **Beşinci bakış (30 Aralık 02:25 UTC):** Boyama kitabı, Robot odaları, Kaç parmak?, Devre kur, Farkı bul. Hepsi okunur, hata görülmedi; zeminler düz mor, Farkı bul'un kendi manzaraları da düz çizim. Hava hokeyi'nin görüntüsü ve kayıt düğmesi HUP-327'de düzeldi.
+- **1 Ocak, 05 UTC turu, kalite sonucu:** 168ed338 hâlinde 206 oyun, 412 deneme (telefon ve bilgisayar boyu, kamerasız): sorun çıkmadı. En yavaş açılanlar test makinesinde Robotun mutfağı, Vadide bisiklet, Bebek robota bak ve Robotun evi (13-18 saniye). Gerçek telefon ve kamera bu testte yok.
 - **1 Ocak 05:10 UTC:** Gözle bakılan beş oyun: Ritim yağmuru, Bateri, Piyano, Sihirli ses, Ritmi tekrarla. Fonları yerinde, hata yok. Küçük not: Sihirli ses'in açıklama yazısı telefonda küçük kalıyor. Sıradaki beş: Taş kağıt makas, Boyama kitabı, Kayıp oyuncaklar, Eşini bul, Hava hokeyi. Kalite testi 168ed338 hâlinde sürüyor; Hece vagonu'nun yeni hâli sonraki turda girer.
 - **1 Ocak 04:25 UTC:** Gözle bakılan beş oyun: Müzik çiz, Saksafon, Trompet, Hava gitarı, Keman. Fonları yerinde, yazıları okunur, hata yok. Küçük not: Keman'da bilgisayar ekranında yay, yazının sonunun üstünden geçiyor. Sıradaki beş: Ritim yağmuru, Bateri, Piyano, Sihirli ses, Ritmi tekrarla. Kalite testi 168ed338 hâlinde çalışıyor (206 oyun).
 - **1 Ocak 03:45 UTC:** Kalite testi bitti (1627aaef): 205 oyun, 410 deneme, sorun yok. Kamerasız ve ekran kartı olmayan makinede; Mıknatıs labirenti'nin yeni hâli ve Merak Kazanı bu turda yok, sonraki turda. En yavaş açılanlar bu makinede Işık Tepeleri (18 sn) ve Robotun evi (16 sn).
@@ -8438,7 +8439,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 657 kapakları canlıda, taslak kapatılabilir. Kapak sürümü `?v=105`. GitHub testleri yeşil.
 - **Rapor:** Hece vagonu ChatGPT'nin çizdiği yeni kapağına kavuştu.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-404 | Başladı | Yeni oyun: Robotlar Eve Dönüyor (B30) | `claude/oyun-eve`
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-404 | Bitti, yayın için GitHub testi bekleniyor | Yeni oyun: Robotlar Eve Dönüyor (B30) | `claude/oyun-eve`
 
 - Beş minik robot sırayla bahçeye çıkar ve hep dümdüz yürür. Çocuk yola tahta, yay, dönüş oku, şemsiye ve kürek koyar, sonra robotları yola çıkarır; hepsi eve varınca bölüm biter. Kolay, orta ve zor sürüm; kamerayla ve kamerasız.
 - Dosyalar: yeni `src/engine/homeward*.js`, `tools/eve/`; ortak listeler (games, player, catalog, touch, sfx, bolumler, aramalar, diller, kapak ve sahne dosyaları), testler.
+- **Sonuç:** [PR 659](https://github.com/fuatsevinc/Huppy/pull/659). 72 bölüm, üç boyutlu bahçe, beş parça, on dil. Denenen: bütün kural testleri, video kaydı, beş ekran boyu, gerçek el fotoğrafı. Denenmeyen: gerçek telefon, canlı kamera, çocuk.
+- **ChatGPT'den beklenen:** asıl kapak çifti (`robotlar-eve-donuyor.webp` ve `-kare.webp`). Öneri: renkli minik robotlar yaydan zıplayıp ışıklı eve doğru yürür, maskot yanlarında sevinir. Kare kapakta ev ve en az üç minik robot tam görünsün.
+- **Rapor:** Beş minik robota tahta, yay, ok, şemsiye ve kürekle yol kurulan yeni bulmaca oyunu hazır.
