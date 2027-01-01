@@ -7,7 +7,7 @@ import { Mood, drawKukla, drawLines } from './kukla.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
 // Kamerasız oynanan oyunlar. Fuat'ın kararı: her oyun kamerasız da oynanır, yeni oyun bu listeye de eklenir (testi var).
-export const TOUCH = new Set([...WILD, 'den', 'surf', 'nosay', 'decoy', 'hilltop', 'caravan', 'warden', 'stitch', 'whirl', 'sow', 'floe', 'catwalk', 'boing', 'homeward', 'brew', 'gelato', 'daynight', 'fog', 'cirrus', 'clover', 'rill', 'posy', 'lido', 'nook', 'quay', 'parade', 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'copter', 'isles', 'hedge', 'strider', 'racer', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'merge', 'leap', 'bowling', 'hoops', 'golf', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon', 'glimmer', 'orchard', 'cottage', 'bistro', 'pamper', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'harvest', 'four', 'pour', 'vines', 'hoses', 'hogs', 'seasons', 'tiles', 'jigsaw', 'yarn', 'panes', 'iq', 'lantern', 'sudoku', 'blocks', 'tower', 'cargo', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
+export const TOUCH = new Set([...WILD, 'den', 'globe', 'surf', 'nosay', 'decoy', 'hilltop', 'caravan', 'warden', 'stitch', 'whirl', 'sow', 'floe', 'catwalk', 'boing', 'homeward', 'brew', 'gelato', 'daynight', 'fog', 'cirrus', 'clover', 'rill', 'posy', 'lido', 'nook', 'quay', 'parade', 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'copter', 'isles', 'hedge', 'strider', 'racer', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'merge', 'leap', 'bowling', 'hoops', 'golf', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon', 'glimmer', 'orchard', 'cottage', 'bistro', 'pamper', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'harvest', 'four', 'pour', 'vines', 'hoses', 'hogs', 'seasons', 'tiles', 'jigsaw', 'yarn', 'panes', 'iq', 'lantern', 'sudoku', 'blocks', 'tower', 'cargo', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
 // Farenin basmadan da el sayıldığı oyunlar. Ötekilerde tıklamak gerekir, yoksa üstünden geçmek vuruş olurdu.
 const HOVER = new Set([...WILD, 'den', 'snake', 'flight', 'catch', 'eyes', 'station', 'syllables', 'organs', 'germs', 'matter', 'magnet', 'parade', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam', 'hockey', 'beam', 'brick', 'dig', 'lamp', 'statue']);
 const DUO = new Set(['hockey', 'beam', 'brick', 'pong']);
@@ -27,8 +27,8 @@ export class Touch {
   press(id, x, y, mouse = false) { this.cur = null; this.points.set(id, { ...this.points.get(id), last: null, drag: false, x, y, x0: x, y0: y, mouse, on: true, fresh: true, track: null, gone: false, swiped: false }); }
   move(id, x, y, mouse = false) { const p = this.points.get(id); if (p) Object.assign(p, { x, y }); else if (mouse) { this.cur = null; this.points.set(id, { x, y, mouse, on: false }); } }
   release(id) { const p = this.points.get(id); if (!p) return; if (p.on && !p.swiped) p.tapped = true; p.on = false; if (!p.mouse) p.gone = true; }
-  // Fare tekerleği yalnızca Mikrop avında merceği yaklaştırır.
-  roll(d, g) { if (g.id !== 'germs') return false; this.wheel += Math.min(300, Math.max(-300, d)); return true; }
+  // Fare tekerleği Mikrop avında merceği, Dünya Küresi'nde haritayı yaklaştırır.
+  roll(d, g) { if (g.id !== 'germs' && g.id !== 'globe') return false; this.wheel += Math.min(300, Math.max(-300, d)); return true; }
   leave(id) { const p = this.points.get(id); if (p) { p.on = false; p.gone = true; } }
 
   // Vadi oyunları (vale.js): solda kol, sağda düğmeler, boş yerde sürüklemek bakılan yönü çevirir. Farede basılı tutulan yere yürünür.
@@ -105,6 +105,8 @@ export class Touch {
     // Yıldız Terzisi'nde oklar yıldızdan yıldıza uçurur, boşluk başlatır, silme tuşu geri alır.
     if (g.id === 'stitch' && (arrow || hit || k === 'Backspace')) { if (arrow || !this.held.has(k)) (g.stitchPad ||= []).push(arrow || (k === 'Backspace' ? 'geri' : 'sec')); this.held.add(k); return true; }
     // Fırıldak Bahçesi'nde oklar noktalarda gezer, boşluk seçer.
+    // Dünya Küresi'nde oklar küreyi çevirir, artı ve eksi yaklaştırıp uzaklaştırır, boşluk ortadaki yeri seçer.
+    if (g.id === 'globe' && (arrow || hit || '+-='.includes(k))) { if (hit && !this.held.has(k)) this.chosen = true; this.held.add(k); return true; }
     if (g.id === 'whirl' && (arrow || hit)) { if (arrow || !this.held.has(k)) (g.whirlPad ||= []).push(arrow || 'sec'); this.held.add(k); return true; }
     // Mangala'da oklar kuyularda gezer, boşluk seçer.
     if (g.id === 'sow' && (arrow || hit)) { if (arrow || !this.held.has(k)) (g.sowPad ||= []).push(arrow || 'sec'); this.held.add(k); return true; }
@@ -399,6 +401,7 @@ export class Touch {
     }
     if (g.def.vale) { g.kol = this.stick.finger; g.valePad = this.vale(g); this.active(g, dt); for (const p of this.points.values()) if (!p.on) p.tapped = false; this.taps = []; return []; }
     if (g.wild_) this.line(g, dt);
+    if (g.id === 'globe') { g.globePad = this.hold2(g, dt); this.active(g, dt); for (const p of this.points.values()) if (!p.on) p.tapped = false; this.taps = []; return []; }
     if (g.id === 'isles') { g.push_ = this.walk(g, dt); this.active(g, dt); return []; }
     // Yön kolu: parmaklar silinmeden önce bakılır, kolu ve düğmeyi tutanlar oyuna yer olarak gitmez.
     const lever = sticks(g.id, g.mode?.id) ? this.stick.feed(this.points, g, !!g.arena_ || ['surf', 'den'].includes(g.id)) : null; g.kol = !!lever && this.stick.finger; if (lever?.tap) this.taps.push(lever.tap);
@@ -460,6 +463,13 @@ export class Touch {
     }
     // Basmadan gezen fare: yatay yeri yolu verir.
     const m = run && points.find(p => p.mouse && !p.gone && (p.on || p.x !== p.wasX || p.y !== p.wasY)); for (const p of points) { p.wasX = p.x; p.wasY = p.y; } if (m) g.wildSwipe('fare', m.x / g.W, m.y / g.H);
+  }
+
+  // Dünya Küresi: bir parmak çevirir, iki parmak büyütür; kısa ve kaymayan dokunuş cevaptır.
+  hold2(g, dt) {
+    const U = Math.min(g.W, g.H), all = [...this.points.values()], on = [...this.points].filter(([, p]) => p.on), taps = []; for (const p of all) { if (p.fresh) { p.age = 0; p.slid = false; } if (p.on) p.age += dt; if (Math.hypot(p.x - p.x0, p.y - p.y0) > U * .022 || on.length > 1 && p.on) p.slid = true; if (p.tapped && !p.slid && p.age < .6) taps.push({ x: p.x, y: p.y }); }
+    const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), up = this.held.has('+') || this.held.has('='), down = this.held.has('-'), wheel = this.wheel, go = !!this.chosen, m = all.find(p => p.mouse); this.wheel = 0; this.chosen = false;
+    return { pts: on.map(([id, p]) => ({ id, x: p.x, y: p.y, x0: p.x0, y0: p.y0 })), taps, wheel, at: m && { x: m.x, y: m.y }, keys: { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0), z: up - down }, go };
   }
 
   // Bulut adaları: basılı parmak robotu kendine çağırır, yukarı kaydırmak ya da ikinci parmak zıplatır. Kısa dokunuş o yana zıplatır.

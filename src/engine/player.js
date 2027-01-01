@@ -119,7 +119,7 @@ import './boing.js';
 import './catwalk.js';
 import './floe.js';
 import './sow.js';
-import './whirl.js';
+import './whirl.js'; import { call as challenge, callLink } from './globe.js';
 import './stitch.js';
 import './flight.js';
 import { WILD } from './wild-animals.js';
@@ -505,8 +505,8 @@ function showWin(r) {
 const slugOf = id => shell.dataset.slugs.split(' ').find(s => s.startsWith(id + ':')).split(':')[1], ranks = ranked ? new Board($('siralama').querySelector('.rekor'), () => ({ name: nameOf(mode), slug: slugOf(mode) })) : null;
 function noRank() { if (ranks) ranks.turn++; $('siram').textContent = ''; $('siralar').hidden = true; closeRanks(); }
 async function rankTurn() {
-  if (!ranks || game.duel || game.mode?.id === 'arena' || CLOSED.includes(game.id)) return; const d = await ranks.show({ oyun: game.id, surum: versionId(game.kind, game.mode), dokunma: game.touch ? 1 : 0, puan: game.score }); if (!d) return;
-  $('siram').textContent = line(d); $('siralar').hidden = false;
+  if (!ranks || game.duel || game.mode?.id === 'arena' || CLOSED.includes(game.id) || game.globe_?.call) return; const d = await ranks.show({ oyun: game.id, surum: versionId(game.kind, game.mode), dokunma: game.touch ? 1 : 0, puan: game.score }); if (!d) return;
+  $('siram').textContent = (game.id === 'globe' && d.yerler.dunya?.sira === 1 && !d.deneme ? T.globeWords.sampiyon + ' ' : '') + line(d); $('siralar').hidden = false;
 }
 function closeRanks() { if ($('siralama').hidden) return; $('siralama').hidden = true; if (tv) $('siralar').focus(); }
 $('siralar').onclick = () => { $('sirabas').textContent = [nameOf(mode), game.mode && versionName(mode, game.mode)].filter(Boolean).join(' · '); $('siralama').hidden = false; $('sirakapat').focus({ preventScroll: true }); }; $('sirakapat').onclick = closeRanks;
@@ -532,9 +532,9 @@ function playGame(now, dt) {
   const live = !touch && !choosing && !game.over, front = game.def.front && live, behind = game.def.behind && live, glass = game.def.glass && live;
   // Piyanoda ve Robot odaları'nda (glass) el yarı saydamdır: hem parmaklar hem altındaki tuşlar ya da kareler görünür.
   game.handsBehind = behind ? x => { drawFront(x, frame, seenHands(), W, H); if (hudInVideo) x.drawImage(hud, 0, 0); } : null;
-  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front && !behind) ox.drawImage(hud, 0, 0); } if (!choosing) { game.draw(ox, dt); if (game.kol && !game.over) touch?.stick.draw(ox, game); } if (front) { drawFront(ox, frame, seenHands(), W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (glass) { ox.globalAlpha = .5; drawFront(ox, frame, seenHands(), W, H); ox.globalAlpha = 1; } if (front || behind || glass) game[mode + 'Front']?.(ox, tracks); if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps' && game.id !== 'sling' && game.id !== 'angles' && game.id !== 'sketch' && game.id !== 'organs' && game.id !== 'syllables' && game.id !== 'story' && game.id !== 'typo' && game.id !== 'station' && game.id !== 'timetrip' && game.id !== 'eyes' && game.id !== 'checkers' && game.id !== 'chess' && game.id !== 'depot' && game.id !== 'snake' && game.id !== 'cubes' && game.id !== 'harvest' && game.id !== 'four' && game.id !== 'pour' && game.id !== 'vines' && game.id !== 'hoses' && game.id !== 'hogs' && game.id !== 'lantern' && game.id !== 'yarn' && game.id !== 'panes' && game.id !== 'iq' && game.id !== 'jigsaw' && game.id !== 'tiles' && game.id !== 'seasons' && game.id !== 'sudoku' && game.id !== 'blocks' && game.id !== 'tower' && game.id !== 'cargo' && game.id !== 'merge' && game.id !== 'flight' && game.id !== 'crawl' && !WILD.includes(game.id)) touch.drawPoints(ox, tracks, U);
+  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front && !behind) ox.drawImage(hud, 0, 0); } if (!choosing) { game.draw(ox, dt); if (game.kol && !game.over) touch?.stick.draw(ox, game); } if (front) { drawFront(ox, frame, seenHands(), W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (glass) { ox.globalAlpha = .5; drawFront(ox, frame, seenHands(), W, H); ox.globalAlpha = 1; } if (front || behind || glass) game[mode + 'Front']?.(ox, tracks); if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps' && game.id !== 'sling' && game.id !== 'angles' && game.id !== 'sketch' && game.id !== 'organs' && game.id !== 'syllables' && game.id !== 'story' && game.id !== 'typo' && game.id !== 'station' && game.id !== 'timetrip' && game.id !== 'eyes' && game.id !== 'checkers' && game.id !== 'chess' && game.id !== 'depot' && game.id !== 'snake' && game.id !== 'cubes' && game.id !== 'harvest' && game.id !== 'four' && game.id !== 'pour' && game.id !== 'vines' && game.id !== 'hoses' && game.id !== 'hogs' && game.id !== 'lantern' && game.id !== 'yarn' && game.id !== 'panes' && game.id !== 'iq' && game.id !== 'jigsaw' && game.id !== 'globe' && game.id !== 'tiles' && game.id !== 'seasons' && game.id !== 'sudoku' && game.id !== 'blocks' && game.id !== 'tower' && game.id !== 'cargo' && game.id !== 'merge' && game.id !== 'flight' && game.id !== 'crawl' && !WILD.includes(game.id)) touch.drawPoints(ox, tracks, U);
   // Oyun biterken havada olan el düğmeye yanlışlıkla basmasın diye düğmeler biraz sonra çıkar.
-  $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3 || day?.at === 'son' && !$('yaris').hidden; settle(); $('near').hidden = !nearList().length; finishFrame(now);
+  $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3 || day?.at === 'son' && !$('yaris').hidden; settle(); $('meydan').hidden = !game.globeCode?.(); $('near').hidden = !nearList().length; finishFrame(now);
   // Hayvan hikâyelerinde sıradaki bölüm kendiliğinden gelir; düğme ve yeniden oynama onu izler.
   if (game.wild_ && picks[mode]?.mode !== game.mode.id) { (picks[mode] ||= {}).mode = game.mode.id; versionButton(); }
   if (game.look) { const name = game.look; game.look = null; openLook(name); }
@@ -873,7 +873,9 @@ async function sheet() {
 }
 $('share').onclick = sheet;
 // Video dosyasının içine tıklanan bağlantı konamaz. Oyunun adresi videoyla birlikte gönderilsin diye kopyalanır.
-const gameUrl = () => { const slug = shell.dataset.slugs.split(' ').find(s => s.startsWith(mode + ':')).split(':')[1]; return `${(SITE.url || location.origin).replace(/\/$/, '')}/${document.documentElement.lang}/oyun/${slug}/`; };
+const gameUrl = () => { const slug = shell.dataset.slugs.split(' ').find(s => s.startsWith(mode + ':')).split(':')[1]; return `${(SITE.url || location.origin).replace(/\/$/, '')}/${document.documentElement.lang}/oyun/${slug}/${callLink(game)}`; };
+// Dünya Küresi: aynı soruları arkadaşına gönderir. Bağlantıda yalnızca soruların yeri ve puan vardır.
+$('meydan').onclick = async () => { const at = gameUrl(), url = /^https:\/\/[^/]+\.pages\.dev$/.test(location.origin) ? at.replace(/^https?:\/\/[^/]+/, location.origin) : at, w = T.globeWords, text = fill(w.meydanSoz, { n: game.score }); if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ text, url }); return; } catch (e) { if (e.name === 'AbortError') return; console.warn(e); } } try { await navigator.clipboard.writeText(`${text} ${url}`); toast(w.kopya); } catch (e) { console.warn(e); toast(url); } };
 $('link').onclick = async () => { const url = gameUrl(); try { await navigator.clipboard.writeText(url); $('smsg').textContent = T.linkDone; } catch (e) { console.warn(e); $('smsg').textContent = fill(T.linkFail, { url }); } };
 // Video nereye gitti: uygulamada galeriye, paylaşma ekranı olmayan iPhone'da Dosyalar uygulamasına, ötekilerde İndirilenler klasörüne.
 const savedText = () => window.huppioApp ? T.savedApp : apple ? T.savedIos : T.saved;

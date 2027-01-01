@@ -117,6 +117,7 @@ import '../engine/catwalk.js';
 import '../engine/floe.js';
 import '../engine/sow.js';
 import '../engine/whirl.js';
+import '../engine/globe.js';
 import '../engine/stitch.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
@@ -349,6 +350,7 @@ const CONTENT = {
   catwalk: { slug: 'robot-defilesi', category: 'zihin', color: '#b02f86' },
   floe: { slug: 'atla-dal-penguen', category: 'zihin', color: '#1f74c4' },
   sow: { slug: 'mangala-bahcesi', category: 'zihin', color: '#8a5a2a' },
+  globe: { slug: 'dunya-kuresi', category: 'zihin', color: '#12489a' },
   whirl: { slug: 'firildak-bahcesi', category: 'zihin', color: '#c2482f' },
   stitch: { slug: 'yildiz-terzisi', category: 'zihin', color: '#3a2f9e' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },

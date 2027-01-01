@@ -13,6 +13,8 @@
   Cache-Control: public, max-age=86400
 /fon/*
   Cache-Control: public, max-age=86400
+/dunya/*
+  Cache-Control: public, max-age=2592000
 /sprites/*
   Cache-Control: public, max-age=86400
 /ses/*
