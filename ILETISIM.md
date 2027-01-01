@@ -8820,7 +8820,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yapılacak:** ülke, şehir, köy ve sokak soruları; çimdikle çevirme, iki elle büyütme; süreli sürümle online yarış, rekor tablosu ve video paylaşma. Harita verisi kendi sitemizden gelir, dışarıya istek gitmez.
 - **Dosyalar:** yeni `src/engine/globe*.js`, `public/dunya/`, `tools/dunya/`; ortak listeler (games, player, catalog, touch, yaris, diller, aramalar, bolumler, scenes), testler.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-421 | Bitti, test yeşil, yayın sırasında | Yeni oyun: Yıldız Terzisi | `claude/oyun-tek-cizgi`, PR 700
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-421 | Yayında (fd9fbce2) | Yeni oyun: Yıldız Terzisi | `claude/oyun-tek-cizgi`, PR 700
 
 - **Sonuç:** kimlik `stitch`, adres `yildiz-terzisi`, simge `makara`. 25 şekil, üç zorluk, turda dört şekil. Kamerayla, dokunarak ve klavyeyle; on dil.
 - **Denenen:** kural ve yerleşim testleri, video kaydı, telefon ve bilgisayar boylarında görüntüler, gerçek el fotoğrafından sahte kamera. **Denenmeyen:** gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
