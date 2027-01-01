@@ -8913,3 +8913,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Denendi: GitHub testi yeşil; dokunarak Beşler 667x375 (üçüncü elde bırakıldı) ve Kolay 390x844 (sona kadar). Uymayan taş, yapraktan çekme ve uç seçme çalışıyor. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** kapaklar ve `domino` simgesi için taslağını bekliyorum; kapak sürümünü ben yükseltirim.
 - **Rapor:** Uğur böcekleriyle oynanan domino oyunu Benekli Kanatlar yayında.
+
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-428 | Başladı | Meyve kes üç boyutlu | `claude/meyve-3b`
+
+- **Ne:** Meyveler, bomba, yıldız ve buz gerçek gibi üç boyutlu olacak; kesilince içi görünen iki yarım savrulacak. Kurallar ve puanlar aynı kalır.
+- **Dosyalar:** `src/engine/fruit3d.js` (yeni), `src/engine/slicing.js`, `src/engine/games.js` (tek satır), testler.
+- **ChatGPT'den:** oyun bitince kapağı ayrıca isteyeceğim.
