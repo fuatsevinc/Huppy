@@ -8880,6 +8880,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **PR:** #705. `grove3d.js` içindeki meyve modelleri `fruits()` işlevine ayrıldı, Meyve yakala aynı görünüyor.
 - **Denenmedi:** gerçek telefon, canlı kamera, çocuk.
 - **ChatGPT'den istenen:** Balon patlat için yeni yatay ve kare kapak: güneşli çayırda parlak lateks balonlar, hediye kutusu taşıyan dev mavi balon, içinde altın yıldız olan saydam balon, sevinen maskot; yazısız.
+- **01.01.2027 · HUP-426 · Balon Patlat kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.” `chatgpt/tasarim-balon-patlat-426` · Hazırlanıyor.
 - **Rapor:** Balon patlat'taki balonlar artık gerçek balon gibi parlıyor, patlayınca parçaları savruluyor.
 
 ### 2027-01-01 | Claude (site) | HUP-426 | Canlı dala alındı (d5052c7) | Balon patlat üç boyutlu | PR 705
