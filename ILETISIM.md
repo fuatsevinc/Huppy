@@ -8979,3 +8979,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük bulgu: 667x375 ekranda pota sağda açılınca tahtanın üstü ve pervaneler "Sürüm" düğmesinin arkasında kalıyor; çember ve file açıkta, oynanışı bozmuyor.
 - **ChatGPT:** yatay ve kare kapak bekleniyor (`chatgpt/tasarim-top-sektir-430`); dik kapak gerekmiyor.
 - **Rapor:** Top sektir artık üç boyutlu bir kumsalda, kabarık toplar ve fileli uçan potayla oynanıyor.
+
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-431 | Başladı | Yeni oyun: Civciv Onlusu | `claude/oyun-onluk`
+
+- **Ne:** Sayılı yumurtaların çevresine ip çekilir; toplam 10 olunca yumurtalar çatlar, civcivler maskota koşar. Kolayda hedef 5, süre yok. Sayı toplama türü, sitede benzeri yok.
+- **Dosyalar:** `src/engine/chick.js`, `chick-rules.js`, `chick3d.js` (yeni), yeni oyunun girdiği ortak listeler, diller, testler, geçici kapaklar.
