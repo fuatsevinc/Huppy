@@ -164,7 +164,7 @@ import { BONUS, numbersFor, RULES as MOLES } from '../src/engine/moles.js';
 import { HOOP, RULES as BOUNCE } from '../src/engine/bouncing.js';
 import { GIFTS as PONG_GIFTS, RULES as PONG, WINS as PONG_WINS } from '../src/engine/rally.js';
 import { RULES as JUGGLE } from '../src/engine/juggle.js';
-import { PENALTIES, RULES as KEEPER } from '../src/engine/keeper.js';
+import { CHEER, COMFORT, PENALTIES, READY, RULES as KEEPER } from '../src/engine/keeper.js';
 import { COURSE, RULES as DODGE } from '../src/engine/dodge.js';
 import { BEATS, LOOPS, STEP as EIGHTH } from '../src/engine/drums.js';
 import { LOOP, MOST, notesAt, pitchAt, STEP, STEPS } from '../src/engine/sketch.js';
@@ -4659,6 +4659,30 @@ test('top sektir: kolayda düşen top can götürmez, süre biter; klasikte yıl
 
 // ---- Kaleci
 const goalie = (mode, W = 1280, H = 720) => { const g = new Game('keeper', W, H, null, { mode, touch: true }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) { g.body = t.body(g, 1 / 60); g.update(1 / 60, []); } }; while (!g.keeper_) step(); g.shots = []; g.next = 99; return { g, t, step }; };
+test('kaleci: robot her şuttan önce uyarır, sözü bitmeden yeni uyarı gelmez', () => {
+  const W = ORGAN_T.keeperSay, kinds = l => Object.keys(W).filter(k => W[k].includes(l));
+  for (const mode of Object.keys(KEEPER)) for (const catches of [true, false]) {
+    const g = new Game('keeper', 1280, 720, null, { mode, touch: true }), t = new Touch(), log = []; let talk = null, shot = null;
+    for (let i = 0; i < 60 * 60 && !g.over; i++) {
+      g.body = t.body(g, 1 / 60); const s = g.shots?.[0]; if (catches && s && s.t > s.T - .1) { g.body.p[19] = { x: s.x, y: s.y, v: 1 }; } g.update(1 / 60, []); const Q = g.keeper_; if (!Q) continue;
+      if (Q.talk !== talk) { talk = Q.talk; log.push({ at: g.clock, kinds: talk.words.flatMap(kinds), n: talk.words.length }); }
+      if (g.shots[0] && g.shots[0] !== shot) { const before = shot; shot = g.shots[0]; if (shot.t > -.7 && before) continue; if (!log.at(-1).seen) { log.at(-1).seen = true; log.at(-1).lead = -shot.t; } }
+    }
+    const warn = log.filter(l => l.seen); assert.ok(warn.length > 3 - !catches, mode); assert.ok(warn.every(l => l.kinds.some(k => ['shot', 'gold', 'two'].includes(k))), mode); assert.ok(warn[0].kinds[0] === 'ready' && Math.abs(warn[0].lead - READY) < .05, `${mode} ${warn[0].lead}`); assert.ok(warn.every(l => l.lead >= .6), mode);
+    for (let i = 1; i < log.length; i++) if (log[i].seen && !log[i - 1].seen) assert.ok(log[i].at - log[i - 1].at >= (log[i - 1].n > 1 ? COMFORT : CHEER) - .05, `${mode} ${JSON.stringify(log.slice(i - 1, i + 1))}`);
+    if (catches) assert.ok(log.some(l => l.kinds.includes('save')), mode); else { assert.ok(log.some(l => l.kinds.includes('goal')), mode); if (mode === 'klasik') { assert.ok(g.over); assert.deepEqual(log.at(-1).kinds, ['goal', 'end']); assert.ok(warn.slice(1).every(l => l.kinds[0] === 'ready')); } }
+  }
+});
+test('kaleci: ayaklar kadraja sığmıyorsa yalnızca ellerle oynanır', () => {
+  for (const [W, H, s] of [[1280, 720, 1000], [1280, 590, 900], [720, 1280, 1700]]) {
+    const g = new Game('keeper', W, H, null, { mode: 'klasik' }), p = bodyAt({}, W / 2, H * .22 + s * .45, s), hip = { x: W / 2, y: p[23].y }; if (p[23].y > H) p[23].v = p[24].v = .1; const go = (b, n) => { for (let i = 0; i < n; i++) { g.body = b && { p: b, prev: b }; g.update(.04, []); } };
+    go(p, 50); assert.equal(g.ask, p[23].v > .5 ? 'Geri çekil, ayakların görünsün' : 'Kameranın karşısına geç'); assert.ok(!g.half); go(p, 120); assert.ok(g.half && g.keeper_ && g.t > 0, `${W}x${H}`);
+    for (let i = 0; i < 60; i++) { const o = g.keeperAim(KEEPER.klasik, hip), R = g.S * KEEPER.klasik.reach, own = [...p]; assert.ok(o.y < H * .9 && o.y > 0 && o.x > 0 && o.x < W, `${W}x${H} ${o.y}`); own[19] = { ...p[19], x: o.x, y: o.y }; assert.ok(g.keeperBlocks(o, own, hip, R)); }
+    const t = g.t; go(null, 50); assert.equal(g.ask, 'Seni göremiyorum, ekrana dön'); assert.ok(g.t - t < 1); go(p, 80); assert.equal(g.ask, ''); assert.ok(g.t > t);
+  }
+  // Ayaktayken başlayan oyuncu yaklaşırsa oyun kısa bir aradan sonra ellerle sürer.
+  const g = new Game('keeper', 1280, 720, null, { mode: 'klasik' }), far = bodyAt({}, 640, 330, 430), near = bodyAt({}, 640, 610, 1000); const go = (b, n) => { for (let i = 0; i < n; i++) { g.body = { p: b, prev: b }; g.update(.04, []); } }; go(far, 130); assert.ok(!g.half && g.t > 0); const lives = g.lives; go(near, 60); assert.ok(!g.half); go(near, 30); assert.ok(g.half); assert.equal(g.lives, lives);
+});
 const shot = (g, o = {}) => { const s = { x: g.W / 2 + g.S * .45, y: g.base.hip - g.S * .3, sx: g.W / 2, sy: g.goal().t + g.S * .2, t: 0, T: .6, a: 0, gold: false, curve: 0, ...o }; g.shots.push(s); return s; };
 
 test('kaleci: altın şut 3, öteki 1 puan verir; kaçan şut klasikte can götürür, kolayda ve penaltıda götürmez', () => {
@@ -4666,7 +4690,7 @@ test('kaleci: altın şut 3, öteki 1 puan verir; kaçan şut klasikte can göt�
   for (const [mode, lives] of [['klasik', 2], ['kolay', 0], ['penalti', 0]]) { const { g, step } = goalie(mode); shot(g, { x: g.goal().r - g.S * .12, y: g.goal().t + g.S * .15 }); step(60); assert.equal(g.score, 0, mode); assert.equal(g.lives, lives, mode); assert.ok(!g.over); assert.equal(g.pops.some(p => p.t === texts('tr').play.goal), mode !== 'kolay', mode); }
 });
 test('kaleci: penaltı tam on atıştır, son atış altındır, ekran dönse de sayı şaşmaz', () => {
-  let { g, step } = goalie('penalti'); const golds = []; g.next = 0; for (let i = 0, turned = false; i < 60 * 90 && !g.over; i++) { step(); const s = g.shots?.[0]; if (s && !golds.includes(s)) golds.push(s); if (!turned && g.keeper_.marks.length === 4 && s) { turned = true; golds.pop(); const t = new Touch(); g = g.turned(720, 1280, {}); const ink = new Proxy({}, { get: () => () => {}, set: () => true }); g.base = { hip: 700, nose: 400, foot: 1100, S: 700 }; g.S = 700; g.floor = 1150; g.keeperDraw(ink); g.base = null; step = () => { g.body = t.body(g, 1 / 60); g.update(1 / 60, []); }; } }
+  let { g, step } = goalie('penalti'); const golds = []; g.next = 0; for (let i = 0, turned = false; i < 60 * 90 && !g.over; i++) { step(); const s = g.shots?.[0]; if (s && !golds.includes(s)) golds.push(s); if (!turned && g.keeper_.marks.length === 4 && s) { turned = true; golds.pop(); const t = new Touch(); g = g.turned(720, 1280, {}); const ink = new Proxy({}, { get: () => () => ({ width: 40 }), set: () => true }); g.base = { hip: 700, nose: 400, foot: 1100, S: 700 }; g.S = 700; g.floor = 1150; g.keeperDraw(ink); g.base = null; step = () => { g.body = t.body(g, 1 / 60); g.update(1 / 60, []); }; } }
   assert.ok(g.over); assert.equal(g.keeper_.marks.length, PENALTIES); assert.deepEqual(golds.map(s => s.gold), Array.from({ length: PENALTIES }, (_, i) => i === PENALTIES - 1));
 });
 test('kaleci: şutlar kaleye gelir, oyuncunun üstüne düşmez ve yer olmayan yana çekilmez', () => {
