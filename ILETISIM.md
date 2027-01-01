@@ -8580,7 +8580,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük not (eskiden de vardı, acil değil): 667×375'te robotun kırmızı puan kutusunun sağ kenarı "Oyunlar" düğmesine değiyor.
 - **Rapor:** Eşini bul oyununda kartlar artık masada duran üç boyutlu taşlar, robotumuz da yanda oturup izliyor.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-411 | Başladı | Yeni oyun: Atla Dal Penguen | `claude/oyun-penguen`
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-411 | Bitti, yayın için GitHub testi bekleniyor | Yeni oyun: Atla Dal Penguen | `claude/oyun-penguen`
 
 - **Yapılacak:** buz parçalarının üstünde penguenler. Bir penguen yanındakinin üstünden boş buza atlar, üstünden atlanan suya dalıp maskota yüzer; tek penguen kalınca bölüm biter. Üç zorluk, geri alma ve ipucu var, can ve süre yok.
 - **Dosyalar:** yeni `src/engine/floe*.js`, `tests/games.test.mjs`, ortak listeler (catalog, games, player, touch, sfx, bolumler, aramalar, diller), `tools/art/props.js`, `tools/art/scenes.js`, `src/scripts/scenes.js`.
+- **Sonuç:** [PR 675](https://github.com/fuatsevinc/Huppy/pull/675) · [Dene](https://claude-oyun-penguen.huppio.pages.dev/tr/oyun/atla-dal-penguen/). 68 dizilişin hepsi çözülüyor. 2072 kural testi, video testi, altı ekran boyutu ve gerçek el fotoğraflı sahte kamera geçti; gerçek telefon, canlı kamera ve çocukla denenmedi.
+- **ChatGPT'ye kapak tarifi:** soğuk mavi, güneşte parlayan deniz; karlı beyaz, kenarı açık mavi yuvarlak buz parçaları. Önde lacivert, beyaz karınlı, turuncu gagalı sevimli bir penguen arkadaşının üstünden atlıyor, altındaki penguen suya dalıyor ve su sıçrıyor. Arkada buz kıyısında maskot kollarını açmış bekliyor, yanında iki penguen. Yazı yok. Oyun adı `atla-dal-penguen`, kare ve yatay kapak; şimdiki kapak geçici.
+- **Rapor:** Yeni oyun Atla Dal Penguen: penguenler arkadaşının üstünden atlıyor, atlanan suya dalıp robotumuza yüzüyor, tek penguen kalınca bölüm bitiyor.
