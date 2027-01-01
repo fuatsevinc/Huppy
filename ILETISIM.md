@@ -8687,3 +8687,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 2.077 kural testi, derleme ve konvoyun iki tarayıcı denemesi geçti. Gerçek telefonda ve gerçek oda sunucusunda denenmedi.
 - **Birleştirecek olana:** ova ölçüsü değiştiği için `KIND` değişti; site ile oda sunucusu birlikte yenilenmeli. Canlıya yalnızca Fuat'ın onayıyla.
 - **Rapor:** Robot Konvoyu'nda değmeden çarpma ve dönerken kayma düzeldi, harita büyüdü, üç binek geldi; onay bekliyor.
+
+### 2027-01-01 | Claude (yorum konuşması) | HUP-417 | Hazır, GitHub testi ve Fuat'ın yayın onayı bekleniyor | Yorumlara resim ve video | [PR 688](https://github.com/fuatsevinc/Huppy/pull/688)
+
+- [Dene](https://claude-project-thread-zro5w7.huppio.pages.dev/tr/oyun/kaleci/) (denemede kaydedilmez). Resim ya da 15 saniyelik sessiz video; konum bilgisi atılır, bulunan yüzler cihazda kapatılır, onaysız görünmez. Mevcut veritabanında durur, yeni hizmet yok.
+- Yayın ilkelerine bir cümle eklendi; bu yüzden birleştirme yalnızca Fuat'ın onayıyla. 2089 kural testi ve tarayıcıda "yorumlar" denemesi geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Büyükler yorumlarına resim ve kısa video ekleyebilecek; hiçbiri Fuat onaylamadan görünmeyecek.
