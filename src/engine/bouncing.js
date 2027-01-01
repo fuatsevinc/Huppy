@@ -76,8 +76,15 @@ Object.assign(Game.prototype, {
     }
     for (const [c, w] of [[INK, .034], ['#ff5a1f', .02]]) { x.strokeStyle = c; x.lineWidth = U * w; x.beginPath(); x.ellipse(0, 0, P.rx, ry, 0, front ? 0 : Math.PI, front ? Math.PI : TAU); x.stroke(); } x.restore();
   },
+  // Üç boyutlu kumsal (bounce3d.js): toplar, pota, balonlar ve maskot sahneden gelir; kurallar burada kalır.
+  ballScene(x, scene, Q) {
+    const { U, W, H, clock } = this, dt = clamp(clock - (Q.seen ?? clock), 0, .1); Q.seen = clock; if (this.lives < (Q.had ?? 0)) Q.sad = clock + 1.4; Q.had = this.lives; if (this.score > (Q.pts ?? 0)) Q.joy = clock + .9; Q.pts = this.score;
+    const items = this.items.filter(i => i.own && !i.dead).map(i => { const t = clock - (i.hitAt ?? -9); return { kind: i.kind, x: i.x, y: i.y, r: i.r, a: i.a, w: i.w ?? 0, n: i.n ??= Q.n = (Q.n ?? -1) + 1, hit: t < .5 ? Math.exp(-t * 8) * Math.cos(t * 24) : 0, to: i.hitN ?? 0 }; });
+    const hoops = [Q.swish < 1 && Q.last && { ...Q.last, k: clamp((1 - Q.swish) * 3, 0, 1), since: Q.swish }, Q.hoop && { ...Q.hoop, k: clamp((clock - Q.hoop.born) * 2.5, 0, 1), since: 9 }];
+    x.drawImage(scene.render({ items, hoops, W, H, U, cam: !this.touch, joy: clock < Q.joy, sad: clock < Q.sad, t: clock, dt }), 0, 0, W, H);
+  },
   ballDraw(x) {
-    if (this.over && !this.demo) return; const { clock } = this, Q = this.ball_, P = Q?.hoop, old = Q?.swish < .45 ? Q.last : null, k = P ? Math.min(1, .3 + (clock - P.born) * 3) : 1, fade = Q ? 1 - Q.swish / .45 : 0;
+    if (this.over && !this.demo) return; if (!this.demo && this.ball_ && this.view?.scene?.bounces) { this.ballScene(x, this.view.scene, this.ball_); return; } const { clock } = this, Q = this.ball_, P = Q?.hoop, old = Q?.swish < .45 ? Q.last : null, k = P ? Math.min(1, .3 + (clock - P.born) * 3) : 1, fade = Q ? 1 - Q.swish / .45 : 0;
     if (old) this.ballRing(x, old, false, 1, fade); if (P) this.ballRing(x, P, false, k);
     for (const i of this.items) if (i.own) {
       if (i.kind.startsWith('balon')) { string(x, i.x, i.y, i.r, i.a, i.w); const s = i.r * 3, t = clock - (i.hitAt ?? -9), q = t < .5 ? .12 * Math.exp(-t * 7) * Math.cos(t * 22) : 0; x.save(); x.translate(i.x, i.y); x.rotate(i.a); x.scale(1 + q, 1 - q); x.drawImage(sticker(i.kind), -s / 2, -s / 2, s, s); x.restore(); }

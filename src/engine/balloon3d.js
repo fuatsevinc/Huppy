@@ -34,16 +34,20 @@ function marks() {
 export class Sky extends Grove {
   build() {
     const s = this.s; this.sky = true; this.grove = false; this.floor = new Mesh(new PlaneGeometry(70, 40).rotateX(-Math.PI / 2), new ShadowMaterial({ opacity: .22, color: '#16300c' })); this.floor.receiveShadow = true; s.add(this.floor); this.fall = new Object3D();
-    this.goods = new Group(); s.add(this.goods); this.pool = {}; this.fruits(); this.marks = marks(); this.white = gloss('#ffffff', { roughness: .24, emissive: '#ffffff', emissiveIntensity: .32 }); this.gold = gloss('#ffc51f', { metalness: .35, roughness: .2, emissive: '#ffa200', emissiveIntensity: .55 }); this.cord = new MeshStandardMaterial({ color: '#fdfbff', roughness: .6 });
-    // İp: iki yana kıvrılan şerit; kıvrımı eksi ile artı arasında gidip gelince sallanır.
-    this.rope = new TubeGeometry(new CatmullRomCurve3(Array.from({ length: 12 }, (_, i) => V(Math.sin(i * .95) * .03 * i ** .7, -i * .17, Math.cos(i * 1.3) * .02))), 40, .019, 6);
-    this.balls = []; this.spot = new SphereGeometry(1, 16, 12); this.star = puff(starShape(.5, .25), .12, .07);
+    this.goods = new Group(); s.add(this.goods); this.pool = {}; this.fruits(); this.latex();
     // Dev balonun taşıdığı kutu
     const B = this.box = new Group(), red = gloss('#ff4f8b'), band = gloss('#ffd23c', { roughness: .22 }); this.solid(new RoundedBoxGeometry(.66, .50, .66, 4, .05), red, B, 0, -.30); this.solid(new RoundedBoxGeometry(.74, .15, .74, 4, .05), red, B, 0, -.02); for (const r of [0, Math.PI / 2]) { this.solid(new RoundedBoxGeometry(.15, .655, .75, 3, .03), band, B, 0, -.236).rotation.y = r; const o = this.solid(new TorusGeometry(.12, .042, 10, 28), band, B, 0, .13); o.scale.set(1.5, 1, 1); o.rotation.y = r + .4; } s.add(B);
     // Patlayan balonun kıvrık parçaları
     const P = [], N = 5, at = (i, j) => { const u = i / N - .5, v = j / N - .5, k = 1 - .55 * Math.abs(v) * 2 * (.6 + .4 * hash(i + 3)); return [u * k, v * 1.6, .42 * (1 - Math.cos(u * 2.4)) + .22 * (1 - Math.cos(v * 2))]; }; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const a = at(i, j), b = at(i + 1, j), c = at(i + 1, j + 1), d = at(i, j + 1); P.push(...a, ...b, ...c, ...a, ...c, ...d); } const rag = new BufferGeometry(); rag.setAttribute('position', new BufferAttribute(new Float32Array(P), 3)); rag.computeVertexNormals();
     this.rags = new InstancedMesh(rag, gloss('#ffffff', { side: DoubleSide, roughness: .3, clearcoat: .5 }), RAGS); this.rags.frustumCulled = false; this.rags.count = 0; this.rags.setColorAt(0, new Color('#ffffff')); s.add(this.rags); this.torn = []; this.o = new Object3D(); this.c2 = new Color();
     const M = this.man = new Maskot(); this.rider = new Group(); this.rider.add(M.root); s.add(this.rider); M.root.scale.setScalar(1 / TALL); M.move(POSES.dur); for (let i = 0; i < 12; i++) this.balloon(i); this.ready = false;
+  }
+  // Balon parçaları; Top sektir'in sakin sürümü de kullanır (bounce3d.js).
+  latex() {
+    this.marks = marks(); this.white = gloss('#ffffff', { roughness: .24, emissive: '#ffffff', emissiveIntensity: .32 }); this.gold = gloss('#ffc51f', { metalness: .35, roughness: .2, emissive: '#ffa200', emissiveIntensity: .55 }); this.cord = new MeshStandardMaterial({ color: '#fdfbff', roughness: .6 });
+    // İp: iki yana kıvrılan şerit; kıvrımı eksi ile artı arasında gidip gelince sallanır.
+    this.rope = new TubeGeometry(new CatmullRomCurve3(Array.from({ length: 12 }, (_, i) => V(Math.sin(i * .95) * .03 * i ** .7, -i * .17, Math.cos(i * 1.3) * .02))), 40, .019, 6);
+    this.balls = []; this.spot = new SphereGeometry(1, 16, 12); this.star = puff(starShape(.5, .25), .12, .07);
   }
   // Balonun bütün parçaları: türüne göre yalnızca gerekenler görünür.
   balloon(n) {
