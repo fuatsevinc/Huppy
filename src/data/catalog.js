@@ -118,6 +118,7 @@ import '../engine/floe.js';
 import '../engine/sow.js';
 import '../engine/whirl.js';
 import '../engine/globe.js';
+import '../engine/stitch.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -349,6 +350,7 @@ const CONTENT = {
   sow: { slug: 'mangala-bahcesi', category: 'zihin', color: '#8a5a2a' },
   globe: { slug: 'dunya-kuresi', category: 'zihin', color: '#12489a' },
   whirl: { slug: 'firildak-bahcesi', category: 'zihin', color: '#c2482f' },
+  stitch: { slug: 'yildiz-terzisi', category: 'zihin', color: '#3a2f9e' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },

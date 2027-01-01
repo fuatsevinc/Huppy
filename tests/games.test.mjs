@@ -8082,3 +8082,32 @@ test('dünya küresi: dokunma, fare tekerleği ve tuşlar', async () => {
   Object.assign(v, { lon: Q.q.x, lat: Q.q.y, z: 6 }); Q.vx = Q.vy = 0; const P = g.globePlace(); t.press(1, P.X, P.Y); t.release(1); go(1); assert.equal(Q.phase, 'bildi', 'iki kare arasına sığan dokunuş da sayılır');
   for (const [W, H] of [[390, 844], [844, 390], [1280, 720], [768, 1024]]) { const k = new Game('globe', W, H, null, { touch: true }), L = k.globePlace(); for (const b of L.plus) assert.ok(b.x + L.r < W && b.y + L.r < H && b.y - L.r > 0); assert.ok(L.text.x - L.text.w / 2 > 0 && L.text.x + L.text.w / 2 < W); }
 });
+
+test('yıldız terzisi: şekiller çözülür, dokunarak ve kamerayla bütün sürümler sonuna kadar', async () => {
+  const R = await import('../src/engine/stitch-rules.js'), { WORDS } = await import('../src/engine/lingo.js'), { MORE } = await import('../src/engine/stitch.js');
+  for (const [mode, l] of Object.entries(R.FIGURES)) for (const f of l) {
+    for (const [l, w] of Object.entries(WORDS)) assert.ok(MORE[l]?.[f.name] || w[f.name], `${l} ${f.name}`); assert.equal(new Set(f.links.map(l => [...l].sort().join())).size, f.links.length, f.name); assert.ok(Math.min(...f.at.flatMap((a, i) => f.at.slice(i + 1).map(b => Math.hypot(a[0] - b[0], a[1] - b[1])))) > 1.99, f.name);
+    let S = R.begin(); while (!R.done(f, S)) { const n = R.good(f, S); assert.ok(n.length, `${mode} ${f.name}`); S = R.go(f, S, n[0]); } assert.equal(new Set(S.used).size, f.links.length); assert.equal(R.back(S).used.length, f.links.length - 1);
+  }
+  for (const l of LANGS) { const d = texts(l).play; assert.equal(d.stitchWords.length, 9); assert.ok(d.stitchWords[0].length <= 50); }
+  for (const mode of ['kolay', 'orta', 'zor']) for (const touch of [true, false]) seeded(7919 * (touch ? 3 : 5) + mode.length, () => {
+    const g = new Game('stitch', 1280, 720, null, { touch, mode }); g.wait = 0; for (let i = 0; i < 30 * 240 && !g.over; i++) { const Q = g.stitch_, n = Q?.phase === 'oyna' ? R.good(Q.f, Q.S) : []; g.update(1 / 30, n.length ? [posyTip(g.stitchAt(n[0]))] : touch ? [] : [posyTip({ x: 20, y: 700 })]); }
+    assert.ok(g.over, `${mode} ${touch} bitti`); assert.equal(g.score, 120, `${mode} ${touch}`);
+  });
+});
+
+test('yıldız terzisi: yerleşim, geri alma, ipucu, klavye ve düz çizim', async () => {
+  const R = await import('../src/engine/stitch-rules.js');
+  for (const [W, H] of [[390, 844], [844, 390], [1280, 720], [667, 375], [740, 360], [375, 667], [720, 1280]]) for (const touch of [true, false]) for (const mode of ['kolay', 'zor']) {
+    const k = 1280 / Math.max(W, H), g = new Game('stitch', W * k, H * k, null, { touch, mode }); g.wait = 0; g.stitchStart(); const P = g.stitchPlace(), at = `${mode} ${W}x${H} ${touch}`;
+    for (const f of R.FIGURES[mode]) for (let i = 0; i < f.at.length; i++) { const p = g.stitchAt(i, P, f); assert.ok(p.x - P.s * .5 > 0 && p.x + P.s * .5 < g.W && p.y - P.s * .5 > P.text.y && p.y + P.s * .5 < g.H, `${at} ${f.name}`); for (const q of P.keys) assert.ok(Math.hypot(q.x - p.x, q.y - p.y) > q.r + P.s * .5, `${at} ${f.name} ${q.k}`); }
+    for (const q of P.keys) { assert.ok(q.r / k >= 20, at); if (touch) assert.ok(Math.hypot(q.x / k - (W - 36), q.y / k - (H - 40)) > q.r / k + 26, `${at} kayıt düğmesi`); }
+  }
+  const make = () => { const g = new Game('stitch', 1280, 720, null, { touch: true, mode: 'orta' }); g.wait = 0; g.stitch(.02, []); return g; }, g = make(), Q = g.stitch_, tap = i => { g.stitch(.3, []); g.stitch(.02, [posyTip(typeof i === 'number' ? g.stitchAt(i) : g.stitchPlace().keys.find(k => k.k === i))]); };
+  const a = R.good(Q.f, Q.S)[0]; tap(a); assert.deepEqual(Q.S.path, [a]); const b = R.good(Q.f, Q.S)[0]; tap(b); assert.equal(Q.S.used.length, 1); tap(a); assert.deepEqual(Q.S.path, [a]); assert.equal(Q.slips, 1);
+  tap(b); tap('geri'); assert.deepEqual(Q.S.path, [a]); tap('ipucu'); assert.equal(typeof Q.hint, 'number'); assert.equal(Q.slips, 4); const far = Q.f.at.findIndex((_, i) => i !== a && !R.exits(Q.f, Q.S).some(e => e.to === i)); if (far >= 0) { tap(far); assert.deepEqual(Q.S.path, [a]); }
+  const k = make(); k.stitchPad = [[1, 0], 'sec']; k.stitch(.02, []); assert.equal(k.stitch_.S.path.length, 1); const to = R.exits(k.stitch_.f, k.stitch_.S)[0].to, A = k.stitchAt(k.stitch_.S.path[0]), B = k.stitchAt(to), dx = B.x - A.x, dy = B.y - A.y; k.stitchPad = [Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]]; k.stitch(.3, []); assert.equal(k.stitch_.S.path.length, 2); k.stitchPad = ['geri']; k.stitch(.3, []); assert.equal(k.stitch_.S.path.length, 1);
+  const old = globalThis.document, fake = () => new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) }); globalThis.document = { createElement: () => ({ getContext: fake, width: 0, height: 0 }) };
+  try { const x = fake(), h = make(), q = h.stitch_; for (let i = 0; i < 90; i++) { const n = q.phase === 'oyna' ? R.good(q.f, q.S) : []; h.stitch(.05, n.length && i % 9 === 0 ? [posyTip(h.stitchAt(n[0]))] : []); h.stitchDraw(x); } const seen = []; h.view = { scene: { stitches: true, render: v => (seen.push(v), {}) } }; h.stitchDraw(x); assert.ok(seen[0].Q.f && seen[0].P.s > 0); } finally { globalThis.document = old; }
+  const s = JSON.stringify(g.stitch_.S), r = g.turned(720, 1280, { mode: g.mode, touch: true }); assert.equal(JSON.stringify((r || g).stitch_.S), s);
+});
