@@ -2251,6 +2251,12 @@ test('geri dönüşüm: kamerada bütün atıklar, kutular ve soru düğmesi yak
   }
   const g = new Game('recycle', 1280, 720, null, { mode: 'iki' }), q = { id: 1, hs: 90, lost: true, l: Array.from({ length: 21 }, () => ({ ...g.recyclePlace().hint })) }; g.wait = 0; for (let i = 0; i < 200; i++) g.update(1 / 60, [q]); assert.equal(g.recycle_.glow, null, 'kayıp el ipucu açmaz');
 });
+test('geri dönüşüm: üç boyutlu sahneye kutular, atıklar ve taşınan atık gider; her atığın modeli vardır; sahne yoksa düz çizilir', async () => {
+  const doc = globalThis.document; try { const pen = new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? () => ({ width: 10 }) : /Gradient$/.test(String(k)) ? () => ({ addColorStop() {} }) : () => {}, set: (o, k, v) => { o[k] = v; return true; } }); globalThis.document = { createElement: () => ({ getContext: () => pen }) };
+    const art = (await import('node:fs')).readFileSync(new URL('../tools/art/waste.js', import.meta.url), 'utf8'), flat = k => k.replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ç/g, 'c').replace(/ü/g, 'u').replace(/ı/g, 'i'), made = [...art.matchAll(/^  (\S+): \(\) =>/gm)].map(m => flat(m[1])); for (const k of Object.keys(WASTE)) assert.ok(made.includes(k), k);
+    for (const mode of SHIFTS) { const s = depot(mode), { g } = s, S = g.recycle_, o = S.things[0]; g.recycleDraw(pen); let got; g.view = { scene: { plant: true, render: q => (got = q, {}) } }; g.recycleDraw(pen); assert.equal(got.bins.length, BINSIZE[mode]); assert.equal(got.S, S); assert.ok(!got.held && Number.isFinite(got.dt) && got.bins.every((b, i) => got.colors[S.bins[i]] && b.kinds.length <= 3), mode); s.t.press(1, o.x, o.y); s.step(2); s.t.move(1, o.x + 90, o.y - 90); s.step(4); g.recycleDraw(pen); assert.equal(got.held, o, mode); }
+  } finally { globalThis.document = doc; }
+});
 test('geri dönüşüm: kamerada açık el yanlış aldığı atığı başkasıyla değiştirebilir', () => {
   for (const mode of ['uc', 'bul']) { const g = new Game('recycle', 1280, 720, null, { mode }), h = Object.assign(openHand(640, 15), { id: 1 }), pose = p => h.put(p.x, p.y), go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 640, y: 15 }); g.wait = 0; go(160); const S = g.recycle_, b = mode === 'bul' ? S.things.find(t => t.odd) : S.things[1], a = S.things.find(t => t !== b); pose({ x: a.hx, y: a.hy }); go(20); assert.ok(g.carried(a)); pose({ x: b.hx, y: b.hy }); go(60); assert.ok(g.carried(b) && !g.carried(a), mode); assert.equal(a.tries, 0); }
 });
