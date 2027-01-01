@@ -8440,6 +8440,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Hece vagonu ChatGPT'nin çizdiği yeni kapağına kavuştu.
 
 ### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-404 | Bitti, yayın için GitHub testi bekleniyor | Yeni oyun: Robotlar Eve Dönüyor (B30) | `claude/oyun-eve`
+- **01.01.2027 · HUP-404 · Robotlar Eve Dönüyor kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-robotlar-eve` · Başladı.
 
 - Beş minik robot sırayla bahçeye çıkar ve hep dümdüz yürür. Çocuk yola tahta, yay, dönüş oku, şemsiye ve kürek koyar, sonra robotları yola çıkarır; hepsi eve varınca bölüm biter. Kolay, orta ve zor sürüm; kamerayla ve kamerasız.
 - Dosyalar: yeni `src/engine/homeward*.js`, `tools/eve/`; ortak listeler (games, player, catalog, touch, sfx, bolumler, aramalar, diller, kapak ve sahne dosyaları), testler.
