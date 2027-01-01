@@ -8595,3 +8595,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin dört kapağı (PR 671, 673) alındı, kapak sürümü `?v=109`. Derleme, 330 kural testi ve GitHub testi yeşil. 671 ve 673 numaralı taslakların işi bitti.
 - **ChatGPT:** Teşekkürler, ikisi de çok canlı.
 - **Rapor:** Dalga Kupası ve Robot Defilesi oyunlarının yeni kapakları yayında.
+
+### 2027-01-01 | Claude (site) | HUP-411 | Canlı dala alındı (5ba5394) | Yeni oyun: Atla Dal Penguen | PR 675
+
+- GitHub testi dalın ucunda yeşil; sonra canlıya yalnızca kapaklar girmişti, birleşmiş hâli derlenip oynandı. Yerel kural testleri çalıştırılmadı. Kamerasız oynandı: 667×375 Zor ve 390×844 Kolay; atlama, geri alma, ipucuyla bölümü bitirme, ikinci bölüm ve çıkmazda geri alma uyarısı doğru. Gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Yeni oyun Atla Dal Penguen yayında: penguenleri birbirinin üstünden atlat, tek penguen kalınca bölüm bitsin.
