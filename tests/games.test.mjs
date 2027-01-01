@@ -7937,3 +7937,32 @@ test('atla dal penguen: her sürüm sonuna kadar oynanır, çizim hatasızdır, 
   } finally { globalThis.document = doc; }
   for (const l of LANGS) { const p = (await import(`../src/i18n/diller/${l}.js`)).default.play; assert.equal(p.floeWords.length, 10, l); assert.ok(p.floeWords.every(w => w.length <= 50), l); assert.deepEqual(Object.keys(p.versions.floe), Object.keys(Floe.LEVELS), l); }
 });
+
+test('mangala: kurallar, robot ve bütün sürümler sonuna kadar', async () => {
+  const { start, play, open, robot, STORE } = await import('../src/engine/sow-rules.js'), sum = B => B.reduce((a, b) => a + b, 0);
+  // Çok taşlı kuyuda ilk taş yerinde kalır; son taş hazineye düşerse bir daha oynanır.
+  let r = play(start(4), 3, 0); assert.ok(r.again && r.next === 0 && r.B[3] === 1 && r.B[6] === 1);
+  r = play([1, 0, 0, 0, 0, 2, 0, 1, 2, 0, 0, 0, 0, 0], 5, 0); assert.ok(r.again);
+  r = play([1, 0, 0, 0, 0, 3, 0, 1, 2, 0, 0, 0, 0, 0], 5, 0); assert.deepEqual([r.why, r.take], ['cift', [7]]); assert.equal(r.next, 1);
+  r = play([1, 0, 2, 0, 0, 0, 0, 1, 2, 0, 0, 5, 0, 0], 0, 0); assert.deepEqual([r.why, [...r.take].sort((a, b) => a - b)], ['bos', [1, 11]]);
+  for (const l of LANGS) { const d = texts(l).play; assert.equal(d.sowWords.length, 15); for (const s of d.sowWords) assert.ok(s.length <= 50, s); }
+  for (const mode of ['kolay', 'orta', 'zor', 'iki']) for (const touch of [true, false]) seeded(7919 * (touch ? 3 : 5) + mode.length, () => {
+    const g = new Game('sow', 1280, 720, null, { touch, mode }); g.wait = 0; const pick = dice(7919), all = mode === 'kolay' ? 36 : 48; let goal = null, rest = 0, moves = 0;
+    const hands = () => { const Q = g.sow_; if (!Q || g.over) return [posyTip({ x: 20, y: 700 })]; assert.equal(Q.cells.flat().length + Q.air.length, all); assert.equal(new Set([...Q.cells.flat(), ...Q.air]).size, all); if (!g.sowMine()) { goal = null; rest = 3; return touch ? [] : [posyTip({ x: 20, y: 700 })]; } if (rest-- > 0) return touch ? [] : [posyTip({ x: 20, y: 700 })]; if (!goal) { const S = g.sowSpots(); goal = S[pick() * S.length | 0]; moves++; } const at = goal; if (touch) { goal = null; rest = 3; } return [posyTip(at)]; }; for (let i = 0; i < 420 * 60 && !g.over; i++) g.update(1 / 60, hands());
+    assert.ok(g.over, `${mode} ${touch} bitti`); assert.ok(moves > 4); const B = g.sow_.B; assert.equal(sum(B), all); assert.equal(B[6] + B[13], all); assert.equal(g.score, mode === 'iki' ? Math.max(B[6], B[13]) : B[6]);
+  });
+  // Zor robot rastgele oynayanı çoğunlukla yener, kolay robot yenilebilir.
+  const win = (mode, n) => { let k = 0; for (let i = 1; i <= n; i++) seeded(7919 * i, () => { let B = start(4), who = 0, o; do { const l = open(B, who); o = play(B, who ? robot(B, 1, mode) : l[Math.random() * l.length | 0], who); B = o.B; who = o.next; } while (!o.over); for (const c of o.rest) { B[STORE[o.to]] += B[c]; B[c] = 0; } if (B[6] > B[13]) k++; }); return k / n; };
+  const hard = win('zor', 24), easy = win('kolay', 24); assert.ok(hard < .2, `zor ${hard}`); assert.ok(easy > .25, `kolay ${easy}`);
+});
+
+test('mangala: yerleşim, tuşlar, düz çizim ve sahneye giden bilgi', () => {
+  for (const [W, H] of [[390, 844], [844, 390], [1280, 720], [667, 375], [740, 360], [375, 667], [720, 1280]]) for (const touch of [true, false]) {
+    const k = 1280 / Math.max(W, H), g = new Game('sow', W * k, H * k, null, { touch, mode: 'iki' }); g.wait = 0; g.sowStart(); const P = g.sowPlace(), S = g.sowSpots(); assert.equal(S.length, 6);
+    for (const p of P.at) { assert.ok(p.x - p.rx > 0 && p.x + p.rx < g.W && p.y - p.ry > g.H * .1 && p.y + p.ry < g.H, `${W}x${H}`); } for (const a of S) for (const b of S) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.r * 1.7); for (const s of S) assert.ok(s.r * 2 / k > 32, `${W}x${H} ${s.r * 2 / k}`);
+  }
+  const g = new Game('sow', 1280, 720, null, { touch: true, mode: 'kolay' }); g.wait = 0; g.sow(.02, []); g.sowPad = [[1, 0], [1, 0], 'sec']; g.sow(.02, []); assert.equal(g.sow_.phase, 'ek'); assert.equal(g.sow_.from, 1);
+  const old = globalThis.document; globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) }), width: 0, height: 0 }) };
+  try { const x = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) }); for (let i = 0; i < 200; i++) { g.sow(.05, []); g.sowDraw(x); } const seen = []; g.view = { scene: { sows: true, seat() {}, render: v => (seen.push(v), {}) } }; g.sowDraw(x); assert.ok(seen[0].Q && seen[0].P.at.length === 14); } finally { globalThis.document = old; }
+  const before = JSON.stringify(g.sow_.B), q = g.turned(720, 1280, { mode: g.mode, touch: true }); assert.equal(JSON.stringify((q || g).sow_.B), before);
+});

@@ -37,6 +37,7 @@ import { drawHog, drawNum, drawPile } from '../engine/hogs.js';
 import { drawLantern, drawLetter } from '../engine/lantern.js';
 import { drawPeg, drawYarn } from '../engine/yarn.js';
 import { drawPanes, split } from '../engine/panes.js';
+import { drawBoard as drawSow } from '../engine/sow.js';
 import { drawFig } from '../engine/iq-cizim.js';
 import { cut as cutPuzzle, drawJig, scene as meadow } from '../engine/jigsaw.js';
 import { drawStone } from '../engine/tiles.js';
@@ -106,6 +107,7 @@ export const scenes = {
   decoy: ['#2fb5a8','#1c2a6e','h-kedi h-kopek h-tavsan h-ayi robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  sow: ['#bfe58a','#8a5a2a','robot-merhaba robot-sevinc'],
   floe: ['#8fdcff','#1f74c4','ad-penguen h-penguen robot-merhaba'],
   catwalk: ['#8a2fb0','#b02f86','df-vitrin df-b-korsan df-b-buyucu df-b-dino df-k-tutu df-s-kelebek'],
   boing: ['#a8dcff','#d8454a','zz-kavanoz zz-top zz-cark zz-mini robot-sevinc'],
@@ -703,6 +705,11 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'sow': {
+      // Bir kuyunun taşları sırayla dağılır, sonuncusu hazineye düşer.
+      const u=(time*.34)%1, n=Math.min(4,Math.floor(u*7)), b=[4,1,n?0:4,n>0?4:3,n>1?3:2,n>2?4:3,n>3?6:5,3,2,4,1,3,2,4];
+      drawSow(x,50,64,94,b); draw(n>3?'robot-sevinc':'robot-merhaba',50,25-(n>3?Math.abs(Math.sin(time*6))*4:0),40); break;
     }
     case 'floe': {
       // Penguen arkadaşının üstünden atlar, arkadaşı suya dalıp maskota yüzer.
