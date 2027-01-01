@@ -119,6 +119,7 @@ import './boing.js';
 import './catwalk.js';
 import './floe.js';
 import './sow.js';
+import './whirl.js';
 import './flight.js';
 import { WILD } from './wild-animals.js';
 import './wild.js';

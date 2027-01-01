@@ -7976,3 +7976,34 @@ test('mangala: yerleşim, tuşlar, düz çizim ve sahneye giden bilgi', () => {
   try { const x = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) }); for (let i = 0; i < 200; i++) { g.sow(.05, []); g.sowDraw(x); } const seen = []; g.view = { scene: { sows: true, seat() {}, render: v => (seen.push(v), {}) } }; g.sowDraw(x); assert.ok(seen[0].Q && seen[0].P.at.length === 14); } finally { globalThis.document = old; }
   const before = JSON.stringify(g.sow_.B), q = g.turned(720, 1280, { mode: g.mode, touch: true }); assert.equal(JSON.stringify((q || g).sow_.B), before);
 });
+
+test('fırıldak bahçesi: kurallar, robot ve bütün sürümler sonuna kadar', async () => {
+  const R = await import('../src/engine/whirl-rules.js'), b3 = R.boardOf(3), put = (rings, o) => { const S = R.start(rings, rings * 3); for (const [who, l] of Object.entries(o)) for (const i of l) S.B[i] = +who; S.hand = [0, 0]; return S; };
+  assert.equal(b3.lines.length, 16); assert.equal(b3.near.flat().length, 64); assert.equal(R.boardOf(2).lines.length, 8);
+  // Çizgideki taş korunur; hepsi çizgideyse hepsi alınabilir. Üç taşlı uçar, kımıldayamayan kaybeder.
+  assert.deepEqual(R.prey(put(3, { 0: [10], 1: [0, 1, 2, 12] }), 0), [12]); assert.deepEqual(R.prey(put(3, { 0: [10], 1: [0, 1, 2] }), 0), [0, 1, 2]);
+  assert.equal(R.reach(put(3, { 0: [0, 1, 2], 1: [8, 9, 10, 11] }), 0).length, 17); assert.deepEqual(R.reach(put(3, { 0: [0, 1, 2, 5], 1: [8, 9, 10] }), 0), [7]);
+  assert.equal(R.ended(put(2, { 0: [0, 2, 4, 6], 1: [1, 3, 5, 7] })), 1); assert.equal(R.ended(put(3, { 0: [0, 1], 1: [8, 9, 10] })), 1);
+  for (const l of LANGS) { const d = texts(l).play; assert.equal(d.whirlWords.length, 15); assert.ok(d.whirlWords[0].length <= 50); }
+  for (const mode of ['kolay', 'orta', 'zor', 'iki']) for (const touch of [true, false]) seeded(7919 * (touch ? 3 : 5) + mode.length, () => {
+    const g = new Game('whirl', 1280, 720, null, { touch, mode }); g.wait = 0; const pick = dice(7919), n = mode === 'kolay' ? 6 : 9, off = () => touch ? [] : [posyTip({ x: 20, y: 700 })]; let rest = 0, moves = 0, goal = null, held = 0;
+    const hands = () => { const Q = g.whirl_; if (!Q || g.over) return off(); const on = Q.where.filter(w => typeof w === 'number'); assert.equal(new Set(on).size, on.length); assert.equal(on.length, R.count(Q.S, 0) + R.count(Q.S, 1)); Q.where.forEach((w, id) => { if (typeof w === 'number') assert.equal(Q.S.B[w], id < n ? 0 : 1); }); assert.equal(on.length + Q.S.hand[0] + Q.S.hand[1] + Q.got[0] + Q.got[1], n * 2); if (!g.whirlMine() || rest-- > 0) { goal = null; return off(); }
+      if (goal === null) { const S = g.whirlSpots().filter(s => Q.sel === null || Q.S.B[s.id] < 0); if (!S.length) return off(); goal = S[pick() * S.length | 0]; held = 0; moves++; } if (++held > (touch ? 1 : 24)) { goal = null; rest = 3; return off(); } return [posyTip(goal)]; };
+    for (let i = 0; i < 60 * 900 && !g.over; i++) g.update(1 / 30, hands()); assert.ok(g.over, `${mode} ${touch} bitti`); assert.ok(moves > 6); const Q = g.whirl_; assert.equal(g.score, mode === 'iki' ? Math.max(...Q.got) : Q.got[0] * 2 + (Q.won === 0 ? R.count(Q.S, 0) : 0));
+  });
+  // Zor robot rastgele oynayanı yener; ipuçlarını izleyen kolay robotu çoğunlukla yener.
+  const win = (rings, n, mode, hint, many) => { let k = 0; for (let i = 1; i <= many; i++) seeded(7919 * i, () => { let S = R.start(rings, n), e; while ((e = R.ended(S)) === null) { let m; if (S.turn) m = R.robot(S, mode); else { const h = hint ? R.tips(S) : [], all = R.moves(S), c = h.length ? all.filter(m => h.some(q => q.from === m.from && q.to === m.to)) : all; m = c[Math.random() * c.length | 0]; } S = m.N; } if (e === 0) k++; }); return k / many; };
+  const hard = win(3, 9, 'zor', false, 14), easy = win(2, 6, 'kolay', true, 30); assert.ok(hard < .2, `zor ${hard}`); assert.ok(easy > .45, `kolay ${easy}`);
+});
+
+test('fırıldak bahçesi: yerleşim, tuşlar, korunan taş ve düz çizim', () => {
+  for (const mode of ['kolay', 'zor']) for (const [W, H] of [[390, 844], [844, 390], [1280, 720], [667, 375], [740, 360], [375, 667], [720, 1280]]) for (const touch of [true, false]) {
+    const k = 1280 / Math.max(W, H), g = new Game('whirl', W * k, H * k, null, { touch, mode }); g.wait = 0; g.whirlStart(); const P = g.whirlPlace(), S = g.whirlSpots(), at = `${mode} ${W}x${H} ${touch}`; assert.equal(S.length, mode === 'kolay' ? 16 : 24); assert.ok(P.X - P.w / 2 > 0 && P.X + P.w / 2 < g.W && P.Y - P.h / 2 > P.text.y && P.Y + P.h / 2 < g.H, at);
+    for (const a of S) for (const b of S) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= P.c * .999, at); for (const l of P.tray) for (const p of l) assert.ok(p.x - P.chip > 0 && p.x + P.chip < g.W && p.y + P.chip < g.H && (Math.abs(p.x - P.X) > P.w / 2 || Math.abs(p.y - P.Y) > P.h / 2), at); assert.ok(P.c * 1.24 / k > (touch ? 36 : 28), `${at} ${P.c / k}`);
+  }
+  const g = new Game('whirl', 1280, 720, null, { touch: true, mode: 'kolay' }), Q = () => g.whirl_; g.wait = 0; g.whirl(.02, []); g.whirlPad = [[1, 0], [1, 0], 'sec']; g.whirl(.02, []); assert.equal(Q().S.B[1], 0); assert.equal(Q().phase, 'bekle');
+  const S = Q().S; S.B.fill(-1); for (const i of [8, 9, 10]) S.B[i] = 1; S.B[4] = 1; S.turn = 0; Object.assign(Q(), { phase: 'al', press: false }); g.whirl(.02, [posyTip(g.whirlPlace().at[8])]); assert.equal(Q().word, 14); assert.equal(S.B[8], 1);
+  const h = new Game('whirl', 1280, 720, null, { touch: true, mode: 'kolay' }); h.wait = 0; const old = globalThis.document, fake = () => new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) }); globalThis.document = { createElement: () => ({ getContext: fake, width: 0, height: 0 }) };
+  try { const x = fake(); for (let i = 0; i < 200; i++) { h.whirl(.05, []); h.whirlDraw(x); } const seen = []; h.view = { scene: { whirls: true, seat() {}, render: v => (seen.push(v), {}) } }; h.whirlDraw(x); assert.ok(seen[0].Q && seen[0].P.at.length === 16); } finally { globalThis.document = old; }
+  const before = JSON.stringify(h.whirl_.S), q = h.turned(720, 1280, { mode: h.mode, touch: true }); assert.equal(JSON.stringify((q || h).whirl_.S), before);
+});
