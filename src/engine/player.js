@@ -121,6 +121,7 @@ import './floe.js';
 import './sow.js';
 import './whirl.js';
 import './stitch.js';
+import './ladybug.js';
 import './flight.js';
 import { WILD } from './wild-animals.js';
 import './wild.js';

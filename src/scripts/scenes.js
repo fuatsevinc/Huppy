@@ -40,6 +40,7 @@ import { drawPanes, split } from '../engine/panes.js';
 import { drawBoard as drawSow } from '../engine/sow.js';
 import { drawBoard as drawWhirl } from '../engine/whirl.js';
 import { drawStar as drawSewStar, drawStitch } from '../engine/stitch.js';
+import { drawTile as drawBugTile } from '../engine/ladybug.js';
 import { drawFig } from '../engine/iq-cizim.js';
 import { cut as cutPuzzle, drawJig, scene as meadow } from '../engine/jigsaw.js';
 import { drawStone } from '../engine/tiles.js';
@@ -109,6 +110,7 @@ export const scenes = {
   decoy: ['#2fb5a8','#1c2a6e','h-kedi h-kopek h-tavsan h-ayi robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  ladybug: ['#9be27a','#2f7f35','robot-dusun robot-sevinc'],
   stitch: ['#1b1658','#5a48b8','robot-merhaba robot-sevinc h-balik'],
   whirl: ['#a8dcff','#7a4a26','robot-merhaba robot-sevinc'],
   sow: ['#bfe58a','#8a5a2a','robot-merhaba robot-sevinc'],
@@ -709,6 +711,11 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'ladybug': {
+      // Taşlar sırayla yanaşır: her yeni böcek ucundakiyle aynıdır.
+      const row=[[12,20,62],[23,50,62],[34,80,62]], u=(time*.28)%1.25; row.forEach(([t,X,Y],i)=>{ const q=Math.max(0,Math.min(1,u*4-i*1.1)), e=1-(1-q)*(1-q); if(i&&q<=0) return; x.save(); x.translate(X+(1-e)*(i?30:0),Y+(1-e)*(i?40:0)); x.rotate((1-e)*(i?.6:0)); drawBugTile(x,t,15); x.restore(); });
+      draw(u>.85?'robot-sevinc':'robot-dusun',50,30+(u>.85?-Math.abs(Math.sin(time*7))*5:0),32); break;
     }
     case 'stitch': {
       // Robot balığı yıldız yıldız diker, sonra gerçek balık belirir.

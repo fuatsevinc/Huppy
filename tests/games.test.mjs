@@ -8084,3 +8084,35 @@ test('yıldız terzisi: yerleşim, geri alma, ipucu, klavye ve düz çizim', asy
   try { const x = fake(), h = make(), q = h.stitch_; for (let i = 0; i < 90; i++) { const n = q.phase === 'oyna' ? R.good(q.f, q.S) : []; h.stitch(.05, n.length && i % 9 === 0 ? [posyTip(h.stitchAt(n[0]))] : []); h.stitchDraw(x); } const seen = []; h.view = { scene: { stitches: true, render: v => (seen.push(v), {}) } }; h.stitchDraw(x); assert.ok(seen[0].Q.f && seen[0].P.s > 0); } finally { globalThis.document = old; }
   const s = JSON.stringify(g.stitch_.S), r = g.turned(720, 1280, { mode: g.mode, touch: true }); assert.equal(JSON.stringify((r || g).stitch_.S), s);
 });
+test('benekli kanatlar: kurallar, zincir, tıkanma ve yerleşim', async () => {
+  const R = await import('../src/engine/ladybug-rules.js'), { SPOTS } = await import('../src/engine/ladybug.js'); SPOTS.forEach((s, i) => assert.equal(s.length, i)); assert.equal(R.tiles(6).length, 28); assert.equal(R.tiles(4).length, 15);
+  const rnd = k => dice(7919 * k); for (const [id, L] of Object.entries(R.DECKS)) for (let k = 1; k <= 60; k++) {
+    const S = R.deal(L, rnd(k), k % L.men); let first = 0, n = 0; while (S.won < 0 && n++ < 300) { const c = R.choose(S); if (c) { assert.ok(R.sides(S, c.t).includes(c.side)); if (S.chain.length && !c.side) first++; R.play(S, c.t, c.side); } else if (!S.drew && S.stock.length) R.draw(S); else R.pass(S); }
+    assert.ok(S.won >= 0, `${id} ${k} bitti`); S.chain.forEach((c, i) => i && assert.equal(S.chain[i - 1].r, c.l)); assert.equal(new Set([...S.chain.map(c => c.t), ...S.hands.flat(), ...S.stock]).size, R.tiles(L.top).length);
+    for (const wide of [9, 11, 17, 21]) { const B = R.lay(S.chain, first, wide).map(p => { const f = Math.abs(Math.cos(p.a)) > .5; return { ...p, w: f ? 2 : 1, h: f ? 1 : 2 }; }); B.forEach((a, i) => { assert.ok(Math.abs(a.x) + a.w / 2 <= wide / 2 + .01, `${id} ${k} ${wide} taştı`); B.slice(i + 1).forEach(b => assert.ok(Math.abs(a.x - b.x) > (a.w + b.w) / 2 - .01 || Math.abs(a.y - b.y) > (a.h + b.h) / 2 - .01, `${id} ${k} ${wide} üst üste`)); }); }
+  }
+  // Beşler: yan duran çift taş iki böceğiyle sayılır.
+  assert.equal(R.fives([{ t: 55, l: 5, r: 5 }]), 2); assert.equal(R.total([{ t: 55, l: 5, r: 5 }, { t: 45, l: 5, r: 4 }]), 14); assert.equal(R.fives([{ t: 46, l: 6, r: 4 }]), 2); assert.equal(R.fives([{ t: 0, l: 0, r: 0 }]), 0);
+  const S = { L: R.DECKS.kolay, rnd: () => .5, hands: [[11], [12, 33]], stock: [], chain: [{ t: 44, l: 4, r: 4 }], turn: 0, quiet: 0, won: -1 }; R.pass(S); assert.equal(S.won, -1); R.pass(S); assert.deepEqual([S.won, S.stuck], [0, true]);
+  for (const l of LANGS) assert.equal(texts(l).play.ladybugWords.length, 18, l);
+  for (const [W, H] of [[390, 844], [844, 390], [1280, 720], [667, 375], [740, 360], [375, 667], [720, 1280]]) for (const touch of [true, false]) for (const mode of Object.keys(R.DECKS)) seeded(7919 * 3, () => {
+    const q = 1280 / Math.max(W, H), at = `${mode} ${W}x${H} ${touch}`, g = new Game('ladybug', W * q, H * q, null, { touch, mode }); g.wait = 0; for (let i = 0; i < 900 && g.ladybug_?.S.turn !== 0 || i < 200; i++) g.ladybug(.03, []); const P = g.ladybugPlace(), Q = g.ladybug_;
+    assert.ok(P.area.h / q > 70, `${at} alan ${P.area.h / q | 0}`); assert.ok(P.hu * .9 / q > 24, `${at} taş ${P.hu / q | 0}`); for (const m of Q.all.values()) { if (m.at === 'stock') continue; const a = m.hu * (m.at === 'chain' ? 1 : .5), b = m.hu; assert.ok(m.hx - a >= -1 && m.hx + a <= g.W + 1 && m.hy - b * .5 >= 0 && m.hy + b * .9 <= g.H, `${at} ${m.at} ${m.t}`); }
+    if (touch) for (const s of g.ladybugSpots()) if (typeof s.i === 'number') assert.ok(Math.hypot(Math.max(0, Math.abs(s.x / q - (W - 36)) - P.hu / q * .5), Math.max(0, Math.abs(s.y / q - (H - 40)) - P.hu / q)) > 26, `${at} kayıt düğmesi`);
+  });
+});
+test('benekli kanatlar: dokunarak ve kamerayla bütün sürümler biter, uç seçimi, klavye ve düz çizim', async () => {
+  const R = await import('../src/engine/ladybug-rules.js'), next = g => { const Q = g.ladybug_; if (!Q || Q.S.turn) return null; if (Q.phase === 'uc') return Q.ghost[0]; if (Q.phase !== 'oyna') return null; const t = R.legal(Q.S)[0], l = g.ladybugSpots(); return t !== undefined ? l.find(s => s.i === t) : g.ladybugCanDraw() ? l.find(s => s.i === 'yaprak') : null; };
+  for (const mode of Object.keys(R.DECKS)) for (const touch of [true, false]) seeded(7919 * (touch ? 3 : 5) + mode.length, () => {
+    const g = new Game('ladybug', 1280, 720, null, { touch, mode }); g.wait = 0; for (let i = 0; i < 30 * 600 && !g.over; i++) { const s = touch && i % 3 ? null : next(g); g.update(1 / 30, s ? [posyTip(s)] : touch ? [] : [posyTip({ x: 20, y: 700 })]); } assert.ok(g.over, `${mode} ${touch} bitti`); assert.ok(g.score >= 6, `${mode} ${touch} ${g.score}`);
+  });
+  const make = (hand, chain, o = {}) => { const g = new Game('ladybug', 1280, 720, null, { touch: true, mode: 'orta', ...o }); g.wait = 0; g.ladybug(.02, []); const Q = g.ladybug_, S = Q.S; for (let i = 0; i < 120; i++) g.ladybug(.03, []); const used = [...hand, ...chain.map(c => c.t), 0, 1, 2], rest = R.tiles(6).filter(t => !used.includes(t)); S.turn = 0; S.hands = [[...hand], [0, 1], [2, rest.pop()]]; S.chain = chain; S.stock = rest; Object.assign(Q, { phase: 'oyna', first: 0, idle: 0 }); g.ladybug(.02, []); return g; };
+  const chain = () => [{ t: 34, l: 3, r: 4 }, { t: 45, l: 4, r: 5 }], g = make([35, 66, 15], chain()), Q = g.ladybug_; g.ladybugDo(66); assert.equal(Q.S.chain.length, 2); assert.equal(Q.word, 4); g.ladybugDo('yaprak'); assert.equal(Q.word, 13);
+  g.ladybugDo(35); assert.equal(Q.phase, 'uc'); assert.equal(Q.ghost.length, 2); g.ladybugDo(35); assert.equal(Q.phase, 'oyna'); g.ladybugDo(35); g.ladybugDo('uc0'); assert.deepEqual([Q.S.chain[0].l, Q.first, Q.S.turn, g.score], [5, 1, 1, 1]);
+  const d = make([66, 11], chain()); assert.ok(d.ladybugCanDraw()); assert.equal(d.ladybugHint(), 'yaprak'); const n = d.ladybug_.S.stock.length; d.ladybugDo('yaprak'); assert.equal(d.ladybug_.S.stock.length, n - 1);
+  const k = make([35, 66, 15], chain()); k.ladybugPad = ['sec', 'sec']; k.ladybug(.02, []); assert.ok(k.ladybug_.S.chain.length === 3 || k.ladybug_.phase === 'uc');
+  const w = make([15], chain()); w.ladybugDo(15); assert.equal(w.ladybug_.S.won, 0); assert.equal(w.ladybug_.phase, 'son'); assert.equal(w.score, 11);
+  const old = globalThis.document, fake = () => new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) }); globalThis.document = { createElement: () => ({ getContext: fake, width: 0, height: 0 }) };
+  try { const x = fake(), h = make([35, 66, 15], chain()); h.ladybugDraw(x); h.ladybugDo(35); h.ladybug(.02, []); h.ladybugDraw(x); const seen = []; h.view = { scene: { ladybug: true, render: v => (seen.push(v), {}) } }; h.ladybugDraw(x); assert.ok(seen[0].Q.ghost.length === 2 && seen[0].P.hu > 0); } finally { globalThis.document = old; }
+  const s = JSON.stringify(g.ladybug_.S.chain), r = g.turned(720, 1280, { mode: g.mode, touch: true }); assert.equal(JSON.stringify((r || g).ladybug_.S.chain), s);
+});
