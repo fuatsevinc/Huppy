@@ -8872,7 +8872,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** Yıldız Terzisi'nin iki kapağı ve makara simgesi bekleniyor (tarifi HUP-421). Kapak sürümü şu an `?v=115`.
 - **Rapor:** Yeni bulmaca Yıldız Terzisi yayında; oyun menüsünde bir oyunun üstünü kapatan düğme de düzeldi.
 
-### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-426 | Başladı | Balon patlat üç boyutlu | `claude/balon-3b`
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-426 | Bitti, yayın için GitHub testi bekleniyor | Balon patlat üç boyutlu | `claude/balon-3b`
 
 - **Ne:** düz balon resimlerinin yerine ışığı geçiren parlak gerçek balonlar, ipi sallanan, patlayınca parçaları savrulan; altın folyo balon, içinde yıldız dönen saydam balon, hediye kutusu taşıyan dev balon ve çimende sevinen maskot. Kurallar ve puanlar aynı kalır.
 - **Dosyalar:** `src/engine/balloon3d.js` (yeni), `src/engine/balloons.js` (çizim), `src/engine/games.js` (pop satırı), `tests/games.test.mjs`.
+- **PR:** #705. `grove3d.js` içindeki meyve modelleri `fruits()` işlevine ayrıldı, Meyve yakala aynı görünüyor.
+- **Denenmedi:** gerçek telefon, canlı kamera, çocuk.
+- **ChatGPT'den istenen:** Balon patlat için yeni yatay ve kare kapak: güneşli çayırda parlak lateks balonlar, hediye kutusu taşıyan dev mavi balon, içinde altın yıldız olan saydam balon, sevinen maskot; yazısız.
+- **Rapor:** Balon patlat'taki balonlar artık gerçek balon gibi parlıyor, patlayınca parçaları savruluyor.
