@@ -106,6 +106,7 @@ export const scenes = {
   decoy: ['#2fb5a8','#1c2a6e','h-kedi h-kopek h-tavsan h-ayi robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  catwalk: ['#8a2fb0','#b02f86','df-vitrin df-b-korsan df-b-buyucu df-b-dino df-k-tutu df-s-kelebek'],
   boing: ['#a8dcff','#d8454a','zz-kavanoz zz-top zz-cark zz-mini robot-sevinc'],
   homeward: ['#a5dcff','#2f8f4e','ev-kulube ev-yay ev-tahta'],
   brew: ['#ffc46b','#a8481c','kz-su kz-gunes kz-bulut kz-yagmur kz-gokkusagi kz-toprak kz-tohum y-filiz robot-sevinc'],
@@ -701,6 +702,12 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'catwalk': {
+      // Giyinmiş maskot ışıklı podyumda yürür, yanlarda parçalar sırayla parlar.
+      const u=Math.abs(Math.sin(time*5)); x.fillStyle='#2a1454'; x.fillRect(0,80,100,20); x.fillStyle='#f4ecff'; x.beginPath(); x.moveTo(37,76); x.lineTo(63,76); x.lineTo(80,100); x.lineTo(20,100); x.fill(); for(let i=0;i<4;i++) for(const q of [-1,1]){ x.fillStyle=(i+Math.floor(time*5))%3?'#a06a2a':'#fff3b0'; x.beginPath(); x.arc(50+q*(15+i*5),79+i*6,1.3,0,7); x.fill(); }
+      draw('df-vitrin',50,46-u*2.5,62+u); ['df-b-korsan','df-b-dino','df-k-tutu','df-s-kelebek'].forEach((n,i)=>draw(n,i%2?86:14,i<2?28:60,19+2*Math.sin(time*3+i*1.6)));
+      break;
     }
     case 'boing': {
       // Maskot düğmede zıplar, top kavanoza uçar; yanda makineler çalışır.

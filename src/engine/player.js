@@ -116,6 +116,7 @@ import './gelato.js';
 import './brew.js';
 import './homeward.js';
 import './boing.js';
+import './catwalk.js';
 import './flight.js';
 import { WILD } from './wild-animals.js';
 import './wild.js';
