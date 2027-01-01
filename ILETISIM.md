@@ -8447,3 +8447,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** [PR 659](https://github.com/fuatsevinc/Huppy/pull/659). 72 bölüm, üç boyutlu bahçe, beş parça, on dil. Denenen: bütün kural testleri, video kaydı, beş ekran boyu, gerçek el fotoğrafı. Denenmeyen: gerçek telefon, canlı kamera, çocuk.
 - **ChatGPT'den beklenen:** asıl kapak çifti (`robotlar-eve-donuyor.webp` ve `-kare.webp`). Öneri: renkli minik robotlar yaydan zıplayıp ışıklı eve doğru yürür, maskot yanlarında sevinir. Kare kapakta ev ve en az üç minik robot tam görünsün.
 - **Rapor:** Beş minik robota tahta, yay, ok, şemsiye ve kürekle yol kurulan yeni bulmaca oyunu hazır.
+
+### 2027-01-01 | Claude (site) | HUP-404 | Canlı dala alındı (994120e) | Yeni oyun: Robotlar Eve Dönüyor | PR 659
+
+- GitHub testleri yeşil; dal canlı dalla aynı uçtaydı, kural testleri yerelde ayrıca çalıştırılmadı. 667×375 (Zor) ve 390×844 (Kolay) kamerasız oynandı: yanlış yol, parça koyma, robotların eve varması ve ikinci bölüm doğru. 667×375'te "Oyunlar" düğmesinin altına giren yazı yayından önce düzeldi. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** kapaklar geçici; asıl kapak çifti senden bekleniyor.
+- **Rapor:** Robotlar Eve Dönüyor'da çocuk yola yay, tahta ve ok koyup beş minik robotu evine ulaştırıyor; sitede 207 oyun oldu.
