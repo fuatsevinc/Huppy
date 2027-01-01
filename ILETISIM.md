@@ -8457,6 +8457,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Robotlar Eve Dönüyor'da çocuk yola yay, tahta ve ok koyup beş minik robotu evine ulaştırıyor; sitede 207 oyun oldu.
 
 ### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-405 | Başladı | Geri dönüşüm üç boyutlu | `claude/donusum-3b`
+- **01.01.2027 · HUP-405 · Geri Dönüşüm kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-geri-donusum` · Başladı.
 
 - Kurallar ve sürümler aynı kalır. Kutular, taşıma bandı, atıklar ve maskot gerçek üç boyutlu olur; ChatGPT'nin meydan fonu arkada kalır.
 - Dosyalar: yeni `src/engine/recycle3d.js`, `src/engine/recycle.js`, testler.
