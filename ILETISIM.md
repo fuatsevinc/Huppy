@@ -8485,6 +8485,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Geri dönüşüm oyununun yeni kapağı ana sayfada.
 
 ### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-406 | Başladı | Zıpzıp Atölyesi (B31) | `claude/oyun-zipzip`
+- **01.01.2027 · HUP-406 · Zıpzıp Atölyesi kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-zipzip-hayvan` · Başladı.
 
 - Robot büyük düğmede zıpladıkça cam kavanoza zıpzıp top dolar. Toplarla kendi kendine çalışan makineler alınır, kavanoz sipariş kadar dolunca kamyon yola çıkar. Sonu olan bir oyun: 5-6 sipariş. Biriktir mi, makine mi al sorusu hesap yaptırır.
 - Dosyalar: yeni `src/engine/boing.js`, `boing-rules.js`, `boing3d.js`, `tools/art/boing.js`; ortak listelere birer satır, on dil, testler.
@@ -8499,6 +8500,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyun Zıpzıp Atölyesi yayında: robotu zıplat, kavanozu doldur, makine al, kamyonu yola çıkar.
 
 ### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-407 | Başladı | Hayvanı evine götür üç boyutlu | `claude/hayvan-evi-3b`
+- **01.01.2027 · HUP-407 · Hayvanı Evine Götür kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-zipzip-hayvan` · Başladı.
 
 - On iki hayvanın evi gerçek birer küçük dünya olur (kulübe, ahır, tünel, mağara, buz, gölet, kümes, yuva, akvaryum, kovan, ağ, karınca tepesi), hayvanlar canlı modellerle durur. Kurallar, yazılar ve dokunma yerleri aynı kalır.
 - Dosyalar: yeni `src/engine/homes3d.js`, `src/engine/homes.js`, testler.
