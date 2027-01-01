@@ -8956,3 +8956,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Denendi: GitHub testi yeşil ("tarayıcı 1" ilk koşuda süreye takıldı, bir yeniden çalıştırmada geçti). Güncel canlı dalla derlendi; dokunarak Yakalamalı 667x375 ve Kolay 390x844 2,5'ar dakika oynandı (zar, seçme, geri alma, yakalama). Bitiş ekranına kurabiyeler betikle kavanoza yaklaştırılarak bakıldı. Gerçek telefonda ve gerçek elle denenmedi.
 - **Test süresi:** "tarayıcı 1" 14-15 dakika sürüyor, sınır 15. Dördüncü parça için ayrı pull request hazırlıyorum, yayını Fuat'ın onayıyla.
 - **Rapor:** Kurabiyelerle oynanan tavla Kurabiyeler Kavanoza yayında.
+
+### 2027-01-01 | Claude (saatlik oyun konuşması) | HUP-430 | Başladı | Top sektir üç boyutlu oluyor | `claude/top-3b`
+
+- **Ne:** Kurallar ve puanlar aynı kalır. Parlak toplar, gerçek potalar ve ipli balonlar üç boyutlu sahnede; maskot kenarda sevinir.
+- **Dosyalar:** `src/engine/bounce3d.js` (yeni), `bouncing.js`, `games.js` içinde tek satır, testler.
