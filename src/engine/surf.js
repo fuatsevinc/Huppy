@@ -12,7 +12,7 @@ const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.
 export const CUP = 4, TOUR = TRACKS.length, RULES = { klasik: { pace: 1 }, sakin: { pace: .74, soft: true } };   // CUP: kupadaki yarış sayısı. TOUR: online turda kaç yarıştan sonra sonuç ekranı gelir
 // Yarışçıların rengi; oyuncunun kendisi hep turkuazdır.
 export const TONES = ['#ff5a3c', '#ffb81f', '#8a5cff', '#ff5fa8', '#3fbf5a', '#3f7dff', '#ff8a2b', '#5cc9ff', '#e8d23a', '#c94fd8', '#2fc4a0', '#f2f4ff'], MINE = '#12b9c4';
-GAMES.push({ id: 'surf', icon: 'sorf-tahtasi', plain: true, load: root => import('./surf3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], kinds: [{ id: 'kupa' }, ...TRACKS.map(t => ({ id: t.id }))], modes: [{ id: 'klasik', stars: [90, 170, 240] }, { id: 'sakin', how: 'surfCalm', def: { calm: true }, stars: [80, 150, 210] }, { id: 'arena', stars: [60, 200, 450] }] });
+GAMES.push({ id: 'surf', icon: 'sorf-tahtasi', plain: true, load: root => import('./surf3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], kinds: [{ id: 'kupa' }, ...TRACKS.map(t => ({ id: t.id }))], modes: [{ id: 'klasik', stars: [80, 170, 300] }, { id: 'sakin', how: 'surfCalm', def: { calm: true }, stars: [80, 180, 320] }, { id: 'arena', stars: [60, 200, 450] }] });
 SPRITES.push('sorf-tahtasi', 'pil');
 KITS.surf = { keep: 'surfKeep', fix: 'surfFix', hear: 'surfHear', see: 'surfSee', free: true, high: true, worn: true };
 
@@ -78,7 +78,7 @@ Object.assign(Game.prototype, {
   surfPoint(s, x, up = 0) { const Q = this.surf_; if (!Q?.T) return { x: this.W / 2, y: this.H / 2 }; const p = where(Q.T.M, s, x); if (this.deep_) return this.view.scene.point(p.x, up, p.z, this.W, this.H); const c = where(Q.T.M, Q.me.s), k = Math.max(this.W, this.H) / 95, dx = p.x - c.x, dz = p.z - c.z, ca = Math.cos(-c.a), sa = Math.sin(-c.a); return { x: this.W / 2 + (dx * ca - dz * sa) * k, y: this.H * .72 + (dx * sa + dz * ca) * k - up * k * .5 }; },
   surfDraw(x, dt = .016) {
     const net = this.mode?.id === 'arena'; if (net && !this.surfReady()) { x.save(); x.fillStyle = '#1488a8'; x.fillRect(0, 0, this.W, this.H); boardText(x, T.arena.wait, this.surfText()); x.restore(); return; } const Q = this.surf_ ||= this.surfStart(), { W, H } = this, art = this.view?.scene?.render?.({ Q, W, H, t: this.clock, dt, over: this.over, A: this.arena_ }); this.deep_ = !!art; x.save(); if (art) { x.drawImage(art, 0, 0, W, H); if (!this.touch && this.view.frame) this.wildMirror(x); } else this.surfFlat(x, Q); x.restore(); if (this.over) return;
-    x.save(); if (net) this.arenaTags(x, Q.riders.filter(p => p !== Q.me), this.snakePlace()); this.surfBoard(x, Q); if (this.touch) this.surfButton(x, Q); const s = this.surfWord(); if (s) boardText(x, s, this.surfText(), '#fff'); x.restore();
+    x.save(); if (net) this.arenaTags(x, Q.riders.filter(p => p !== Q.me && Math.abs(apart(Q.T, p.s, Q.me.s)) < 42), this.snakePlace()); this.surfBoard(x, Q); if (this.touch) this.surfButton(x, Q); const s = this.surfWord(); if (s) boardText(x, s, this.surfText(), '#fff'); x.restore();
   },
   // Sıra, tur, hız, enerji ve pistin küçük haritası; online'da ilk beş ve oyuncu sayısı. Kamerada solda ayna vardır, harita sağa geçer.
   surfBoard(x, Q) {

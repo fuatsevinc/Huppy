@@ -38,7 +38,7 @@ async function shareCard(lang) {
   return canvas;
 }
 // Bu oyunların özel kapakları public/kapaklar altında tutuluyor.
-const customCovers = new Set(["sax","trumpet","guitar","violin","beat","kick","keeper","dodge","fight","pose","pop","catch","slice","mole","ball","pong","drums","piano","wave","simon","rps","free","xray"]);
+const customCovers = new Set(["sax","trumpet","guitar","violin","beat","kick","keeper","dodge","fight","pose","pop","catch","slice","mole","ball","pong","drums","piano","wave","simon","rps","free","xray","surf"]);
 // Maskotun eli, eldiveni ve pozu tools/maskot/kukla.mjs ile üretilir.
 const mascot = new Set(['el', 'eldiven', 'poz']);
 window.names = [...CATALOG.map(g => g.id), ...Object.keys(PROPS), ...Object.keys(ROLL).map(n => n + '-tur'), ...Object.keys(PLANET_ART).map(k => 'kure-' + k), 'uzun-simge', 'og', 'simge'];
