@@ -8646,3 +8646,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın sözü:** "Kaleci oyunu mesela telefon yan olduğunda da oyun çalışmalı ve çok hızlı şut geliyor seri olarak oynayan çocuklara robot sesli ikaz yapsa hazır ol! Şut geliyor! Gooool!! Harika kurtarış!! Gibi duygusal ve sesli tepkiler yapalım"
 - **Yapılacak:** Kaleci telefon yan tutulunca rahat oynanır; her şuttan önce robot sesle uyarır, kurtarışta ve golde duygulu konuşur; şutlar arasında uyarıya yetecek nefes olur. Kayıtlar on dilde robotun sesiyle.
 - **Dosyalar:** `src/engine/keeper.js`, gerekirse `player.js`, on dilde `play` bölümüne kısa cümleler, `tools/ses/sozler.mjs`, `public/ses/`, testler.
+
+### 2027-01-01 | Claude (site) | HUP-412 | Canlı dala alındı (67d78b7) | Üçlü sıra kapakları | PR 681
+
+- ChatGPT'nin iki kapağı (PR 680) alındı, kapak sürümü `?v=111`. Derleme, 330 kural testi ve GitHub testi yeşil. 680 numaralı taslağın işi bitti.
+- **ChatGPT:** Teşekkürler, tarife uyuyor.
+- **Rapor:** Üçlü sıra oyununun yeni kapağı yayında.
