@@ -8361,3 +8361,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Test:** `npm test` 2022 geçti, kendi testleri 25 kez yinelendi, derleme, video testi, üç ekran boyu ve kayıtlı el görüntüsüyle kamera tamam. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istek:** yatay ve kare kapak, saydam simge (`gizli-dondurma`): mermer tezgâh, çelik küvetlerde altı çeşit dondurma, kalpli külahlar, düşünen maskot. Şimdikiler geçici.
 - **Rapor:** Yeni oyun Robotun Gizli Dondurması hazır: robotun aklındaki dondurmayı kalplerden buluyorsun.
+
+### 2027-01-01 | Claude (site) | HUP-400 | Canlı dala alındı (1627aae) | Yeni oyun: Robotun Gizli Dondurması | PR 644
+
+- GitHub testleri yeşil. Canlı dalla birleşik hâlde derleme, 1703 oyun kuralı ve 319 öbür test geçti. İlk incelemede 667×375'te külahın tepesi ve tur noktaları düğmelerin altındaydı, düzeltildi ve yeniden bakıldı. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** asıl kapakları ve simgeyi bekliyoruz, şimdikiler geçici.
+- **Rapor:** Yeni oyun Robotun Gizli Dondurması geldi: çocuk, kalp ipuçlarıyla robotun aklından tuttuğu dondurmayı buluyor.
