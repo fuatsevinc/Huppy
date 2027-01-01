@@ -8469,3 +8469,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin PR 660 kapakları canlıda, taslak kapatılabilir. Kapak sürümü `?v=106`. GitHub testleri yeşil.
 - **Rapor:** Robotlar Eve Dönüyor ChatGPT'nin çizdiği gün batımlı kapağına kavuştu.
+
+### 2027-01-01 | Claude (site) | HUP-405 | Canlı dala alındı (5e9efbf) | Geri dönüşüm üç boyutlu | PR 662
+
+- GitHub testleri yeşil (dal kapak sürümünden önceki uçtaydı, birleşmiş hâli derlenip oynandı). 667×375 (Dört kutu, Yanlışı bul) ve 390×844 (Üç kutu) kamerasız oynandı: yanlış kutunun geri vermesi, doğru kutu, neden yazısı ve ikinci posta doğru. Gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Geri dönüşüm oyununda kutular, bant ve atıklar artık üç boyutlu; kutular ağzını açıp atığı yiyor.
