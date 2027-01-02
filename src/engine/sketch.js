@@ -5,9 +5,10 @@ import { T } from '../i18n/oyun.js';
 import { GAMES, Game, SPRITES } from './games.js';
 import { Sound } from './strings.js';
 import './more.js';
+import './sketch-trip.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 // bare: el iskeleti çizilmez, parmak uçlarını oyun kendisi gösterir.
-GAMES.splice(GAMES.findIndex(g => g.id === 'drums'), 0, { id: 'sketch', icon: 'çizgi', free: true, fingers: true, music: true, bare: true });
+GAMES.splice(GAMES.findIndex(g => g.id === 'drums'), 0, { id: 'sketch', icon: 'çizgi', free: true, fingers: true, music: true, bare: true, modes: [{ id: 'serbest' }, { id: 'yolculuk', how: 'sketchTrip', def: { free: false, lives: 0, goal: false, calm: true, away: 12 } }] });
 SPRITES.push('çizgi');
 
 // ---- müzik. Tur 24 adımdır; adım 0,2 saniye. Ekranın boyu dört oktavdır, notalar Do minör beşli diziye oturur: her çizim birbirine uyar.
@@ -70,6 +71,7 @@ function pipe(x, pts, a, R) {
     for (let k = 0; k < n; k++) { x.save(); x.translate(p.x + (q.x - p.x) * (k + .5) / n, p.y + (q.y - p.y) * (k + .5) / n); x.rotate(t); x.drawImage(s, -L / n / 2 - 1.2, -R, L / n + 2.4, R * 2); x.restore(); }
   }
 }
+export function pipeDraw(x, pts, R) { pipe(x, pts, 0, R); cap(x, pts.at(-1), R); }
 const cap = (x, p, R) => x.drawImage(tools(R).ball, p.x - R, p.y - R, R * 2, R * 2);
 const spark = (x, X, Y, r) => { x.beginPath(); x.moveTo(X - r, Y); x.quadraticCurveTo(X, Y, X, Y - r); x.quadraticCurveTo(X, Y, X + r, Y); x.quadraticCurveTo(X, Y, X, Y + r); x.quadraticCurveTo(X, Y, X - r, Y); x.fill(); };
 
@@ -86,22 +88,23 @@ Object.assign(Game.prototype, {
   },
   sketchEnd(s) { if (s.done) return; s.done = true; const p = s.path.at(-1); if (s.tip && (s.tip.x !== p.x || s.tip.y !== p.y)) s.path.push(s.tip); if (s.path.length === 1) s.path.push({ x: p.x + .0005, y: p.y }); },
   // Son çizgiler kalır: en eskisi yenisine yer açar.
-  sketchNew(id) { const S = this.sketchState(), s = { id, raw: [], path: [], inked: 0 }; S.strokes.push(s); if (S.strokes.length > MOST) { S.strokes.shift(); S.ver++; } return s; },
+  sketchNew(id) { const S = this.sketchState(), s = { id, raw: [], path: [], inked: 0 }; S.strokes.push(s); if (S.strokes.length > (S.trip?.P?.K.pens || MOST)) { S.strokes.shift(); S.ver++; } return s; },
   sketchWipe() { const S = this.sketchState(); S.strokes = []; S.ver++; this.pens = new Map(); this.flashes = []; this.stop(); },
   sketch(dt, hands) {
-    const S = this.sketchState(), pens = this.pens ||= new Map(), { U } = this, seen = new Set();
+    const S = this.sketchState(), pens = this.pens ||= new Map(), { U } = this, seen = new Set(), trip = this.skOn(), idle = trip && (!S.trip || S.trip.phase === 'harita' || S.trip.phase === 'son' || S.trip.fresh > 0);
     for (const h of hands) {
       // Takip bazen aynı eli iki kez bulur; üst üste binenlerden biri sayılır.
       if (!this.touch && hands.some(o => o !== h && o.id < h.id && D(o.c, h.c) < Math.max(o.hs, h.hs) * .4)) continue;
       seen.add(h.id); const P = pens.get(h.id) || {}, on = this.touch || pinched(h, P.on), tip = mid(h.l[4], h.l[8]); pens.set(h.id, P);
       // Titreme süzülür, hızlı hareket geride kalmaz.
       const jump = P.at ? D(P.at, tip) : 0; if (!P.at || this.touch || h.tap || jump > U * .35) { if (P.at && jump > U * .35 && P.s) { this.sketchEnd(P.s); P.s = null; } P.at = tip; } else { const a = clamp(jump / (U * .035), .28, 1); P.at = { x: P.at.x + (tip.x - P.at.x) * a, y: P.at.y + (tip.y - P.at.y) * a }; }
-      P.a = h.l[4]; P.b = h.l[8]; P.on = on; if (on) this.sketchPen(P.s ||= this.sketchNew(h.id), P.at); else if (P.s) { this.sketchEnd(P.s); P.s = null; }
+      P.a = h.l[4]; P.b = h.l[8]; P.on = on; if (!on) P.wait = false; if (on && !idle && !P.wait) this.sketchPen(P.s ||= this.sketchNew(h.id), P.at); else if (P.s) { this.sketchEnd(P.s); P.s = null; }
     }
     for (const [id, P] of pens) if (!seen.has(id)) { if (P.s) this.sketchEnd(P.s); pens.delete(id); }
     // Ekran dönünce elden kopan çizgi de biter.
     const held = new Set([...pens.values()].map(P => P.s)); for (const s of S.strokes) if (!s.done && !held.has(s)) this.sketchEnd(s);
-    this.sketchPlay(dt);
+    if (trip) this.skStep(dt, [...pens].map(([, P]) => ({ ...P.at, tap: P.on })));
+    else this.sketchPlay(dt);
   },
   // ---- tarama. Sesler saatinden biraz önce sıraya konur; kare hızı düşse de ritim kaymaz.
   sketchPlay(dt) {
@@ -123,6 +126,7 @@ Object.assign(Game.prototype, {
   },
   // ---- görünüm
   sketchDraw(x, dt) {
+    if (this.skOn()) { this.skDraw(x, dt); return; }
     const S = this.sketchState(), { U, W, H } = this, v = this.view || {}, R = Math.max(5, Math.round(U * .014)), px = p => ({ x: p.x * W, y: p.y * H }), at = S.time % LOOP / LOOP, X = at * W;
     if (!v.dark || v.lit !== !!v.fon) v.dark = backdrop(W, H, U, v.lit = !!v.fon); x.drawImage(v.dark, 0, 0);
     // Biten kısımlar bir kez çizilip saklanır; her karede yalnızca yeni parça eklenir.
