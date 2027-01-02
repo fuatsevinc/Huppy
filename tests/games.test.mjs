@@ -8482,6 +8482,9 @@ test('piyano turnesi: geçilen konser saklanır ve sonrakini açar; harita, ekra
   const t = recitalist(4).turned(390, 844); assert.ok(t.tour_ && t.keys().some(k => k.m === t.tour_.C.lo));
   const m = recitalist(0, 0, false); Object.assign(m.tour_, { phase: 'harita', page: 0 }); m.tour_.save.stars = [3, 2]; m.tour_.save.pts = [90, 50]; const b = mapSigns(m, m.tour_).find(b => b.i === 1), l = Array.from({ length: 21 }, () => ({ x: b.x, y: b.y })); for (let i = 0; i < 90 && m.tour_.phase === 'harita'; i++) { m.clock += 1 / 60; m.recitalMap(1 / 60, [{ l, p: l, hs: 90, id: 1 }]); } assert.equal(m.tour_.phase, 'cal'); assert.equal(m.tour_.n, 1);
 });
+test('piyano turnesi: ilk konserde ve siyah tuşların ilk dersinde ezginin hiçbir notası atlanmaz', () => {
+  for (const n of [0, 1, 5]) assert.equal(pianoChart(RECITAL[n], 0).band.filter(e => e.soft).length, 0, String(n)); assert.deepEqual(pianoChart(RECITAL[5], 0).notes.slice(0, 4).map(q => q.m % 12), [4, 3, 4, 3]);
+});
 test('piyano turnesi: çarpılı nota seriyi bozar, siyah tuşun kıyısı da sayılır, yazılar on dilde', async () => {
   let g = recitalist(8), q = g.tour_.C.notes.find(n => n.trap); recital(g, [[q.t, q.t + .1, q.m]]); assert.equal(g.tour_.sour, 2);
   g = recitalist(5); q = g.tour_.C.notes.find(n => !n.bot && [1, 3, 6, 8, 10].includes(n.m % 12)); recital(g, [[q.t, q.t + .1, q.m + 1]]); assert.equal(q.q, 1);

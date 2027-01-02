@@ -12,12 +12,12 @@ export const WIDEST = 9;   // dik telefonda parmağa yer kalsın diye bir konser
 // gap, tempo, rep, hold, two, gold, trap, trill, wave, ghost, dark, sheet, accel, solo, echo, duet: sax-tour.js. glide: kaç notada bir merdiven gelir, wait: müzik bekler. hint < 0: piyanoya özgü söz.
 const L = (song, hint, gap, more) => ({ song, hint, gap, k: 6, tempo: 1, rep: 1, hold: 9, ...more });
 export const RECITAL = [
-  L('kuzu', -1, .7, { tempo: .8, wait: true, rep: 1 }),
+  L('kuzu', -1, .5, { tempo: .8, wait: true, rep: 1 }),
   L('yildiz', -2, .66, { tempo: .85 }),
   L('kopru', 2, .62, { hold: .85, rep: 2, tempo: .9 }),
   L('jacques', 3, .6, { echo: 2, tempo: .95 }),
   L('ay', 4, .6, { two: 5, tempo: .88 }),
-  L('elise', -3, .6, { tempo: .62 }),
+  L('elise', -3, .42, { tempo: .46 }),
   L('nese', 5, .54, { gold: 5, tempo: .95 }),
   L('kus', -4, .54, { glide: 7, rep: 2, tempo: .82 }),
   L('jingle', 6, .52, { trap: 5, tempo: .78 }),
