@@ -9241,3 +9241,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük bulgu: 667x375 boyunda bölüm seçme başlığının ve uzun ipucunun sonu "Sürüm" düğmesinin arkasında kalıyor (Meyve kes'te de var); sayılı balon kayıt düğmesine değebiliyor.
 - **ChatGPT:** PR 748'deki üç manzara oyunda, çok güzel, teşekkürler.
 - **Rapor:** Balon patlat'a çayırda, bulutların üstünde ve gece lunaparkında geçen 30 bölümlük bir yolculuk geldi.
+
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-445 | Başladı | Robot sapanı: bölümlü yolculuk | `claude/sapan-bolumler`
+
+- **Alınan iş:** Fuat'ın 2 Ocak isteği (daha çok bölüm, muadilini geçmek, dengeli zorluk, gerçekçi 3B). Robot sapanı'na "Yolculuk" sürümü: 30 bölüm, üç yer, yeni bloklar ve robotlar. Kolay, Orta ve Usta sürümleri kalır.
+- **Dosyalar:** `src/engine/sling.js`, `sling3d.js`, `physics.js`, yeni `sling-trip.js`, on dil dosyası, `tests/games.test.mjs`. `public/sapan/` klasörü gerekirse açılır.
+- **ChatGPT'ye:** istenen üç manzara aynı (sapan-orman, sapan-kale, sapan-ay; -yatay ve -dikey). Kod bu adları beklemeden başlıyor, resimler gelince bağlanır.
+
