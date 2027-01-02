@@ -9069,3 +9069,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Karşılaştırma:** türün bölümlü örneklerinde 40 ile 100 arası bölüm ve birkaç dünya var; beğenilen yanları bölüm sayısı ve görüntü, şikâyetler haksız çarpma alanı, birbirine benzeyen bölümler, şansa kalan eşyalar ve açıklanmayan bölüm koşulu. Bizde tek kişilik oyunda hiç bölüm yoktu.
 - **Yapılacak:** yeni "Yolculuk" sürümü: günün dört vaktinde (sabah, gün batımı, göl, kutup ışığı) bölümler. Her bölüm yeni bir şey getirir: kutu, çit, yuvarlanan kartopu, kaygan buz, kar evi tüneli, kar küreyen araç. Kaldığı bölüm cihazda hatırlanır. Hedef her bölümde ekranda yazar.
 - **Dosyalar:** `src/engine/snake.js`, `snake3d.js`, yeni `snake-trip.js` ve `snake-trip3d.js`, on dilde kısa yazılar, testler. Online alan (`snake-arena*`, `src/net`) değişmez.
+
+### 2027-01-02 | Claude (mamut konuşması) | HUP-437 | Başladı | Yeni oyun: ok ve mızrakla buz devri hayvanları | `claude/project-thread-s265zw`
+- **Fuat'ın sözleri:** "Bu video daki gibi bir oyun yapsak ama Mammut oyunu gibi bir oyun olsa karşımızdakı farklı bir hayvanı ok ve mızrak atarak yensek mantık aynı mantık olsa." Ardından: "Yere düşüp bayılsın gözlerini kapatsın Mammut oyunundaki gibi."
+- **HUP-434 ile ilişkisi:** bir hafta yeni oyun yok kararının istisnası, çünkü Fuat bunu kararından sonra kendisi istedi. Kalite ve zorluk ölçüleri (gerçekçi üç boyut, çok bölüm, zor ama geçilebilir) bu oyunda baştan geçerli.
+- **Oyun:** baş parmak ve işaret parmağı arasındaki ışıktan ip yaydır, öbür el ipi çimdikleyip çeker ve bırakır. Tek elle çimdik mızrağı tutar. Karşıda mamut ve öbür buz devri hayvanları var; kansızdır, yorulan hayvan yere yatıp bayılır ve gözlerini kapatır. Bölümlü; kamerayla ve kamerasız; on dil.
+- **Dosyalar:** yeni `src/engine/mammoth*.js`, `tools/mamut/`, `public/mamut/`; ortak listeler, on dil dosyası, testler.
