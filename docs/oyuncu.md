@@ -27,12 +27,15 @@ Oyuncu kartında robotunun renklerini seçer, onu giydirir. Tasarım bütün oyu
 | Parça listeleri, fiyatlar, hazır kostümler, tasarım kodu | `src/data/kostum.js` |
 | Üç boyutlu parçalar | `src/engine/kostum3d.js` |
 | Tasarım ekranı, küçük resimler, oyunlar için resimler | `src/engine/atolye3d.js`, `src/scripts/kart.js` |
+| Kartın altındaki kıyafet mağazasının resimleri | `tools/kostum/resim.mjs` → `public/kostum/` |
 | Resimlerin cihazda saklanması | `src/scripts/robotum.js` |
 | Yazılar, on dilde | `src/i18n/kostum.js` |
 
 - **Puanla alınır:** harcanabilen puan = toplam puan − harcanan. Seviye ve rozet toplam puana baktığı için alışverişle düşmez. Gerçek para, rastgele kutu, süreli indirim yoktur ve eklenmez. Renkler, kasket, bere ve atkı bedavadır.
+- **Mağaza:** hazır kostümler kartın hemen altında resmi, fiyatı ve kilidiyle durur; dokununca tasarım ekranı o kostümle açılır. Oyun sonundaki puan kutusu, yalnızca o turun puanıyla yeni bir parça alınabilir olduysa mağazayı gösterir (`fresh`).
+- **Uzaktan tanınma:** her kıyafet gövdeyle birlikte kolları, bacakları, elleri ve ayakları da boyar (`kostum3d.js`, `SKIN`), yeni başlıklar kafayı arkadan da sarar (`hood`). Çocuklar online oyunda birbirini arkadan ve uzaktan tanımalı.
 - **Seviyeler:** her kıyafet ve ekipmanın bir seviyesi vardır (`kostum.js`, üçüncü sayı). Oyuncu o seviyeye gelmeden kilitlidir, puanı yetse de alınmaz. Fiyat, o seviyeye yeni gelen ve puanını harcamamış oyuncunun alabileceği kadardır. En üstte 8. seviyede ejderha kanadı ve taç, 10. seviyede (4.500 puan) altın zırh vardır. Kostüm yalnızca görünüştür, oyunda üstünlük vermez.
-- **Tasarım kodu:** altı karakter (gövde, renk, ışık, baş, kıyafet, sırt). Kartlarda saklandığı için listelere yalnızca sona eklenir. Yeni parça: `kostum.js` listesine satır, `kostum3d.js` içine aynı adlı işlev, `src/i18n/kostum.js` içine on dilde ad.
+- **Tasarım kodu:** altı karakter (gövde, renk, ışık, baş, kıyafet, sırt). Kartlarda saklandığı için listelere yalnızca sona eklenir. Yeni parça: `kostum.js` listesine satır, `kostum3d.js` içine aynı adlı işlev, `src/i18n/kostum.js` içine on dilde ad; kıyafetse `SKIN` satırı. Yeni hazır kostümde `node tools/kostum/resim.mjs` çalıştır.
 - **Üç boyutlu oyunda:** `new Maskot()` ve `dressed()` seçili karttaki robotu verir. Rakip, hırsız ya da kalabalık için `new Maskot('')` yaz, yoksa o da oyuncunun kostümünü giyer. Oyun robota kendi şapkasını ya da sırt eşyasını takıyorsa önce `man.bare('bas')` ya da `man.bare('sirt')` çağır.
 - **Düz çizimli oyunda:** `robot-*` ve `maskot-cocuk` resimlerinin yerine kaydederken bir kez çizilen resimler gelir. Tarayıcı bunları silerse oyun bildiğimiz maskotu gösterir. Hava nasıl? oyununda giysileri oyun giydirdiği için robot hep sadedir.
 

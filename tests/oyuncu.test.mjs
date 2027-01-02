@@ -1,6 +1,6 @@
 // Oyuncu kartı, puan, bölümler ve yazıları.
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, existsSync } from 'node:fs';
-import { Players, KEY, MAX, FACES, PAY, need, levelOf, clean, badges, purse, OWN } from '../src/scripts/oyuncu.js'; import { STAGED, STARS, MODE, targets, staged } from '../src/data/hedefler.js';
+import { Players, KEY, MAX, FACES, PAY, need, levelOf, clean, badges, purse, OWN, fresh } from '../src/scripts/oyuncu.js'; import { STAGED, STARS, MODE, targets, staged } from '../src/data/hedefler.js';
 import { CATALOG } from '../src/data/catalog.js'; import { GAMES } from '../src/engine/games.js'; import { spriteFile } from '../src/engine/games.js'; import { PLAYER_TEXTS } from '../src/i18n/oyuncu.js'; import { LANGS } from '../src/i18n/index.js';
 import { PARTS, SETS, WORN, valid, write, read as read_, known, itemId, level, price, setLevel, missing } from '../src/data/kostum.js'; import { ROBOT_TEXTS } from '../src/i18n/kostum.js';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8'), S = [10, 20, 40];
@@ -59,5 +59,8 @@ test('robot yazıları her dilde tam, her parçanın adı ve çizimi var', () =>
   const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => typeof v === 'object' ? flat(v, at + k + '.') : [[at + k, v]]), tr = new Map(flat(ROBOT_TEXTS.tr)), holes = s => (s.match(/\{\w+\}/g) || []).join(), src = read('src/engine/kostum3d.js'); assert.deepEqual(Object.keys(ROBOT_TEXTS).sort(), [...LANGS].sort());
   for (const l of LANGS) { const o = new Map(flat(ROBOT_TEXTS[l])); assert.deepEqual([...o.keys()], [...tr.keys()], l); for (const [k, v] of o) { assert.ok(v.trim(), `${l} ${k}`); assert.equal(holes(v), holes(tr.get(k)), `${l} ${k}`); if (l !== 'tr') assert.doesNotMatch(v, /[ğışİŞĞ]/, `${l} ${k}`); } }
   for (const p of WORN) { assert.deepEqual(PARTS[p].map(x => x[0]), Object.keys(ROBOT_TEXTS.tr[p])); for (const [n] of PARTS[p].slice(1)) assert.match(src, new RegExp(`\\b${n}(\\(k, g|: old)`), n); } assert.deepEqual(SETS.map(s => s.id), Object.keys(ROBOT_TEXTS.tr.sets));
+});
+test('oyun sonunda yeni kıyafet yalnızca yeni alınabilir olunca söylenir, mağazada her kostümün resmi var', () => {
+  const c = (puan, harcanan = 0, dolap = []) => ({ puan, harcanan, dolap }); assert.equal(fresh(c(90), 20), false); assert.equal(fresh(c(100), 20), true); assert.equal(fresh(c(100, 100), 20), false); assert.equal(fresh(c(5000), 20), false); assert.equal(fresh(c(300), 20), true); for (const s of SETS) assert.ok(existsSync(new URL(`../public/kostum/${s.id}.webp`, import.meta.url)), s.id);
 });
 test('kart sunucuya gönderilmez', () => { for (const f of ['oyuncu', 'kart', 'robotum']) assert.doesNotMatch(read(`src/scripts/${f}.js`), /fetch|sendBeacon|XMLHttp|WebSocket|cookie/); });
