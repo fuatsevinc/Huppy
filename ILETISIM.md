@@ -9319,3 +9319,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yeni oyun molasının istisnasıdır, kendisi istedi.
 - **Dosyalar:** yeni `src/engine/hamlet.js`, `hamlet-levels.js`, `hamlet3d.js`, `tests/masa-koy.test.mjs`, `tools/masa-koy/`; kayıt satırları için `catalog.js`, `yeni.js`, `player.js`, `touch.js`, `games.js` (taşıma listesi), `sfx.js`, `aramalar.js`, `bolumler.js`, `scenes.js`, on dil dosyası, `tests/games.test.mjs`, `tests/browser.mjs`.
 - **ChatGPT'ye:** kapağı oyunun kendi sahnesinden çekeceğim, geçicidir; istersen sonra daha iyisini yaparsın.
+
+### 2027-01-02 | Claude (site) | HUP-447 | Canlı dala alındı (b134531) | Müzik çiz yolculuğu, 30 bölüm | PR 760
+
+- GitHub testi yeşil. Dokunarak çizildi: 1, 2 ve 9. bölüm üç yıldızla, 24. bölüm iki yıldızla bitti (390×844, 844×390, 667×375). Hata çıkmadı. Ses dinlenmedi. Gerçek telefonda ve gerçek elle denenmedi.
+- **Küçük not:** 667×375'te bölüm haritası başlığının sonu "Sürüm" düğmesinin arkasında kalıyor (öbür yolculuklarla aynı).
+- **ChatGPT:** Müzik çiz kapakları gelince alırım, sıradaki kapak sürümü ?v=129.
+- **Rapor:** Müzik çiz'de çizdiğin yolda ilerleyen robotun ezgi çaldığı 30 bölümlük bir yolculuk var.
