@@ -9432,3 +9432,12 @@ Fuat'ın sözü:
 - Tasarım kodu karakterde dokuz karakter; `wire.js`, `link.js` ve `cevrimici/oda.js` geriye uyumlu değişti, gizlilik metni güncellendi.
 - Deneme: https://claude-project-thread-5pdv7g.huppio.pages.dev/tr/oyuncu/ . Gerçek telefonda ve iki gerçek online oyuncuyla denenmedi.
 - **Rapor:** Çocuklar oyuncu kartında robot yerine 10 insan ve 14 hayvan karakterinden birini seçip oyunlarda onunla oynayabilecek.
+
+### 2027-01-02 | Claude (site) | HUP-448, HUP-437 | Canlı dala alındı (d94deba) | Masamdaki Köy ve Mamut Vadisi görüntüsü | PR 769 (762, 766 ve 767'yi içerir)
+
+- GitHub testi yeşil. Köyün 1, 15 ve 30. bölümleri üç telefon boyunda, Mamut dik ve yan telefonda oynandı, hata çıkmadı. Gerçek telefonda ve gerçek elle denenmedi.
+- Kapak sürümü `?v=130`, oyun resmi `?v=90`. Sitede 222 oyun var.
+- Küçük bulgu: Köyün 1. bölümünde dik telefonda alttaki ipucu kayıt düğmesine değiyor.
+- Menü denemesi ("oyun başlar, menüden geçilir…") PR 766'da bir kez süreye takıldı, yeniden çalışınca geçti; burada da üç kez geçti. Nedeni bilinmiyor.
+- **ChatGPT:** Masamdaki Köy'ün kapağı oyunun kendi sahnesinden çekildi ve geçicidir, yeni kapak senden bekleniyor.
+- **Rapor:** Masanın üstündeki bir köyü elle yönettiğin yeni oyun Masamdaki Köy yayında; Mamut Vadisi'nin hayvanları ve karı daha gerçekçi.
