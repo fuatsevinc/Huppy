@@ -1,6 +1,6 @@
 // Meyve kes'in üç boyutlu sahnesi: dönerek fırlayan gerçek kabuklu meyveler, içi görünen ıslak yarımlar, sıçrayan su damlaları ve köşede sevinen maskot.
 // Kurallar slicing.js'te ekran noktalarıyla kalır; izdüşüm ve bütün meyve modelleri Grove'dandır. Üst üste gelen meyveler iç içe girmesin diye her biri kendi derinliğinde uçar.
-import { CircleGeometry, Color, Group, InstancedMesh, LatheGeometry, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, Quaternion, ShadowMaterial, Shape, ShapeGeometry, SphereGeometry, SplineCurve, Vector2, Vector3 } from 'three';
+import { CanvasTexture, CircleGeometry, Color, CylinderGeometry, DoubleSide, Group, InstancedMesh, LatheGeometry, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, Quaternion, ShadowMaterial, Shape, ShapeGeometry, SphereGeometry, SplineCurve, SRGBColorSpace, TorusGeometry, Vector2, Vector3 } from 'three';
 import { Grove } from './grove3d.js';
 import { Maskot, POSES, TALL } from './maskot3d.js';
 import { paint } from './snake3d.js';
@@ -38,10 +38,25 @@ const plum = pts => face(x => { outline(x, pts, 1.1); x.fillStyle = '#5b1fa0'; x
 export class Slices extends Grove {
   build() {
     const s = this.s; this.slices = true; this.grove = false; this.floor = new Mesh(new PlaneGeometry(70, 40).rotateX(-Math.PI / 2), new ShadowMaterial({ opacity: .22, color: '#16300c' })); this.floor.receiveShadow = true; s.add(this.floor); this.fall = new Object3D(); this.warm = new Color('#fff3dc'); this.cold = new Color('#8fd8ff');
-    this.goods = new Group(); s.add(this.goods); this.pool = {}; this.fruits(); this.skins = {}; this.halves = []; this.parts = {}; this.n = 0;
+    this.goods = new Group(); s.add(this.goods); this.pool = {}; this.more(this.fruits()); this.skins = {}; this.halves = []; this.parts = {}; this.n = 0;
     // Su damlaları: her biri kendi renginde, hızlandıkça uzar.
     this.drops = new InstancedMesh(new SphereGeometry(1, 12, 9), juice(), DROPS); this.drops.frustumCulled = false; this.drops.count = 0; this.drops.setColorAt(0, new Color('#ffffff')); s.add(this.drops); this.wet = []; this.o = new Object3D(); this.c2 = new Color(); this.up = new Vector3(0, 1, 0); this.v = new Vector3(); this.q = new Quaternion(); this.q2 = new Quaternion();
-    const M = this.man = new Maskot(); this.rider = new Group(); this.rider.add(M.root); s.add(this.rider); M.root.scale.setScalar(1 / TALL); M.move(POSES.dur); for (const k of ['elma', 'portakal', 'karpuz', 'limon', 'erik', 'bomba', 'buz', 'yıldız']) this.good(k, {}); for (const k in HALF) this.part(k, 0); this.ready = false;
+    const M = this.man = new Maskot(); this.rider = new Group(); this.rider.add(M.root); s.add(this.rider); M.root.scale.setScalar(1 / TALL); M.move(POSES.dur); for (const k of ['elma', 'portakal', 'karpuz', 'limon', 'erik', 'bomba', 'buz', 'yıldız', 'ceviz', 'ceviz2', 'balon']) this.good(k, {}); for (const k in HALF) this.part(k, 0); this.ready = false;
+  }
+  // Yolculuğun ek modelleri: hindistan cevizi, kabuğu çatlamış hâli, balon ve bardak
+  more({ add }) {
+    const husk = open => { const t = paint(1024, 512, x => { x.fillStyle = '#7a4a24'; x.fillRect(0, 0, 1024, 512); for (let i = 0; i < 2600; i++) { const v = hash(i * 1.7), X = hash(i * 3.1) * 1024, Y = hash(i * 5.3) * 512; x.globalAlpha = .25 + v * .4; x.strokeStyle = ['#4a2910', '#a87240', '#c6935c', '#5f3718'][i % 4]; x.lineWidth = 1 + v * 2; x.beginPath(); x.moveTo(X, Y); x.quadraticCurveTo(X + (v - .5) * 14, Y + 18, X + (hash(i) - .5) * 18, Y + 26 + v * 34); x.stroke(); } x.globalAlpha = 1; if (open) for (const [c, w] of [['#2a1508', 40], ['#fffbea', 24]]) { x.strokeStyle = c; x.lineWidth = w; x.lineJoin = 'miter'; x.beginPath(); for (let i = 0; i <= 32; i++) x.lineTo(i * 32, 256 + (i % 32 ? (hash(i * 2.2) - .5) * 90 : 0)); x.stroke(); } }); return new MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: 3, roughness: .86 }); };
+    for (const k of ['ceviz', 'ceviz2']) this.make[k] = g => { add(g, new SphereGeometry(1, 44, 32), husk(k === 'ceviz2')).scale.set(.97, 1, .97); const eye = new MeshStandardMaterial({ color: '#24120a', roughness: .9 }); for (const [x, y] of [[-.2, .1], [.2, .1], [0, -.2]]) { const e = add(g, new SphereGeometry(.11, 14, 10), eye, x, y + .12, .95); e.scale.z = .35; } };
+    this.make.balon = g => { const m = gloss('#ffffff', { roughness: .12, clearcoat: 1, transparent: true, opacity: .95 }), P = [[0, -1.16], [.10, -1.10], [.34, -.92], [.72, -.50], [.96, .05], [.92, .55], [.62, .95], [.26, 1.11], [0, 1.14]]; add(g, new LatheGeometry(curve(P), 40), m); add(g, new LatheGeometry(curve([[0, -1.12], [.07, -1.16], [.15, -1.30], [.10, -1.31], [0, -1.24]]), 20), m); };
+    // Bardak: 1 birim yüksekliğinde; içindeki suyun rengi kesilen meyvelerden gelir.
+    const G = this.glass = new Group(), clear = new MeshPhysicalMaterial({ color: '#eafaff', transparent: true, opacity: .26, roughness: .04, clearcoat: 1, side: DoubleSide, depthWrite: false }); this.liquid = new Mesh(new LatheGeometry([[0, 0], [.255, 0], [.30, 1]].map(p => new Vector2(...p)), 40), new MeshPhysicalMaterial({ roughness: .15, clearcoat: .6, emissive: '#ffffff', emissiveIntensity: .25 })); this.top = new Mesh(new CircleGeometry(1, 40).rotateX(-Math.PI / 2), new MeshPhysicalMaterial({ roughness: .2, clearcoat: 1, emissive: '#ffffff', emissiveIntensity: .2 })); this.tint = document.createElement('canvas'); this.tint.width = 4; this.tint.height = 128; const t = new CanvasTexture(this.tint); t.colorSpace = SRGBColorSpace; this.liquid.material.map = this.liquid.material.emissiveMap = t; this.liquid.position.y = .05; G.add(this.liquid, this.top);
+    const wall = new Mesh(new LatheGeometry([[0, 0], [.27, 0], [.29, .03], [.385, 1.02], [.395, 1.04], [.375, 1.04], [.35, 1.0], [.27, .06], [0, .06]].map(p => new Vector2(...p)), 44), clear); wall.renderOrder = 3; const rim = new Mesh(new TorusGeometry(.383, .013, 10, 48).rotateX(Math.PI / 2).translate(0, 1.035, 0), gloss('#ffffff', { transparent: true, opacity: .8 })); rim.renderOrder = 4; G.add(wall, rim);
+    const D = this.deco = new Group(), straw = new Mesh(new CylinderGeometry(.035, .035, 1.5, 12).rotateZ(-.28).translate(.13, .95, 0), gloss('#ff4f6d')), slice = new Mesh(new CylinderGeometry(.24, .24, .05, 36).rotateX(Math.PI / 2), gloss('#ffb02e')), face = new Mesh(new CircleGeometry(.235, 36).translate(0, 0, .03), new MeshStandardMaterial({ map: citrus('#ff8a12', '#fff1cf', '#ffa01f', '#f27400', '#ffd37a', 10), roughness: .3 })); const o = new Group(); o.add(slice, face); o.position.set(-.36, 1.08, .1); D.add(straw, o); G.add(D); G.visible = false; G.traverse(m => { if (m.isMesh && m !== wall) m.castShadow = true; }); this.s.add(G); this.full = 0;
+  }
+  drink(glass, U, t, dt) {
+    const G = this.glass; G.visible = !!glass; if (!glass) { this.full = 0; return; } const z = -(LAYERS * GAP) + 1.5, d = (DEEP - z) / DEEP, a = this.at(U * .305, this.foot), h = U * .155 / this.k * d, n = glass.juice.length; if (glass.fill < this.full - .2) this.full = 0; this.full += (glass.fill - this.full) * (1 - Math.exp(-dt * 7)); G.position.set(a.x * d, a.y * d, z); G.scale.setScalar(h * (1 + (glass.done ? .08 * Math.abs(Math.sin(t * 8)) : 0))); G.rotation.set(.16, .2, 0);
+    if (n !== this.poured) { this.poured = n; const x = this.tint.getContext('2d'), g = x.createLinearGradient(0, 128, 0, 0); if (n) glass.juice.forEach((c, i) => g.addColorStop(n > 1 ? i / (n - 1) : 0, c)); x.fillStyle = n ? g : '#fff'; x.fillRect(0, 0, 4, 128); this.liquid.material.map.needsUpdate = true; if (n) this.top.material.color.set(this.top.material.emissive.set(glass.juice.at(-1))); }
+    const f = this.full * .88; this.liquid.visible = this.top.visible = f > .01; this.liquid.scale.y = Math.max(.001, f); this.top.position.y = .05 + f; this.top.rotation.z = .02 * Math.sin(t * 5); this.top.scale.setScalar(.30); this.deco.visible = !!glass.done;
   }
   // Yarım meyve: kesik yüzü +z'ye bakar, kabuğu arkadadır. Boyuna kesilenlerin sapı +y'dedir.
   part(kind, n) {
@@ -53,16 +68,16 @@ export class Slices extends Grove {
     } this.goods.add(g); g.visible = false; return l[n] = g;
   }
   // items: { kind, x, y, r, a, giant } ekran noktalarıyla; fresh: yeni kopan yarımlar ve damlalar
-  render({ items, fresh, W, H, U, cam, joy, sad, cold, slow = 1, man = true, t, dt }) {
+  render({ items, fresh, glass = null, W, H, U, cam, joy, sad, cold, slow = 1, man = true, t, dt }) {
     if (dt > .036 && dt < .2) this.slow++; else this.slow = Math.max(0, this.slow - 2); if (this.slow > 45 && this.scale > .6) { this.scale -= .14; this.slow = 0; } this.place(W, H, U, null, cam); this.size(W, H); const k = this.k, used = {}; for (const l of Object.values(this.pool)) for (const g of l) g.visible = false; for (const l of Object.values(this.parts)) for (const g of l) g.visible = false;
     this.sun.color.lerp(cold ? this.cold : this.warm, 1 - Math.exp(-dt * 6));
     for (const i of items) {
       const g = this.good(i.kind, used), z = i.giant ? 1.5 : -(i.n % LAYERS) * GAP, d = (DEEP - z) / DEEP, q = this.at(i.x, i.y), m = g.model; g.position.set(q.x * d, q.y * d, z); g.scale.setScalar(i.r * SIZE / k * d);
       // Bombanın kızgın yüzü hep öne bakar, yıldız ile buz kendi çevresinde döner; meyveler takla atar.
-      if (i.kind === 'bomba') { g.rotation.set(.1, 0, Math.sin(i.a * 2) * .35); m.rotation.set(0, Math.sin(t * 2) * .2, .25); } else if (i.kind === 'yıldız' || i.kind === 'buz') { g.rotation.set(.2, 0, Math.sin(t * 3 + i.n) * .15); m.rotation.set(0, Math.sin(t * 2.6 + i.n) * .7, 0); } else if (i.giant) { g.rotation.set(.35, 0, -i.a); m.rotation.set(0, t * .5, .35); } else { g.rotation.set(.3 + .5 * Math.sin(i.a * .7), 0, -i.a); m.rotation.set(0, i.a * .9 + i.n, 0); }
+      if (i.kind === 'bomba') { g.rotation.set(.1, 0, Math.sin(i.a * 2) * .35); m.rotation.set(0, Math.sin(t * 2) * .2, .25); } else if (i.kind === 'yıldız' || i.kind === 'buz') { g.rotation.set(.2, 0, Math.sin(t * 3 + i.n) * .15); m.rotation.set(0, Math.sin(t * 2.6 + i.n) * .7, 0); } else if (i.kind === 'balon') { m.children[0].material = m.children[1].material = this.skins[i.c] ||= Object.assign(m.children[0].material.clone(), { color: new Color(i.c) }); g.rotation.set(0, 0, -i.a); m.rotation.set(0, .4, 0); } else if (i.giant) { g.rotation.set(.35, 0, -i.a); m.rotation.set(0, t * .5, .35); } else { g.rotation.set(.3 + .5 * Math.sin(i.a * .7), 0, -i.a); m.rotation.set(0, i.a * .9 + i.n, 0); }
       if (g.spark) g.spark.scale.setScalar(.8 + .5 * Math.abs(Math.sin(t * 23)));
     }
-    this.cam3 = cam; this.fly(fresh, U, dt, dt * slow); this.cheer(U, joy, sad, man, t, dt);
+    this.cam3 = cam; this.fly(fresh, U, dt, dt * slow); this.cheer(U, joy, sad, man, t, dt); this.drink(man ? glass : null, U, t, dt);
     if (!this.ready) { for (const l of [this.pool, this.parts]) for (const k2 in l) l[k2][0].userData.was = l[k2][0].visible, l[k2][0].visible = true; this.drops.count ||= 1; this.r.compile(this.s, this.cam); for (const l of [this.pool, this.parts]) for (const k2 in l) l[k2][0].visible = l[k2][0].userData.was; this.drops.count = this.wet.length; this.ready = true; }
     this.r.render(this.s, this.cam); return this.r.domElement;
   }
@@ -93,4 +108,5 @@ const HALF = {
   portakal: { wide: .97, map: () => citrus('#ff8a12', '#fff1cf', '#ffa01f', '#f27400', '#ffd37a', 10), pts: ROUND(.97, .93), bump: 2 },
   limon: { wide: .76, map: () => citrus('#ffd51e', '#fffbe0', '#ffe65a', '#e9bf17', '#fffbc0', 9), pts: [[0, -1.10], [.10, -1.05], [.17, -.92], [.44, -.72], [.70, -.36], [.76, 0], [.70, .36]], bump: 2 },
   karpuz: { wide: 1.02, map: melon, pts: ROUND(1.02, .96) },
+  ceviz: { wide: .98, map: () => face(x => { disc(x, 1.1, '#5a3418'); disc(x, .98, '#8a5a30'); disc(x, .93, '#fffef6'); const g = x.createRadialGradient(-.1, -.12, .1, 0, 0, .66); g.addColorStop(0, '#d9ddd2'); g.addColorStop(.75, '#b9bdb0'); g.addColorStop(1, '#8f9488'); disc(x, .64, g); x.fillStyle = '#ffffffb0'; x.beginPath(); x.ellipse(.05, .22, .42, .2, 0, 0, TAU); x.fill(); grain(x, 300, .92, ['#ffffff', '#e8e4d2'], .008); }), pts: ROUND(.98, .98), bump: 2 },
 };
