@@ -6,6 +6,7 @@
 import { GAMES, Game, SPRITES, loadSprites, sprite, hasSprite } from './games.js';
 import { T } from '../i18n/oyun.js';
 import { KINDS, LANDS, LEVELS, landOf } from './mammoth-levels.js';
+import { HUNT } from './tunes.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, soft = k => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); }, turnTo = (a, b, k) => a + clamp(Math.atan2(Math.sin(b - a), Math.cos(b - a)), -k, k);
 export const EYE = 1.75, BOW = [.03, 1.24, -1.3], G = 6, ARMS = { ok: { v: 35, hit: 1, spot: 3, wait: .30, draw: .34, wind: 1 }, mizrak: { v: 21, hit: 3, spot: 6, wait: 1.9, draw: .5, wind: .25 } }, BALL = .42;
 const FLAT = ['robot-merhaba', 'robot-sevinc', 'robot-uzgun'];
@@ -35,7 +36,7 @@ Object.assign(Game.prototype, {
   mammothRnd(Q) { return hash(Q.seed + Q.r++ * 1.37); },
   // Aynı bölümde yenilen oyuncuya hayvan her seferinde biraz daha kolay gelir; hiçbir bölüm geçilmez kalmaz.
   mammothLevel(Q) {
-    const ease = Math.min(.3, Q.fails * .1), D0 = LEVELS[Q.id][Q.n], D = Q.def = { ...D0, hp: Math.round(D0.hp * (1 - ease)), every: D0.every * (1 + ease) }, V = this.mammothView(), m = D.who.length; Q.land = landOf(Q.id, Q.n); Q.phase = 'gel'; Q.at = 0; Q.shots = []; Q.balls = []; Q.stuck = []; Q.zoom = 0; Q.turn = 0; Q.wind = D.wind * (this.mammothRnd(Q) < .5 ? -1 : 1);
+    const ease = Math.min(.3, Q.fails * .1), D0 = LEVELS[Q.id][Q.n], D = Q.def = { ...D0, hp: Math.round(D0.hp * (1 - ease)), every: D0.every * (1 + ease) }, V = this.mammothView(), m = D.who.length; Q.land = landOf(Q.id, Q.n); this.tune = HUNT[Q.id][Q.n]; Q.phase = 'gel'; Q.at = 0; Q.shots = []; Q.balls = []; Q.stuck = []; Q.zoom = 0; Q.turn = 0; Q.wind = D.wind * (this.mammothRnd(Q) < .5 ? -1 : 1);
     Q.herd = D.who.map((k, i) => { const side = m > 1 ? i % 2 ? 1 : -1 : Q.n % 2 ? 1 : -1, home = m > 1 ? (i - (m - 1) / 2) * V.room * (m > 2 ? .95 : 1.15) : 0; return { i, k, hp: D.hp, max: D.hp, ice: D.ice, x: side * (V.edge + 2.5 + i * 1.5), z: -(V.far + (m > 1 ? (i % 2) * 2.2 : 0) + (k === 'kaplan' ? -1.5 : 0)), home, yaw: -side * 1.3, go: 1, phase: i * .37, s: 'gel', t: 0, tx: home, cool: D.every * (.55 + i * .5), spot: null, glow: 0, rear: 0, roar: 0, down: 0, lids: 0, hurl: 0, duck: 0, head: [0, 0], side: 1, flinch: 0, act: i }; }); for (const o of Q.herd) o.z0 = o.z;
   },
   // Görüş: k odak, s ufkun kayması. far: hayvanların uzaklığı, room: gezindiği yarım genişlik, edge: ekranın kenarı (metre).
