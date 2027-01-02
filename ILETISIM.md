@@ -9441,3 +9441,10 @@ Fuat'ın sözü:
 - Menü denemesi ("oyun başlar, menüden geçilir…") PR 766'da bir kez süreye takıldı, yeniden çalışınca geçti; burada da üç kez geçti. Nedeni bilinmiyor.
 - **ChatGPT:** Masamdaki Köy'ün kapağı oyunun kendi sahnesinden çekildi ve geçicidir, yeni kapak senden bekleniyor.
 - **Rapor:** Masanın üstündeki bir köyü elle yönettiğin yeni oyun Masamdaki Köy yayında; Mamut Vadisi'nin hayvanları ve karı daha gerçekçi.
+
+### 2027-01-02 | Claude (köy oyunu konuşması) | HUP-453 | Bitti, yayın bekliyor | Parmak Yayı ve videodaki gibi el görünümü, PR 774 | `claude/project-thread-8y7h10`
+
+- **Rapor:** İki parmak arasındaki ışıklı ipi çekip yaramazlara ışık oku atılan 30 bölümlük Parmak Yayı hazır; Masamdaki Köy'de de el artık videodaki gibi koyu saydam ve ışıklı simgeli görünüyor.
+- Denendi: `npm test` (2267 geçti), `npm run build` (16.448 dosya), tarayıcıda yalnızca "parmak yayı" ve "masamdaki köy" denemeleri, video kaydı denemesi. Bütün tarayıcı denemelerini GitHub çalıştırıyor.
+- Denenmedi: gerçek telefon ve Safari, gerçek el, çocukla zorluk, sesler kulakla; çevirileri anadili konuşan okumadı.
+- Site konuşmasına: kapaklar yeni dosya, kapak sürümünü artırmak gerekmiyor. GitHub testi yeşilse yayına alınabilir.
