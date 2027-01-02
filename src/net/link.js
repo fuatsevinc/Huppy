@@ -15,18 +15,19 @@ export const invite = q => { const m = /^([1-8])(?:-(\d{1,2}))?$/.exec(new URLSe
 // Bire bir maçta bağlantı yalnızca masayı söyler: ?masa=17
 export const table = q => { const n = /^[1-9]\d?$/.exec(new URLSearchParams(q).get('masa') || ''); return n ? { room: +n[0], seat: null } : null; };
 export const meet = { at: invite(globalThis.location?.search || '') || table(globalThis.location?.search || '') };
+// Kopan oyuncu, davetli olmasa da eski odasına geri döner: yan yana oynayan çocuklar ayrı odalarda robotlarla kalmasın. Davetsiz denemelerin arası 8, 16, 32, 64 saniye diye açılır.
 const RETRY = 8000;
 
 export class Link {
-  constructor(hear, url = address(), world = WORLDS.snake) { this.world = world; this.hear = hear; this.url = url && typeof WebSocket === 'function' ? url : ''; this.online = false; this.ready = false; this.fast = false; this.room = 0; this.name = ''; this.look = ''; this.dress = false; this.tried = 0; this.sent = 0; this.was = undefined; this.shut = false; if (this.url) this.dial(); else this.home(); }
+  constructor(hear, url = address(), world = WORLDS.snake) { this.world = world; this.hear = hear; this.url = url && typeof WebSocket === 'function' ? url : ''; this.online = false; this.ready = false; this.fast = false; this.room = 0; this.name = ''; this.look = ''; this.dress = false; this.tried = 0; this.tries = 0; this.last = 0; this.sent = 0; this.was = undefined; this.shut = false; if (this.url) this.dial(); else this.home(); }
   dial() {
-    const m = meet.at, w = this.world, q = [w.query && 'alan=' + w.query, m && `oda=${m.room}${m.seat == null ? '' : `&yan=${m.seat}`}`].filter(Boolean).join('&'); let ws, open = false, rules = null; try { ws = this.ws = new WebSocket(this.url + (q && '?' + q)); } catch { if (!this.field) this.home(); return; } ws.binaryType = 'arraybuffer';
+    const m = meet.at || (this.last ? { room: this.last, seat: null } : null), w = this.world, q = [w.query && 'alan=' + w.query, m && `oda=${m.room}${m.seat == null ? '' : `&yan=${m.seat}`}`].filter(Boolean).join('&'); let ws, open = false, rules = null; try { ws = this.ws = new WebSocket(this.url + (q && '?' + q)); } catch { if (!this.field) this.home(); return; } ws.binaryType = 'arraybuffer';
     const lost = () => { clearTimeout(this.wait); if (this.ws !== ws) return; this.ws = null; this.online = false; if (!this.shut && !this.field) this.home(this.keep?.()); };
     this.wait = setTimeout(() => { if (!open) { lost(); ws.close(); } }, WAIT); ws.onclose = ws.onerror = lost;
     ws.onmessage = e => {
       if (this.ws !== ws) return; let m = null; try { m = w.unpack(new Uint8Array(e.data)); } catch (x) { console.warn(x); } if (!m) return; if (m.kind === 'rules') { rules = m; rules.wear = new Uint8Array(e.data)[3] > 0; return; }
       if (m.kind === 'hello' && w.kind > 1 && rules?.v !== w.kind) { lost(); ws.close(); return; }
-      if (m.kind === 'hello') { open = this.ready = this.online = true; clearTimeout(this.wait); this.field = null; this.fast = !!rules?.turbo; this.room = rules?.room || 0; this.id = m.id; this.was = undefined; if (meet.at && this.room) meet.at.room = this.room; if (this.fast && this.name) ws.send(call(this.name)); this.dress = !!rules?.wear; if (this.dress && this.look) ws.send(wear(this.look)); } this.hear(m);
+      if (m.kind === 'hello') { open = this.ready = this.online = true; clearTimeout(this.wait); this.field = null; this.fast = !!rules?.turbo; this.room = this.last = rules?.room || 0; this.tries = this.tried = 0; this.id = m.id; this.was = undefined; if (meet.at && this.room) meet.at.room = this.room; if (this.fast && this.name) ws.send(call(this.name)); this.dress = !!rules?.wear; if (this.dress && this.look) ws.send(wear(this.look)); } this.hear(m);
     };
   }
   // Cihazdaki alan. from: bağlantı koptuysa oyuncunun kaldığı yer ve konvoyu.
@@ -39,7 +40,7 @@ export class Link {
   spot() { if (!this.online || !this.room) return String(meet.at?.room || 1); meet.at = { room: this.room, seat: null }; return `${this.room}-${this.id}`; }
   // Her karede çağrılır: yönü bildirir (değişince en çok saniyede on, değişmese de saniyede bir), cihazdaki alanı yürütür.
   step(dt, a, now, turbo = false) {
-    if (this.field) { if (this.url && meet.at && !this.ws && !this.shut) { this.tried ||= now; if (now - this.tried > RETRY) { this.tried = now; this.dial(); } } this.field.steer(this.me, a, turbo); this.late = Math.min(.3, this.late + dt); while (this.late >= TICK && this.field) { this.late -= TICK; this.field.step(TICK); this.hear(this.world.unpack(this.world.pack(this.field)(this.me))); } return; }
+    if (this.field) { if (this.url && !this.ws && !this.shut) { this.tried ||= now; if (now - this.tried > RETRY * (meet.at ? 1 : 2 ** Math.min(3, this.tries))) { this.tried = now; this.tries++; this.dial(); } } this.field.steer(this.me, a, turbo); this.late = Math.min(.3, this.late + dt); while (this.late >= TICK && this.field) { this.late -= TICK; this.field.step(TICK); this.hear(this.world.unpack(this.world.pack(this.field)(this.me))); } return; }
     if (this.ws?.readyState !== 1) return; const key = a == null ? null : turbo, turn = this.was === undefined || (a == null) !== (this.was == null) || key !== this.key ? 9 : a == null ? 0 : Math.abs(Math.atan2(Math.sin(a - this.was), Math.cos(a - this.was)));
     if (now - this.sent > (turn > .05 ? 100 : 1000)) { this.sent = now; this.was = a; this.key = key; this.ws.send(say(a, turbo && this.fast)); }
   }

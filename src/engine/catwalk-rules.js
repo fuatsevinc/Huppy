@@ -1,7 +1,9 @@
 // Robot Defilesi'nin kuralları: hangi yere ne giyilir, rafta hangi parçalar durur, kaç puan eder. Çizim yoktur, testler doğrudan kullanır.
 // Parçalar robot tasarımının kendi parçalarıdır (src/data/kostum.js); burada hepsi açıktır, hiçbir şey alınmaz.
 import { BACK, HEAD, SUIT, TRIM, write } from '../data/kostum.js';
-export const ROWS = ['bas', 'kiyafet', 'sirt', 'renk'], NAMES = { bas: HEAD.map(h => h[0]).filter(h => h !== 'yok'), kiyafet: SUIT.map(h => h[0]).filter(h => h !== 'yok'), sirt: BACK.map(h => h[0]).filter(h => h !== 'canta'), renk: TRIM };
+// Rafta yalnızca resmi (df-*) çizilmiş parçalar durur; kostum.js listelerinde 'ari' ve sonrası mağazanın hayvan ve renk kostümleridir, burada yoktur.
+const drawn = (list, none) => list.slice(0, list.findIndex(h => h[0] === 'ari')).map(h => h[0]).filter(h => h !== none);
+export const ROWS = ['bas', 'kiyafet', 'sirt', 'renk'], NAMES = { bas: drawn(HEAD, 'yok'), kiyafet: drawn(SUIT, 'yok'), sirt: drawn(BACK, 'canta'), renk: TRIM };
 // Yer: her rafta yakışanlar. near: yanlış sayılması haksız olacak parçalar, o yerde rafa hiç konmaz.
 export const PLACES = {
   korsan: { bas: ['korsan'], kiyafet: ['cizgili'], near: [] },

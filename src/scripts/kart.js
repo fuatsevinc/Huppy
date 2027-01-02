@@ -1,7 +1,7 @@
 // Oyuncu kartı sayfası. Kayıt ve kurallar: oyuncu.js. Ad ekrana yalnızca textContent ile yazılır.
 import { players, need, levelOf, badges, clean, purse, MAX, OWN } from './oyuncu.js';
 import { drop, keep, portrait } from './robotum.js';
-import { missing, read, valid, write, itemId, price, level, setLevel } from '../data/kostum.js';
+import { missing, read, valid, write, itemId, price, level, setLevel, WORN } from '../data/kostum.js';
 import { leave, seats } from './rekor.js';
 import { fill } from '../i18n/oyun.js';
 const $ = id => document.getElementById(id), T = $('icerik').dataset, faces = JSON.parse($('kartim').dataset.yuz), form = $('ac'), go = form.querySelector('.btn'); let editing = null;
@@ -10,7 +10,7 @@ const bar = (el, f) => { el.querySelector('.bar i').style.width = `${Math.round(
 
 function show() {
   const c = players.mine, all = players.list; $('kart').hidden = !c; $('oyuncular').hidden = !c; $('rozetler').hidden = !c; $('emin').hidden = true; if (!c) open(null);
-  const now = players.card;
+  const now = players.card; shop(c);
   if (c) {
     const n = levelOf(c.puan), from = need(n), to = need(n + 1); portrait($('yuz'), c, faces); $('adi').textContent = c.ad; $('seviye').textContent = fill(T.seviye, { n }); $('kalan').textContent = fill(T.daha, { n: n + 1, p: nf.format(to - c.puan) }); bar($('kart'), (c.puan - from) / (to - from));
     $('puan').textContent = nf.format(c.puan); $('yildiz').textContent = nf.format(Object.values(c.yildiz).reduce((a, b) => a + b, 0)); $('gecilen').textContent = nf.format(Object.values(c.bolum).reduce((a, b) => a + b, 0));
@@ -22,6 +22,13 @@ function show() {
   const done = li => now.bolum[li.dataset.key] || 0, rank = li => done(li) >= 10 ? -1 : done(li);
   rows.slice().sort((a, b) => rank(b) - rank(a)).forEach((li, i) => { const n = done(li), goals = li.dataset.puan.split(' '); li.hidden = i > 5; li.querySelector('small').textContent = n >= 10 ? T.tamam : fill(T.hedef, { n: n + 1, p: goals[n] }); bar(li, n / 10); li.parentNode.append(li); });
 }
+// Kıyafet mağazası: hazır kostümler fiyatı ve kilidiyle kartın hemen altında durur. Dokununca tasarım ekranı o kostümle açılır.
+const M = $('magaza'), goods = [...M.querySelectorAll('[data-kostum]')].map(b => ({ b, set: JSON.parse(b.dataset.kostum) }));
+function shop(c) {
+  $('cuzdan').hidden = !c; if (c) $('cuzdan').textContent = fill(M.dataset.puan, { n: nf.format(purse(c)) }); const lv = c ? levelOf(c.puan) : 1, worn = c?.robot ? read(c.robot) : null;
+  for (const { b, set } of goods) { const { cost, level: at } = missing(set, c?.dolap || []), on = !!worn && WORN.every(k => worn[k] === set[k]), shut = cost > 0 && at > lv; b.classList.toggle('kilitli', shut); b.classList.toggle('alinir', !!c && cost > 0 && !shut && cost <= purse(c)); b.classList.toggle('giyili', on); b.querySelector('small').textContent = on ? M.dataset.giyili : cost ? `★ ${nf.format(cost)}` : '✓'; b.querySelector('i').textContent = shut ? fill(T.seviye, { n: at }) : ''; }
+}
+M.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (!players.mine) { open(null); $('ad').focus(); return; } tab = 'hazir'; design(b.dataset.kostum ? JSON.parse(b.dataset.kostum) : null); });
 const changed = () => { show(); dispatchEvent(new Event('huppio-kart')); };
 function open(c) { editing = c; shut(); form.hidden = false; $('kendi').hidden = !c?.robot; if (c?.robot) portrait($('kendi').lastElementChild, { ...c, yuz: OWN }, faces); $('ad').value = c?.ad || ''; form.querySelector(`[value="${c?.yuz || Object.keys(faces)[0]}"]`).checked = true; go.textContent = c ? go.dataset.duzenle : go.dataset.yeni; $('vazgec').hidden = !players.mine; }
 function close() { form.hidden = true; $('durum').textContent = ''; }
@@ -46,16 +53,16 @@ function shelf() {
 }
 // Küçük resimler sırayla çizilir ki düğmeler takılmasın.
 async function icons() { const turn = drawn = {}; for (const b of all(`[data-raf="${tab}"] button`)) { const c = b.querySelector('canvas'); if (!c || c.dataset.ok) continue; await new Promise(requestAnimationFrame); if (turn !== drawn || !bench) return; bench.icons.draw(c, write(b.dataset.hazir ? JSON.parse(b.dataset.hazir) : { [b.dataset.parca]: +b.dataset.no }), b.dataset.parca || 'hazir'); c.dataset.ok = 1; } }
-async function design() {
-  close(); $('hazirim').textContent = ''; tell(''); look = read(players.mine.robot); A.hidden = false; A.style.setProperty('--ust', `${document.querySelector('header').offsetHeight}px`); shelf(); A.scrollIntoView({ block: 'start' });
+async function design(start) {
+  close(); $('hazirim').textContent = ''; tell(''); look = start || read(players.mine.robot); M.hidden = true; A.hidden = false; A.style.setProperty('--ust', `${document.querySelector('header').offsetHeight}px`); shelf(); A.scrollIntoView({ block: 'start' });
   try { const m = await import('../engine/atolye3d.js'); if (A.hidden) return; bench ||= { bake: m.bake, view: new m.Atolye(A.querySelector('canvas')), icons: new m.Icons() }; bench.view.show(write(look), tab === 'sirt'); bench.view.start(); icons(); } catch (e) { console.error(e); tell(D.yok); }
 }
-function shut() { if (A.hidden) return; A.hidden = true; drawn = null; bench?.view.stop(); }
+function shut() { if (A.hidden) return; A.hidden = true; M.hidden = false; drawn = null; bench?.view.stop(); }
 A.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; if (b.dataset.sekme) tab = b.dataset.sekme; else if (b.dataset.hazir || b.dataset.parca) look = lookOf(b); else return; tell(''); shelf(); bench?.view.show(write(look), tab === 'sirt'); if (b.dataset.sekme) icons(); });
-$('tasarla').onclick = design; $('kapat').onclick = () => { shut(); $('tasarla').focus(); };
+$('tasarla').onclick = () => design(); $('kapat').onclick = () => { shut(); $('tasarla').focus(); };
 $('giydir').onclick = async () => {
   const { id } = players.mine, code = valid(write(look)); busy = true; shelf(); let shots = null; if (code && bench) try { shots = await bench.bake(code); } catch (e) { console.error(e); }   // resim çıkmazsa üç boyutlu oyunlarda yine kendi robotu görünür
   busy = false; if (!players.dress(id, code)) { tell(D.olmadi); shelf(); return; } if (shots) await keep(id, code, shots); else await drop(id); shut(); changed(); $('hazirim').textContent = D.oldu; $('kart').scrollIntoView({ block: 'nearest' }); $('tasarla').focus();
 };
 addEventListener('pageshow', e => { if (e.persisted) show(); });
-form.hidden = true; show();
+form.hidden = true; show(); if (location.hash === '#magaza') M.scrollIntoView({ block: 'start' });
