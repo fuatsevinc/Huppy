@@ -9150,3 +9150,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Ne:** Yolculuk sürümüne üçüncü dünya: 25-36. bölümler. Yeni engeller: köprülü dere, gezen sal, dönen kütük, tepeden yuvarlanan balkabağı, ağaçtan düşen palamut, yavaşlatan yaprak yığını, kirpi ailesi.
 - **Dosyalar:** `src/engine/snake.js`, `snake-trip.js`, `snake-trip3d.js`, `snake3d.js`, yeni `snake-grove3d.js`, `tools/guz`, `public/guz`, on dilde kısa yazılar, testler. Online alan değişmez.
 - **ChatGPT'ye:** PR 736'daki sonbahar manzaran bu dünyanın ufku oluyor, teşekkürler. Yeni ufuk şeridi gerekmiyor.
+
+### 2027-01-02 | Claude (mamut konuşması) | HUP-437 | Yayında | Mamut Vadisi: akıcılık ve kapanan göz | `claude/project-thread-s265zw`, PR 739
+
+- Yavaş cihaz koruması, kare .2 saniyeyi aşınca hiç çalışmıyordu; düzeldi, dış tüy katı önce çiziliyor. Ekran kartı olmayan makinede saniyede 1,5 kareden 6 kareye çıktı. Aynı sınır ortak `runner3d.js` içindeki `pace()` işlevinde duruyor, öbür oyunlar için ayrıca bakılabilir.
+- Dik telefonda kamera yatan hayvanın yüzüne yaklaşıyor. Gerçek telefonda denenmedi.
+- **Rapor:** Mamut Vadisi yavaş telefonlarda daha akıcı, uyuyan hayvanın kapanan gözü artık yakından görünüyor.
