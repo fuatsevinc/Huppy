@@ -353,6 +353,14 @@ const jobs = {
     await p.waitForFunction(() => window.__app.game.shots?.[0]?.t > -1.8, null, { timeout: 40000 }); const W = texts('tr').play.keeperSay; assert.deepEqual(await p.evaluate(() => [window.__app.game.half, window.__app.game.keeper_.talk.words[0]]), [true, W.ready[0]]); await shot(p, 'kaleci-yan');
     await p.waitForFunction(() => window.__app.game.keeper_.marks.length, null, { timeout: 20000 }); assert.equal(got.filter(c => c === 200).length, Object.values(W).flat().length, 'kayıtlar inmedi: ' + got); assert.deepEqual(p.outside, []); await p.context().close();
   },
+  // Sahte kamera hep yatay görüntü verir; dik telefonun kamerası burada bir tuvalden gelir.
+  async 'kaleci dik telefonda ayaklar kenardayken başlar, telefon dönünce sürer'() {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ['camera', 'microphone'] }), p = await ctx.newPage(); watch(p, 'kaleci dik');
+    await p.addInitScript(() => { const c = window.cam = document.createElement('canvas'), x = c.getContext('2d'); c.width = 720; c.height = 1280; setInterval(() => { x.fillStyle = '#7d8b95'; x.fillRect(0, 0, c.width, c.height); }, 33); navigator.mediaDevices.getUserMedia = async () => c.captureStream(30); });
+    const stand = (w, h, S, hip) => p.evaluate(([w, h, l]) => { window.cam.width = w; window.cam.height = h; window.__app.poser.detectForVideo = () => ({ landmarks: [l] }); }, [w, h, bodyAt({ ar: 60, fr: 120, al: 50, fl: 100 }, w / 2, hip, S).map(o => ({ x: o.x / w, y: o.y / h, visibility: o.y > h * 1.02 ? .1 : 1 }))]), flying = () => p.waitForFunction(() => window.__app.game.shots?.[0]?.t > .3, null, { timeout: 40000 });
+    await p.goto(URL_ + '/tr/oyun/kaleci/'); await start(p); await p.click('#modes [data-v=klasik]'); await stand(720, 1280, 1000, 730); await flying(); assert.deepEqual(await p.evaluate(() => [window.__app.game.W, window.__app.game.H]), [720, 1280]); await shot(p, 'kaleci-dik');
+    await stand(1280, 720, 1100, 700); await p.setViewportSize({ width: 844, height: 390 }); await p.waitForFunction(() => window.__app.game.W === 1280); await flying(); await shot(p, 'kaleci-dondu'); await ctx.close();
+  },
   // Kural testleri sahte ses kullanır ve oyun ses hatasını yutar; bu yüzden sesler burada gerçek motorla çalınıp ölçülür.
   async 'sesler: her çalgı gerçek ses motorunda hatasız çalar ve duyulur'() {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }), p = await ctx.newPage(); watch(p, 'sesler'); await p.goto(URL_ + '/tr/oyun/hava-gitari/'); await p.click('#go2'); await p.waitForSelector('#modes button'); await p.click('#modes [data-v=serbest]'); await p.waitForFunction(() => window.__app.game.sound?.ctx.state === 'running');

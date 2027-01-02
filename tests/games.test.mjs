@@ -408,7 +408,8 @@ test('oyun sürerken ayaklar kadrajdan çıkarsa oyun durur, can gitmez', () => 
   for (const id of ['kick', 'keeper', 'dodge', 'fight', 'pose']) {
     const g = new Game(id, 1280, 720, null); let prev = null; const step = feet => { const p = bodyAt({}, X, HIP, S); if (!feet) for (const i of [27, 28, 29, 30, 31, 32]) p[i].v = .05; g.body = { p, prev }; prev = p; g.update(.04, []); };
     for (let i = 0; i < 125; i++) step(true); assert.ok(g.t > 0, id); const { t, lives } = g; for (let i = 0; i < 250; i++) step(false);
-    assert.equal(g.t, t, id); assert.equal(g.lives, lives, id); assert.equal(g.ask, 'Geri çekil, ayakların görünsün', id); for (let i = 0; i < 40; i++) step(true); assert.ok(g.t > t || g.over, id + ' sürmeli');
+    // Kaleci ellerle de oynanır: ayaklar kaybolunca birkaç saniye daha sürer, sonra o da durur.
+    if (id === 'keeper') assert.ok(g.t - t < 2.7, `${g.t - t}`); else assert.equal(g.t, t, id); assert.equal(g.lives, lives, id); assert.equal(g.ask, 'Geri çekil, ayakların görünsün', id); const held = g.t; for (let i = 0; i < 40; i++) step(true); assert.ok(g.t > held || g.over, id + ' sürmeli');
   }
 });
 test('ekran dönünce her oyunda puan, can ve süre korunur, oyun sürer', () => {
@@ -4718,12 +4719,29 @@ test('kaleci: robot her şuttan önce uyarır, sözü bitmeden yeni uyarı gelme
 test('kaleci: ayaklar kadraja sığmıyorsa yalnızca ellerle oynanır', () => {
   for (const [W, H, s] of [[1280, 720, 1000], [1280, 590, 900], [720, 1280, 1700]]) {
     const g = new Game('keeper', W, H, null, { mode: 'klasik' }), p = bodyAt({}, W / 2, H * .22 + s * .45, s), hip = { x: W / 2, y: p[23].y }; if (p[23].y > H) p[23].v = p[24].v = .1; const go = (b, n) => { for (let i = 0; i < n; i++) { g.body = b && { p: b, prev: b }; g.update(.04, []); } };
-    go(p, 50); assert.equal(g.ask, p[23].v > .5 ? 'Geri çekil, ayakların görünsün' : 'Kameranın karşısına geç'); assert.ok(!g.half); go(p, 120); assert.ok(g.half && g.keeper_ && g.t > 0, `${W}x${H}`);
-    for (let i = 0; i < 60; i++) { const o = g.keeperAim(KEEPER.klasik, hip), R = g.S * KEEPER.klasik.reach, own = [...p]; assert.ok(o.y < H * .9 && o.y > 0 && o.x > 0 && o.x < W, `${W}x${H} ${o.y}`); own[19] = { ...p[19], x: o.x, y: o.y }; assert.ok(g.keeperBlocks(o, own, hip, R)); }
+    go(p, 50); assert.equal(g.ask, 'Geri çekil, ayakların görünsün'); assert.ok(!g.half); go(p, 120); assert.ok(g.half && g.keeper_ && g.t > 0, `${W}x${H}`);
+    for (let i = 0; i < 60; i++) { const o = g.keeperAim(KEEPER.klasik, hip), R = g.keeperUnit() * KEEPER.klasik.reach, own = [...p]; assert.ok(o.y < H * .9 && o.y > 0 && o.x > 0 && o.x < W, `${W}x${H} ${o.y}`); own[19] = { ...p[19], x: o.x, y: o.y }; assert.ok(g.keeperBlocks(o, own, hip, R)); }
     const t = g.t; go(null, 50); assert.equal(g.ask, 'Seni göremiyorum, ekrana dön'); assert.ok(g.t - t < 1); go(p, 80); assert.equal(g.ask, ''); assert.ok(g.t > t);
   }
   // Ayaktayken başlayan oyuncu yaklaşırsa oyun kısa bir aradan sonra ellerle sürer.
   const g = new Game('keeper', 1280, 720, null, { mode: 'klasik' }), far = bodyAt({}, 640, 330, 430), near = bodyAt({}, 640, 610, 1000); const go = (b, n) => { for (let i = 0; i < n; i++) { g.body = { p: b, prev: b }; g.update(.04, []); } }; go(far, 130); assert.ok(!g.half && g.t > 0); const lives = g.lives; go(near, 60); assert.ok(!g.half); go(near, 30); assert.ok(g.half); assert.equal(g.lives, lives);
+});
+// HUP-438: dik telefonda ayak bileği kadrajın kenarındayken ya da telefon yukarı bakarken oyun hiç başlamıyordu.
+const stood = (W, H, S, hip) => { const p = bodyAt({}, W / 2, hip, S); for (const q of p) if (q.y > H * 1.02) q.v = .1; return p; };
+const feed = (g, n, f) => { for (let i = 0; i < n; i++) { const p = f(i); g.body = p && { p, prev: p }; g.update(.04, []); } };
+test('kaleci: dik telefonda ayaklar kenardayken, bir görünüp bir kaybolurken ve kamera yukarı bakarken de başlar', () => {
+  for (const [name, f] of [['kenarda', () => stood(720, 1280, 1000, 730)], ['titreyen', i => { const p = stood(720, 1280, 900, 770); if (i % 3) p[28].v = .2; return p; }], ['yukarı bakan', () => stood(720, 1280, 700, 1019)]]) {
+    const g = new Game('keeper', 720, 1280, null, { mode: 'klasik' }); feed(g, 250, f); assert.ok(g.t > 0, name);
+  }
+});
+test('kaleci: dik telefonda halka ve top ekranı kaplamaz, şut düğmelerin altına gelmez', () => {
+  for (const S of [900, 1400, 2000]) { const g = new Game('keeper', 720, 1280, null, { mode: 'klasik' }); feed(g, 190, () => stood(720, 1280, S, S === 900 ? 660 : 300 + S * .45)); assert.ok(g.t > 0); const K = g.keeperUnit(), R = KEEPER.klasik; assert.ok(K * R.reach < 720 * .2, `${S}: ${K * R.reach}`);
+    for (let i = 0; i < 80; i++) { const o = g.keeperSpot(R, { x: 360, y: g.base.hip }); assert.ok(o.y - K * .11 >= g.keeperClear(o.x) && o.y + K * .11 < 1280 * .87, `${S} ${o.y}`); } }
+});
+test('kaleci: ayak kadrajdan çıkınca oyun takılmaz; telefon dönünce çizim hata vermez; geri çekilen oyuncu yeniden ölçülür', () => {
+  const g = new Game('keeper', 720, 1280, null, { mode: 'klasik' }); feed(g, 130, () => stood(720, 1280, 900, 700)); assert.ok(!g.half); const t = g.t; feed(g, 50, () => stood(720, 1280, 1000, 800)); assert.ok(g.t - t > 1.9, `${g.t - t}`); assert.equal(g.ask, '');
+  feed(g, 120, () => stood(720, 1280, 2000, 1250)); assert.ok(g.half); const h = g.turned(1280, 720, {}); feed(h, 70, () => stood(1280, 720, 1100, 700)); assert.ok(h.half && h.keeper_); assert.deepEqual(h.nets, [], 'çizim uçan topları arar');
+  const S = g.S; feed(g, 90, () => stood(720, 1280, 800, 700)); assert.ok(g.S < S * .7, `${S} ${g.S}`);
 });
 const shot = (g, o = {}) => { const s = { x: g.W / 2 + g.S * .45, y: g.base.hip - g.S * .3, sx: g.W / 2, sy: g.goal().t + g.S * .2, t: 0, T: .6, a: 0, gold: false, curve: 0, ...o }; g.shots.push(s); return s; };
 
@@ -4742,7 +4760,7 @@ test('kaleci: kıpırdamadan duran oyuncu emeksiz kurtaramaz, dik telefonda yak�
   const stand = { rest: { ar: 15, fr: 10, al: 15, fl: 10, tr: 5, tl: 5 }, open: { ar: 95, fr: 95, al: 95, fl: 95, tr: 14, tl: 14 } };
   for (const [W, H, tall] of [[1280, 720, .5], [1280, 720, .85], [390, 844, .45], [390, 844, .8], [768, 1024, .7]]) for (const mode of Object.keys(KEEPER)) for (const [k, q] of Object.entries(stand)) {
     const g = new Game('keeper', W, H, null, { mode }), s = H * tall, p = bodyAt(q, W / 2, H * .95 - s * .55, s), own = [...p]; const step = b => { g.body = { p: b, prev: b }; g.update(1 / 30, []); }; for (let i = 0; i < 90 && !g.keeper_; i++) step(p); if (k === 'open' && !g.keeper_) continue;
-    let saved = 0; for (let i = 0; i < 60; i++) { const o = g.keeperAim(KEEPER[mode], { x: W / 2, y: g.base.hip }), hip = { x: W / 2, y: g.base.hip }; if (g.keeperBlocks(o, p, hip, g.S * KEEPER[mode].reach)) saved++; assert.ok(o.x > g.goal().l && o.x < g.goal().r && o.y >= g.keeperClear(o.x), `${W} ${tall} ${mode}`); own[19] = { ...p[19], x: o.x, y: o.y }; assert.ok(g.keeperBlocks(o, own, hip, g.S * KEEPER[mode].reach)); }
+    let saved = 0; for (let i = 0; i < 60; i++) { const o = g.keeperAim(KEEPER[mode], { x: W / 2, y: g.base.hip }), hip = { x: W / 2, y: g.base.hip }; if (g.keeperBlocks(o, p, hip, g.keeperUnit() * KEEPER[mode].reach)) saved++; assert.ok(o.x > g.goal().l && o.x < g.goal().r && o.y >= g.keeperClear(o.x), `${W} ${tall} ${mode}`); own[19] = { ...p[19], x: o.x, y: o.y }; assert.ok(g.keeperBlocks(o, own, hip, g.keeperUnit() * KEEPER[mode].reach)); }
     assert.ok(saved <= 3, `${W}x${H} ${tall} ${mode} ${k}: ${saved}`);
   }
 });

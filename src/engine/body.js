@@ -50,22 +50,26 @@ Object.assign(Game.prototype, {
     const seen = b && b[11].v > .5 && b[12].v > .5 && b[23].v > .5 && b[24].v > .5; const standing = seen && [27, 28].some(i => b[i].v > .4 && b[i].y < this.H * 1.02);
     if (this.half) return this.fitHalf(b, dt);
     // Oyun sürerken en az bir ayak görünmeli; yoksa puan ve can tahminle değişirdi.
-    this.lost = standing ? 0 : (this.lost || 0) + dt;
-    if (this.def.half && !this.touch && !this.over) { const S = standing || !this.base && this.held > 0 ? 0 : this.halfSize(b); this.close = S ? (this.close || 0) + dt : 0; if (this.close > CLOSE) { this.startHalf(b, S); return false; } }
-    if (this.base) { const was = this.ask; this.ask = this.lost > .7 ? seen ? T.bodyFeet : T.bodyLost : ''; if (was && !this.ask) this.hold(1); if (standing && this.wait > 0) this.measure(b, .1); return !!standing; }
-    if (this.touch) { this.measure(b, 1); return true; } const { W, H } = this, head = seen && b[0].y > H * .03, feet = seen && b[27].v > .4 && b[28].v > .4 && Math.max(b[27].y, b[28].y) < H * .985, x = seen ? mid(b[23], b[24]).x : 0;
-    this.ask = !seen ? T.bodyFront : !feet ? T.bodyFeet : !head ? T.bodyHead : x < W * .25 ? T.bodyRight : x > W * .75 ? T.bodyLeft : Math.max(b[27].y, b[28].y) - b[0].y < H * .3 ? T.bodyNear : T.bodyGood;
+    // Yalnızca ellerle de oynanan oyunda ayak bir an kadrajdan çıkınca oyun takılmaz: omuzlar göründükçe CLOSE kadar sürer, sonra ellerle oynamaya geçer ya da durur.
+    const near = this.def.half && !this.touch && b && [11, 12].every(i => b[i].v > .5), fine = standing || near && this.base && (this.feetless || 0) <= CLOSE; this.feetless = standing ? 0 : (this.feetless || 0) + dt; this.lost = fine ? 0 : (this.lost || 0) + dt;
+    // Süre, ayak bileği kadrajın kenarında bir görünüp bir kaybolurken sıfırlanmaz, yavaşça geri gider.
+    if (near) { const S = (this.base ? standing : this.held > 0) ? 0 : this.halfSize(b); this.close = S ? (this.close || 0) + dt : Math.max(0, (this.close || 0) - dt / 2); if (this.close > CLOSE) { this.startHalf(b, S); return false; } }
+    if (this.base) { const was = this.ask; this.ask = this.lost > .7 ? seen ? T.bodyFeet : T.bodyLost : ''; if (was && !this.ask) this.hold(1); if (standing && this.wait > 0) this.measure(b, .1); return !!fine; }
+    if (this.touch) { this.measure(b, 1); return true; } const { W, H } = this, head = seen && b[0].y > H * .03, feet = seen && b[27].v > .4 && b[28].v > .4 && Math.max(b[27].y, b[28].y) < H * .985, x = seen ? mid(b[23], b[24]).x : near ? mid(b[11], b[12]).x : 0;
+    this.ask = !seen && !near ? T.bodyFront : !seen && x < W * .25 ? T.bodyRight : !seen && x > W * .75 ? T.bodyLeft : !feet ? T.bodyFeet : !head ? T.bodyHead : x < W * .25 ? T.bodyRight : x > W * .75 ? T.bodyLeft : Math.max(b[27].y, b[28].y) - b[0].y < H * .3 ? T.bodyNear : T.bodyGood;
     this.held = this.ask === T.bodyGood ? (this.held || 0) + dt : 0; if (this.held > .8) { this.measure(b, 1); this.ask = ''; } return false;
   },
   // Yan duran telefon az yükseklik görür: dar odada ayaklar hiç sığmaz. def.half yazan oyun, baş ve omuzlar görünüyorsa biraz bekleyip yalnızca ellerle başlar.
   // Döndürdüğü boydur; baş ya da omuzlar görünmüyorsa, oyuncu ortada değilse ya da ekrana yapışıksa 0.
   halfSize(b) {
-    const { W, H } = this; if (!b || [11, 12].some(i => b[i].v <= .5) || b[0].y < H * .03 || b[0].y > H * .6) return 0; const x = mid(b[11], b[12]).x, hips = [23, 24].every(i => b[i].v > .5 && b[i].y < H);
-    const S = hips ? (mid(b[23], b[24]).y - b[0].y) / .45 : Math.hypot(b[11].x - b[12].x, b[11].y - b[12].y) / .22; return x < W * .25 || x > W * .75 || S < H * .6 || S > H * 2.4 ? 0 : Math.min(S, H * 1.2);
+    const { W, H, U } = this; if (!b || [11, 12].some(i => b[i].v <= .5) || b[0].y < H * .03 || b[0].y > H - U * .4) return 0; const x = mid(b[11], b[12]).x, hips = [23, 24].every(i => b[i].v > .5 && b[i].y < H);
+    const S = hips ? (mid(b[23], b[24]).y - b[0].y) / .45 : Math.hypot(b[11].x - b[12].x, b[11].y - b[12].y) / .22; return x < W * .25 || x > W * .75 || S < U * .6 || S > H * 2.4 ? 0 : Math.min(S, H * 1.2);
   },
-  startHalf(b, S) { const nose = b[0].y; this.half = true; this.base = { nose, hip: nose + S * .45, foot: nose + S, S }; this.S = S; this.floor = Math.min(this.H * .99, nose + S * 1.05); this.ask = ''; this.lost = this.close = 0; this.shots = []; this.hold(1); },
+  startHalf(b, S) { const nose = b[0].y; this.half = true; this.base = { nose, hip: nose + S * .45, foot: nose + S, S }; this.S = S; this.floor = Math.min(this.H * .99, nose + S * 1.05); this.ask = ''; this.lost = this.close = 0; this.shots = []; this.nets = []; this.hold(1); },
   fitHalf(b, dt) {
-    const seen = !!b && [11, 12].every(i => b[i].v > .5), was = this.ask; this.lost = seen ? 0 : this.lost + dt; this.ask = this.lost > .7 ? T.bodyLost : ''; if (was && !this.ask) this.hold(1); return seen;
+    const seen = !!b && [11, 12].every(i => b[i].v > .5), was = this.ask; this.lost = seen ? 0 : this.lost + dt; this.ask = this.lost > .7 ? T.bodyLost : ''; if (was && !this.ask) this.hold(1);
+    // Telefonu bırakıp geri çekilen ya da iyice yaklaşan oyuncu yeniden ölçülür; yoksa kale ve top eski yerine göre kalırdı.
+    const S = this.halfSize(b); this.drift = S && Math.abs(S / this.S - 1) > .3 ? (this.drift || 0) + dt : 0; if (this.drift > CLOSE) { this.drift = 0; this.startHalf(b, S); return false; } return seen;
   },
   // Ayakta duruşun ölçüsü: boy, bel ve baş yüksekliği, zemin.
   measure(b, k) {
