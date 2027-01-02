@@ -140,6 +140,7 @@ import './surf.js';
 import './den.js';
 import './mammoth.js';
 import './hamlet.js';
+import './twang.js';
 import './hopper.js';
 import './helix.js';
 import './climber.js';
@@ -212,7 +213,7 @@ import { paceOf, tuneOf } from './sfx.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';
 import { KUKLA } from './kukla.js';
-import { drawFront } from './hand.js';
+import { drawFront } from './hand.js'; import { drawGlove } from './glove.js';
 import { handAt } from './hand.js';
 import { Touch, TOUCH, backdrop } from './touch.js';
 import { sticks } from './kol.js';
@@ -542,7 +543,7 @@ function playGame(now, dt) {
   const live = !touch && !choosing && !game.over, front = game.def.front && live, behind = game.def.behind && live, glass = game.def.glass && live;
   // Piyanoda ve Robot odaları'nda (glass) el yarı saydamdır: hem parmaklar hem altındaki tuşlar ya da kareler görünür.
   game.handsBehind = behind ? x => { drawFront(x, frame, seenHands(), W, H); if (hudInVideo) x.drawImage(hud, 0, 0); } : null;
-  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front && !behind) ox.drawImage(hud, 0, 0); } if (!choosing) { game.draw(ox, dt); if (game.kol && !game.over) touch?.stick.draw(ox, game); } if (front) { drawFront(ox, frame, seenHands(), W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (glass) { ox.globalAlpha = .5; drawFront(ox, frame, seenHands(), W, H); ox.globalAlpha = 1; } if (front || behind || glass) game[mode + 'Front']?.(ox, tracks); if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps' && game.id !== 'sling' && game.id !== 'angles' && game.id !== 'sketch' && game.id !== 'organs' && game.id !== 'syllables' && game.id !== 'story' && game.id !== 'typo' && game.id !== 'station' && game.id !== 'timetrip' && game.id !== 'eyes' && game.id !== 'checkers' && game.id !== 'chess' && game.id !== 'depot' && game.id !== 'snake' && game.id !== 'cubes' && game.id !== 'harvest' && game.id !== 'four' && game.id !== 'pour' && game.id !== 'vines' && game.id !== 'hoses' && game.id !== 'hogs' && game.id !== 'lantern' && game.id !== 'yarn' && game.id !== 'panes' && game.id !== 'iq' && game.id !== 'jigsaw' && game.id !== 'globe' && game.id !== 'tiles' && game.id !== 'seasons' && game.id !== 'sudoku' && game.id !== 'blocks' && game.id !== 'tower' && game.id !== 'cargo' && game.id !== 'merge' && game.id !== 'flight' && game.id !== 'crawl' && !WILD.includes(game.id)) touch.drawPoints(ox, tracks, U);
+  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare || game.def.glove) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front && !behind) ox.drawImage(hud, 0, 0); } if (!choosing) { game.draw(ox, dt); if (game.kol && !game.over) touch?.stick.draw(ox, game); } if (front) { drawFront(ox, frame, seenHands(), W, H); if (game.def.glove) drawGlove(ox, seenHands(), W, H, game.glove_?.() || { clock: game.clock }); else if (hudInVideo) ox.drawImage(hud, 0, 0); } if (glass) { ox.globalAlpha = .5; drawFront(ox, frame, seenHands(), W, H); ox.globalAlpha = 1; } if (front || behind || glass) game[mode + 'Front']?.(ox, tracks); if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps' && game.id !== 'sling' && game.id !== 'angles' && game.id !== 'sketch' && game.id !== 'organs' && game.id !== 'syllables' && game.id !== 'story' && game.id !== 'typo' && game.id !== 'station' && game.id !== 'timetrip' && game.id !== 'eyes' && game.id !== 'checkers' && game.id !== 'chess' && game.id !== 'depot' && game.id !== 'snake' && game.id !== 'cubes' && game.id !== 'harvest' && game.id !== 'four' && game.id !== 'pour' && game.id !== 'vines' && game.id !== 'hoses' && game.id !== 'hogs' && game.id !== 'lantern' && game.id !== 'yarn' && game.id !== 'panes' && game.id !== 'iq' && game.id !== 'jigsaw' && game.id !== 'globe' && game.id !== 'tiles' && game.id !== 'seasons' && game.id !== 'sudoku' && game.id !== 'blocks' && game.id !== 'tower' && game.id !== 'cargo' && game.id !== 'merge' && game.id !== 'flight' && game.id !== 'crawl' && !WILD.includes(game.id)) touch.drawPoints(ox, tracks, U);
   // Oyun biterken havada olan el düğmeye yanlışlıkla basmasın diye düğmeler biraz sonra çıkar.
   $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3 || day?.at === 'son' && !$('yaris').hidden; settle(); $('meydan').hidden = !game.globeCode?.(); $('near').hidden = !nearList().length; finishFrame(now);
   // Hayvan hikâyelerinde sıradaki bölüm kendiliğinden gelir; düğme ve yeniden oynama onu izler.

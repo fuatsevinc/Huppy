@@ -185,6 +185,7 @@ export const scenes = {
   pinball: ['#5a2fc8','#1f4fb4','tilt-top robot-merhaba'],
   billiard: ['#6b3a28','#3a1d18','bilardo-top robot-merhaba'],
   mammoth: ['#8fc1ee','#3f74b8','mamut robot-merhaba'],
+  twang: ['#ffb36a','#8a4526','parmak-yayi robot-merhaba'],
   hamlet: ['#c98a52','#7a4526','koy robot-merhaba'],
   archer: ['#7ec9ee','#4f9a3c','yay-hedef robot-merhaba'],
   angler: ['#1a7fb0','#0d2f5c','olta-balik robot-merhaba'],
@@ -1081,6 +1082,13 @@ export function paint(ctx, id, time, target) {
       x.fillStyle='#8a4f2a'; x.beginPath(); x.roundRect(4,30,92,62,8); x.fill(); x.fillStyle='#12805c'; x.beginPath(); x.roundRect(11,37,78,48,3); x.fill(); x.fillStyle='#0b0a0d'; for(const X of [12,50,88]) for(const Y of [37,85]){ x.beginPath(); x.arc(X,Y,5.4,0,7); x.fill(); }
       const pull=p<.3?p/.3:p<.34?1-(p-.3)/.04:0, a=p<.34?0:Math.min(1,(p-.34)/.14), b=p<.48?0:Math.min(1,(p-.48)/.22), e=b*(2-b); ball(70,74,'#2f7fe8'); ball(34,48,'#ffc928'); if(b<1) ball(60+27*e,54-16*e,'#ee3f34'); ball(28+24*a+3*e,66-8*a,'#ffffff');
       if(p<.5){ x.strokeStyle='#edc98c'; x.lineWidth=2; x.beginPath(); x.moveTo(21-pull*9,68.4+pull*3); x.lineTo(-8-pull*9,78+pull*3); x.stroke(); } draw(b>=1?'robot-sevinc':'robot-merhaba',24,20+Math.sin(time*2)*.6,28); break;
+    }
+    case 'twang': {
+      // İp iki parmağın arasında gerilir, ışık oku uçar, kanatlı yıldızlara dağılır.
+      x.fillStyle='#8a4f2a'; x.beginPath(); x.moveTo(16,40); x.lineTo(84,40); x.lineTo(97,90); x.lineTo(3,90); x.closePath(); x.fill(); x.fillStyle='#6fb53e'; x.beginPath(); x.moveTo(19,42); x.lineTo(81,42); x.lineTo(92,85); x.lineTo(8,85); x.closePath(); x.fill(); x.fillStyle='#c9a468'; x.beginPath(); x.moveTo(47,42); x.lineTo(53,42); x.lineTo(60,85); x.lineTo(40,85); x.closePath(); x.fill();
+      const k=time%3/3, pull=k<.5?Math.min(1,k/.35):0, fly=k<.5?0:Math.min(1,(k-.5)/.14), hit=k>.64, tx=66+Math.sin(time*1.6)*3, ty=27+Math.sin(time*3)*2.5; if(!hit) draw('parmak-yayi',tx,ty,36,Math.sin(time*5)*.08); else { const u=(k-.64)/.36; x.globalAlpha=1-u; for(let i=0;i<9;i++) { const a=i*.7, d=6+u*24; x.fillStyle=i%2?'#ffe14a':'#c79bff'; x.beginPath(); x.arc(tx+Math.cos(a)*d,ty+Math.sin(a)*d,3.2*(1-u*.6),0,7); x.fill(); } x.globalAlpha=1; }
+      const ax=27, ay=56, bx=48, by=62, dx=.52, dy=-.85, mx=(ax+bx)/2, my=(ay+by)/2, px=mx-dx*18*pull, py=my-dy*18*pull; x.lineCap=x.lineJoin='round'; for(const [c,w] of [['#ffffff',8.4],['#232a4c',5.8]]) { x.strokeStyle=c; x.lineWidth=w; x.beginPath(); x.moveTo(26,92); x.lineTo(24,74); x.lineTo(ax,ay); x.moveTo(28,90); x.lineTo(40,78); x.lineTo(bx,by); x.stroke(); x.lineWidth=w+7; x.beginPath(); x.moveTo(27,95); x.lineTo(28,82); x.stroke(); }
+      for(const [c,w] of [['#ff7a2a66',5],['#ffb070',2.4],['#fff',1]]) { x.strokeStyle=c; x.lineWidth=w; x.beginPath(); x.moveTo(ax,ay); x.lineTo(px,py); x.lineTo(bx,by); x.stroke(); } const arrow=(X,Y)=>{ for(const [c,w] of [['#ffb03a88',6],['#ffe9a0',2.6]]) { x.strokeStyle=c; x.lineWidth=w; x.beginPath(); x.moveTo(X,Y); x.lineTo(X+dx*20,Y+dy*20); x.stroke(); } x.fillStyle='#ffd23a'; x.beginPath(); x.moveTo(X+dx*28,Y+dy*28); x.lineTo(X+dx*19-dy*4.5,Y+dy*19+dx*4.5); x.lineTo(X+dx*19+dy*4.5,Y+dy*19-dx*4.5); x.fill(); }; if(pull) arrow(px,py); else if(!hit) arrow(px+(tx-px-dx*20)*fly,py+(ty-py-dy*20)*fly); draw('robot-merhaba',84,74,24); break;
     }
     case 'hamlet': {
       // El, köylüyü tutup ağacın yanına taşır; köy evinin önünde odun birikir.
