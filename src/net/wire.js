@@ -16,11 +16,11 @@ export const called = b => b?.length >= 1 && b.length <= NAMED && b[0] === 4 ? R
 // Odadaki bütün adlar: [4, kaç kişi, (numara, uzunluk, ad)…]
 export const names = all => { const w = new Pen(256).u8(4).u8(all.size); for (const [id, name] of all) { const b = WORDS.encode(name).slice(0, NAMED - 1); w.u8(id).u8(b.length).raw(b); } return w.end(); };
 
-// Robot tasarımı (src/data/kostum.js): boş kod, bildiğimiz maskottur. Geçersiz kod boş sayılır.
-export const wear = code => new Uint8Array([5, ...WORDS.encode(valid(code))]);
-export const worn = b => b?.[0] === 5 && (b.length === 1 || b.length === 7) ? valid(READ.decode(b.slice(1))) : null;
-// Odadaki bütün tasarımlar: [5, kaç kişi, (numara, kod)…]
-export const looks = all => { const w = new Pen(256).u8(5).u8(all.size); for (const [id, code] of all) w.u8(id).raw(WORDS.encode(code)); return w.end(); };
+// Robot tasarımı (src/data/kostum.js): boş kod, bildiğimiz maskottur. Geçersiz kod boş sayılır. İnsan ve hayvan karakterin kodu dokuz karakterdir; onu bilmeyen sunucuya (who: false) yalnızca kıyafeti gider.
+export const wear = (code, who = true) => new Uint8Array([5, ...WORDS.encode(valid(who ? code : String(code || '').slice(0, 6)))]);
+export const worn = b => b?.[0] === 5 && (b.length === 1 || b.length === 7 || b.length === 10) ? valid(READ.decode(b.slice(1))) : null;
+// Odadaki bütün tasarımlar: [5, kaç kişi, (numara, altı karakter)…, kaç karakter, (numara, üç karakter)…]. Sondaki bölümü eski sayfa okumaz, robotu giyinik görür.
+export const looks = all => { const w = new Pen(256).u8(5).u8(all.size); for (const [id, code] of all) w.u8(id).raw(WORDS.encode(code.slice(0, 6))); const who = [...all].filter(([, c]) => c.length > 6); w.u8(who.length); for (const [id, code] of who) w.u8(id).raw(WORDS.encode(code.slice(6))); return w.end(); };
 
 export class Pen { constructor(n = 1024) { this.b = new Uint8Array(n); this.i = 0; } room(n) { if (this.i + n > this.b.length) { const b = new Uint8Array(Math.max(this.b.length * 2, this.i + n)); b.set(this.b); this.b = b; } } u8(v) { this.room(1); this.b[this.i++] = v; return this; } u16(v) { this.room(2); this.b[this.i++] = v >> 8 & 255; this.b[this.i++] = v & 255; return this; } raw(b) { this.room(b.length); this.b.set(b, this.i); this.i += b.length; return this; } end() { return this.b.slice(0, this.i); } }
 export class Eye { constructor(b) { this.b = b; this.i = 0; } u8() { if (this.i >= this.b.length) throw new RangeError('ileti kısa'); return this.b[this.i++]; } u16() { return this.u8() << 8 | this.u8(); } }
@@ -46,7 +46,7 @@ export function pack(field) {
 }
 export function unpack(b) {
   const r = new Eye(b), kind = r.u8(), at = () => ({ x: r.u16() / K, y: r.u16() / K }), list = () => Array.from({ length: r.u16() }, () => { const id = r.u16(); const p = at(), c = r.u8(); return { id, ...p, c: c & 7, v: c & 8 ? 2 : 1, ride: c >> 4 & 3 }; });
-  if (kind === 1) return { kind: 'hello', id: r.u8(), food: list() }; if (kind === 3) { const v = r.u8(); return { kind: 'rules', turbo: v > 0, v, room: r.u8() }; } if (kind === 4) return { kind: 'names', names: new Map(Array.from({ length: r.u8() }, () => [r.u8(), READ.decode(new Uint8Array(Array.from({ length: r.u8() }, () => r.u8())))])) }; if (kind === 5) return { kind: 'looks', looks: new Map(Array.from({ length: r.u8() }, () => [r.u8(), valid(READ.decode(new Uint8Array(Array.from({ length: 6 }, () => r.u8()))))])) }; if (kind !== 2) return null;
+  if (kind === 1) return { kind: 'hello', id: r.u8(), food: list() }; if (kind === 3) { const v = r.u8(); return { kind: 'rules', turbo: v > 0, v, room: r.u8() }; } if (kind === 4) return { kind: 'names', names: new Map(Array.from({ length: r.u8() }, () => [r.u8(), READ.decode(new Uint8Array(Array.from({ length: r.u8() }, () => r.u8())))])) }; if (kind === 5) { const text = n => READ.decode(new Uint8Array(Array.from({ length: n }, () => r.u8()))), all = new Map(Array.from({ length: r.u8() }, () => [r.u8(), text(6)])); if (r.i < b.length) for (let n = r.u8(); n--;) { const id = r.u8(), c = text(3); if (all.has(id)) all.set(id, all.get(id) + c); } return { kind: 'looks', looks: new Map([...all].map(([id, c]) => [id, valid(c)])) }; } if (kind !== 2) return null;
   const o = { kind: 'step', ms: r.u16(), got: r.u16(), falls: r.u8(), rank: r.u8(), add: list(), del: Array.from({ length: r.u16() }, () => r.u16()), people: r.u8(), total: r.u8(), top: [], map: [], near: [] };
   for (let i = 0; i < TOP; i++) { const t = { id: r.u8(), bot: r.u8() === 1, n: r.u16() }; if (t.id < SEATS) o.top.push(t); } for (let n = r.u8(); n--;) o.map.push({ id: r.u8(), bot: r.u8() === 1, x: r.u8() / 255 * SIZE, y: r.u8() / 255 * SIZE });
   for (let n = r.u8(); n--;) { const id = r.u8(), f = r.u8(), p = { id, bot: !!(f & 1), down: !!(f & 2), soft: !!(f & 4), turbo: !!(f & 8), ride: f >> 4 & 3, ends: !!(f & 64), n: r.u16(), ang: r.u16() / A - Math.PI, ...at(), cars: [] }; for (let k = r.u8(); k--;) p.cars.push(at()); o.near.push(p); } return o;

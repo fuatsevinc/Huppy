@@ -114,7 +114,7 @@ export class Robot {
   }
   // p: pose(), t: saniye. Elin yeri gövde uzayında verilir, dirsek kendiliğinden bükülür.
   set(p, t = 0, extra = {}) {
-    const r = this.root; r.position.set(p.x, p.y, p.z); r.rotation.set(p.pitch, p.yaw, p.roll, 'YXZ'); r.scale.setScalar(p.s); this.neck.rotation.set(p.hp, p.hy, p.hr, 'YXZ'); this.ant.rotation.z = Math.sin(t * 7) * .05 - p.roll * .5 - (extra.vx || 0); this.swirl.children.forEach((m, i) => { if (m.isMesh) m.rotation.y = t * (i % 2 ? -5 : 6) + i * 2; }); this.swirl.scale.setScalar(p.swirl * (1 + Math.sin(t * 9) * .03)); this.swirl.visible = p.swirl > .02;
+    const r = this.root; r.position.set(p.x, p.y, p.z); r.rotation.set(p.pitch, p.yaw, p.roll, 'YXZ'); r.scale.setScalar(p.s); this.neck.rotation.set(p.hp, p.hy, p.hr, 'YXZ'); this.ant.rotation.z = this.paint ? 0 : Math.sin(t * 7) * .05 - p.roll * .5 - (extra.vx || 0); this.swirl.children.forEach((m, i) => { if (m.isMesh) m.rotation.y = t * (i % 2 ? -5 : 6) + i * 2; }); this.swirl.scale.setScalar(p.swirl * (1 + Math.sin(t * 9) * .03)); this.swirl.visible = p.swirl > .02;
     const pulse = .5 + .5 * Math.sin(t * 4), lit = extra.lit ?? 1; this.antGlow.material.opacity = (.4 + .3 * pulse) * lit; this.bulb.material.emissiveIntensity = .15 + .75 * lit; this.chestGlow.material.opacity = .5 * lit;
     for (const k of ['R', 'L']) {
       const a = this.arm[k], to = V(...p[k]), d = to.clone().sub(a.sh); let l = d.length(); const max = a.L1 + a.L2 - .01; d.normalize(); if (l > max) l = max; if (l < .2) l = .2; const w = a.sh.clone().addScaledVector(d, l);
@@ -122,7 +122,7 @@ export class Robot {
       a.up.position.copy(a.sh); a.up.quaternion.setFromUnitVectors(y, el.clone().sub(a.sh).normalize()); a.lo.position.copy(el); const f = w.clone().sub(el).normalize(); a.lo.quaternion.setFromUnitVectors(y, f);
       const pn = V(...p[k + 'p']), z = pn.addScaledVector(f, -pn.dot(f)).normalize(), x = new THREE.Vector3().crossVectors(f, z); a.hand.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, f, z)); a.hand.position.copy(w); a.hand.rotateX(p[k + 'b'][0]); a.hand.rotateZ(p[k + 'b'][1]); a.hand.curl(p[k + 'c']);
     }
-    const f = extra.face || p.face, key = [f, ...p.look.map(v => v.toFixed(2)), (extra.blink || 0).toFixed(2), (extra.talk || 0).toFixed(2)].join(); if (key !== this.key) { this.key = key; drawFace(this.fx, f, { look: p.look, blink: extra.blink, talk: extra.talk, ink: this.light }); this.ftex.needsUpdate = true; } this.visor.material.emissiveIntensity = lit;
+    const f = extra.face || p.face, key = [f, ...p.look.map(v => v.toFixed(2)), (extra.blink || 0).toFixed(2), (extra.talk || 0).toFixed(2)].join(); if (key !== this.key) { this.key = key; (this.paint || drawFace)(this.fx, f, { look: p.look, blink: extra.blink, talk: extra.talk, ink: this.light }); this.ftex.needsUpdate = true; } this.visor.material.emissiveIntensity = lit;
   }
   // Aksesuar: ad → ilk kullanımda kurulur, sonra yalnızca gösterilir.
   wear(...names) { for (const n of names) if (!this.props[n]) { const { at, g } = PROPS[n](this); at.add(g); g.traverse(o => { if (o.isMesh && !o.material.toneMapped === false) o.castShadow = true; }); this.props[n] = g; } for (const n in this.props) this.props[n].visible = names.includes(n); }

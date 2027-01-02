@@ -44,7 +44,7 @@ export class Oda {
     const [client, ws] = Object.values(new WebSocketPair()), me = { ws, count: 0, named: 0, dressed: 0 }; ws.binaryType = 'arraybuffer'; ws.accept(); this.sockets.set(p.id, me);
     const out = () => this.out(p.id, me); ws.addEventListener('close', out); ws.addEventListener('error', out);
     ws.addEventListener('message', e => { if (++me.count > CHATTER) { this.out(p.id, me); return; } const b = typeof e.data === 'string' || e.data.byteLength > NAMED ? null : new Uint8Array(e.data), name = called(b); if (name != null && ++me.named <= RENAME) { this.call(p.id, me, name); return; } const look = worn(b); if (look != null && ++me.dressed <= RENAME) { this.wear(p.id, me, look); return; } const m = hear(b); if (m) this.field?.steer(p.id, m.a, m.turbo); else this.out(p.id, me); });
-    ws.send(new Uint8Array([...W.rules(+q.get('no') || 0), 1])); ws.send(W.hello(this.field, p.id)); if (this.names.size) ws.send(names(this.names)); if (this.looks.size) ws.send(looks(this.looks)); if (!this.clock) { this.last = Date.now(); this.late = 0; this.clock = setInterval(() => this.tick(), TICK * 1000); } return new Response(null, { status: 101, webSocket: client });
+    ws.send(new Uint8Array([...W.rules(+q.get('no') || 0), 2])); ws.send(W.hello(this.field, p.id)); if (this.names.size) ws.send(names(this.names)); if (this.looks.size) ws.send(looks(this.looks)); if (!this.clock) { this.last = Date.now(); this.late = 0; this.clock = setInterval(() => this.tick(), TICK * 1000); } return new Response(null, { status: 101, webSocket: client });
   }
   // Yarış odası: oyuncudan yalnızca puanı, hazır olduğu ve bitirdiği gelir.
   race(q) {

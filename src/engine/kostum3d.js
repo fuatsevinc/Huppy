@@ -1,6 +1,7 @@
 // Oyuncunun tasarladığı robotun üç boyutlu parçaları: başlıklar, kıyafetler, sırta takılanlar. Liste, fiyat ve kod biçimi src/data/kostum.js içindedir.
 // Aynı parçalar iki gövdeye oturur: koşan maskot (maskot3d.js) ve havada süzülen robot (tools/maskot/robot.js).
 import { BufferGeometry, CapsuleGeometry, CatmullRomCurve3, ConeGeometry, CylinderGeometry, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, Shape, SphereGeometry, TorusGeometry, TubeGeometry, Vector3 } from 'three';
+import { become, natural } from './karakter3d.js';
 import { BACK, BODY, HEAD, LIGHT, SUIT, TRIM, read, valid } from '../data/kostum.js';
 import { players } from '../scripts/oyuncu.js';
 import { PROPS, Robot, star } from '../../tools/maskot/robot.js';
@@ -9,10 +10,10 @@ const TAU = Math.PI * 2, V = (x, y, z = 0) => new Vector3(x, y, z), lerp = (a, b
 // Seçili karttaki tasarımın kodu; kart ya da tasarım yoksa boş yazı.
 export const mine = () => valid(players.mine?.robot);
 // Koddaki renkler, Robot ve Maskot'un beklediği biçimde.
-export function colors(code) { if (!valid(code)) return {}; const l = read(code); return { white: BODY[l.govde], teal: TRIM[l.renk], light: l.isik ? LIGHT[l.isik] : '' }; }
+export function colors(code) { if (!valid(code)) return {}; const l = read(code); return { white: BODY[l.govde], teal: TRIM[l.renk], light: l.isik && !l.karakter ? LIGHT[l.isik] : '' }; }
 
 // ---- yardımcılar
-class Kit {
+export class Kit {
   constructor(bot) { this.bot = bot; this.M = bot.M; this.mats = {}; }
   mat(c, o = {}) { const k = c + JSON.stringify(o); return this.mats[k] ||= new MeshPhysicalMaterial({ color: c === 'renk' ? this.M.teal.color : c, roughness: .45, clearcoat: .5, clearcoatRoughness: .2, side: DoubleSide, ...o }); }
   glow(c) { return this.mat(c, { emissive: c, emissiveIntensity: .75, roughness: .3 }); }
@@ -21,7 +22,7 @@ class Kit {
   add(g, geo, m, x = 0, y = 0, z = 0, r, s) { const o = new Mesh(geo, m); o.position.set(x, y, z); if (r) o.rotation.set(...r); if (s) typeof s === 'number' ? o.scale.setScalar(s) : o.scale.set(...s); o.castShadow = true; g.add(o); return o; }
 }
 // Gövdeyi saran kumaş: v0 boyundan, v1 kemere doğru; on(açı, v, pay) gövdenin yüzeyidir.
-function shell(on, v0, v1, off, a0 = 0, a1 = TAU, flare = null) {
+export function shell(on, v0, v1, off, a0 = 0, a1 = TAU, flare = null) {
   const n = Math.max(8, Math.round(44 * (a1 - a0) / TAU)), m = Math.max(3, Math.round(18 * (v1 - v0))), pos = [], idx = [];
   for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const a = lerp(a0, a1, i / n), t = j / m, p = on(a, lerp(v0, v1, t), off + (flare ? flare(t, a) : 0)); pos.push(p.x, p.y, p.z); }
   for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const p = j * (n + 1) + i, q = p + n + 1; idx.push(p, q, p + 1, p + 1, q, q + 1); }
@@ -29,14 +30,15 @@ function shell(on, v0, v1, off, a0 = 0, a1 = TAU, flare = null) {
 }
 const slab = (draw, depth, bevel = .03) => { const s = new Shape(); draw(s); return new ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 14 }).translate(0, 0, -depth / 2); };
 // Ucuna doğru incelen boru.
-function taper(pts, r, end = .05, n = 36, k = 14) {
+export function taper(pts, r, end = .05, n = 36, k = 14) {
   const c = new CatmullRomCurve3(pts), g = new TubeGeometry(c, n, r, k), p = g.attributes.position; for (let i = 0; i <= n; i++) { const o = c.getPointAt(i / n), s = lerp(1, end, (i / n) ** 1.2); for (let j = 0; j <= k; j++) { const q = i * (k + 1) + j; p.setXYZ(q, o.x + (p.getX(q) - o.x) * s, o.y + (p.getY(q) - o.y) * s, o.z + (p.getZ(q) - o.z) * s); } } g.computeVertexNormals(); return g;
 }
+const RX = 1, RY = .83, RZ = .9;
 // Kafayı arkadan da saran başlık: arkadan bakınca kim olduğu belli olsun. bant: kafanın t0-t1 arasındaki dilimi.
-const bant = (off, t0, t1, p0 = 0, p1 = TAU) => new SphereGeometry(1, 40, 12, p0, p1 - p0, t0, t1 - t0).scale(RX + off, RY + off, RZ + off);
+export const bant = (off, t0, t1, p0 = 0, p1 = TAU) => new SphereGeometry(1, 40, 12, p0, p1 - p0, t0, t1 - t0).scale(RX + off, RY + off, RZ + off);
 const hood = (k, g, c, off = .06) => { g.rotation.x = -.14; k.add(g, dome(off, 1.22), c); k.add(g, bant(off, 1.2, 2.4, Math.PI - .3, TAU + .3), c); };
 const RAINBOW = ['#ef2b3c', '#ff8a1c', '#ffd21f', '#2fb84a', '#1f7bff', '#8a35e8'];
-const RX = 1, RY = .83, RZ = .9, dome = (off, th) => new SphereGeometry(1, 44, 18, 0, TAU, 0, th).scale(RX + off, RY + off, RZ + off);
+export const dome = (off, th) => new SphereGeometry(1, 44, 18, 0, TAU, 0, th).scale(RX + off, RY + off, RZ + off);
 
 // ---- başlıklar: birim robotun kafasıdır, merkezi (0, 0, 0), yüzü +z. Anteni açıkta kalanlar BARE içindedir.
 const BARE = ['yok', 'kedi', 'kulaklik', 'cicek', 'cam', 'tac'];
@@ -110,10 +112,10 @@ const D = '#1d1a2b', SKIN = {
   tekboynuz: { u: '#ffffff', k: '#ffb3dc', b: '#ffffff', c: '#d9b8ff', e: '#ffffff', a: '#ff5fb0', s: '#ffcf3a', h: ['#ff5fb0', '#b06bff', '#4fc3ff'] }, buz: { u: '#3fa9f5', k: '#3fa9f5', b: '#2a7fd0', c: '#2a7fd0', e: '#c9f3ff', a: '#c9f3ff', s: '#3fa9f5', h: ['#c9f3ff'] },
 };
 // Uzuvların renkleri (düz resimleri boyamak için): kıyafet uzuvları kaplamıyorsa boş döner.
-export const skin = code => valid(code) ? SKIN[SUIT[read(code).kiyafet][0]] || {} : {};
+export const skin = code => valid(code) ? { ...natural(code), ...SKIN[SUIT[read(code).kiyafet][0]] } : {};
 // Kıyafetin uzuvlarda kullanacağı malzemeler. Döner: part('u') → robotun malzemeleri, beyazı kıyafetin rengi; rings('u') → halkaların malzemeleri.
 export function sleeves(code, bot) {
-  const q = skin(code), k = new Kit(bot), m = c => q.m ? k.metal(c) : k.cloth(c); return { part: n => q[n] ? { ...bot.M, white: m(q[n]), ...(n === 'a' && { teal: m(q.s || q.a) }) } : bot.M, rings: n => !q.h || q.kol && 'bc'.includes(n) ? [] : q.h.map(c => q.i ? k.glow(c) : m(c)) };
+  const q = skin(code), own = natural(code), k = new Kit(bot), m = c => q.m ? k.metal(c) : k.cloth(c), made = {}; return { being: !!own.k, part: n => made[n] ||= q[n] ? { ...bot.M, white: m(q[n]), ...(own.k && { dark: m(q[n]), teal: m(q[n]) }), ...(n === 'a' && { teal: m(q.s || q.a) }) } : bot.M, rings: n => !q.h || q.kol && 'bc'.includes(n) ? [] : q.h.map(c => q.i ? k.glow(c) : m(c)) };
 }
 
 // ---- kıyafetler: on gövdenin yüzeyi, u gövdenin yarı genişliği, g gövdenin grubu.
@@ -216,9 +218,9 @@ export function dress(code, bot, { head, body, on, u, back }) {
 }
 // Havada süzülen robotun kolları ve elleri.
 function cover(code, bot) {
-  const S = sleeves(code, bot), W = bot.M.white, paint = (o, n) => { const m = S.part(n).white; o.traverse(x => { if (x.material === W) x.material = m; }); }; for (const a of Object.values(bot.arm)) { paint(a.up, 'u'); paint(a.lo, 'k'); paint(a.hand, 'e'); S.rings('k').slice(0, 3).forEach((m, i, l) => { const o = new Mesh(new TorusGeometry(l.length > 1 ? .18 : .195, .035, 8, 32).rotateX(Math.PI / 2), m); o.position.y = l.length > 1 ? .1 + i * .11 : .22; a.lo.add(o); }); }
+  const S = sleeves(code, bot), W = bot.M.white, paint = (o, n) => { const m = S.part(n).white; o.traverse(x => { if (x.material === W || S.being && x.material) x.material = m; }); }; for (const a of Object.values(bot.arm)) { paint(a.up, 'u'); paint(a.lo, 'k'); paint(a.hand, 'e'); S.rings('k').slice(0, 3).forEach((m, i, l) => { const o = new Mesh(new TorusGeometry(l.length > 1 ? .18 : .195, .035, 8, 32).rotateX(Math.PI / 2), m); o.position.y = l.length > 1 ? .1 + i * .11 : .22; a.lo.add(o); }); }
 }
 // Havada süzülen robotun giyinik hali. Kıpırdayan parçalar için her karede bot.sway(t) çağrılabilir.
 export function dressed(code = mine()) {
-  const bot = new Robot(colors(code)); bot.sway = () => {}; if (!valid(code)) return bot; cover(code, bot); const back = new Group(); back.position.set(0, -.42, -.4); back.scale.setScalar(.45); bot.root.add(back); const { moving } = dress(code, bot, { head: bot.head, body: bot.body, on: bot.on, u: .47, back }); bot.sway = (t, lean = 0) => { for (const [, f] of moving) f(t, lean); }; bot.sway(0); return bot;
+  const bot = new Robot(colors(code)); bot.sway = () => {}; if (!valid(code)) return bot; become(code, bot); cover(code, bot); const back = new Group(); back.position.set(0, -.42, -.4); back.scale.setScalar(.45); bot.root.add(back); const { moving } = dress(code, bot, { head: bot.head, body: bot.body, on: bot.on, u: .47, back }); bot.sway = (t, lean = 0) => { for (const [, f] of moving) f(t, lean); }; bot.sway(0); return bot;
 }
