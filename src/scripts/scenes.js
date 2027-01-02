@@ -184,6 +184,7 @@ export const scenes = {
   clump: ['#8fd36a','#2f9d6b','yapiskan-top robot-merhaba elma karpuz'],
   pinball: ['#5a2fc8','#1f4fb4','tilt-top robot-merhaba'],
   billiard: ['#6b3a28','#3a1d18','bilardo-top robot-merhaba'],
+  mammoth: ['#8fc1ee','#3f74b8','mamut robot-merhaba'],
   archer: ['#7ec9ee','#4f9a3c','yay-hedef robot-merhaba'],
   angler: ['#1a7fb0','#0d2f5c','olta-balik robot-merhaba'],
   lander: ['#14132e','#5b6b8c','ay-modulu'],
@@ -1079,6 +1080,13 @@ export function paint(ctx, id, time, target) {
       x.fillStyle='#8a4f2a'; x.beginPath(); x.roundRect(4,30,92,62,8); x.fill(); x.fillStyle='#12805c'; x.beginPath(); x.roundRect(11,37,78,48,3); x.fill(); x.fillStyle='#0b0a0d'; for(const X of [12,50,88]) for(const Y of [37,85]){ x.beginPath(); x.arc(X,Y,5.4,0,7); x.fill(); }
       const pull=p<.3?p/.3:p<.34?1-(p-.3)/.04:0, a=p<.34?0:Math.min(1,(p-.34)/.14), b=p<.48?0:Math.min(1,(p-.48)/.22), e=b*(2-b); ball(70,74,'#2f7fe8'); ball(34,48,'#ffc928'); if(b<1) ball(60+27*e,54-16*e,'#ee3f34'); ball(28+24*a+3*e,66-8*a,'#ffffff');
       if(p<.5){ x.strokeStyle='#edc98c'; x.lineWidth=2; x.beginPath(); x.moveTo(21-pull*9,68.4+pull*3); x.lineTo(-8-pull*9,78+pull*3); x.stroke(); } draw(b>=1?'robot-sevinc':'robot-merhaba',24,20+Math.sin(time*2)*.6,28); break;
+    }
+    case 'mammoth': {
+      // Mamut ovada sallanır, ok gelir, mamut yan yatıp uyur.
+      x.fillStyle='#e9f1fa'; x.beginPath(); x.moveTo(0,58); x.quadraticCurveTo(40,50,100,57); x.lineTo(100,100); x.lineTo(0,100); x.fill(); x.fillStyle='#b9d0ea'; for(const [a,b,c] of [[10,22,20],[42,16,26],[80,24,22]]) { x.beginPath(); x.moveTo(a-c,57); x.lineTo(a,57-b); x.lineTo(a+c,56); x.fill(); }
+      const k=time%5/5, f=Math.min(1,Math.max(0,(k-.28)/.12)), fall=Math.min(1,Math.max(0,(k-.42)/.14)), nap=k>.58; draw('mamut',66,50+fall*12+Math.sin(time*3)*(1-fall),48,-.05*Math.sin(time*3)*(1-fall)+fall*1.3); draw(nap?'robot-sevinc':'robot-merhaba',19,68-(nap?Math.abs(Math.sin(time*7))*5:0),36);
+      if(k>.28&&f<1) { const X=30+f*26, Y=60-Math.sin(f*3.14)*12-f*8; x.save(); x.translate(X,Y); x.rotate(-.7+f*1.1); x.strokeStyle='#7a4a24'; x.lineWidth=2; x.beginPath(); x.moveTo(-9,0); x.lineTo(7,0); x.stroke(); x.fillStyle='#ff5b38'; x.beginPath(); x.arc(8,0,2.6,0,7); x.fill(); x.fillStyle='#39b6e8'; x.fillRect(-11,-2.4,5,4.8); x.restore(); }
+      if(nap) { x.fillStyle='#3f74b8'; for(let i=0;i<3;i++) { const u=((k-.58)*3+i*.33)%1; x.globalAlpha=Math.sin(u*3.14); x.font='900 '+(7+u*7)+'px Rubik,sans-serif'; x.fillText('Z',70+u*14,42-u*26); } x.globalAlpha=1; } break;
     }
     case 'archer': {
       // Yay gerilir, ok uçar, hedefe yapışır.

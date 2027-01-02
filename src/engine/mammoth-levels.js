@@ -1,0 +1,24 @@
+// Mamut Vadisi'nin hayvanları ve otuz bölümü: beş diyar, her birinde altı bölüm. Kurallar mammoth.js içindedir.
+// Hayvan ölçüleri metredir: z öne, x sola, y yukarı (yapılışı tools/mamut/yap.py). hull: okun değdiği küreler [x, y, z, yarıçap]; x sıfır değilse iki yana konur. spot: parlayan zayıf yerler [yer, yön].
+export const KINDS = {
+  mamut: { tall: 3.4, long: 4.6, hip: [1.72, -1.02], hull: [[0, 2.0, .7, .98], [0, 1.9, -.25, 1.0], [0, 1.85, -1.05, .88], [0, 2.65, 1.8, .66], [0, 1.5, 2.5, .34], [.47, .7, .8, .36], [.45, .7, -1.05, .36]], spot: { alin: [[0, 2.86, 2.36], [0, .2, 1]], omuz: [[.94, 2.1, .7], [1, .1, .2]], kalca: [[.9, 1.95, -1.0], [1, .1, -.2]] } },
+  gergedan: { tall: 2.2, long: 3.9, hip: [1.16, -.92], hull: [[0, 1.4, .5, .70], [0, 1.3, -.2, .70], [0, 1.3, -.9, .64], [0, 1.25, 1.55, .40], [0, 1.0, 2.15, .26], [.4, .5, .66, .25], [.4, .5, -.9, .25]], spot: { alin: [[0, 1.5, 1.78], [0, .5, 1]], omuz: [[.66, 1.45, .5], [1, .1, .2]], kalca: [[.64, 1.35, -.86], [1, .1, -.2]] } },
+  ayi: { tall: 2.0, long: 2.9, hip: [1.02, -.74], hull: [[0, 1.3, .5, .62], [0, 1.2, -.14, .60], [0, 1.2, -.72, .60], [0, 1.5, 1.34, .36], [0, 1.4, 1.7, .18], [.34, .45, .58, .22], [.34, .45, -.74, .22]], spot: { alin: [[0, 1.78, 1.52], [0, .5, 1]], omuz: [[.6, 1.3, .5], [1, .1, .2]], kalca: [[.6, 1.2, -.72], [1, .1, -.2]] } },
+  geyik: { tall: 3.3, long: 3.0, hip: [1.42, -.66], hull: [[0, 1.6, .48, .46], [0, 1.58, -.1, .46], [0, 1.6, -.62, .44], [0, 2.0, .9, .32], [0, 2.32, 1.3, .30], [.23, .7, .6, .16], [.23, .7, -.66, .16]], spot: { gogus: [[0, 1.62, 1.02], [0, 0, 1]], omuz: [[.42, 1.62, .46], [1, .1, .2]], kalca: [[.42, 1.6, -.6], [1, .1, -.2]] } },
+  kaplan: { tall: 1.6, long: 2.5, hip: [.9, -.66], hull: [[0, 1.08, .44, .44], [0, 1.0, -.12, .38], [0, 1.0, -.6, .42], [0, 1.3, 1.15, .28], [.22, .45, .52, .18], [.22, .45, -.66, .18]], spot: { alin: [[0, 1.5, 1.28], [0, .5, 1]], omuz: [[.4, 1.1, .44], [1, .1, .2]], kalca: [[.38, 1.05, -.6], [1, .1, -.2]] } },
+  bizon: { tall: 2.3, long: 2.9, hip: [1.16, -.76], hull: [[0, 1.5, .48, .66], [0, 1.9, .36, .44], [0, 1.3, -.18, .55], [0, 1.3, -.7, .50], [0, 1.25, 1.4, .36], [.31, .5, .58, .2], [.31, .5, -.76, .2]], spot: { alin: [[0, 1.52, 1.64], [0, .4, 1]], omuz: [[.62, 1.5, .48], [1, .1, .2]], kalca: [[.5, 1.3, -.7], [1, .1, -.2]] } },
+};
+export const LANDS = ['vadi', 'gol', 'orman', 'bozkir', 'gece'];
+// who: gelen hayvanlar. hp: her birinin gücü (ok 1, parlayan yere 3; mızrak 3, parlayan yere 6). pace: gezinme hızı (m/sn). every: iki atak arası (sn).
+// acts: top (kartopu), kos (koşup gelme). many: art arda kartopu. ice: önce mızrakla kırılan buz zırh. wind: oku iten rüzgâr (m/sn²). fog: sis. stop: koşan hayvanı durduran isabet.
+const L = (who, hp, pace, every, acts, o = {}) => ({ who: who.split(' '), hp, pace, every, acts: acts.split(' '), many: 1, ice: 0, wind: 0, fog: 0, stop: 3, ...o });
+export const LEVELS = {
+  vadi: [L('mamut', 16, .9, 6.5, 'top'), L('geyik', 16, 1.5, 6, 'top'), L('bizon', 20, 1.3, 6, 'kos'), L('ayi', 23, 1.3, 5.6, 'top kos'), L('kaplan kaplan', 12, 1.8, 5.6, 'kos'), L('mamut', 34, 1.2, 5.2, 'top kos', { many: 2 })],
+  gol: [L('ayi', 20, 1.3, 5.8, 'kos top'), L('gergedan', 18, 1.2, 5.8, 'kos', { ice: 2 }), L('geyik geyik', 12, 1.7, 5.4, 'top'), L('bizon', 24, 1.5, 5.2, 'kos', { wind: 3 }), L('mamut', 24, 1.1, 5.4, 'top', { ice: 2, many: 2 }), L('gergedan', 32, 1.5, 4.8, 'kos top', { ice: 3, stop: 4 })],
+  orman: [L('geyik', 22, 1.9, 5.2, 'top kos'), L('kaplan kaplan', 13, 2, 5.2, 'kos', { fog: .5 }), L('ayi', 26, 1.5, 5, 'top kos', { many: 2 }), L('bizon bizon', 15, 1.5, 5.2, 'kos', { fog: .4 }), L('mamut', 26, 1.2, 5, 'top kos', { ice: 3 }), L('ayi ayi', 20, 1.6, 4.9, 'top kos', { fog: .5 })],
+  bozkir: [L('bizon bizon', 16, 1.6, 5, 'kos', { wind: 3 }), L('gergedan', 30, 1.6, 4.8, 'kos top', { wind: 4, stop: 4 }), L('geyik geyik', 16, 2, 4.8, 'top', { many: 2, wind: 4 }), L('kaplan kaplan kaplan', 11, 2, 4.8, 'kos', { wind: 3 }), L('mamut', 32, 1.3, 4.7, 'top kos', { many: 2, wind: 5, stop: 4 }), L('mamut gergedan', 22, 1.3, 4.7, 'top kos', { wind: 3 })],
+  gece: [L('kaplan kaplan', 17, 2.1, 4.8, 'kos top', { fog: .3 }), L('geyik geyik', 18, 2, 4.7, 'top kos', { ice: 1, many: 2 }), L('gergedan', 34, 1.6, 4.6, 'kos top', { ice: 3, stop: 4, many: 2 }), L('ayi ayi', 22, 1.7, 4.6, 'top kos', { wind: 4 }), L('bizon bizon bizon', 15, 1.7, 4.6, 'kos', { fog: .4 }), L('mamut mamut', 28, 1.3, 4.4, 'top kos', { ice: 2, many: 2, stop: 4 })],
+};
+// Sakin sürüm: her diyardan birer hayvan, can gitmez.
+LEVELS.sakin = [L('mamut', 9, .7, 9, 'top'), L('geyik', 9, .9, 9, 'top'), L('bizon', 10, .9, 9, 'kos', { stop: 1 }), L('ayi', 11, .9, 9, 'top', { stop: 1 }), L('gergedan', 12, .9, 9, 'kos', { stop: 1 }), L('mamut', 14, .9, 8, 'top kos', { stop: 1 })];
+export const landOf = (mode, n) => mode === 'sakin' ? LANDS[[0, 1, 2, 3, 4, 0][n] ?? 0] : LANDS.includes(mode) ? mode : LANDS[0];
