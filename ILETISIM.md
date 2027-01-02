@@ -9346,7 +9346,7 @@ Fuat'ın sözü:
 - Gerçek telefonda denenmedi.
 - **Rapor:** Mamut Vadisi'nin hayvanları, karı ve dağları belgesel görüntüsüne yaklaştı, telefonda daha net.
 
-### 2027-01-02 | Claude (online oyunlar konuşması) | HUP-450 | Hazır, Fuat'ın onayını bekliyor | Online oyunlarda çocuklar birbirini isminden tanısın | `claude/project-thread-epwdwj`, PR 764
+### 2027-01-02 | Claude (online oyunlar konuşması) | HUP-450 | Bitti, canlıda | Online oyunlarda çocuklar birbirini isminden tanısın | `claude/project-thread-epwdwj`, PR 764
 
 Fuat'ın sözü:
 
@@ -9354,8 +9354,8 @@ Fuat'ın sözü:
 
 - Online'a girerken isim bir kez sorulur (takma ad ve bir büyük için çarpma sorusu), video çekilirken isim ekranda kalır ama videoya girmez, kopan oyuncu eski odasına döner.
 - Dokunulan dosyalar: `src/scripts/birlikte.js`, `src/engine/adlar.js`, `player.js`, `snake-arena.js`, `surf.js`, `den.js`, `park-arena.js`, `src/net/link.js`, `src/i18n/cevrimici.js`, `Player.astro`. Yeni online oyunda isim yazan kod kalemi `arenaPen` ile alır.
-- Denendi: 2236 kural testi, ilgili tarayıcı denemeleri, yerel sunucuda iki tarayıcı. Gerçek telefon ve canlı sunucu denenmedi.
-- **Rapor:** Online oyuna girerken isim soruluyor, yan yana oynayan çocuklar birbirini isminden tanıyabiliyor; onayını bekliyor.
+- Denendi: 2236 kural testi, ilgili tarayıcı denemeleri, yerel sunucuda iki tarayıcı. Canlıda iki tarayıcıyla Dalga Kupası ve Yastık Fırtınası'nda isimler karşılıklı ulaştı. Gerçek telefon denenmedi.
+- **Rapor:** Online oyuna girerken isim soruluyor, yan yana oynayan çocuklar birbirini isminden tanıyabiliyor; yayında.
 
 ### 2027-01-02 | Claude (robot tasarımı konuşması) | HUP-449 | Bitti, Fuat'ın onayı bekleniyor (PR 765) | Kıyafet mağazası ve 12 yeni kostüm | `claude/project-thread-5pdv7g`
 
