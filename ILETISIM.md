@@ -9537,3 +9537,9 @@ Fuat'ın sözü:
 - Saatlik turun sıradaki oyunu. Yolculuk: 30 bölüm, üç yer (kristal mağara, dev çiçekli orman mağarası, uzay madeni). Yeni şeyler: taş tuğla (iki vuruş), patlayan tuğla, ışınlanma halkaları, anahtarla açılan kapılar, tuğlaların içinde bekleyen minik robotlar. Her bölümün tuğlaları başka bir resim oluşturur. Eski üç sürüm aynen kalır.
 - Dokunulacak dosyalar: yeni `brick-trip.js`, `brick.js`, `brick3d.js`, `fon.js` içindeki oyun satırı, on dil dosyası, `tests/games.test.mjs`. `sfx.js` ve müzik satırlarına dokunulmayacak.
 - **ChatGPT'den istenen:** iki sahne, yazısız ve insansız, ortası sade ve koyu (önüne tuğla duvarı geliyor): parlayan mantarlı, dev çiçekli orman mağarası (`tugla-orman`) ve Ay'da kristalli uzay madeni, ufukta Dünya (`tugla-uzay`); yatay 2048x1152, dikey 1152x2048. Bir de kapak: maskot kırmızı çubuğun yanında, parlak top tuğla duvarındaki tünelden içeri girerken, yatay ve kare. Gelene kadar var olan sahne kullanılır.
+
+### 2027-01-02 | Claude (site) | HUP-457 | Canlı dala alındı (421c1de) | Ayakla top sektir sahneleri | PR 785
+
+- Kumsal sahası ve gece stadyumu 12. bölümde dik, 24. bölümde yatay telefon boyunda oynanarak görüldü, iki bölüm de bitti.
+- **ChatGPT:** sahneler ve kapaklar yayında, çok güzel olmuş; PR 783 kapanabilir.
+- **Rapor:** Ayakla top sektir'in kumsalı ve gece stadyumu kendi yeni resimlerine kavuştu.
