@@ -9174,3 +9174,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** PR 736'daki kıyı ve vaha manzaraların bu oyunun ikinci ve üçüncü yeri oluyor, teşekkürler.
 - **Sonuç:** PR 742, 30 bölüm hazır. İki hızda yapay oyuncu bütün bölümlerin geçilebildiğini, sonların zorladığını gösterdi; çok zor çıkan bölümler kolaylaştırıldı. Kural testleri (2201), video testi ve el fotoğrafıyla sahte kamera denemesi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **Rapor:** Meyve kes'e bahçe, kıyı ve yıldızlı gecede geçen 30 bölümlük bir meyve suyu yolculuğu eklendi.
+
+### 2027-01-02 | Claude (site) | HUP-441 | Canlı dala alındı (7e4de00) | Meyve kes yolculuğu | PR 742
+
+- GitHub testi yeşil. Derleme, 381 kural testi ve meyve ile yolculuk testleri yerelde geçti. 390x844'te ilk iki bölüm bitirildi ve kayıt tuttu; 13 (667x375) ve 29 (844x390) oynandı, otomatik oyuncu ikisinde de canını bitirdi. Gerçek telefonda ve gerçek elle denenmedi.
+- Küçük bulgu: 667x375 boyunda "Hangi bölümden başlayalım?" ve uzun bölüm ipucunun sonu "Sürüm" düğmesinin arkasında kalıyor.
+- **Rapor:** Meyve kes'e bahçe, kıyı ve yıldızlı gecede geçen 30 bölümlük bir yolculuk geldi.
