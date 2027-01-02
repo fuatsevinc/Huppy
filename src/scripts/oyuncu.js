@@ -1,6 +1,6 @@
 // Oyuncu kartları: takma ad, resim, puan, yıldız ve geçilen bölümler. Yalnızca bu cihazın yerel deposunda durur. Tek istisna: bir büyük izin verirse takma ad çevrimiçi oyunda görünür (docs/cevrimici.md).
 // Kart açılmadan cihaza hiçbir şey yazılmaz: o ana kadar kazanılanlar sayfa açık kaldıkça bellekte bekler, kart açılınca ona geçer. Kurallar: docs/oyuncu.md
-import { targets, staged } from '../data/hedefler.js'; import { valid, known, read as look, missing } from '../data/kostum.js';
+import { targets, staged } from '../data/hedefler.js'; import { valid, known, read as look, missing, PARTS, WORN, itemId } from '../data/kostum.js';
 export const KEY = 'oyuncular', MAX = 6, NAME = 16;
 export const FACES = ['robot-merhaba', 'robot-sevinc', 'sincap', 'tilki', 'tavsan', 'kirpi', 'ayi', 'ordek'];
 export const OWN = 'robotum';   // kart resmi: oyuncunun tasarladığı robot (resmi src/scripts/robotum.js saklar)
@@ -16,6 +16,8 @@ const table = (o, max) => Object.fromEntries(Object.entries(o && typeof o === 'o
 const card = c => c && typeof c === 'object' && typeof c.id === 'string' && c.id ? { id: c.id, ad: clean(c.ad), yuz: FACES.includes(c.yuz) || c.yuz === OWN && valid(c.robot) ? c.yuz : FACES[0], puan: count(c.puan), yildiz: table(c.yildiz, 3), bolum: table(c.bolum, 10), robot: valid(c.robot), dolap: [...new Set(Array.isArray(c.dolap) ? c.dolap : [])].filter(known), harcanan: Math.min(count(c.harcanan), count(c.puan)), ...((c.acik === true || c.acik === 2) && { acik: c.acik }) } : null;
 // Kostüme harcanabilen puan. Seviye ve rozetler toplam puana bakar, alışverişle düşmez.
 export const purse = c => c.puan - c.harcanan;
+// Son kazanılan puanla (gained) alınabilir hale gelen yeni bir parça var mı? Oyun sonunda yalnızca o zaman söylenir.
+export const fresh = (c, gained) => { const can = (left, lv) => WORN.reduce((s, p) => s + PARTS[p].filter(([, cost, at], i) => cost && cost <= left && at <= lv && !c.dolap.includes(itemId(p, i))).length, 0); return can(purse(c), levelOf(c.puan)) > can(purse(c) - gained, levelOf(c.puan - gained)); };
 
 export class Players {
   constructor(store = () => localStorage) { this.store = store; this.guest = empty(); }

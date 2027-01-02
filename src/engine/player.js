@@ -223,7 +223,7 @@ import { ROOT, pageUrl } from '../scripts/root.js';
 import { adBetweenGames } from '../scripts/ads.js';
 import { moveFocus } from '../scripts/spatial.js';
 import { Together } from '../scripts/birlikte.js'; import { RaceDay } from '../scripts/yaris.js'; import { MatchDay } from '../scripts/mac.js'; import { RACES } from '../data/yaris.js'; import { MATCHES } from '../data/esles.js'; import { ONLINE_MODE } from '../data/online.js';
-import { counter } from '../scripts/sayac.js'; import { live as ranked } from '../scripts/rekor.js'; import { Board, line } from '../scripts/tablo.js'; import { versionId, CLOSED } from '../data/rekor.js'; import { memory } from '../scripts/hatirla.js'; import { players } from '../scripts/oyuncu.js'; import { STARS } from '../data/hedefler.js'; import { carry } from '../scripts/kaynak.js';
+import { counter } from '../scripts/sayac.js'; import { live as ranked } from '../scripts/rekor.js'; import { Board, line } from '../scripts/tablo.js'; import { versionId, CLOSED } from '../data/rekor.js'; import { memory } from '../scripts/hatirla.js'; import { players, fresh } from '../scripts/oyuncu.js'; import { STARS } from '../data/hedefler.js'; import { carry } from '../scripts/kaynak.js';
 
 const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const video = $('src'), out = $('out'), hud = $('hud'), ox = out.getContext('2d', { alpha: false }), hx = hud.getContext('2d');
@@ -505,7 +505,7 @@ function settle() {
 function showWin(r) {
   const [head, line, small] = $('kazanc').children, has = !!players.mine; head.textContent = fill(WIN.won, { n: r.points }) + (r.level ? ' · ' + fill(WIN.levelUp, { n: r.level }) : '');
   line.textContent = [r.passed && (r.next ? fill(WIN.stagePassed, { n: r.passed }) : WIN.lastStage), r.next && fill(WIN.nextGoal, { n: r.next.no, p: r.next.goal })].filter(Boolean).join(' ');
-  small.textContent = has ? r.saved ? WIN.saved : WIN.fail : WIN.ask; $('kartac').hidden = has;
+  small.textContent = has ? r.saved ? WIN.saved : WIN.fail : WIN.ask; $('kartac').hidden = has; $('yenikiyafet').hidden = !(has && r.saved && fresh(players.mine, r.points));
 }
 // Biten turun dünya, ülke ve şehir sırası. Cevap gecikirse oyun beklemez; bu arada yeni tura geçildiyse cevap atılır. Kurallar: docs/rekor.md
 const slugOf = id => shell.dataset.slugs.split(' ').find(s => s.startsWith(id + ':')).split(':')[1], ranks = ranked ? new Board($('siralama').querySelector('.rekor'), () => ({ name: nameOf(mode), slug: slugOf(mode) })) : null;
