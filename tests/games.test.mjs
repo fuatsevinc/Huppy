@@ -166,6 +166,7 @@ import { COLORS as COLORS_OF } from '../src/engine/balloons.js';
 import { newList as fruitList, RULES as CATCHING } from '../src/engine/catching.js';
 import { RULES as SLICING } from '../src/engine/slicing.js';
 import { TRIP as SLICE_TRIP } from '../src/engine/slice-trip.js';
+import { eased as popEased, TRIP as POP_TRIP } from '../src/engine/balloon-trip.js';
 import { BONUS, numbersFor, RULES as MOLES } from '../src/engine/moles.js';
 import { HOOP, RULES as BOUNCE } from '../src/engine/bouncing.js';
 import { GIFTS as PONG_GIFTS, RULES as PONG, WINS as PONG_WINS } from '../src/engine/rally.js';
@@ -4741,6 +4742,44 @@ test('balon patlat: üç boyutlu gökyüzüne balonların yeri, rengi ve kopan p
 });
 test('balon patlat: sakin sürümde balonları çabuk bitiren çocuk uzun süre boş ekrana bakmaz', () => {
   const g = popGame('sakin'); g.update(.016, []); for (let i = 0; i < 60; i++) g.update(.016, []); assert.ok(g.items.length >= 3);
+});
+
+// Yolculuk bölümü: gelen balon kapalıdır, balonları deneme koyar.
+const popTripGame = (n, need, W = 1280, H = 720, more = {}) => { const g = popGame('yolculuk', W, H); g.update(.016, []); g.popDeal(n); const S = g.pop_; if (need) S.need = { ...need }; Object.assign(S.trip = { ...S.trip, via: [], wheel: false, wind: 0, ...more }); S.safe = 0; for (const k of ['altın', 'yıldızlı', 'kaçak', 'çift', 'dev', 'sıra']) S.rest[k] = 1e9; g.next = 1e9; const put = o => g.popMake({ r: g.U * .1, x: W / 2, y: H * .6, vy: 0, w: 0, ...o }), tap = i => { g.update(.016, [finger(i.x, i.y)]); g.update(.016, []); }; return { g, S, put, tap, rest: t => { for (let k = 0; k < t * 60; k++) g.update(1 / 60, []); } }; };
+test('balon patlat yolculuk: siparişteki balon sayılır, kaçan ve istenmeyen renk can götürmez, dikenli balon götürür', () => {
+  const { g, S, put, tap, rest } = popTripGame(4, { c1: 3, c3: 2 }); tap(put({ c: 1 })); assert.deepEqual(S.need, { c1: 2, c3: 2 }); tap(put({ c: 0 })); assert.deepEqual(S.need, { c1: 2, c3: 2 }); assert.equal(g.lives, 3);
+  put({ c: 1, y: 300, vy: 900 }); rest(1); assert.equal(g.lives, 3); assert.equal(g.items.length, 0); const d = put({ type: 'diken' }), still = finger(d.x, d.y, { tap: false }); g.update(.016, [still]); g.update(.016, [still]); assert.equal(g.lives, 3, 'duran parmak'); const a = put({ c: 3 }); tap(a); assert.equal(g.lives, 3, 'üst üste duran balonda iyi balon sayılır'); assert.equal(S.need.c3, 1);
+  tap(d); assert.equal(g.lives, 2); assert.equal(S.lost, 1); tap(put({ type: 'diken' })); assert.equal(g.lives, 2, 'can gidince kısa koruma');
+});
+test('balon patlat yolculuk: iç içe balon iki dokunuşta, dev balon ayrı dokunuşlarla; sayılar sırayla patlar', () => {
+  { const { S, put, tap, rest } = popTripGame(5, { c0: 2, dev: 3 }), k = put({ type: 'kat', c: 0 }); tap(k); assert.ok(!k.dead); assert.equal(S.need.c0, 2); rest(.4); tap(k); assert.ok(k.dead); assert.equal(S.need.c0, 1); const d = put({ type: 'dev' }); tap(d); tap(d); assert.equal(S.need.dev, 2); rest(.4); tap(d); rest(.4); tap(d); assert.ok(d.dead); assert.equal(S.need.dev, 0); }
+  const { g, S, tap, rest } = popTripGame(17, { 'sıra': 1, c1: 1 }, 390, 844, { num: 20 }); S.rest['sıra'] = 0; g.update(.016, []); const l = g.items.filter(i => i.type === 'sayı').sort((a, b) => a.no - b.no); assert.equal(l.length, 4); assert.equal(new Set(l.map(i => i.no)).size, 4); tap(l[2]); assert.ok(!l[2].dead); assert.equal(g.lives, 3, 'yanlış sıra can götürmez'); for (const i of l) { rest(.3); tap(i); assert.ok(i.dead, String(i.no)); } assert.equal(S.need['sıra'], 0);
+});
+test('balon patlat yolculuk: bağlı çift kısa sürede patlarsa sayılır, geç kalınırsa eşi kaçar; yıldızlı balon sayı balonuna dokunmaz', () => {
+  const pair = wait => { const { g, S, tap, rest } = popTripGame(12, { 'çift': 2, c3: 9 }); S.rest['çift'] = 0; g.update(.016, []); const [a, b] = g.items; assert.ok(a.mate === b && b.mate === a); a.vy = b.vy = 0; a.y = b.y = 400; tap(a); rest(wait); if (!b.dead) tap(b); return { S, g }; };
+  assert.equal(pair(.5).S.need['çift'], 1); assert.equal(pair(2.5).S.need['çift'], 2); const { g, S, put, tap, rest } = popTripGame(7, { n: 5, 'yıldızlı': 1 }), no = put({ type: 'sayı', no: 1, x: 200 }), x = put({ x: 1000, c: 2 }), d = put({ type: 'diken', x: 900, y: 300 }); tap(put({ type: 'yıldızlı', x: 600 })); rest(1.2); assert.ok(x.dead && d.dead && !no.dead); assert.deepEqual(S.need, { n: 4, 'yıldızlı': 0 }); assert.equal(g.lives, 3);
+});
+test('balon patlat yolculuk: süre bitince can gider ama bölüm sürer; bölüm bitince yıldız ve puan saklanır, sıradaki açılır', () => {
+  const box = new Map(), old = globalThis.localStorage; Object.defineProperty(globalThis, 'localStorage', { value: { getItem: k => box.get(k) ?? null, setItem: (k, v) => box.set(k, String(v)) }, configurable: true, writable: true });
+  try {
+    const { g, S, put, tap, rest } = popTripGame(0, { n: 1 }); S.left = .01; g.update(.016, []); assert.equal(g.lives, 2); assert.ok(S.left > 14 && !g.over); tap(put()); assert.ok(S.end); assert.equal(S.got, 1); rest(3); assert.equal(S.n, 1); assert.equal(g.lives, 3); const a = JSON.parse(box.get('balon-yolculuk')); assert.deepEqual(a.stars, [1]); assert.equal(g.score, a.pts[0]);
+    const h = popGame('yolculuk'); h.update(.016, []); assert.equal(h.pop_.phase, 'harita'); assert.equal(h.score, a.pts[0]); h.popDeal(0); assert.equal(h.score, 0); h.pop_.need = { n: 1 }; h.pop_.trip = { ...h.pop_.trip, via: [] }; h.next = 1e9; h.popMake({ y: 400, vy: 0 }); h.update(.016, [finger(h.items[0].x, 400)]); h.update(.016, []); assert.equal(h.pop_.got, 3, 'çabuk ve can kaybetmeden'); assert.deepEqual(JSON.parse(box.get('balon-yolculuk')).stars, [3]);
+    const t = h.turned(390, 844); t.update(.016, []); assert.equal(t.pop_.n, 0, 'ekran dönünce bölüm sürer'); for (const bad of ['{', '{"stars":[4],"pts":[1]}', '{"stars":[1],"pts":[]}', '[]']) { box.set('balon-yolculuk', bad); const b = popGame('yolculuk'); b.update(.016, []); assert.equal(b.pop_.phase, 'oyna', bad); }
+  } finally { Object.defineProperty(globalThis, 'localStorage', { value: old, configurable: true, writable: true }); }
+});
+test('balon patlat yolculuk: otuz bölümün hepsi geçilir; balonlar ekranda kalır, üçü bitince bölüm kolaylaşır', () => {
+  assert.equal(POP_TRIP.length, 30); assert.equal(new Set(POP_TRIP.map(r => JSON.stringify(r))).size, 30); const e = popEased(POP_TRIP[28], 2); assert.ok(e.t > POP_TRIP[28].t && e.b < POP_TRIP[28].b && e.wind < .5);
+  POP_TRIP.forEach((_, n) => seeded(7919 * (n + 3), () => {
+    const [W, H] = n % 2 ? [390, 844] : [1280, 720], g = popGame('yolculuk', W, H); g.update(1 / 60, []); g.popDeal(n); const S = g.pop_; let wait = .8, k = 0; for (; k < 60 * 120 && !S.end && !g.over; k++) {
+      wait -= 1 / 60; const h = []; if (wait <= 0) { const see = g.items.filter(i => !i.dead && !i.boom && i.type !== 'diken' && g.popFade(i) > .6 && i.y < H), no = see.filter(i => i.type === 'sayı').sort((a, b) => a.no - b.no)[0], i = see.find(i => i.until) || see.find(i => i.type && i.type !== 'sayı') || no || see.find(i => S.need['c' + i.c] > 0 || S.need.n > 0) || see.find(i => i.mate); if (i) { h.push({ ...finger(-900, -900), l: Array.from({ length: 21 }, (_, q) => q === 8 ? { x: i.x, y: i.y - i.r * .14, z: 0 } : { x: -900, y: -900, z: 0 }) }); wait = .4; } } g.update(1 / 60, h);
+      if (k % 30 === 0) for (const i of g.items) if (i.on !== 'kaçak' && !i.bunch) assert.ok(i.x > 0 && i.x < W, `${n + 1} ${i.type}`);
+    } assert.ok(S.end, `bölüm ${n + 1}: kalan ${JSON.stringify(S.need)}`);
+  }));
+});
+test('balon patlat yolculuk: her ekran ve her bölüm çizilir, on dilde yazılar tam', async () => {
+  const was = globalThis.document, x = new Proxy({}, { get: (_, k) => k === 'createRadialGradient' || k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : k === 'measureText' ? () => ({ width: 9 }) : () => {}, set: () => true }); globalThis.document = { createElement: () => ({ getContext: () => x }) };
+  try { for (const flat of [true, false]) for (const [W, H] of [[1280, 720], [390, 844]]) POP_TRIP.forEach((_, n) => { const g = popGame('yolculuk', W, H); g.update(1 / 60, []); g.popDeal(n); const seen = []; g.view = flat ? null : { scene: { sky: true, icon: () => ({}), render: v => (seen.push(v), {}) } }; for (let k = 0; k < 400; k++) { g.update(1 / 60, []); if (k % 80 === 0) g.popDraw(x); } assert.equal(g.pop_.n, n, 'çizim bölümü değiştirmez'); if (!flat) { assert.equal(seen.at(-1).place, n / 10 | 0); assert.ok(seen.at(-1).items.length, `bölüm ${n + 1}`); } g.pop_.phase = 'harita'; g.popDraw(x); }); } finally { globalThis.document = was; }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.ok(t.play.popTrip.length <= 50, l); assert.equal(new Set(t.play.popWords).size, 26, l); for (const w of t.play.popWords) assert.ok(w.length <= 50, w); for (const n of [0, 25]) assert.match(t.play.popWords[n], /\{n\}/); assert.ok(t.play.versions.pop.yolculuk); assert.equal(t.games.pop.tips.length, 7, l); }
 });
 
 // ---- Ayakla top sektir

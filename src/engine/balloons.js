@@ -1,11 +1,13 @@
 // Balon patlat: alttan yükselen balonlar parmak uçlarıyla patlatılır.
 // Klasik: 45 saniye, altın, yıldızlı ve dev balonlar. Sakin: küçükler için iri ve yavaş balonlar, bütün el sayılır, balondan armağan düşer. Renk: yalnızca istenen renk patlatılır, üç can.
+// Yolculuk sürümünün siparişleri ve bölümleri balloon-trip.js içindedir.
 import { FRUIT, Game, sticker, string } from './games.js';
+import './balloon-trip.js';
 const TAU = Math.PI * 2, INK = '#1c1430', TIPS = [4, 8, 12, 16, 20], rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), pick = a => a[Math.random() * a.length | 0];
 const segD = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 export const COLORS = ['#ff3d5a', '#1e7bff', '#1fc24a', '#ff8a14', '#b14bff'], GOLD = '#ffcb2e';
 // Renk avında her rengin bir de şekli vardır: renkleri ayırt edemeyen de oynayabilsin.
-const MARKS = ['kalp', 'kare', 'üçgen', 'daire', 'yıldız'];
+export const MARKS = ['kalp', 'kare', 'üçgen', 'daire', 'yıldız'];
 // first: ilk özel balonun saniyesi, every: aradaki süre.
 export const RULES = {
   klasik: { r: [.08, .115], v: [.24, .4], wait: [.3, .65], hard: 50, gold: .1, first: 6, every: [6, 9] },
@@ -14,7 +16,7 @@ export const RULES = {
 };
 const middle = i => ({ x: i.x, y: i.y - i.r * .14 });
 
-function mark(x, kind, r) {
+export function mark(x, kind, r) {
   x.beginPath();
   if (kind === 'daire') x.arc(0, 0, r * .85, 0, TAU);
   else if (kind === 'kare') x.roundRect(-r * .78, -r * .78, r * 1.56, r * 1.56, r * .2);
@@ -64,6 +66,7 @@ Object.assign(Game.prototype, {
   // İstenen renk değişir; yeni renk görülene kadar yanlış balon sayılmaz.
   popNext() { const Q = this.pop_; Q.want = (Q.want + 1 + (Math.random() * (COLORS.length - 1) | 0)) % COLORS.length; Q.left = RULES.renk.need; Q.at = this.t; Q.safe = 1.4; this.say('star'); },
   pop(dt, hands) {
+    if (this.mode?.id === 'yolculuk') { this.next -= dt; this.popTrip(dt, hands); return; }
     const { U, W, H } = this, R = this.popRules(), Q = this.pop_ ||= this.popStart(), hard = 1 + this.t / R.hard; this.stars = this.mode?.stars; Q.safe -= dt; this.next -= dt;
     if (R.need && this.t - Q.at > R.limit) this.popNext();
     // Sakin sürümde çabuk patlatan çocuk boş ekrana bakmasın.
@@ -89,12 +92,13 @@ Object.assign(Game.prototype, {
   },
   // Üç boyutlu gökyüzü (balloon3d.js): balonlar, kopan parçalar, armağanlar ve maskot sahneden gelir; halka ve ışıklar düz çizilir.
   popSky(x, scene, R, Q) {
+    const trip = this.mode?.id === 'yolculuk';
     const { U, W, H, clock } = this, dt = clamp(clock - (Q.seen ?? clock), 0, .1); Q.seen = clock; if (this.lives < (Q.had ?? 0)) Q.sad = clock + 1.4; Q.had = this.lives; if (this.score > (Q.pts ?? 0)) Q.joy = clock + .9; Q.pts = this.score;
-    const items = this.items.filter(i => i.own && !i.dead).map(i => { const t = clock - i.hitAt, c = middle(i); return { x: c.x, y: c.y, r: i.r, a: i.a, w: i.w, col: i.col, type: i.type, left: i.left, mark: R.need ? i.c : -1, fade: this.popFade(i), n: i.n ??= Q.n = (Q.n ?? -1) + 1, k: t < .5 ? 1 + .16 * Math.exp(-t * 7) * Math.cos(t * 30) : 1 }; }).filter(i => i.fade > .01), rags = this.bits.filter(b => b.shred); if (rags.length) this.bits = this.bits.filter(b => !b.shred);
-    if (R.need) scene.icon(Q.want, COLORS[Q.want]); x.drawImage(scene.render({ items, rags, gifts: Q.gifts, W, H, U, cam: !this.touch, joy: clock < Q.joy, sad: clock < Q.sad, t: clock, dt }), 0, 0, W, H);
+    const items = this.items.filter(i => i.own && !i.dead).map(i => { const t = clock - i.hitAt, c = middle(i); return { x: c.x, y: c.y, r: i.r, a: i.a, w: i.w, col: i.col, type: i.type, left: i.left, mark: R.need || trip && !i.gold && (i.type === '' || i.type === 'kat') && this.pop_.need['c' + i.c] !== undefined ? i.c : -1, fade: this.popFade(i), n: i.n ??= Q.no = (Q.no ?? -1) + 1, k: t < .5 ? 1 + .16 * Math.exp(-t * 7) * Math.cos(t * 30) : 1 }; }).filter(i => i.fade > .01), rags = this.bits.filter(b => b.shred); if (rags.length) this.bits = this.bits.filter(b => !b.shred);
+    if (R.need) scene.icon(Q.want, COLORS[Q.want]); x.drawImage(scene.render({ items, rags, gifts: Q.gifts, W, H, U, cam: !this.touch, joy: clock < Q.joy || Q.end > 0, sad: clock < Q.sad, place: trip ? (Q.phase === 'harita' ? Q.page : Q.n / 10 | 0) : 0, t: clock, dt }), 0, 0, W, H);
   },
   popDraw(x) {
-    const { U, W, H, clock } = this, R = this.popRules(), Q = this.pop_, scene = !this.demo && Q && this.view?.scene?.sky ? this.view.scene : null; if (scene) this.popSky(x, scene, R, Q);
+    const { U, W, H, clock } = this, R = this.popRules(), Q = this.pop_, scene = !this.demo && Q && this.view?.scene?.sky ? this.view.scene : null, trip = !this.demo && Q && this.mode?.id === 'yolculuk'; if (trip) this.popTripBack(x); if (scene) this.popSky(x, scene, R, Q);
     const put = (name, X, Y, r, a, k = 1) => { const s = r * 3; x.save(); x.translate(X, Y); x.rotate(a); x.scale(k, 2 - k); x.drawImage(sticker(name), -s / 2, -s / 2, s, s); x.restore(); };
     if (!scene) for (const g of Q?.gifts || []) put(g.art, g.x, g.y, g.r, g.a);
     if (!scene) for (const i of this.items) {
@@ -104,7 +108,7 @@ Object.assign(Game.prototype, {
       if (i.type === 'yıldızlı') { x.fillStyle = '#fff'; for (let n = 0; n < 5; n++) { const a = clock * 1.8 + n / 5 * TAU, d = i.r * (1.25 + .1 * Math.sin(clock * 5 + n)); x.beginPath(); x.arc(c.x + Math.cos(a) * d, c.y + Math.sin(a) * d, i.r * .06, 0, TAU); x.fill(); } }
       if (i.type === 'dev') for (let n = 0; n < 3; n++) { x.beginPath(); x.arc(c.x + (n - 1) * i.r * .34, c.y + i.r * .1, i.r * .11, 0, TAU); x.fillStyle = n < i.left ? '#fff' : '#ffffff40'; x.fill(); x.strokeStyle = '#1c143070'; x.lineWidth = i.r * .03; x.stroke(); }
     }
-    x.globalAlpha = 1; if (R.need && Q && !this.over) this.popWanted(x, Q, put, scene);
+    x.globalAlpha = 1; if (trip) this.popTripTop(x, scene); if (R.need && Q && !this.over) this.popWanted(x, Q, put, scene);
   },
   // İstenen balon: üstte, altında kalan sayı kadar nokta.
   popWanted(x, Q, put, scene) {
