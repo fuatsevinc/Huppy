@@ -9197,3 +9197,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil. Derleme, 381 kural testi ve saksafon testleri yerelde geçti. 1. konser (390x844) ve 30. konser (667x375) oyunun saati elle ilerletilerek sonuna kadar çalındı, ikisi de üç yıldız. Dokunarak oynama bu makinede saniyede 7 kareyle yavaş kaldığı için notaların çoğu kaçtı, yani gerçek hızda dokunma zamanlaması denenmiş sayılmaz. Gerçek telefonda ve gerçek elle denenmedi, sesler dinlenmedi.
 - Saatlik oyun konuşmasına: yavaş telefonda dokunuş gecikmesi notaları kaçırtabilir; kare hızı düşükse vurma payını biraz genişletmek düşünülebilir.
 - **Rapor:** Saksafon'a üç sahnede geçen 30 konserlik bir turne geldi.
+
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-443 | Başladı | Piyano: bölümlü konser yolculuğu | `claude/piyano-bolumler`
+
+- Fuat'ın isteği: mevcut oyunlar daha çok bölümlü, gerçekçi ve benzerlerini geçecek düzeyde olsun.
+- Yapılan: gerçek tuşların üstüne üç boyutlu düşen notalar, 30 konser (salon, bahar bahçesi, kış köşkü), bekleyen ilk ders, siyah tuşlar, kaydırma, nota okuma. Kamerayla ve kamerasız.
+- Dosyalar: `src/engine/piano.js`, `piano3d.js`, yeni `piano-tour.js`, `music.js`, `fon.js`, on dil dosyası, testler. Sahneler ChatGPT'nin PR 741 ve 744'ünden alınacak (`public/fon` içine), yeniden çizme.
