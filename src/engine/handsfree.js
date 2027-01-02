@@ -6,7 +6,8 @@ import { HORN, VALVES } from './wind.js';
 import './sax-tour.js';
 import './strum.js';
 import './bow.js';
-const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+import './bow-tour.js';
+const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
 const VALVE_DROP = [0, 2, 1, 3, 3, 5, 4, 6];
 // Çalgının modeldeki sol ve sağ ucu; at: elin tuttuğu nokta.
 const SPAN = { akustik: [-33, 20, 8.8], elektro: [-33, 16.5, 7], baglama: [-33, 17, 6.2], ukulele: [-22, 14.5, 4.8] };
@@ -16,7 +17,7 @@ Object.assign(Game.prototype, {
   // Ekrandaki tuşlar. Yatayda üflemelilerin tuşları iki yanda, ötekilerinki altta durur.
   touchKeys() {
     const { W, H, U, id } = this, song = !!this.mode.song, real = this.mode.id === 'gercek', wide = W > H;
-    const tour = this.tourOn() && this.tour_?.R, names = tour ? Array.from({ length: 6 }, (_, i) => this.tour_.names[i] || '') : id === 'sax' ? this.windNotes().map(m => noteName(m + SHIFT[this.kind.id])) : id === 'trumpet' ? real ? ['1', '2', '3', noteName(67), noteName(72)] : this.windNotes().map(noteName) : id === 'guitar' ? song ? [] : CHORDS.map(chordName) : this.bowNotes()?.map(noteName) || Array(5).fill('');
+    const tour = this.tourOn() && this.tour_?.R, names = tour ? Array.from({ length: this.tourBook().keys }, (_, i) => this.tour_.names[i] || '') : id === 'sax' ? this.windNotes().map(m => noteName(m + SHIFT[this.kind.id])) : id === 'trumpet' ? real ? ['1', '2', '3', noteName(67), noteName(72)] : this.windNotes().map(noteName) : id === 'guitar' ? song ? [] : CHORDS.map(chordName) : this.bowNotes()?.map(noteName) || Array(5).fill('');
     const n = names.length, sides = wide && (id === 'sax' || id === 'trumpet'), half = Math.ceil(n / 2), rows = !wide && n > 5 ? 2 : 1, per = Math.ceil(n / rows);
     return names.map((t, i) => {
       const key = { t: song ? '' : t, c: COLORS[i % 6], off: tour && i >= tour.k && !tour.solo };
@@ -80,8 +81,9 @@ Object.assign(Game.prototype, {
   },
   // Keman: tuşa basılı tutunca yay kendiliğinden gidip gelir; yayı parmakla sürmek de olur.
   violinTouch(dt) {
-    const { W, H, U } = this, wide = W > H, k = Math.min(W * .84 / 41, H * .5 / 14), y = H * (wide ? .42 : .43); this.still(k * 8.5, { x: W / 2 - k * 9, y }, { x: W / 2 + k * 13, y });
-    const was = this.padsOn, on = this.pressed(this.touchKeys()), i = on.lastIndexOf(true); let v = 0; this.bowD ??= 16; if (on.some((q, j) => q && !was?.[j])) this.turn = true;
+    const { W, H, U } = this, wide = W > H, tour = this.tourOn(), k = Math.min(W * .84 / 41, H * .5 / 14) * (tour && wide ? .8 : 1), y = H * (tour ? wide ? .53 : .41 : wide ? .42 : .43); this.still(k * 8.5, { x: W / 2 - k * 9, y }, { x: W / 2 + k * 13, y });
+    const was = this.padsOn, on = this.pressed(this.touchKeys()), i = on.lastIndexOf(true); let v = 0; this.bowD ??= 16; if (on.some((q, j) => q && !was?.[j])) this.turn = true; const pizz = tour && this.tour_.R.pizz;
+    if (tour) { if (!on.includes(true)) this.tour_.lift = true; this.power = mix(this.power || 0, i >= 0 && !pizz ? .8 : 0, Math.min(1, dt * 12)); if (i >= 0) { this.sway = (this.sway || 0) + dt * 3.2; this.bowD += (pizz ? 26 - this.bowD : 19 + 12 * Math.sin(this.sway) - this.bowD) * Math.min(1, dt * 8); } return this.tourStep(dt, on, []); }
     if (this.mode.id === 'yanki' && this.wind_?.phase === 'tell') { this.sway = (this.sway || 0) + dt * 3.2; this.bowD += (19 + 12 * Math.sin(this.sway) - this.bowD) * Math.min(1, dt * 8); }   // robot çalarken de yay gidip gelir
     if (i >= 0) { this.note = i; v = .8; this.sway = (this.sway || 0) + dt * 3.2; this.bowD += (19 + 12 * Math.sin(this.sway) - this.bowD) * Math.min(1, dt * 8); }
     for (const p of this.loose) { const o = p.bow; p.bow = { x: p.x, y: p.y }; if (!o || p.hit) { this.turn = true; this.side = 0; continue; } const d = (p.x - o.x) * BOW.x + (p.y - o.y) * BOW.y, side = Math.sign(d); v = Math.max(v, Math.hypot(p.x - o.x, p.y - o.y) / Math.max(dt, .001) / U); this.bowD = clamp(this.bowD + d / k, 5, 36); if (side && Math.abs(d) > U * .004) this.bowSide(side); }

@@ -11,6 +11,7 @@ import '../src/engine/handsfree.js';
 import { HELP as SAX_HELP, LEARN as SAX_LEARN, LONGEST as SAX_LONGEST, HORN, HORN_LEARN, VALVES } from '../src/engine/wind.js';
 import { STRUM_SONGS, slots } from '../src/engine/strum.js';
 import { TOUR, tourChart } from '../src/engine/sax-tour.js';
+import { BOW_TOUR, bowChart } from '../src/engine/bow-tour.js';
 import { RECITAL, pianoChart } from '../src/engine/piano-tour.js';
 import { mapSigns } from '../src/engine/trip-map.js';
 import { TOUR_SONGS } from '../src/engine/tour-songs.js';
@@ -751,6 +752,38 @@ test('saksafon turnesi: tuşlar her ekranda sığar; harita dokunarak ve parmak 
 test('saksafon turnesi: robotun notaları oyuncudan istenmez, solo serbesttir; yazılar on dilde', async () => {
   let g = tourist(4); concert(g, score(g)); assert.equal(g.tour_.stars, 3); assert.ok(g.tour_.C.notes.filter(n => n.bot).length >= 16); g = tourist(9); const [a] = g.tour_.C.solo; concert(g, [[a + .5, a + .6, 0], [a + 1, a + 1.1, 5]]); assert.equal(g.tour_.solo, 2); assert.equal(g.tour_.sour, 0);
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(t.play.saxTour.length, 26); assert.ok(t.play.saxTourHow.length <= 50 && t.play.saxTour.every(w => w && w.length <= 50), l); assert.ok(t.play.versions.sax.turne); for (const s of Object.keys(TOUR_SONGS)) assert.ok(t.play.songs[s], l + s); for (const R of TOUR) assert.ok(R.hint > 0 && R.hint < 17); }
+});
+
+// ---- keman turnesi
+const bowTourist = (n, ease = 0, touch = true, W = 1280, H = 720) => { const g = new Game('violin', W, H, sound(), { touch, mode: 'turne' }); g.wait = 0; g.pts = []; g.update(1 / 60, []); if (!g.tour_) g.tourStart(); g.tourDeal(n, ease); return g; };
+const bowConcert = (g, plan, more = 400) => { const S = g.tour_; for (let i = 0; i < 60 * more && S.phase === 'cal'; i++) { const on = Array(5).fill(false); for (const [a, b, k] of plan) if (S.t >= a && S.t < b) on[k] = true; g.clock += 1 / 60; if (!on.includes(true)) S.lift = true; g.tourStep(1 / 60, on, []); } return S; };
+test('keman turnesi: otuz konser çalınabilir, yenilikler yerinde, her konser üç yıldızla bitirilebilir', () => {
+  assert.equal(BOW_TOUR.length, 30); BOW_TOUR.forEach((R, n) => {
+    const C = bowChart(R, n / 10 | 0), mine = C.notes.filter(q => !q.bot && !q.trap && !q.second); assert.ok(mine.length >= 16 && C.end > 20 && C.end < 105, `${n} ${mine.length} ${C.end}`); assert.ok(C.notes.every(q => q.k >= 0 && q.k < R.k)); for (let i = 1; i < mine.length; i++) assert.ok(mine[i].t - mine[i - 1].t > R.gap * .7, `${n} ${i}`);
+    for (const [f, key] of [['two', 'second'], ['gold', 'gold'], ['trap', 'trap'], ['trill', 'trill'], ['slur', 'tie']]) assert.equal(C.notes.some(q => q[key]), !!R[f], n + f); for (const q of mine.filter(q => q.tie)) assert.ok(q.tie.k !== q.k && q.tie.t < q.t);
+    const g = bowTourist(n), S = bowConcert(g, score(g)); assert.equal(S.stars, 3, `tam ${n} ${g.tourShare()}`);
+  });
+  const C = bowChart(BOW_TOUR[0], 0), hi = C.notes.reduce((a, b) => b.m > a.m ? b : a), lo = C.notes.reduce((a, b) => b.m < a.m ? b : a); assert.ok(hi.k > lo.k, 'ince ses son parmakta');
+});
+test('keman turnesi: geç kalan geçer, gelişigüzel basan geçemez', () => {
+  for (const n of [0, 7, 15, 21, 28]) { const g = bowTourist(n); assert.ok(bowConcert(g, score(g, i => [.12, -.1, .16][i % 3])).won, `geç ${n}`); }
+  for (const n of [3, 9, 20, 29]) { const g = bowTourist(n), plan = []; for (let t = 0; t < 120; t += .24) for (let k = 0; k < 5; k++) plan.push([t, t + .12, k]); assert.ok(!bowConcert(g, plan).won, `gelişigüzel ${n} ${g.tourShare()}`); } assert.ok(!bowConcert(bowTourist(3), []).won);
+});
+test('keman turnesi: bağlı notalar parmak kalkmadan çalınınca fazladan puan getirir', () => {
+  const run = glide => { const g = bowTourist(4), L = g.tour_.C.notes, plan = score(g); for (const q of L.filter(q => q.tie)) { const p = plan.find(a => a[0] === q.tie.t); if (glide) p[1] = q.t; } const S = bowConcert(g, plan); return { S, tied: L.filter(q => q.tied).length, all: L.filter(q => q.tie).length }; };
+  const a = run(true), b = run(false); assert.ok(a.all >= 4); assert.equal(a.tied, a.all); assert.equal(b.tied, 0); assert.ok(a.S.pts > b.S.pts);
+});
+test('keman turnesi: kamerada parmak notayı, yay zamanı verir; yanlış parmak yalnızca notayı kaçırır', () => {
+  for (const n of [0, 10, 12, 20, 29]) {
+    // Yapay çalan: sıradaki notanın parmağını koyar, her notada yayı çevirir.
+    const play = (right, n) => { const g = bowTourist(n, 0, false), S = g.tour_; let side = 1, last = null, flip = 0; for (let i = 0; i < 60 * 200 && S.phase === 'cal'; i++) { g.clock += 1 / 60; const now = g.tourNow(), q = S.C.notes.find(q => !q.bot && !q.trap && !q.gone && !q.second && (q.hit == null || q.d)); flip -= 1 / 60; const due = q && q.t - now < .05 && q !== last, shake = q?.trill && q.hit != null && flip < 0; if (due || shake) { last = q; side = -side; flip = .17; if (!q.tie) g.bowSide(side); } g.bowTour(1 / 60, q && q.t - now < .25 || g.power > .3 && q?.hit != null ? .8 : .8, right ? q?.k ?? 0 : ((q?.k ?? 0) + 1) % 5); } return S; };
+    const S = play(true, n); assert.ok(S.won, `kamera ${n} ${S.stars}`); assert.equal(S.sour, 0); assert.ok(!play(false, n).won, `yanlış ${n}`);
+  }
+});
+test('keman turnesi: tuşlar sığar, kayıt ayrıdır, eski sürümler sürer, yazılar on dilde', async () => {
+  for (const [W, H] of [[1280, 720], [1280, 591], [591, 1280]]) { const g = bowTourist(3, 0, true, W, H), K = g.touchKeys(); assert.equal(K.length, 5); K.forEach((k, i) => { assert.ok(k.x - k.r >= 0 && k.x + k.r <= W && k.y - k.r >= 0 && k.y + k.r <= H); K.slice(i + 1).forEach(q => assert.ok(Math.hypot(k.x - q.x, k.y - q.y) >= k.r + q.r)); }); const k = K[2]; g.pts = [{ id: 1, x: k.x, y: k.y, hit: true }]; g.violin(1 / 60, []); assert.equal(g.tour_.was[2], true); }
+  const g = bowTourist(0); assert.equal(g.tour_.key, 'keman-turne'); const S = bowConcert(g, score(g)); assert.deepEqual([...S.save.stars], [3]); assert.equal(g.turned(390, 844).tour_, S); assert.ok(!new Game('violin', 1280, 720, sound(), { touch: true, mode: 'ogren' }).tourOn());
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(t.play.bowTour.length, 13); assert.ok(t.play.bowTourHow.length <= 50 && t.play.bowTour.every(w => w && w.length <= 50), l); assert.ok(t.play.versions.violin.turne, l); } for (const touch of [true, false]) { const g = bowTourist(0, 0, touch); for (const R of BOW_TOUR) assert.ok(g.tourWord(R.hint)); }
 });
 
 // ---- saksafon
