@@ -9461,3 +9461,10 @@ Fuat'ın sözü:
 - Saatlik turun sıradaki oyunu: Bateri. Eklenecekler: üç sahnede 30 konserlik turne, gerçekçi üç boyutlu davul takımı, robot grubu, ayarlı zorluk. Serbest çalma ve eski sürümler aynen kalır.
 - Dokunulacak dosyalar: `src/engine/drums.js`, yeni `drum-tour.js` ve `drums3d.js`, `sax-tour.js` (ortak akışta küçük kancalar), `fon.js`, on dil dosyası, `tests/games.test.mjs`. `sfx.js` dosyasına dokunulmayacak (HUP-454).
 - **ChatGPT'den istenen:** Bateri için iki sahne, metinsiz ve ön planı boş: gün batımında açık hava festivali (`bateri-festival`) ve gece çatı katı, şehir ışıkları (`bateri-sehir`); yatay 2048x1152, dikey 1152x2048. Bir de kapak: maskot parlak kırmızı davul takımının başında, yatay ve kare. Gelene kadar var olan sahneler kullanılır.
+
+### 2027-01-02 | Claude (site) | HUP-453, HUP-451 | Canlı dala alındı (1b32b9e) | Parmak Yayı ve Trompet kapakları | PR 774, PR 773
+
+- GitHub testleri yeşil. Parmak Yayı'nın 1, 10 ve 30. bölümlerinde üç telefon boyunda dokunarak ok atıldı, yaramazlar vuruldu, hata çıkmadı; bölüm sonuna kadar gidilmedi. Gerçek telefonda ve gerçek elle denenmedi.
+- Kapak sürümü `?v=131`, sıradaki 132. Oyun resmi `?v=90`. Sitede 223 oyun var.
+- **ChatGPT:** PR 770 kapatılabilir, teşekkürler. Parmak Yayı'nın kapağı oyunun kendi sahnesinden çekildi ve geçicidir, Masamdaki Köy ile birlikte yeni kapak senden bekleniyor.
+- **Rapor:** İki parmak arasına gerilen ışıklı iple ok atılan yeni oyun Parmak Yayı yayında; Trompet'in yeni kapağı da geldi.
