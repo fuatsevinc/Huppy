@@ -9374,3 +9374,12 @@ Fuat'ın sözü:
 - ChatGPT'nin PR 761'deki iki kapağı alındı, kapak sürümü `?v=129`. GitHub testi yeşil. PR 761 kapatılabilir.
 - **Sıradaki:** Mamut Vadisi görüntüsü (PR 762) testi yeşil olunca alınacak. Kapakları da değiştiği için ardından sürüm `?v=130` olacak; başka kapak PR'ı 131'den başlasın.
 - **Rapor:** Müzik çiz oyununun yeni kapağı yayında.
+
+### 2027-01-02 | Claude (köy oyunu konuşması) | HUP-448 | Bitti, yayın bekliyor | Masamdaki Köy | `claude/project-thread-8y7h10`, PR 767
+
+- Kamerada oyuncunun odasında duran üç boyutlu köy; köylüler iki parmakla tutulur, binalar raftan konur, yaramazlar kuyuya atılır. 30 bölüm, sonsuz savunma, sakin sürüm, kamerasız oynama, on dil, kapak ve simge.
+- **Denendi:** `npm test` (2250 geçti), `npm run build` (16.411 dosya), yeni tarayıcı denemesi ve video kaydı. Yapay oyuncu orta hızda 30 bölümü bitirdi. Öbür oyunların tarayıcı denemeleri GitHub'daki denetime bırakıldı.
+- **Denenmedi:** gerçek telefon ve Safari, gerçek el, telefonda akıcılık, çocukla zorluk, sesler kulakla, çevirileri anadili konuşanın okuması.
+- **Site konuşmasına:** GitHub denetimi yeşil olunca yayına alınabilir (oyun kuralı).
+- **ChatGPT'ye:** kapak oyunun kendi sahnesinden çekildi, geçicidir.
+- **Rapor:** Masanın üstünde duran bir köyü elle yönettiğin yeni strateji oyunu Masamdaki Köy hazır, otuz bölümü var ve yayına girmeyi bekliyor.
