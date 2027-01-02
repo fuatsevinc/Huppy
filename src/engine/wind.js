@@ -109,7 +109,6 @@ Object.assign(Game.prototype, {
     Q.step = Math.floor(Q.clock / STEP) % 32;
   },
   saxDraw(x, dt) {
-    if (this.view?.stage) this.view.stage.tint = false;
     if (this.tourOn()) return this.tourDraw(x, dt);
     const s = this.drawHeld(x, 'sax', this.kind.id, this.keysOn || [], 9); this.windDraw(x, dt, s); this.windShow(x, s);
   },

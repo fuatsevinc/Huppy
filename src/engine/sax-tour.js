@@ -150,7 +150,7 @@ Object.assign(Game.prototype, {
   tourDraw(x, dt) {
     const S = this.tour_, { U, W, H } = this, place = !S ? 0 : S.phase === 'harita' ? S.page : S.place; if (this.touch && place) paintSide(x, 'sax', W, H, place - 1); if (!S || this.over) return;
     if (S.phase === 'harita') { mapDraw(this, x, S, { open: Math.min(TOUR.length, S.save.stars.length + 1), stars: S.save.stars, tones: TONES, ask: word(17) }); return; }
-    const st = this.view?.stage; if (st) { this.tourTroupe(x, st, dt); st.tint = true; } const s = this.drawHeld(x, 'sax', this.kind.id, this.keysOn || [], 9); if (S.R.dark && S.phase === 'cal') { x.fillStyle = `rgba(4,5,22,${.55 * Math.min(1, S.t / 1.5)})`; x.fillRect(0, 0, W, H); }
+    const st = this.view?.stage; if (st) this.tourTroupe(x, st, dt); const s = this.drawHeld(x, 'sax', this.kind.id, this.keysOn || [], 9); if (S.R.dark && S.phase === 'cal') { x.fillStyle = `rgba(4,5,22,${.55 * Math.min(1, S.t / 1.5)})`; x.fillRect(0, 0, W, H); }
     this.windDraw(x, dt, s); if (S.phase === 'cal') { this.tourNotes(x, s); this.tourRow(x); } else this.tourResult(x);
   },
   // Sahnedeki robotlar: gitarcı, trompetçi ve dansçı. Ardı ardına tutulan notalar onları sahneye çağırır.

@@ -113,7 +113,7 @@ export class Stage {
   size(W, H) { if (this.W === W && this.H === H) return; this.W = W; this.H = H; const D = H * 2.8; this.r.setSize(W, H, false); Object.assign(this.cam, { fov: 2 * Math.atan(H / 2 / D) * 180 / Math.PI, aspect: W / H, near: D * .4, far: D * 1.8 }); this.cam.position.set(W / 2, -H / 2, D); this.cam.lookAt(W / 2, -H / 2, 0); this.cam.updateProjectionMatrix(); }
   // Çalgıyı kurar ve sahnede tek başına bırakır.
   use(name, kind) {
-    if (this.shown) { for (const k of this.crew) k.outer.visible &&= name === 'sax'; }
+    if (this.crew && !this.tint) for (const k of this.crew) k.outer.visible = false;   // robotlar ve renkli tuşlar yalnızca turnede
     const id = name + '/' + kind; if (this.now === id) return this.rig; let r = this.made[id];
     if (!r) { r = this.made[id] = MODELS[name](kind); r.mid = r.a.clone().add(r.b).multiplyScalar(.5); r.pivot = new Group(); r.outer = new Group(); r.group.position.copy(r.mid).negate(); r.pivot.add(r.group); r.outer.add(r.pivot); if (r.bow) { r.free = new Group(); r.free.add(r.bow); } }
     if (this.rig) { this.s.remove(this.rig.outer); if (this.rig.free) this.s.remove(this.rig.free); } this.s.add(r.outer); if (r.free) this.s.add(r.free); this.now = id; return this.rig = r;
@@ -132,9 +132,10 @@ export class Stage {
   press(values, dt) { this.rig.keys.forEach((k, i) => { k.v += ((values[i] ? 1 : 0) - k.v) * (1 - Math.exp(-dt * 30)); k.o.position.copy(k.home).addScaledVector(k.dir, k.depth * k.v); if (k.glow) { k.glow.emissiveIntensity = k.v * .9; k.glow.color.copy(this.tint ? k.dim ||= k.color.clone().multiplyScalar(.8) : REST).lerp(k.color, k.v); } }); }
   // Çalgının arkasındaki robotlar (Saksafon turnesi): gitarcı, trompetçi, dansçı. places: ayak yeri, boy (piksel), in: sahneye giriş (0-1).
   troupe(places, o) {
+    this.tint = true;
     if (!this.crew) { this.crew = []; import('./maskot3d.js').then(m => { this.crew = places.map((_, i) => { const k = new m.Maskot(i ? '' : undefined), tool = i < 2 ? MODELS[i ? 'trumpet' : 'guitar'](i ? 'altin' : 'elektro').group : null; if (tool) { tool.traverse(q => { q.frustumCulled = false; }); const g = new Group(); g.add(tool); g.scale.setScalar(i ? .115 : .15); g.position.set(...i ? [0, 4.0, 2.2] : [.25, 1.25, 1.35]); g.rotation.set(0, i ? -Math.PI / 2 + .25 : 0, i ? 0 : .38); k.trunk.add(g); } k.outer = new Group(); k.outer.add(k.root); k.outer.visible = false; this.s.add(k.outer); return k; }); this.poses = m.POSES; this.tall = m.TALL; }); return; }
     this.crew.forEach((k, i) => {
-      const p = places[i], on = p.in > .02; k.outer.visible = on; this.shown = true; if (!on) return; const far = 1 + p.h * 1.2 / (this.H * 2.8), s = p.h / this.tall * far, a = o.t * 4.4 + i * 1.3, w = Math.sin(a), hop = o.joy ? Math.abs(Math.sin(o.t * 6 + i)) * 1.5 : o.pulse * .28, P = this.poses.dur;
+      const p = places[i], on = p.in > .02; k.outer.visible = on; if (!on) return; const far = 1 + p.h * 1.2 / (this.H * 2.8), s = p.h / this.tall * far, a = o.t * 4.4 + i * 1.3, w = Math.sin(a), hop = o.joy ? Math.abs(Math.sin(o.t * 6 + i)) * 1.5 : o.pulse * .28, P = this.poses.dur;
       k.outer.position.set(this.W / 2 + (p.x - this.W / 2) * far, -this.H / 2 - (p.y + (1 - p.in) * p.h * 1.1 - this.H / 2) * far, -p.h * 1.2); k.outer.scale.setScalar(s * (.6 + .4 * p.in)); k.root.position.y = hop; k.root.rotation.y = p.turn + w * .12;
       const play = i === 0 ? { a: [34 + w * 16, 42], w: [20, 38], e: [84, 76] } : i === 1 ? { a: [74, 78], w: [-4, -2], e: [64, 70] } : o.joy ? { a: [0, 0], w: [150 + w * 14, 150 - w * 14], e: [14, 14] } : { a: [30 + w * 42, 30 - w * 42], w: [34, 34], e: [66, 66] };
       k.move({ ...P, ...play, t: [w * 12, -w * 12], k: [Math.max(0, w) * 34 + 4, Math.max(0, -w) * 34 + 4], lean: i === 1 && o.blow ? -8 : 2 + o.pulse * 4, sway: w * 9, y: P.y }, .35); k.face(o.sad ? 'uzgun' : o.joy ? 'sevinc' : 'mutlu', (o.t + i * 1.7) % 4.1 < .13 ? 1 : 0);
@@ -142,5 +143,5 @@ export class Stage {
   }
   // Modeldeki bir noktanın ekrandaki yeri.
   spot(v) { this.rig.outer.updateMatrixWorld(true); const p = this.rig.group.localToWorld(v.clone()).project(this.cam); return { x: (p.x + 1) / 2 * this.W, y: (1 - p.y) / 2 * this.H }; }
-  render() { this.r.render(this.s, this.cam); return this.r.domElement; }
+  render() { this.r.render(this.s, this.cam); this.tint = false; return this.r.domElement; }
 }
