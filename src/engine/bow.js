@@ -12,13 +12,14 @@ Object.assign(Game.prototype, {
   bowNotes() { const id = this.mode.id; return this.mode.song ? null : id === 'ogren' ? BOW_NOTES.map(m => m + UP) : SCALES[id] || (id === 'grup' ? SCALES.duygulu : SCALES.neseli); },
   // ---- keman: soldaki el sapta parmaklarıyla notayı, sağdaki el yayın hızıyla sesi belirler
   violin(dt, hands) {
+    if (this.tourOn() && this.bowMap(dt, this.touch ? (this.pts || []).map(p => ({ x: p.x, y: p.y, tap: p.hit })) : hands.filter(h => !h.lost).map(h => ({ ...h.l[8], tap: h.tap })))) { this.held = null; this.padsOn = null; return; }
     if (this.touch) return this.violinTouch(dt);
     const g = this.grip(hands, dt, 'x', .9); g.angle = clamp(Math.atan2(g.B.y - g.A.y, g.B.x - g.A.x), -.9, .9); const h = g.low, n = g.press.slice(0, 4).findLastIndex(Boolean) + 1; let v = 0;
     // Gözden kaybolan elin yeri tahmindir; geri sıçraması yay çekmek sayılmaz.
     if (h && !h.lost) { const c = h.c, w = this.bowAt; if (w && w.id === h.id) { const dx = c.x - w.x, dy = c.y - w.y, sp = Math.hypot(dx, dy) / Math.max(dt, .001) / this.U; v = sp; this.go = { x: mix(this.go?.x || 0, dx, .4), y: mix(this.go?.y || 0, dy, .4) }; if (sp > .15) this.bowSide(Math.sign(this.go.x * Math.cos(g.angle + 1) + this.go.y * Math.sin(g.angle + 1))); } this.bowAt = { ...c, id: h.id }; } else this.bowAt = null;
     // Parmaklar hep birlikte inip kalkmaz; yerleşene kadar önceki nota sürer.
     const S = this.finger ||= { n, next: n, since: 0 }; if (n !== S.next) { S.next = n; S.since = 0; } else S.since += dt; if (S.since >= (this.mode.id === 'ogren' || this.mode.id === 'yanki' ? .12 : .06)) S.n = n;
-    this.bowed(v, S.n, dt, hands.length > 1);
+    if (this.tourOn()) return this.bowTour(dt, v, S.n); this.bowed(v, S.n, dt, hands.length > 1);
   },
   bowSide(side) { if (!side) return; if (this.side && side !== this.side) this.turn = true; this.side = side; },
   // v: yayın hızı, n: seçili nota (0 boş tel), ready: oyuncu hazır mı.
@@ -39,12 +40,16 @@ Object.assign(Game.prototype, {
     if (m != null && (stroke || m !== this.playing)) this.puff = { m, c: COLORS[c % 6] }; this.playing = m;
     try { (this.voices ||= {}).bow ||= this.sound?.breath(this.kind.id); this.voices.bow?.set(m == null ? null : m + (this.kind.id === 'cocuk' ? 12 : 0), .05 + loud * .26); } catch (e) { console.warn(e); }
   },
-  violinDraw(x, dt) {
+  // Çalgıyı ve yayını çizer; sahneyi döndürür.
+  violinHeld(x) {
     const g = this.held, { U } = this, s = this.drawHeld(x, 'violin', this.kind.id, [], 8.5, (s, k) => {
       s.pin(s.rig.a, g.A, g.angle || 0, k, clamp(g.yaw, -.4, .4), g.pitch * .4); const t = s.spot(s.rig.touch), h = this.touch ? this.bowHand(t, k) : g.low && { x: g.low.c.x, y: g.low.c.y } || { x: t.x + k * 16, y: t.y + k * 9 }, d = Math.hypot(h.x - t.x, h.y - t.y);
       if (d > k * 5 || !this.aim) this.aim = { x: (t.x - h.x) / (d || 1), y: (t.y - h.y) / (d || 1) }; s.bowTo(h, { x: h.x + this.aim.x * 100, y: h.y + this.aim.y * 100 }, k);
     });
-    this.tapsDraw(x); if (s) { const p = s.spot(s.rig.touch); if (this.power > .06) for (let i = 0; i < 2; i++) this.bits.push({ x: p.x, y: p.y, vx: (Math.random() - .5) * U * .5, vy: -U * Math.random() * .4, r: U * .004, c: '#ffe9a8', age: 0, life: .4 }); if (this.puff) { this.fly(s.spot(s.rig.bell), this.puff.m, this.puff.c); this.puff = null; } }
+    if (!g) return s; this.tapsDraw(x); if (s) { const p = s.spot(s.rig.touch); if (this.power > .06) for (let i = 0; i < 2; i++) this.bits.push({ x: p.x, y: p.y, vx: (Math.random() - .5) * U * .5, vy: -U * Math.random() * .4, r: U * .004, c: '#ffe9a8', age: 0, life: .4 }); if (this.puff) { this.fly(s.spot(s.rig.bell), this.puff.m, this.puff.c); this.puff = null; } } return s;
+  },
+  violinDraw(x, dt) {
+    if (this.tourOn()) return this.tourDraw(x, dt); this.violinHeld(x);
     this.drawNotes(x, dt); this.drawTune(x); this.askHands(x); this.bowShow(x);
   },
   // Beklenen notayı gösterir: kamerasız oyunda tuşu, kamerada basacak parmağın ucunu. Boş telde bütün parmaklar açıktır.

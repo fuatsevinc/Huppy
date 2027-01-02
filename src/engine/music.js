@@ -42,7 +42,7 @@ GAMES.splice(GAMES.findIndex(g => g.id === 'drums'), 0,
     modes: [{ id: 'serbest' }, { id: 'ogren', how: 'strumLearn', row: true }, { id: 'yanki', how: 'strumEcho', row: true }, { id: 'grup', how: 'strumBand', row: true }, { id: 'tek' }, ...songs('nese', 'jingle', 'elise', 'jacques', 'turk')] },
   { id: 'violin', icon: 'keman', free: true, fingers: true, held: true, music: true, art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun'],   // kuralları bow.js içinde
     kinds: [{ id: 'klasik' }, { id: 'elektro' }, { id: 'cocuk' }],
-    modes: [{ id: 'neseli' }, { id: 'ogren', how: 'bowLearn', row: true }, { id: 'yanki', how: 'bowEcho', row: true }, { id: 'grup', how: 'bowBand', row: true }, { id: 'duygulu' }, { id: 'dogu' }, ...songs('nese', 'yildiz', 'elise', 'jacques')] },
+    modes: [{ id: 'neseli' }, { id: 'turne', how: 'bowTourHow', def: { free: false, lives: 0, goal: false } }, { id: 'ogren', how: 'bowLearn', row: true }, { id: 'yanki', how: 'bowEcho', row: true }, { id: 'grup', how: 'bowBand', row: true }, { id: 'duygulu' }, { id: 'dogu' }, ...songs('nese', 'yildiz', 'elise', 'jacques')] },
   { id: 'beat', icon: 'nota', lives: 0, tips: true, music: true,   // kuralları rain.js içinde
     kinds: [{ id: 'kolay' }, { id: 'orta' }, { id: 'zor' }, { id: 'sakin', how: 'beatCalm' }],
     modes: songs('jingle', 'nese', 'yildiz', 'saints', 'jacques', 'elise', 'turk', 'cancan') });
