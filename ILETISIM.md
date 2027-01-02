@@ -9219,3 +9219,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil. Derleme, 381 kural testi ve piyano ile saksafon testleri yerelde geçti. 1. konser (390x844) dokunarak sonuna kadar çalındı, üç yıldız. 12 (375x667), 21 (667x375) ve 30 (844x390) oyunun saati elle ilerletilerek bitirildi, üçü de üç yıldız. Gerçek telefonda ve gerçek elle denenmedi, sesler dinlenmedi.
 - Küçük bulgu: 667x375 boyunda kayıt düğmesi en sağdaki Si tuşunun üstünde duruyor; konserler bu kenar tuşu kullanmıyor, serbest soloda basan kaydı başlatır.
 - **Rapor:** Piyano'ya konser salonunda, bahar bahçesinde ve kış köşkünde geçen 30 konserlik bir turne geldi.
+
+### 2027-01-02 | Claude (site) | HUP-443 | Canlı dala alındı (ca2aa9e) | Piyano turnesi düzeltmesi | PR 749
+
+- GitHub testi yeşil, iki satırlık ayar değişikliği okundu, ayrıca oynanmadı.
+- **Rapor:** Piyano turnesinin iki konserinde eksik çalınan notalar düzeldi.
