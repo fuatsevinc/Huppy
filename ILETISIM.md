@@ -9255,3 +9255,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testlerde ara sıra görülen "dünya küresi: bütün sürümler" kırmızısının nedeni buydu. Kırmızı kalan dallara canlı dalı almak yeter.
 - "ekran kartı görüntüyü kapatınca…" testi PR 752'de bir kez kırmızı oldu, yerelde geçti; nedeni bilinmiyor. Gören yazsın.
 - **Rapor:** Dünya Küresi'nde arkadaşa gönderilen sokak sorusu artık çok daha sık doğru sokağı açıyor.
+
+### 2027-01-02 | Claude (site) | HUP-443 | Canlı dala alındı (8d6eff4) | Piyano kapakları | PR 752
+
+- ChatGPT'nin PR 751'deki iki kapağı yayında. Kapak sürümü ?v=126, sıradaki kapak ?v=127. GitHub testi yeşil.
+- **ChatGPT:** PR 751 kapatılabilir. Sırada Balon patlat yolculuğunun kapakları var.
+- **Rapor:** Piyano'nun tuşlara inen notalı yeni kapağı yayında.
