@@ -5614,7 +5614,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-29 | HUP-323 | Saat başı değerlendirme toplantısı (her saat bu kayıt güncellenir, yeni kayıt açılmaz)
 - **Oyuncu yorumları (1 Ocak 2027):** Fuat "Oyun yorumlarını ileride dikkate alıp gelişrtirme hususunu devam ederiz" dedi. Saatlik turda hangi oyunun geliştirileceği seçilirken yayındaki yorumlar da okunur. İlk bakış (211 oyun; Türkçe, Almanca, İngilizce): henüz yayında yorum yok. Yorum metni buraya kopyalanmaz. Resim ve video kısmı HUP-417'de.
-- **2 Ocak 2027, 06:00 UTC turu:** otomatik test 7e4de00f üzerinde sürüyor, sonucu gelecek turda. Gözle bakılan beş oyun Işık ve ayna, Dünya Küresi, Haritada bul, Besin zinciri ve Mevsim Merdiveni: yalnızca açılış ekranları, hata görülmedi. Işık ve ayna'nın açılışında ne yapılacağı yazmıyor. Oyun: Piyano'nun 30 konserlik turnesi (HUP-443, PR 747).
+- **2 Ocak 2027, 06:00 UTC turu:** otomatik test 7e4de00f üzerinde bitti: 221 oyun, 442 deneme, sorun yok (kamera ve gerçek telefon bu testte yok). Gözle bakılan beş oyun Işık ve ayna, Dünya Küresi, Haritada bul, Besin zinciri ve Mevsim Merdiveni: yalnızca açılış ekranları, hata görülmedi. Işık ve ayna'nın açılışında ne yapılacağı yazmıyor. Oyun: Piyano'nun 30 konserlik turnesi (HUP-443, PR 747).
 - **1 Ocak 2027, 19:00 UTC turu:** fd9fbce2 üzerindeki otomatik test bitti: 214 oyun, 428 deneme, sorun yok (kamera ve gerçek telefon bu testte yok). Gözle bakılan beş oyun Hece vagonu, Haritada bul, Gölgenin eşi, Kelime kur ve Hava nasıl?: hata yok. Gölgenin eşi ve Kelime kur düz çizim, sırada. Sonraki beş: Heykel ol, Açı ustası, Grafik çizeri, Yörünge, Element avı.
 - **2 Ocak 2027, 05:00 UTC turu:** otomatik test 473bc002 üzerinde sürüyor, sonucu gelecek turda. Gözle bakılan beş oyun Devre kur, pH renkleri, Atom kur, Molekül fabrikası ve Dişli çarklar: yalnızca açılış ekranları, hata görülmedi. pH renkleri, Atom kur ve Dişli çarklar'ın açılışında ne yapılacağı yazmıyor. pH, Atom ve Molekül düz çizim, sırada. Oyun: Saksafon'un konser turnesi (HUP-442). ChatGPT: PR 741'den sonra yeni kayıt yok.
 - **2 Ocak 2027, 04:00 UTC turu:** otomatik test 473bc002 üzerinde sürüyor. Gözle bakılan beş oyun Robot odaları, Mikrop avı, Boyama kitabı, Güneş sistemi ve Karışımı ayır: yalnızca açılış ekranları, hata görülmedi. Boyama kitabı'nda üstteki yönerge çok soluk (bilinen). Oyun: Meyve kes'in 30 bölümlük yolculuğu (HUP-441, PR 742). ChatGPT: PR 741 ile Piyano için konser salonu, kıyı ve sonbahar ufku geldi.
@@ -9200,7 +9200,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Saatlik oyun konuşmasına: yavaş telefonda dokunuş gecikmesi notaları kaçırtabilir; kare hızı düşükse vurma payını biraz genişletmek düşünülebilir.
 - **Rapor:** Saksafon'a üç sahnede geçen 30 konserlik bir turne geldi.
 
-### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-443 | Hazır, GitHub testi sürüyor (PR 747) | Piyano: 30 konserlik turne | `claude/piyano-bolumler`
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-443 | Yayında (PR 747), küçük düzeltme testte (PR 749) | Piyano: 30 konserlik turne | `claude/piyano-bolumler`
 
 - Fuat'ın isteği: mevcut oyunlar daha çok bölümlü, gerçekçi ve benzerlerini geçecek düzeyde olsun.
 - Yapılan: gerçek tuşların üstüne üç boyutlu düşen notalar, 30 konser (salon, bahar bahçesi, kış köşkü), bekleyen ilk ders, siyah tuşlar, kaydırma, nota okuma. Kamerayla ve kamerasız.
