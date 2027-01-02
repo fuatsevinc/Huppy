@@ -105,7 +105,7 @@ Object.assign(Game.prototype, {
   roomsCatch(dt, hands) {
     const Q = this.rooms_, { U, W, H } = this, r = U * (this.mode.id === 'minik' ? .13 : .1);
     for (const f of Q.fly) {
-      if (f.got) { f.got += dt; continue; } f.x += f.vx * dt; f.y += f.vy * dt; const mx = r / W, y0 = (W > H ? .24 : .3), y1 = .86; if (f.x < mx) f.vx = Math.abs(f.vx); if (f.x > 1 - mx) f.vx = -Math.abs(f.vx); if (f.y < y0) f.vy = Math.abs(f.vy); if (f.y > y1) f.vy = -Math.abs(f.vy);
+      if (f.got) { f.got += dt; continue; } f.x += f.vx * dt; f.y += f.vy * dt; const mx = r / W, slim = W > H && (globalThis.innerHeight || 999) < 500, y0 = W > H ? slim ? .44 : .3 : .3, y1 = .86, x1 = slim ? .86 : 1; /* yan telefonda düğmeler ekranın üçte birine iner */ if (f.x < mx) f.vx = Math.abs(f.vx); if (f.x > x1 - mx) f.vx = -Math.abs(f.vx); if (f.y < y0) { f.vy = Math.abs(f.vy); f.y += (y0 - f.y) * Math.min(1, dt * 2.5); } if (f.y > y1) f.vy = -Math.abs(f.vy);
       const p = { x: f.x * W, y: f.y * H }; if (Q.t > .5 && hands.some(h => D(h.l[8], p) < r * 1.1 || D(h.c, p) < r * 1.1)) { f.got = dt; this.gain(1, p.x, p.y - r * .6); this.burst(p.x, p.y, '#4fe3ff', 16, .9); this.say('pop', 1 + Math.random() * .5); }
     }
     const all = Q.fly.every(f => f.got); if (all && !Q.fly.some(f => f.got < .5) || Q.t > CATCH) { if (Q.round >= Q.R.boards.length - 1) this.finish(); else this.roomsDeal(); }
