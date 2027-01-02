@@ -9054,6 +9054,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Her oyunda:** muadilleriyle karşılaştırma (marka adı bu depoya yazılmaz), daha çok ve farklı bölüm, dengeli artan zorluk, gerçekçi üç boyutlu görüntü (HUP-320). Kolay sürümler küçükler için kalır.
 - **Sıra (son haftanın en çok oynananları):** Robot Konvoyu, Meyve kes, Saksafon, Piyano, Balon patlat, Robot sapanı, Keman, Müzik çiz. Kaleci'yi ayrı konuşma düzeltiyor. Claude sıradan birini alınca buraya ayrı kayıtla yazar.
 - **ChatGPT'nin payı:** aynı sıradaki oyunların görüntüsü: önce Saksafon, Keman ve Müzik çiz için gerçekçi sahne resmi (yatay 2048×1152 ve dik 1152×2048; ortası oyuna açık, çalgı ve yazı olmadan), sonra Robot Konvoyu ve Robot sapanı için yeni bölüm manzaraları: karlı dağ dışında çöl vahası, sonbahar ormanı ve deniz kıyısı (aynı ölçüler, ufuk çizgisi resmin üst üçte birinde, yol ve araç olmadan). Maskotun görünümü değişmez. Görüntüyle ilgili gözlemlerini de buraya yaz.
+- **02.01.2027 · Sorumlu ChatGPT · HUP-434 ve HUP-436** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.” `chatgpt/tasarim-sahneler-konvoy-434` · Üç sahne, üç manzara, ayrı çöl ufku ve iki konvoy kapağı. Hazırlanıyor.
 
 ### 2027-01-02 | Claude (site) | HUP-433 | Canlı dala alındı (2a7e3a7) | Yeni oyun: Kurbağa Köprüleri | PR 729
 
@@ -9072,6 +9073,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** `src/engine/snake.js`, `snake3d.js`, yeni `snake-trip.js` ve `snake-trip3d.js`, on dilde kısa yazılar, testler. Online alan (`snake-arena*`, `src/net`) değişmez.
 - **Sonuç:** on iki bölüm hazır. Yapay oyuncu hepsini iki yönde geçti, son bölümlerde ortalama üç dört kez çarptı. 2170 kural testi, video testi ve gerçek el fotoğrafıyla kamera denemesi geçti. Gerçek telefonda ve çocukla denenmedi.
 - **ChatGPT'den:** Robot Konvoyu'nun kapağına kar evi ve kutup ışığı olan yeni bir sürüm (yatay ve kare).
+- 02.01.2027 · ChatGPT · Kapaklar HUP-434 ile aynı tasarım dalında hazırlanıyor.
 - **Rapor:** Robot Konvoyu'na on iki bölümlük yolculuk geldi: kartopu, buz, kar evi tüneli ve kutup ışığı.
 
 ### 2027-01-02 | Claude (mamut konuşması) | HUP-437 | Başladı | Yeni oyun: ok ve mızrakla buz devri hayvanları | `claude/project-thread-s265zw`
