@@ -8616,3 +8616,41 @@ test('piyano turnesi: çarpılı nota seriyi bozar, siyah tuşun kıyısı da sa
   g = recitalist(5); q = g.tour_.C.notes.find(n => !n.bot && [1, 3, 6, 8, 10].includes(n.m % 12)); recital(g, [[q.t, q.t + .1, q.m + 1]]); assert.equal(q.q, 1);
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(t.play.pianoTour.length, 8); assert.ok(t.play.pianoTourHow.length <= 50 && t.play.pianoTour.every(w => w && w.length <= 50), l); assert.ok(t.play.versions.piano.turne); }
 });
+
+// ---- Müzik çiz yolculuğu (HUP-447)
+const { SKETCH_TRIP, sketchPage, sketchLoad } = await import('../src/engine/sketch-trip.js');
+// Yapay oyuncu: fenerlerin üstünden belli bir hızla çizer; eksik kalırsa baştan çizer. v: saniyede U, jit: el titremesi.
+const railPlan = g => {
+  const S = g.sketch_.trip, { K, orbs, gems, clouds, N } = S.P, F = g.skField(), half = F.x + F.w / 2, ends = o => { const p = g.skOrb(o); return o.d ? [p, { x: p.x + o.d / N * F.w * (K.back ? -1 : 1), y: p.y }] : [p]; }, sets = K.tones ? [0, 1, 2].map(i => orbs.filter(o => o.tone === i)) : [orbs.filter(o => !o.low), orbs.filter(o => o.low)];
+  return sets.filter(s => s.length).map((s, n) => { let L = [...s.flatMap(ends), ...n ? [] : gems.map(q => g.skAt(q.u, q.v))]; if (K.twin || K.mirror) L = L.filter(p => p.x < half); L.sort((a, b) => a.x - b.x); if (!n) for (const c of clouds) { const q = g.skCloud(c), i = L.findIndex(p => p.x > q.x), d = (L[i].y + L[i - 1].y) / 2 > q.y ? 1 : -1, y = g.skAt(c.u, c.v).y + d * (q.r * 1.8 + (K.drift ? F.h * .2 : 0)); L.splice(i, 0, { x: q.x - q.r * 1.3, y }, { x: q.x + q.r * 1.3, y }); } return K.back ? L.reverse() : L; });
+};
+const railRide = (n, { W = 1280, H = 720, v = .7, jit = .015, wait = .8, ease = 0 } = {}) => {
+  const g = new Game('sketch', W, H, sound(), { mode: 'yolculuk', touch: true }), t = new Touch(), dt = 1 / 30; g.wait = 0; g.skStart(); const S = g.sketch_.trip; S.tries[n] = ease; g.skDeal(n); let page = -1, ride = -1, jobs = [], at = null, idle = 0, down = false, T = 0;
+  const again = k => { jobs = railPlan(g); idle = wait * k + (S.P.K.melt ? Math.max(0, -S.b * S.P.spb - 3) : 0); down = false; t.clear(); };
+  while (S.phase !== 'son' && T < 200) {
+    if (S.k !== page) { page = S.k; ride = S.rides; again(1); } else if (S.rides !== ride) { ride = S.rides; if (S.P.K.melt || !jobs.length && S.P.orbs.some(o => !o.on)) { g.sketchWipe(); again(.6); } }
+    if (idle > 0) idle -= dt; else if (jobs.length) { const J = jobs[0]; if (!down) { at = J.shift(); t.press(1, at.x, at.y); down = true; } else { let d = v * g.U * dt; while (d > 0 && J.length) { const q = J[0], l = Math.hypot(q.x - at.x, q.y - at.y); if (l <= d) { at = J.shift(); d -= l; } else { at = { x: at.x + (q.x - at.x) * d / l, y: at.y + (q.y - at.y) * d / l }; d = 0; } } const r = () => (Math.random() - .5) * 2 * jit * g.U; t.move(1, at.x + r(), at.y + r()); if (!J.length) { jobs.shift(); t.release(1); down = false; idle = .35; } } }
+    g.update(dt, t.hands(g, dt)); T += dt;
+  }
+  return S;
+};
+test('müzik çiz yolculuğu: otuz bölümün hepsi geçilebilir, yavaş el de geçer', () => {
+  assert.equal(SKETCH_TRIP.length, 30); SKETCH_TRIP.forEach((R, n) => seeded(7919 * (n + 1), () => { const a = railRide(n); assert.ok(a.won && a.stars >= 2, `bölüm ${n + 1}: ${a.stars}`); const b = railRide(n, { W: 720, H: 1280, v: .3, jit: .03, wait: 1.8, ease: 2 }); assert.ok(b.won, `yavaş, bölüm ${n + 1}`); }));
+});
+test('müzik çiz yolculuğu: sayfalar çizilebilir, bulut ve yıldız eksik kalmaz', () => {
+  SKETCH_TRIP.forEach((R, n) => R.pages.forEach((_, k) => { const P = sketchPage(R, k), at = `${n + 1}/${k + 1}`; assert.ok(P.orbs.length >= 4 && P.orbs.length <= 14, at); assert.equal(P.clouds.length, P.K.cloud || 0, at); assert.equal(P.gems.length, P.K.gem || 0, at); for (const o of P.orbs) assert.ok(o.u >= 0 && o.u <= 1 && o.v >= -.01 && o.v <= 1.01, at); for (const q of P.gems) assert.ok(q.v > 0 && q.v < 1, at);
+    if (P.K.mirror) for (const o of P.orbs) assert.ok(P.orbs.some(q => Math.abs(q.u - 1 + o.u) < .01 && Math.abs(q.v - o.v) < .01), at); if (P.K.twin) for (const o of P.orbs.filter(o => o.u >= .5)) assert.ok(P.orbs.some(q => Math.abs(q.u + .5 - o.u) < .01 && Math.abs(q.v - o.v) < .01), at); }));
+});
+test('müzik çiz yolculuğu: eksik yol pil harcar, pil bitince bölüm kolaylaşır', () => {
+  const g = new Game('sketch', 1280, 720, null, { mode: 'yolculuk', touch: true }); g.wait = 0; g.update(1 / 30, []); const S = g.sketch_.trip, cells = S.cells; assert.equal(S.n, 0); for (let i = 0; i < 6000 && S.phase !== 'son'; i++) g.update(1 / 30, []); assert.equal(S.used, cells); assert.ok(!S.won); for (let i = 0; i < 150; i++) g.update(1 / 30, []); assert.equal(S.ease, 1); assert.ok(S.R.tempo < SKETCH_TRIP[0].tempo); assert.ok(S.cells > cells);
+});
+test('müzik çiz yolculuğu: buluta değen yol silinir, yeni yol eskisinin yerine geçer, yanlış renk çalmaz', () => {
+  const g = new Game('sketch', 1280, 720, null, { mode: 'yolculuk', touch: true }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(); g.skDeal(2); const S = g.sketch_.trip, c = g.skCloud(S.P.clouds[0]); t.press(1, c.x - 120, c.y); step(2); for (let x = -110; x <= 110; x += 10) { t.move(1, c.x + x, c.y); step(); } assert.equal(g.sketch_.strokes.length, 0); t.release(1); step(2);
+  for (const y of [300, 620]) { t.press(1, 200, y); step(2); for (let x = 200; x < 260; x += 10) { t.move(1, x, y); step(); } t.release(1); step(2); } assert.equal(g.sketch_.strokes.length, 1); assert.ok(g.sketch_.strokes[0].path[0].y > .8);
+  g.skDeal(8); const s = g.sketchNew(5); for (const o of S.P.orbs) { const a = g.skOrb(o); for (let i = 0; i < 3; i++) g.sketchPen(s, { x: a.x + i * 9, y: a.y }); } g.sketchEnd(s); g.skCover(); assert.equal(s.tone, S.P.orbs[0].tone); for (const o of S.P.orbs) assert.equal(!!o.on, o.tone === s.tone);
+});
+test('müzik çiz yolculuğu: ekran dönünce bölüm sürer, serbest çizim değişmedi, bozuk kayıt sıfırdan başlar', () => {
+  const g = new Game('sketch', 1280, 720, null, { mode: 'yolculuk', touch: true }); g.wait = 0; g.update(1 / 60, []); g.skDeal(4); const r = g.turned(720, 1280); assert.equal(r.sketch_.trip.n, 4); r.wait = 0; r.update(1 / 60, []); assert.equal(r.sketch_.trip.n, 4);
+  const f = new Game('sketch', 1280, 720, null, { touch: true }); assert.equal(f.mode.id, 'serbest'); assert.ok(f.def.free); f.update(1 / 60, []); assert.equal(f.sketch_.trip, undefined);
+  const had = globalThis.localStorage; Object.defineProperty(globalThis, 'localStorage', { value: { getItem: () => '{"stars":[9],"pts":[1]}', setItem() {} }, configurable: true }); assert.deepEqual(sketchLoad(), { stars: [], pts: [] }); Object.defineProperty(globalThis, 'localStorage', { value: had, configurable: true });
+});
