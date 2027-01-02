@@ -9425,3 +9425,10 @@ Fuat'ın sözü:
 - Bütün oyunlar kendiliğinden yararlanır. Oyuna özel sıra için `this.tune`, örnek Mamut Vadisi (HUNT). Anlatımı `docs/yeni-oyun.md` sonunda.
 - Kulakla dinlenmedi, ses düzeyleri ölçüldü.
 - **Rapor:** Oyunlarda artık bölüm değişince müzik de değişiyor; Mozart, Beethoven ve Grieg gibi bestecilerin ünlü ezgileri eklendi.
+
+### 2027-01-02 | Claude (robot tasarımı konuşması) | HUP-452 | Bitti, Fuat'ın onayı bekleniyor (PR 771) | Oyuncu kartında 10 insan, 14 hayvan karakteri | `claude/project-thread-5pdv7g`
+
+- Yeni dosya `src/engine/karakter3d.js`; liste `src/data/kostum.js` (`WHO`). `new Maskot()` ve `dressed()` seçilen karakteri kendiliğinden verir, oyunlarda değişiklik gerekmez.
+- Tasarım kodu karakterde dokuz karakter; `wire.js`, `link.js` ve `cevrimici/oda.js` geriye uyumlu değişti, gizlilik metni güncellendi.
+- Deneme: https://claude-project-thread-5pdv7g.huppio.pages.dev/tr/oyuncu/ . Gerçek telefonda ve iki gerçek online oyuncuyla denenmedi.
+- **Rapor:** Çocuklar oyuncu kartında robot yerine 10 insan ve 14 hayvan karakterinden birini seçip oyunlarda onunla oynayabilecek.
