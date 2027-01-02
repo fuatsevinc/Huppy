@@ -208,7 +208,7 @@ import './crawl.js';
 import './lens.js';
 import { FACE } from './face.js';
 import './handsfree.js';
-import { paceOf, tuneOf } from './sfx.js';
+import { paceOf, songOf } from './sfx.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';
 import { KUKLA } from './kukla.js';
@@ -488,7 +488,7 @@ function playLook(now, dt) {
   if (touch) tracks = []; else if (game.def.family) trackFamily(now); else (usesBody(mode) ? trackBody : trackHands)(now); for (const t of tracks) { t.aim = t.size = t.grab = null; t.onStrip = t.busy = false; }
   const on = !trouble && $('done').hidden, keys = [...lookKeys].reduce((s, k) => ({ x: s.x + TURNS[k][0], y: s.y + TURNS[k][1] }), { x: 0, y: 0 });
   if (on) look.step(Math.min(dt, .12), touch ? touch.active({ id: 'look', W, H }, dt).filter(p => p.on) : seenHands(), W, H, { touch: !!touch, keys });
-  sound?.music(on ? tuneOf(game.def) : null, false, paceOf(game)); const art = viewing && viewing.v.render(viewing.it, W, H, look.place(W, H), look);
+  sound?.music(on ? songOf(game) : null, false, paceOf(game)); const art = viewing && viewing.v.render(viewing.it, W, H, look.place(W, H), look);
   ox.drawImage(frame, 0, 0); look.draw(ox, W, H, art, touch ? 1 : .6); if (!touch) { drawHud(now, dt); ox.globalAlpha = .55; drawFront(ox, frame, seenHands(), W, H); ox.globalAlpha = 1; if (hudInVideo) ox.drawImage(hud, 0, 0); } if (now > toastUntil) hint(''); look.words(ox, W, H, touch ? T.nearTouch : T.nearHand); finishFrame(now);
 }
 
@@ -535,7 +535,7 @@ function playGame(now, dt) {
   else if (game.def.family) trackFamily(now); else (usesBody(mode) ? trackBody : trackHands)(now); for (const t of tracks) { t.aim = t.size = t.grab = null; t.onStrip = t.busy = false; }
   if (on) { const t = game.t; game.body = body; game.faces = faces; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); counter.add(game.t - t); }
   // tune: Heykel ol'da fon müziğinin adıdır. Çalgıların ezgi sürümünde ise çalınan ezginin durumudur, fon müziği sayılmaz.
-  sound?.music(on && !game.over && !game.hush ? typeof game.tune === 'string' ? game.tune : tuneOf(game.def) : null, false, paceOf(game));
+  sound?.music(on && !game.over && !game.hush ? songOf(game) : null, false, paceOf(game));
   ox.drawImage(frame, 0, 0); if (touch && body) { touch.drawPlayer(ox, body.p, touch.S, game); if (mode === 'pose') touch.drawGrips(ox, body.p, touch.S); } else if (body && game.def.body) skeleton(ox, body.p, U * .006);
   // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez. Ekranı kaplayan tahtada (front) ise el ve çizgileri öne gelir.
   // Resimlerin elin altında kalmaması gereken oyunda (behind) el, zeminin üstüne ama resimlerin arkasına çizilir: oyun uygun yerde handsBehind'ı çağırır.

@@ -16,7 +16,9 @@ import { RECITAL, pianoChart } from '../src/engine/piano-tour.js';
 import { mapSigns } from '../src/engine/trip-map.js';
 import { TOUR_SONGS } from '../src/engine/tour-songs.js';
 import { BOW_NOTES, BOW_SONGS } from '../src/engine/bow.js';
-import { EFFECTS, TUNES, paceOf, tuneOf } from '../src/engine/sfx.js';
+import { EFFECTS, TUNES, paceOf, songOf, tuneOf } from '../src/engine/sfx.js';
+import { HUNT, LISTS, MORE } from '../src/engine/tunes.js';
+import { LEVELS as HUNTS } from '../src/engine/mammoth-levels.js';
 import { JOKER as LAMP_JOKER, PAINT as LAMP_COLORS, WIND as LAMP_WIND, flyers, insert as addLamp, march, newRow as lampLine } from '../src/engine/parade.js';
 import { sameColor, loose, hits, robots, RAINBOW, BOMB, ROBOT, newBoard as aimBoard } from '../src/engine/aim.js';
 import { newQuestion } from '../src/engine/quiz.js';
@@ -2762,11 +2764,21 @@ test('ses: oyunların istediği her efekt var, her oyunun fon müziği bellidir'
   assert.ok(wanted.size > 10); assert.deepEqual([...wanted].filter(n => !EFFECTS.includes(n)), []);
   for (const g of GAMES) { const t = tuneOf(g); assert.equal(t === null, !!g.music || ['simon', 'free'].includes(g.id), g.id); if (t) assert.ok(TUNES[t], g.id); }
   for (const [id, t] of Object.entries(TUNES)) {
-    assert.ok([8, 16].includes(t.chords.length) && t.chords.every(Boolean), id); assert.equal(t.notes.length, t.chords.length * 8, id);
+    assert.ok([8, 16].includes(t.chords.length) && t.chords.every(Boolean), id); assert.equal(t.notes.length, t.chords.length * t.meter, id);
     // Vurgulu yerlerde ezgi akora uyar: ölçü başındaki nota her zaman akor sesidir.
-    t.chords.forEach((c, b) => { const n = t.notes[b * 8]; if (n) assert.ok([...c, c[0] + 7].some(m => (m - n.m) % 12 === 0), `${id} ölçü ${b + 1}`); });
+    // Klasik ezgide besteci bazen komşu notayla girer; orada ölçülerin çoğuna bakılır.
+    const fits = t.chords.map((c, b) => { const n = t.notes[b * t.meter]; return !n || [...c, c[0] + 7].some(m => (m - n.m) % 12 === 0); }); if (t.by) assert.ok(fits.filter(Boolean).length >= fits.length * .6, id); else assert.deepEqual(fits.map((f, b) => f ? 0 : b + 1).filter(Boolean), [], id);
   }
   assert.equal(paceOf({ level: 1, left: 0, def: {} }), 1); assert.ok(paceOf({ level: 5, left: 5, def: { time: 60 } }) < 1.3);
+});
+
+test('müzik: telifi dolmuş ezgiler, her listede yeterince parça; bölüm değişince ve yeniden oynayınca parça değişir', () => {
+  for (const [id, o] of MORE) if (o.by && !/Halk/.test(o.by)) assert.ok(+o.by.match(/\d{4}$/)[0] + 70 < 2026, id);   // Avrupa'da süre bestecinin ölümünden sonra 70 yıldır
+  for (const [k, l] of Object.entries(LISTS)) { assert.ok(l.every(t => TUNES[t]), k); assert.equal(new Set(l).size, l.length); assert.ok(k === 'ritim' ? l.length === 1 : l.length >= 4, k); }
+  for (const [k, l] of Object.entries(HUNT)) { assert.equal(l.length, HUNTS[k].length, k); l.forEach((t, i) => { assert.ok(TUNES[t], t); assert.notEqual(t, l[i - 1]); }); }
+  const g = new Game('pop', 800, 600, null, { mode: 'yolculuk' }), a = songOf(g); assert.equal(songOf(g), a); g.pop_ = { ...g.pop_, trip: {}, n: 0 }; const b = songOf(g); g.pop_.n = 1; const c = songOf(g); assert.notEqual(b, c); assert.equal(songOf(g), c);
+  const k = new Game('catch', 800, 600), p = songOf(k); k.clock = 20; k.say('level'); assert.equal(songOf(k), p, 'erken değişti'); k.clock = 50; assert.equal(songOf(k), p); k.say('level'); assert.notEqual(songOf(k), p); assert.notEqual(songOf(new Game('catch', 800, 600)), p);
+  const t = k.turned(600, 800, {}); assert.equal(songOf(t), songOf(k)); assert.equal(songOf(new Game('rhythm', 800, 600)), 'ritim'); assert.equal(songOf({ def: { id: 'x' }, tune: 'av' }), 'av');
 });
 
 // --- Pusula Kaptanı ---
