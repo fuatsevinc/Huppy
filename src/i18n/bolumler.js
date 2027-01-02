@@ -19,7 +19,7 @@ const GROUPS = {
   uzay: { slug: 'uzay-oyunlari', color: '#3949ab', pick: ['solar', 'lander', 'meteor', 'patrol', 'orbit', 'station', 'merge'] },
   spor: { slug: 'top-ve-spor', color: '#00796b', pick: ['keeper', 'penalty', 'kick', 'hoops', 'bowling', 'golf', 'pong', 'hockey', 'billiard', 'archer', 'ball', 'angler'] },
   yaris: { slug: 'araba-ve-yaris', color: '#c62828', pick: ['racer', 'surf', 'climber', 'trial', 'bike', 'sled', 'park', 'dash'] },
-  macera: { slug: 'macera-ve-ziplama', color: '#b45309', pick: ['runner', 'isles', 'hilltop', 'beacon', 'hopper', 'swing', 'jetpack', 'copter', 'hedge', 'strider', 'leap', 'barrel', 'soar', 'rhythm', 'halo', 'park', 'dash'] },
+  macera: { slug: 'macera-ve-ziplama', color: '#b45309', pick: ['runner', 'mammoth', 'isles', 'hilltop', 'beacon', 'hopper', 'swing', 'jetpack', 'copter', 'hedge', 'strider', 'leap', 'barrel', 'soar', 'rhythm', 'halo', 'park', 'dash'] },
   kelime: { slug: 'harf-ve-kelime', color: '#7b1fa2', pick: ['words', 'nosay', 'trace', 'onset', 'syllables', 'lantern', 'yarn', 'typo', 'story', 'lingo'] },
   yaratici: { slug: 'yarat-ve-susle', color: '#ad1457', pick: ['bistro', 'cottage', 'voxel', 'pamper', 'orchard', 'color', 'mask', 'slime', 'free', 'sketch'] },
   // Yalnızca aynı ekranda iki kişilik sürümü olan oyunlar.
