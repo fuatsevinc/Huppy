@@ -123,6 +123,9 @@ test('çevrimiçi bağlantı: bağlanınca yalnızca yön gönderir, kopunca kon
   ws.close(); assert.equal(L.online, false); const last = got.at(-1), me = last.near.find(q => q.id === L.me); assert.equal(me.n, 12); assert.equal(last.got, 20); assert.equal(last.falls, 1); L.close();
   const N = new Link(() => {}, 'ws://deneme'), y = Fake.all[1]; N.call('Ali'); y.open(F, p.id, new Uint8Array([3, 1, 2])); assert.equal(y.sent.length, 0, 'eski sunucuya ad gitmez'); assert.ok(N.field && !N.online && y.readyState === 3, 'ovası başka ölçüde olan eski sunucuda oynanmaz'); N.close();
   meet.at = { room: 3, seat: 17 }; try { const G = new Link(() => {}, 'ws://deneme'), z = Fake.all[2]; assert.equal(z.url, 'ws://deneme?alan=snake&oda=3&yan=17'); G.call('Ali'); z.readyState = 1; z.open(F, p.id, rules(4)); assert.equal(called(z.sent[0]), 'Ali'); G.step(.1, 1, 9e3, true); assert.equal(z.sent[1][0], 3); assert.equal(G.spot(), `4-${p.id}`); z.close(); assert.ok(G.field); G.step(.1, 1, 1e4); G.step(.1, 1, 19e3); assert.equal(Fake.all[3].url, 'ws://deneme?alan=snake&oda=4', 'kopunca aynı odaya döner'); Fake.all[3].open(F, p.id, rules(4)); assert.equal(G.field, null); G.close(); } finally { meet.at = null; }
+  // Davetsiz oyuncu da kopunca eski odasına döner; sunucu açılmazsa denemelerin arası açılır.
+  const K = new Link(() => {}, 'ws://deneme'), k = Fake.all.at(-1), n = Fake.all.length; k.open(F, p.id, rules(5)); k.close(); assert.ok(K.field); K.step(.1, 1, 1e4); K.step(.1, 1, 17e3); assert.equal(Fake.all.length, n); K.step(.1, 1, 19e3); assert.equal(Fake.all.length, n + 1); assert.equal(Fake.all.at(-1).url, 'ws://deneme?alan=snake&oda=5');
+  Fake.all.at(-1).close(); K.step(.1, 1, 28e3); assert.equal(Fake.all.length, n + 1); K.step(.1, 1, 36e3); assert.equal(Fake.all.length, n + 2); Fake.all.at(-1).open(F, p.id, rules(5)); assert.ok(K.online && !K.field); K.close();
   const M = new Link(() => {}, 'ws://deneme'), w = Fake.all.at(-1); w.open(F, p.id); M.close(); assert.equal(w.readyState, 3); assert.ok(!M.field, 'oyundan çıkınca yeniden kurulmaz');
 }));
 
@@ -151,7 +154,7 @@ test('çevrimiçi sürüm: 48 oyuncunun renk ikilisi ayrıdır ve iki renk birbi
 test('çevrimiçi sürüm: oyundan çıkınca ve yeni oyunda bağlantı kapanır', () => { const s = readFileSync(new URL('../src/engine/player.js', import.meta.url), 'utf8'); assert.equal(s.split('game?.arenaShut()').length, 3); });
 for (const l of LANGS) test(`${l} çevrimiçi metinleri eksiksiz`, () => {
   const o = ONLINE[l], all = JSON.stringify(o); assert.equal(o.text.length, 2); assert.doesNotMatch(all, /—|""/); if (l !== 'tr') assert.doesNotMatch(all, /[ğışİŞĞ]/, 'Türkçe yazı kalmış'); for (const s of [o.text[0], o.families]) assert.ok(s.includes('{g}') && s.includes('{v}')); assert.ok(o.text[1].includes('IP') && o.text[1].includes('Cloudflare'));
-  assert.deepEqual(Object.keys(TOGETHER[l]), Object.keys(TOGETHER.tr)); for (const k of ['number', 'shown', 'bad', 'ask']) assert.ok(TOGETHER[l][k].includes('{n}')); assert.doesNotMatch(JSON.stringify(TOGETHER[l]), /—|""/);
+  assert.deepEqual(Object.keys(TOGETHER[l]), Object.keys(TOGETHER.tr)); for (const k of ['askHead', 'askName', 'askAdult', 'askSkip', 'nameNo']) assert.ok(TOGETHER[l][k]); for (const k of ['number', 'shown', 'bad', 'ask']) assert.ok(TOGETHER[l][k].includes('{n}')); assert.doesNotMatch(JSON.stringify(TOGETHER[l]), /—|""/);
   const v = texts(l).play.versions.snake.arena; assert.ok(v.includes('40') && v.length <= 18, v);
 });
 

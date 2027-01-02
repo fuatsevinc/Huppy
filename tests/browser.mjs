@@ -10,7 +10,7 @@ import { handAt } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { FACE, faceAt } from '../src/engine/face.js';
 import { TOUCH } from '../src/engine/touch.js';
-import { PLAYER_TEXTS } from '../src/i18n/oyuncu.js'; import { ROBOT_TEXTS } from '../src/i18n/kostum.js'; import { SETS, write } from '../src/data/kostum.js';
+import { PLAYER_TEXTS } from '../src/i18n/oyuncu.js'; import { ROBOT_TEXTS } from '../src/i18n/kostum.js'; import { SETS, missing, setLevel, write } from '../src/data/kostum.js';
 import { DatabaseSync } from 'node:sqlite';
 import { COMMENTS } from '../src/i18n/yorumlar.js';
 import * as rekor from '../functions/api/rekor.js';
@@ -33,9 +33,11 @@ const watch = (p, name) => { p.on('pageerror', e => errors.push(name + ' ' + e.m
 // Her deneme açtığı sayfaları bitince bırakır. Açık kalan bir oyun sayfası çizmeyi ve el takibini sürdürür, sonraki denemeleri yavaşlatır.
 const mine = new AsyncLocalStorage(), newContext = browser.newContext.bind(browser);
 browser.newContext = async o => { const ctx = await newContext(o); mine.getStore()?.push(ctx); return ctx; };
-async function open(path, size = { width: 1280, height: 720 }) {
+// Online'a girerken açılan isim penceresi kendiliğinden geçilir; onu deneyen `isim: true` verir.
+async function open(path, size = { width: 1280, height: 720 }, isim = false) {
   const ctx = await browser.newContext({ viewport: size, permissions: ['camera', 'microphone'] }), p = await ctx.newPage(); p.outside = []; await ctx.route(u => /^http/.test(u.href) && !u.href.startsWith(URL_), r => r.fulfill({ body: '' }));
   watch(p, path); p.on('request', r => { if (/^http/.test(r.url()) && !r.url().startsWith(URL_)) p.outside.push(r.url()); });
+  if (!isim) await p.addInitScript(() => setInterval(() => { if (document.getElementById('isim')?.hidden === false) document.getElementById('isimgec').click(); }, 100));
   await p.goto(URL_ + path); return p;
 }
 // Oyun ekranı takip hazır olmadan açılır; denemeler takibin de hazır olmasını bekler.
@@ -158,6 +160,20 @@ const jobs = {
     await p.fill('#birsay', '5'); await p.click('#birizin button'); assert.equal(await allowed(), undefined); const [a, b] = (await p.textContent('#bircarp')).match(/\d+/g); await p.fill('#birsay', String(a * b)); await p.click('#birizin button'); assert.equal(await allowed(), true); await p.waitForFunction(() => /Kaptan/.test(document.getElementById('birad').textContent)); await shot(p, 'birlikte');
     await p.click('#birgor'); assert.equal(await allowed(), undefined); await p.click('#birkapat'); assert.ok(await p.isHidden('#birlikte')); await p.click('#ver'); await p.click('#modes [data-v=klasik]'); assert.ok(await p.isHidden('#cagir')); assert.deepEqual(p.outside, []); await p.context().close();
   },
+  async 'online girişte isim bir kez sorulur, izinle görünür, videoya girmez'() {
+    for (const [path, size, mode] of [['dalga-kupasi', { width: 390, height: 844 }, 'arena'], ['meyve-kes', { width: 844, height: 390 }, 'yaris']]) {
+      const p = await open(`/tr/oyun/${path}/`, size, true); p.setDefaultTimeout(90000); await p.click('#go3'); await p.waitForSelector('#isim:visible'); await shot(p, 'isim-' + mode); const card = () => p.evaluate(() => JSON.parse(localStorage.oyuncular || 'null')?.kartlar[0]), go = () => p.click('#isim footer button:first-child');
+      await go(); assert.match(await p.textContent('#isimyan'), /isim/); await p.fill('#isimad', 'Kaptan'); await p.fill('#isimsay', '5'); await go(); assert.equal(await card(), undefined); const [a, b] = (await p.textContent('#isimcarp')).match(/\d+/g); await p.fill('#isimsay', String(a * b)); await go();
+      assert.ok(await p.isHidden('#isim')); const c = await card(); assert.deepEqual([c.ad, c.acik], ['Kaptan', 2]);
+      if (mode === 'arena') {
+        await p.waitForFunction(() => window.__app.game?.arena_?.me && window.__app.game.surf_?.net && window.__app.game.arena_.order?.length); assert.equal(await p.evaluate(() => window.__app.game.arena_.name), 'Kaptan');
+        const ink = () => p.evaluate(() => { const c = document.getElementById('adlar'); if (!c.width) return 0; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; }); await p.waitForTimeout(500); assert.ok(!await p.evaluate(() => document.getElementById('cam').classList.contains('kayit')));
+        await p.evaluate(() => document.getElementById('cam').classList.add('kayit')); await p.waitForFunction(() => document.getElementById('adlar').width === document.getElementById('out').width); await p.waitForTimeout(1500); assert.ok(await ink() > 50, 'çekimde isim ekranda durmalı'); await shot(p, 'isim-cekim');
+        await p.evaluate(() => document.getElementById('cam').classList.remove('kayit')); await p.waitForTimeout(1500); assert.equal(await ink(), 0);
+      }
+      assert.deepEqual(p.outside, []); await p.context().close();
+    }
+  },
   async 'oyuncu kartı oyun sonunda açılır, puan birikir, bölüm geçilir, sayfada görünür ve silinir'() {
     const w = PLAYER_TEXTS.tr.end, stored = q => q.evaluate(() => Object.keys(localStorage).filter(k => !k.startsWith('rekor'))), p = await open('/tr/oyun/balon-patlat/', { width: 390, height: 844 }), end = async n => { await p.waitForFunction(() => window.__app.game.t > .3, null, { timeout: 60000 }); await p.evaluate(n => { const g = window.__app.game; g.score = n; g.finish(); }, n); await p.waitForSelector('#kazanc:visible', { timeout: 30000 }); };
     assert.equal(await p.locator('#bolumler li').count(), 10); await shot(p, 'kart-oyun-sayfasi'); await p.click('#go2'); await p.click('#modes [data-v=klasik]'); assert.equal(await p.evaluate(() => window.__app.game.target), 10); await end(22);
@@ -172,9 +188,10 @@ const jobs = {
   async 'oyuncu robotunu tasarlar, puanla kostüm alır, robot kartta ve oyunlarda görünür, kart silinince gider'() {
     const w = ROBOT_TEXTS.tr, p = await open('/tr/oyuncu/', { width: 390, height: 844 }), saved = () => p.evaluate(() => JSON.parse(localStorage.oyuncular).kartlar[0]), kept = () => p.evaluate(async () => (await caches.has('robotum')) ? (await (await caches.open('robotum')).keys()).length : 0);
     await p.fill('#ad', 'Tilki'); await p.click('#ac .btn >> nth=0'); await p.evaluate(() => { const d = JSON.parse(localStorage.oyuncular); d.kartlar[0].puan = 1450; localStorage.oyuncular = JSON.stringify(d); }); await p.reload(); assert.equal(await kept(), 0);
-    await p.click('#tasarla'); await p.waitForFunction(() => document.querySelector('[data-raf=hazir] button:last-child canvas').dataset.ok, null, { timeout: 60000 }); await shot(p, 'robot-telefon'); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.equal(await p.locator('#magaza [data-kostum]').count(), SETS.length); assert.equal(await p.locator('#magaza .alinir').count(), SETS.filter(s => missing(s.look, []).cost <= 1450 && setLevel(s.look) <= 5).length); await p.click(`#magaza [data-kostum]:has-text("${w.sets.ari}")`); assert.equal(await p.textContent('#giydir'), w.buy.replace('{n}', '100')); assert.ok(await p.isHidden('#magaza')); await p.click('#kapat'); assert.ok(await p.isVisible('#magaza')); await shot(p, 'robot-magaza');   // kartın altındaki mağaza
+    await p.click('#tasarla'); await p.waitForFunction(() => [...document.querySelectorAll('[data-raf=hazir] canvas')].at(-1).dataset.ok, null, { timeout: 60000 }); await shot(p, 'robot-telefon'); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const pick = n => p.click(`[data-hazir]:has-text("${w.sets[n]}")`), says = () => p.textContent('#giydir'); await pick('dinozor'); assert.equal(await says(), w.buy.replace('{n}', '1.100')); await pick('altin'); assert.ok(await p.isDisabled('#giydir')); assert.equal(await says(), w.lock.replace('{n}', '10'));   // 1.450 puan: 5. seviye
-    assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('[data-raf=hazir] h3')].map(h => [+h.dataset.seviye, h.classList.contains('kilitli')])), [[3, false], [4, false], [5, false], [6, true], [10, true]]);
+    assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('[data-raf=hazir] h3')].map(h => [+h.dataset.seviye, h.classList.contains('kilitli')])), [[2, false], [3, false], [4, false], [5, false], [6, true], [7, true], [9, true], [10, true]]);
     await pick('dinozor'); await settle(p, 1500); await shot(p, 'robot-dinozor'); await p.click('#giydir'); await p.waitForSelector('#atolye', { state: 'hidden', timeout: 60000 }); assert.equal(await p.textContent('#hazirim'), w.saved);
     const c = await saved(); assert.deepEqual([c.robot, c.yuz, c.harcanan, c.puan, c.dolap.length], [write(SETS[7].look), 'robotum', 1100, 1450, 3]); assert.equal(await kept(), 8); await p.waitForFunction(() => ['#yuz', '#kartim img'].every(q => document.querySelector(q).src.startsWith('blob:'))); await shot(p, 'robot-kart');
     await p.click('#tasarla'); await pick('kahraman'); assert.equal(await says(), w.short.replace('{n}', '650')); await p.click('#kapat');   // seviyesi yeter, kalan 350 puanı yetmez
@@ -198,7 +215,7 @@ const jobs = {
       const p = await open('/en/', { width, height: 800 });
       for (const l of LANGS) for (const path of ['', 'oyun/tas-kagit-makas/', 'oyunlar/sinifta-hareket-molasi/', 'aileler/', 'ilkeler/', 'sponsorlar/', 'oyuncu/', 'tv/', 'gizlilik/']) {
         await p.goto(`${URL_}/${l}/${path}`, { waitUntil: 'domcontentloaded' }); await p.click('.diller summary');
-        const over = await p.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('header *,main *,footer *')].filter(e => !e.closest('.band ul,.party ul,.find ul,.mine ul,.skip')).map(e => [e.getBoundingClientRect(), e]).filter(([r]) => r.width && (r.right > W + 1 || r.left < -1)).map(([r, e]) => `${e.tagName}.${e.className} ${Math.round(r.right - W)}`)
+        const over = await p.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('header *,main *,footer *')].filter(e => !e.closest('.band ul,.party ul,.find ul,.mine ul,.askilar,.skip')).map(e => [e.getBoundingClientRect(), e]).filter(([r]) => r.width && (r.right > W + 1 || r.left < -1)).map(([r, e]) => `${e.tagName}.${e.className} ${Math.round(r.right - W)}`)
           .concat(document.documentElement.scrollWidth > W ? `sayfa ${document.documentElement.scrollWidth - W}` : []).slice(0, 3); });
         if (over.length) bad.push(`${l}/${path} ${width}: ${over.join(', ')}`);
       }
@@ -680,7 +697,7 @@ let bad = 0;
 const [part, parts] = (process.env.PARCA || '1/1').split('/').map(Number);
 if (!(part >= 1 && part <= parts)) throw new Error('PARCA 1/4 gibi olmalı');
 const queue = Object.entries(jobs).filter(([n], i) => n.includes(process.argv[2] || '') && i % parts === part - 1);
-const HEAVY = /yan tutulan|mamut vadisi|çoklu oyun|paylaşılan bağlantı|ekran kartı/, heavy = queue.filter(([n]) => HEAVY.test(n)), light = queue.filter(([n]) => !HEAVY.test(n));
+const HEAVY = /yan tutulan|mamut vadisi|çoklu oyun|online girişte|paylaşılan bağlantı|ekran kartı/, heavy = queue.filter(([n]) => HEAVY.test(n)), light = queue.filter(([n]) => !HEAVY.test(n));
 const run = async list => {
   for (let job; (job = list.shift());) {
     const [n, f] = job;

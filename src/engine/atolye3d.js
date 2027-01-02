@@ -2,7 +2,7 @@
 import { Color, Group, MeshPhysicalMaterial, NeutralToneMapping, OrthographicCamera, PerspectiveCamera, Scene, WebGLRenderer } from 'three';
 import { light, pose, Robot } from '../../tools/maskot/robot.js';
 import { Maskot, POSES, torso } from './maskot3d.js';
-import { colors, dress, dressed } from './kostum3d.js';
+import { colors, dress, dressed, skin, sleeves } from './kostum3d.js';
 import { HEAD, read, valid } from '../data/kostum.js';
 import { SHEETS } from './kukla-data.js';
 import { spriteUrl } from './games.js';
@@ -45,18 +45,20 @@ const HANG = { R: [-.78, -.86, .2], L: [.78, -.86, .2] }, MOODS = {
   'robot-uzgun': { ...HANG, face: 'uzgun', yaw: .05, hp: .14, swirl: .5 }, 'robot-dusun': { face: 'dusun', yaw: -.1, hr: -.1, look: [.3, .5], R: [-.2, -.2, .75], Rp: [0, 0, 1], Rc: [.1, .1, .9, 1, 1], L: [.45, -.62, .6], Lp: [0, 1, .2], Lc: .2 },
   'robot-tamam': { ...HANG, face: 'goz', yaw: .08, hr: .06, R: [-.8, -.25, .6], Rp: [1, 0, .3], Rc: [0, 1, 1, 1, 1] }, 'robot-uyku': { ...HANG, face: 'uyku', hr: -.3, roll: -.05, hp: .1, swirl: 0 },
 };
-const TALL = { buyucu: .74, parti: .84, migfer: .84, altin: .84, korsan: .8, cam: .8, bere: .92, kask: .9, kahraman: .9, dino: .94 };   // anteninden yüksek ya da geniş başlıkta robot küçülür
-function recolor(x, w, h, look) {
-  const im = x.getImageData(0, 0, w, h), d = im.data, body = new Color(look.white).convertLinearToSRGB(), trim = new Color(look.teal).convertLinearToSRGB(); for (let i = 0; i < d.length; i += 4) {
+const TALL = { buyucu: .74, parti: .84, migfer: .84, altin: .84, korsan: .8, cam: .8, bere: .92, kask: .9, kahraman: .9, dino: .94, ari: .86, ugur: .86, tavsan: .72, gokkusagi: .78, kopekbaligi: .78, neon: .84, tekboynuz: .74, buz: .72 };   // anteninden yüksek ya da geniş başlıkta robot küçülür
+function recolor(x, w, h, look, X = 0, Y = 0) {
+  const im = x.getImageData(X, Y, w, h), d = im.data, body = new Color(look.white).convertLinearToSRGB(), trim = new Color(look.teal).convertLinearToSRGB(); for (let i = 0; i < d.length; i += 4) {
     if (!d[i + 3]) continue; const [r, g, b] = [d[i], d[i + 1], d[i + 2]], M = Math.max(r, g, b), m = Math.min(r, g, b), s = M ? (M - m) / M : 0;
     if (s > .5 && r === m && g > r * 1.6 && b > r * 1.4 && Math.abs(g - b) < M * .3) { const k = M / 184, lit = m * .5; d[i] = trim.r * 255 * k * .9 + lit; d[i + 1] = trim.g * 255 * k * .9 + lit; d[i + 2] = trim.b * 255 * k * .9 + lit; }   // turkuaz parçalar
     else if (M > 105 && (s < .3 || g === m && s < .5 && b > r * .85)) { d[i] = r * body.r; d[i + 1] = g * body.g; d[i + 2] = b * body.b; }   // beyaz kabuk ve mor gölgesi
-  } x.putImageData(im, 0, 0);
+  } x.putImageData(im, X, Y);
 }
 // Kollu bacaklı oyuncu: kafa ve gövde giyinik çizilir, kol ve bacaklar hazır resimden boyanır.
 async function doll(code, root) {
   const { at, ppu } = SHEETS.cocuk, img = new Image(); img.src = root + spriteUrl('maskot-cocuk'); await img.decode(); const sheet = page(img.width, img.height), x = sheet.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0); recolor(x, sheet.width, sheet.height, colors(code));
-  const k = make(100, 100), bot = new Robot(colors(code)), body = torso(bot.M, new MeshPhysicalMaterial({ color: '#2b2560', roughness: .5, clearcoat: .5 })), back = new Group(), head = new Group(), parts = {}; back.position.set(0, -1.3, -.9); bot.head.removeFromParent(); head.add(bot.head); dress(code, bot, { head: bot.head, body, on: body.on, u: 1.06, back });
+  // Kıyafet kolları ve bacakları da kaplıyorsa o parçalar kendi rengiyle yeniden boyanır.
+  const wear = skin(code), base = colors(code); for (const [n, c, s] of [['uyluk', wear.b], ['baldir', wear.c], ['ustkol', wear.u], ['onkol', wear.k], ['eldiven', wear.e], ['el', wear.e], ['yumruk', wear.e], ['ayak', wear.a, wear.s]]) if (c) { const [X, Y, w, h] = at[n], own = v => v === 'renk' ? base.teal : v; x.clearRect(X, Y, w, h); x.drawImage(img, X, Y, w, h, X, Y, w, h); recolor(x, w, h, { white: own(c), teal: own(s) || base.teal }, X, Y); }
+  const k = make(100, 100), bot = new Robot(colors(code)), S = sleeves(code, bot), body = torso(bot.M, S.part('b') === bot.M ? new MeshPhysicalMaterial({ color: '#2b2560', roughness: .5, clearcoat: .5 }) : S.part('b').white), back = new Group(), head = new Group(), parts = {}; back.position.set(0, -1.3, -.9); bot.head.removeFromParent(); head.add(bot.head); dress(code, bot, { head: bot.head, body, on: body.on, u: 1.06, back });
   const shot = (o, x0, x1, y0, y1) => { const w = Math.ceil((x1 - x0) * ppu), h = Math.ceil((y1 - y0) * ppu), cam = new OrthographicCamera(x0, x1, y1, y0, .1, 60); cam.position.z = 20; k.r.setSize(w * 2, h * 2, false); k.s.add(o); k.r.render(k.s, cam); k.s.remove(o); const c = page(w, h), q = c.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(k.r.domElement, 0, 0, w, h); return { c, ax: -x0 * ppu, ay: y1 * ppu }; };
   parts.govde = shot(body, -1.9, 1.9, -4.2, 1.2); if (back.children.length) parts.sirt = shot(back, -2.6, 2.6, -4.6, 2.2);
   for (const [n, f, blink] of [['bak', 'bak', 0], ['kirp', 'bak', 1], ['sevinc', 'sevinc', 0], ['saskin', 'saskin', 0]]) { bot.set(pose({ face: f, swirl: 0 }), 0, { blink }); bot.head.position.set(0, .1, 0); bot.head.scale.setScalar(1); head.scale.setScalar(1.38); parts[n] = shot(head, -2.4, 2.4, -1.6, 3.6); }

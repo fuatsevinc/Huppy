@@ -1,3 +1,4 @@
+import { wipeNames } from './adlar.js';
 import { Renderer } from './render.js';
 import { loadHands, loadBody, loadFaces, loadObjects, Segmenter, Flow } from './vision.js';
 import { Strings, Sound, lineDist } from './strings.js';
@@ -222,7 +223,7 @@ import { ROOT, pageUrl } from '../scripts/root.js';
 import { adBetweenGames } from '../scripts/ads.js';
 import { moveFocus } from '../scripts/spatial.js';
 import { Together } from '../scripts/birlikte.js'; import { RaceDay } from '../scripts/yaris.js'; import { MatchDay } from '../scripts/mac.js'; import { RACES } from '../data/yaris.js'; import { MATCHES } from '../data/esles.js'; import { ONLINE_MODE } from '../data/online.js';
-import { counter } from '../scripts/sayac.js'; import { live as ranked } from '../scripts/rekor.js'; import { Board, line } from '../scripts/tablo.js'; import { versionId, CLOSED } from '../data/rekor.js'; import { memory } from '../scripts/hatirla.js'; import { players } from '../scripts/oyuncu.js'; import { STARS } from '../data/hedefler.js'; import { carry } from '../scripts/kaynak.js';
+import { counter } from '../scripts/sayac.js'; import { live as ranked } from '../scripts/rekor.js'; import { Board, line } from '../scripts/tablo.js'; import { versionId, CLOSED } from '../data/rekor.js'; import { memory } from '../scripts/hatirla.js'; import { players, fresh } from '../scripts/oyuncu.js'; import { STARS } from '../data/hedefler.js'; import { carry } from '../scripts/kaynak.js';
 
 const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const video = $('src'), out = $('out'), hud = $('hud'), ox = out.getContext('2d', { alpha: false }), hx = hud.getContext('2d');
@@ -506,7 +507,7 @@ function settle() {
 function showWin(r) {
   const [head, line, small] = $('kazanc').children, has = !!players.mine; head.textContent = fill(WIN.won, { n: r.points }) + (r.level ? ' · ' + fill(WIN.levelUp, { n: r.level }) : '');
   line.textContent = [r.passed && (r.next ? fill(WIN.stagePassed, { n: r.passed }) : WIN.lastStage), r.next && fill(WIN.nextGoal, { n: r.next.no, p: r.next.goal })].filter(Boolean).join(' ');
-  small.textContent = has ? r.saved ? WIN.saved : WIN.fail : WIN.ask; $('kartac').hidden = has;
+  small.textContent = has ? r.saved ? WIN.saved : WIN.fail : WIN.ask; $('kartac').hidden = has; $('yenikiyafet').hidden = !(has && r.saved && fresh(players.mine, r.points));
 }
 // Biten turun dünya, ülke ve şehir sırası. Cevap gecikirse oyun beklemez; bu arada yeni tura geçildiyse cevap atılır. Kurallar: docs/rekor.md
 const slugOf = id => shell.dataset.slugs.split(' ').find(s => s.startsWith(id + ':')).split(':')[1], ranks = ranked ? new Board($('siralama').querySelector('.rekor'), () => ({ name: nameOf(mode), slug: slugOf(mode) })) : null;
@@ -526,6 +527,7 @@ let upright = false;
 const sideways = () => { const on = !!game?.def.yatay && !upright && !tv && !rec && !game.over && !menuOpen && !choosing && !waiting && !trouble && innerHeight > innerWidth && matchMedia('(pointer: coarse)').matches; if (on === $('yan').hidden) { $('yan').hidden = !on; if (on) { touch?.clear(); toastUntil = 0; hint(''); game.stop(); } else if (!choosing && !menuOpen) game?.hold(); } return on; };
 $('yangec').onclick = () => { upright = true; sideways(); };
 function playGame(now, dt) {
+  wipeNames();
   if (look) { playLook(now, dt); return; }
   const turn = sideways(); if (!menuOpen && !choosing && !waiting && !trouble && !turn) day?.tick(dt, now); const on = !menuOpen && !choosing && !waiting && !trouble && !turn && !day?.holding;
   if (touch) { if (on && !game.over) { if (game.def.body) { body = touch.body(game, dt); tracks = []; } else tracks = touch.hands(game, dt); } else tracks = []; }
@@ -547,7 +549,7 @@ function playGame(now, dt) {
   if (game.look) { const name = game.look; game.look = null; openLook(name); }
 }
 function play(id) {
-  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; shell.classList.toggle('kol', !!touch?.stick.finger && sticks(id, picks[id]?.mode)); if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } }; crisp(!!rec); $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); $('yan').hidden = true; versionButton(); if (day) { const d = dayOf(id); if (d !== day) { day.leave(); day = d || day; } if (game && d && picks[id]?.race) day.enter(id); else day.leave(); } together?.fit(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; shell.classList.toggle('kol', !!touch?.stick.finger && sticks(id, picks[id]?.mode)); if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } }; crisp(!!rec); $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); $('yan').hidden = true; versionButton(); if (day) { const d = dayOf(id); if (d !== day) { day.leave(); day = d || day; } if (game && d && picks[id]?.race) day.enter(id); else day.leave(); } together?.fit(); if (together && !tv && (game?.mode?.id === 'arena' || day?.on)) { const n = together.greet(); if (n) toast(fill(together.T.shown, { n })); } if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
