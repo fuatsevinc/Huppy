@@ -9458,7 +9458,7 @@ Fuat'ın sözü:
 - **ChatGPT:** PR 770'teki iki kapağın alındı, `?v=131` ile PR 773'te testi sürüyor.
 - **Rapor:** Trompet oyununa robotlarla çalınan 30 konserlik turne geldi.
 
-### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-455 | Bitti, yayın için GitHub testi bekleniyor | Bateri turnesi | `claude/bateri-turnesi`
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-455 | Canlıda (942a70cd), canlı sayfaya bakıldı | Bateri turnesi | `claude/bateri-turnesi`
 
 - Saatlik turun sıradaki oyunu: Bateri. Eklenecekler: üç sahnede 30 konserlik turne, gerçekçi üç boyutlu davul takımı, robot grubu, ayarlı zorluk. Serbest çalma ve eski sürümler aynen kalır.
 - Dokunulacak dosyalar: `src/engine/drums.js`, yeni `drum-tour.js` ve `drums3d.js`, `sax-tour.js` (ortak akışta küçük kancalar), `fon.js`, on dil dosyası, `tests/games.test.mjs`. `sfx.js` dosyasına dokunulmayacak (HUP-454).
