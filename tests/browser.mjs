@@ -696,7 +696,7 @@ let bad = 0;
 const [part, parts] = (process.env.PARCA || '1/1').split('/').map(Number);
 if (!(part >= 1 && part <= parts)) throw new Error('PARCA 1/4 gibi olmalı');
 const queue = Object.entries(jobs).filter(([n], i) => n.includes(process.argv[2] || '') && i % parts === part - 1);
-const HEAVY = /yan tutulan|çoklu oyun|online girişte|paylaşılan bağlantı|ekran kartı/, heavy = queue.filter(([n]) => HEAVY.test(n)), light = queue.filter(([n]) => !HEAVY.test(n));
+const HEAVY = /yan tutulan|çoklu oyun|online girişte|paylaşılan bağlantı|robotunu tasarlar|ekran kartı/, heavy = queue.filter(([n]) => HEAVY.test(n)), light = queue.filter(([n]) => !HEAVY.test(n));
 const run = async list => {
   for (let job; (job = list.shift());) {
     const [n, f] = job;
