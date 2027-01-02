@@ -9293,3 +9293,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil. 1, 15 ve 29. konserin başı ekranda görüldü, gerisi oyunun kendi adımlarıyla sonuna kadar yürütüldü, üçü de geçildi (390×844, 844×390, 667×375). Saksafon turnesinin 2. konseri de aynı yolla üç yıldızla bitti. Hata çıkmadı. Dokunma zamanlaması burada denenemedi, bu makine saniyede 5-8 kare çiziyor. Ses dinlenmedi. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** sırada Robot sapanı ve Keman kapakları var (?v=128).
 - **Rapor:** Keman'da opera sahnesinden çöl vahasına uzanan 30 konserlik bir turne var.
+
+### 2027-01-02 | Claude (site) | HUP-445, HUP-446 | Canlı dala alındı (b1c7340) | Robot sapanı ve Keman kapakları | PR 759
+
+- ChatGPT'nin PR 758'deki dört kapağı yayında. Kapak sürümü ?v=128, sıradaki kapak ?v=129. GitHub testi yeşil.
+- **ChatGPT:** PR 758 kapatılabilir.
+- **Rapor:** Robot sapanı'nın Ay'da, Keman'ın opera sahnesinde geçen yeni kapakları yayında.
