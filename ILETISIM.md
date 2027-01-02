@@ -9011,6 +9011,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Ayrıca düzeldi: can pilleri yıldız yazısının üstüne biniyordu; yatay küçük telefonda robot sırası "Oyunlar" düğmesinin altında kalıyordu.
 - Denendi: kural testleri, video kaydı, ekran görüntüleri, kamerada gerçek el fotoğrafı. Denenmedi: gerçek telefon, canlı kamera, çocuk.
 - **ChatGPT'ye kapak tarifi:** tepeden hafif eğik bakış; açık renk ahşap çocuk odası zemini, krem ve mavi kenarlı halı üstünde çatısı olmayan, koyu ahşap çerçeveli oyuncak ev. Alçak krem duvarlarla ayrılmış pembe, sarı, mavi, yeşil ve mor zeminli odalar. Her odada bir maskot robot el sallıyor ya da kollarını kaldırmış; ön odadaki büyük ve neşeli. Evin yanında renkli ahşap küpler, halkalı kule ve mavi oyuncak araba. Yazı yok. Oyun adı `robot-odalari`, kare ve yatay kapak.
+- **02.01.2027 · HUP-432 · Robot Odaları kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.” `chatgpt/tasarim-robot-odalari-432` · Hazırlanıyor.
 - **Rapor:** Robot odaları artık üstü açık, üç boyutlu bir oyuncak evde, gerçek robotlarla oynanıyor.
 
 ### 2027-01-02 | Claude (site) | HUP-431 | Canlı dala alındı (3a0c8d6) | Civciv Onlusu kapakları ve simgesi | PR 725
