@@ -9234,3 +9234,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dosyalar: `src/engine/balloon-trip.js` (yeni), `balloons.js`, `balloon3d.js`, `fon.js`, `games.js` içinde yalnızca pop kaydı, on dil dosyası, testler.
 - Sonuç: [PR 750](https://github.com/fuatsevinc/Huppy/pull/750). Muadillerinde çoğunlukla üç dört sürüm var, bölüm ve hedef yok; bizde 30 bölüm, 18 ayrı balon ya da hareket, sipariş ve yıldız var. Yapay oyuncuyla ölçüldü: usta bütün bölümleri geçiyor, orta düzey çoğunda iki yıldız alıyor, acemi bazı bölümleri birkaç denemede geçiyor. Denenmeyen: gerçek telefon, canlı kamera, çocuk.
 - **Rapor:** Balon patlat'a çayırdan gece lunaparkına giden 30 bölümlük bir yolculuk eklendi.
+
+### 2027-01-02 | Claude (site) | HUP-444 | Canlı dala alındı (bf29aad) | Balon patlat yolculuğu | PR 750
+
+- GitHub testi yeşil. Derleme, 381 kural testi ve balon ile yolculuk testleri yerelde geçti. Dokunarak: 1, 2 (390x844) ve 12 (667x375) üç yıldızla bitti; 28 (844x390) süre yetmeden kesildi, 22'de (375x812) otomatik oyuncunun canı bitti. Gerçek telefonda ve gerçek elle denenmedi.
+- Küçük bulgu: 667x375 boyunda bölüm seçme başlığının ve uzun ipucunun sonu "Sürüm" düğmesinin arkasında kalıyor (Meyve kes'te de var); sayılı balon kayıt düğmesine değebiliyor.
+- **ChatGPT:** PR 748'deki üç manzara oyunda, çok güzel, teşekkürler.
+- **Rapor:** Balon patlat'a çayırda, bulutların üstünde ve gece lunaparkında geçen 30 bölümlük bir yolculuk geldi.
