@@ -838,6 +838,16 @@ test('bateri turnesi: dokunma ve kamera davulu bulur, kayıt ayrıdır, eski sü
   const c = camDrums('turne'); c.g.wait = 0; c.g.sound.wire = () => {}; c.g.tourStart(); c.g.tourDeal(0); const d = c.D('kick'), top = d.y - d.ry - 20, h = openHand(d.x, top, 160), first = c.g.tour_.C.notes[0]; while (c.g.tour_.t < first.t - .06) c.go(h, d.x, top, d.x, top, 0); c.log.length = 0; c.go(h, d.x, top, d.x, d.y, 3); assert.ok(first.hit != null && c.log.includes('kick'), 'inen el büyük davulu çalar');
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(t.play.drumTour.length, 10); assert.ok(t.play.drumTourHow.length <= 50 && t.play.drumTour.every(w => w && w.length <= 50), l); assert.ok(t.play.versions.drums.turne, l); } for (const R of DRUM_TOUR) assert.ok(g.tourWord(R.hint));
 });
+test('bateri turnesi: haritada dokunarak konser seçilir, dokunarak çalınıp sıradakine geçilir', async () => {
+  const { mapSigns } = await import('../src/engine/trip-map.js');
+  for (const [W, H] of [[844, 390], [390, 844], [1280, 720]]) for (const hold of [2, 40]) {
+    const g = new Game('drums', W, H, sound(), { touch: true, mode: 'turne' }), t = new Touch(), step = (n = 1) => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(5); g.tour_.save.stars = [3, 3, 3]; g.tour_.phase = 'harita'; step(2);
+    const b = mapSigns(g, g.tour_).find(b => b.i === 1), S = g.tour_; t.press(1, b.x, b.y); step(hold); t.release(1); step(3); assert.equal(S.phase, 'cal', `${W}x${H} ${hold}`); assert.equal(S.n, 1);
+  }
+  const g = new Game('drums', 844, 390, sound(), { touch: true, mode: 'turne' }), t = new Touch(), step = (n = 1) => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }, tap = (x, y) => { t.press(1, x, y); step(); t.release(1); step(); }; g.wait = 0; step(3); if (g.tour_.phase === 'harita') g.tourDeal(0);
+  const S = g.tour_, plan = beatsOf(g); let j = 0; for (let i = 0; i < 60 * 200 && S.phase === 'cal'; i++) if (j < plan.length && plan[j][0] <= S.t + 1 / 60) { const d = g.drumSet().find(d => d.n === S.R.set[plan[j][1]]); j++; tap(d.x, d.y); } else step();
+  assert.ok(S.stars >= 2, `${S.stars} ${g.tourShare()}`); step(90); const d = g.drumSet().find(d => d.n === S.R.set[0]); tap(d.x, d.y); assert.equal(S.phase, 'cal'); assert.equal(S.n, 1);
+});
 
 // ---- saksafon
 const saxo = (mode, W = 1280, H = 720) => { const s = band('sax', { mode }, W, H), press = (k, on = 12, off = 12) => { const q = s.g.touchKeys()[k]; s.t.press(1, q.x, q.y); s.step(on); s.t.release(1); s.step(off); }; return { ...s, press, Q: () => s.g.wind_ }; };

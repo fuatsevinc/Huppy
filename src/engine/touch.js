@@ -433,6 +433,8 @@ export class Touch {
     if (g.id === 'copter') { for (const p of pts) if (p.hit) g.copterPush(); return []; }
     // Elde tutulan çalgı el değil, basılı noktaları ister. Sayı tuşu basılı kaldıkça ses sürer.
     if (g.def.held) { const s = spots(g); g.pts = [...pts, ...taps, ...[...this.held].flatMap(k => s['1234567890'.indexOf(k)] || [])]; return []; }
+    // Davulda vuruş eldir; turnenin konser haritası ise basılı noktaları ister.
+    if (g.id === 'drums') g.pts = [...pts, ...taps];
     // Ritim yağmurunda uzun topu sayı tuşunu basılı tutmak da tutar.
     if (g.id === 'beat') g.keys_ = new Set([...this.held].map(k => '1234567890'.indexOf(k)).filter(i => i >= 0));
     if (g.id === 'aim' || g.id === 'parade') { g.pts = pts; return []; }
