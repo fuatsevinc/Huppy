@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { CATALOG, CATEGORIES } from '../src/data/catalog.js';
-import { artOf, Game, GAMES, SPRITES, ROLLS, spriteFile } from '../src/engine/games.js';
+import { artOf, FRUIT, Game, GAMES, SPRITES, ROLLS, spriteFile } from '../src/engine/games.js';
 import { handAt, handUp, raised } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { Touch, TOUCH } from '../src/engine/touch.js';
@@ -161,6 +161,7 @@ import { LEVELS, PULL, REST, SEEN, advance, build, power, shoot as launch } from
 import { COLORS as COLORS_OF } from '../src/engine/balloons.js';
 import { newList as fruitList, RULES as CATCHING } from '../src/engine/catching.js';
 import { RULES as SLICING } from '../src/engine/slicing.js';
+import { TRIP as SLICE_TRIP } from '../src/engine/slice-trip.js';
 import { BONUS, numbersFor, RULES as MOLES } from '../src/engine/moles.js';
 import { HOOP, RULES as BOUNCE } from '../src/engine/bouncing.js';
 import { GIFTS as PONG_GIFTS, RULES as PONG, WINS as PONG_WINS } from '../src/engine/rally.js';
@@ -875,6 +876,8 @@ test('köstebek: bütün sürümler baştan sona oynanır, yazılar on dilde var
 });
 
 // ---- meyve kes
+// Yolculuk bölümü: el ekranın köşesinde bekler, atış kapalıdır; meyveleri deneme koyar.
+const tripSlicer = (n, o, W, H) => { const s = slicer('yolculuk', W, H), { g } = s; g.sliceDeal(n); Object.assign(g.slice_, { phase: 'kes', safe: 0 }); if (o) g.slice_.need = { ...o }; g.next = 9999; g.slice_.rest = 9999; return { ...s, S: g.slice_, cross: (x, y, up) => { s.go(...(up ? [x, y + 200] : [x - 200, y]), { lost: true }); s.go(...(up ? [x, y + 200] : [x - 200, y])); s.go(...(up ? [x, y + 200] : [x - 200, y])); s.go(...(up ? [x, y - 200] : [x + 200, y])); s.go(5, 5, { lost: true }); } }; };
 const slicer = (mode, W = 1280, H = 720) => { const g = new Game('slice', W, H, null, { mode }); g.wait = 0; g.met = true; g.next = 99; const t = { hs: 90, l: [] }, go = (x, y, more) => { Object.assign(t, { lost: false }, more, { l: Array.from({ length: 21 }, () => ({ x, y })) }); g.update(1 / 60, [t]); }; go(60, 700); go(60, 700); return { g, go }; };
 const float = (g, kind, x, y = 300, more) => { const i = { kind, r: 60, x, y, vx: 0, vy: 0, a: 0, spin: 0, wave: 1, ...more }; g.items.push(i); return i; };
 test('meyve kes: hızlı hareket keser, yavaş dokunuş ve kaybolup dönen elin atladığı yol kesmez', () => {
@@ -911,7 +914,41 @@ test('meyve kes: sakin sürümde dokunmak da keser, klasikte kesmez; hepsi kesil
   const { g, go } = slicer('sakin'); for (let n = 0; n < 24; n++) go(5, 700); assert.ok(g.items.length > 0);
 });
 test('meyve kes: yeni sürümlerin yazısı on dilde var', async () => {
-  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.sliceGifts).size, 2, l); assert.ok(t.play.sliceTimed && t.play.sliceCalm); assert.deepEqual(Object.keys(t.play.versions.slice), Object.keys(SLICING)); assert.equal(t.games.slice.tips.length, 6); }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.sliceGifts).size, 2, l); assert.ok(t.play.sliceTimed && t.play.sliceCalm); assert.deepEqual(Object.keys(t.play.versions.slice), [...Object.keys(SLICING), 'yolculuk']); assert.equal(t.games.slice.tips.length, 7); assert.ok(t.play.sliceTrip.length <= 50, l); assert.equal(new Set(t.play.sliceWords).size, 22, l); for (const w of t.play.sliceWords) assert.ok(w.length <= 50, w); assert.match(t.play.sliceWords[0], /\{n\}/); }
+});
+test('meyve kes yolculuk: siparişteki meyve sayılır, kaçan can götürmez, bomba ve çarpılı meyve götürür', () => {
+  let { g, S, cross } = tripSlicer(7, { elma: 3, portakal: 2 }); float(g, 'elma', 640); cross(640, 300); assert.equal(S.need.elma, 2); assert.equal(S.juice.length, 1); float(g, 'limon', 640); cross(640, 300); assert.equal(g.sliceLeft(), 4); assert.equal(g.lives, 3);
+  float(g, 'elma', 640, 790, { vy: 50 }); cross(300, 200); assert.equal(g.lives, 3); float(g, 'erik', 640); cross(640, 300); assert.equal(g.lives, 2, 'çarpılı meyve'); float(g, 'bomba', 640); cross(640, 300); assert.equal(g.lives, 2, 'can gidince kısa koruma'); S.safe = 0; float(g, 'bomba', 640); cross(640, 300); assert.equal(g.lives, 1);
+});
+test('meyve kes yolculuk: hindistan cevizi iki kesimde açılır, yönlü meyve yalnızca çizgisi boyunca kesilir', () => {
+  let { g, S, go, cross } = tripSlicer(6, { ceviz: 2 }); const c = float(g, 'ceviz', 640); cross(640, 300); assert.equal(c.kind, 'ceviz2'); assert.equal(S.need.ceviz, 2); assert.ok(!c.dead); for (let n = 0; n < 12; n++) go(5, 5); cross(c.x, c.y); assert.ok(c.dead); assert.equal(S.need.ceviz, 1);
+  ({ g, S, cross } = tripSlicer(13, { portakal: 2 })); const i = float(g, 'portakal', 640, 300, { way: Math.PI / 2 }); cross(640, 300); assert.ok(!i.dead); Object.assign(i, { y: 300, vy: 0 }); cross(640, 300, true); assert.ok(i.dead); assert.equal(S.need.portakal, 1); assert.equal(g.lives, 3);
+});
+test('meyve kes yolculuk: tek hamlede üç meyve sayılır, süre bitince can gider ama bölüm sürer', () => {
+  const { g, S, go } = tripSlicer(2, { karpuz: 9, 'üçlü': 1 }); for (const x of [440, 640, 840]) float(g, 'elma', x); go(200, 300); go(200, 300); go(1100, 300); assert.equal(S.need['üçlü'], 0); assert.equal(S.need.karpuz, 9); S.left = .01; go(1100, 300); assert.equal(g.lives, 2); assert.ok(S.left > 10 && !g.over && !S.end);
+});
+test('meyve kes yolculuk: balon uçar, asma sallanıp çekilir, çark döner; kesilince siparişe yazılır', () => {
+  const { g, S, go } = tripSlicer(5); for (const via of ['balon', 'asma']) { g.items = []; g.sliceSend(via); const i = g.items[0], y = i.y; for (let n = 0; n < 60; n++) go(5, 5); assert.ok(via === 'balon' ? i.y < y - 100 : i.y > 200, via); for (let n = 0; n < 700; n++) { S.left = 50; go(5, 5); } assert.ok(!g.items.includes(i) || i.dead, via); assert.equal(g.lives, 3); }
+  g.items = []; g.sliceWheel(); assert.equal(g.items.length, 6); assert.equal(g.items.filter(i => i.kind === 'bomba').length, 1); for (let n = 0; n < 60; n++) go(5, 5); const w = S.wheels[0]; for (const i of g.items) assert.ok(Math.abs(Math.hypot(i.x - w.x, i.y - w.y) - w.R) < 2);
+});
+test('meyve kes yolculuk: geçilen bölüm saklanır, haritadan seçilir, kilitli bölüm açılmaz, son bölümden sonra oyun biter', () => {
+  const store = new Map(), old = globalThis.localStorage; Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) } });
+  try {
+    let { g, S, go } = tripSlicer(0, { portakal: 0 }); for (let n = 0; n < 200 && S.n === 0; n++) go(5, 5); assert.equal(S.n, 1); assert.ok(JSON.parse(store.get('meyve-yolculuk')).length === 2);
+    ({ g, go } = slicer('yolculuk')); S = g.slice_; assert.equal(S.phase, 'harita'); const at = n => g.sliceSigns().find(b => b.i === n), hold = b => { for (let n = 0; n < 70 && S.phase === 'harita'; n++) go(b.x, b.y); }; hold(at(4)); assert.equal(S.phase, 'harita'); hold(at(-1)); assert.equal(S.page, 1); S.page = 0; hold(at(0)); assert.equal(S.phase, 'kes'); assert.equal(S.n, 0);
+    ({ g, S, go } = tripSlicer(SLICE_TRIP.length - 1, { elma: 0 })); for (let n = 0; n < 400 && !g.over; n++) go(5, 5); assert.ok(g.over); store.set('meyve-yolculuk', '{bozuk'); assert.equal(slicer('yolculuk').g.slice_.phase, 'kes');
+  } finally { Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: old }); }
+});
+test('meyve kes yolculuk: otuz bölümün hepsi geçilebilir, sipariş kartı ve harita bütün ekranlara sığar', () => {
+  assert.equal(SLICE_TRIP.length, 30); for (const [n, R] of SLICE_TRIP.entries()) for (const k of Object.keys(R.o)) assert.ok(FRUIT[k] || ['ceviz', 'üçlü', 'dev'].includes(k), `${n + 1} ${k}`);
+  for (const [W, H] of [[1280, 720], [640, 1280]]) for (let n = 0; n < SLICE_TRIP.length; n++) seeded(7919 * (n + 1), () => {
+    const { g, S, go } = tripSlicer(n, null, W, H); g.next = 0; S.rest = 0; let sure = 0; for (; sure < 60 * 150 && !S.end && !g.over; sure++) {
+      // Dikkatli oyuncu: istenen meyveyi, yolunda bomba yokken, istenen yönde keser.
+      const bad = i => i.kind === 'bomba' || i.kind === S.trip.ban, i = g.items.find(i => !i.dead && !bad(i) && (!i.giant || i.held) && i.y > i.r && i.y < H - i.r && i.x > 0 && i.x < W && !(i.hitAt && g.clock - i.hitAt < .2) && !g.items.some(b => !b.dead && bad(b) && Math.hypot(b.x - i.x, b.y - i.y) < b.r + i.r * 2.3)); if (!i || sure % 12) { go(5, 5, { lost: true }); continue; }
+      const a = i.way ?? 0, l = i.r * 1.15, c = Math.cos(a) * l, q = Math.sin(a) * l; go(i.x - c, i.y - q, { lost: true }); go(i.x - c, i.y - q); go(i.x + c, i.y + q);
+    } assert.ok(S.end, `${W} bölüm ${n + 1} geçilemedi: ${JSON.stringify(S.need)} can ${g.lives}`);
+  });
+  for (const [W, H] of [[1280, 720], [844, 390], [390, 844], [740, 360], [720, 1280]]) { const { g } = tripSlicer(0, null, W, H); for (const p of [0, 1, 2]) { g.slice_.page = p; for (const b of g.sliceSigns()) assert.ok(b.x - b.r > 0 && b.x + b.r < W && b.y - b.r > 0 && b.y + b.r < H, `${W}x${H} ${b.i}`); } }
 });
 
 // ---- renkli balon atışı

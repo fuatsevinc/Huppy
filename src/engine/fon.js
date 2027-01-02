@@ -2,7 +2,7 @@
 // side: oyunun ikinci manzarası (Besin zinciri'nin deniz turları); ilk gerektiğinde iner, inene kadar oyun kendi zeminini çizer.
 // at: manzaranın ufku ekranın neresine gelsin (yükseklik oranı); yer çizgisi olan oyunda manzara ona oturur.
 export const FON = {
-  keeper: { pic: 'kaleci' }, drums: { pic: 'bateri' }, pop: { pic: 'balon-patlat' }, slice: { pic: 'meyve-kes' }, harvest: { pic: 'meyve-kes' }, four: { pic: 'meyve-kes' }, vines: { pic: 'robot-sapani' }, hoses: { pic: 'meyve-kes' }, hogs: { pic: 'meyve-kes' }, lantern: { pic: 'yorunge' }, yarn: { pic: 'meyve-kes' }, jigsaw: { pic: 'meyve-kes' }, tiles: { pic: 'meyve-kes' }, seasons: { pic: 'meyve-kes' },
+  keeper: { pic: 'kaleci' }, drums: { pic: 'bateri' }, pop: { pic: 'balon-patlat' }, slice: { pic: 'meyve-kes', side: ['meyve-kiyi', 'meyve-gece'] }, harvest: { pic: 'meyve-kes' }, four: { pic: 'meyve-kes' }, vines: { pic: 'robot-sapani' }, hoses: { pic: 'meyve-kes' }, hogs: { pic: 'meyve-kes' }, lantern: { pic: 'yorunge' }, yarn: { pic: 'meyve-kes' }, jigsaw: { pic: 'meyve-kes' }, tiles: { pic: 'meyve-kes' }, seasons: { pic: 'meyve-kes' },
   catch: { pic: 'meyve-yakala' }, mole: { pic: 'kostebek' }, ball: { pic: 'top-sektir' }, kick: { pic: 'ayakla-top-sektir' },
   dodge: { pic: 'zipla-ve-egil' }, fight: { pic: 'yumruk-ve-tekme' }, pose: { pic: 'poz-ver' }, brick: { pic: 'tugla-tuneli' }, aim: { pic: 'renkli-balon-atisi' }, pour: { pic: 'renkli-balon-atisi' },
   chain: { pic: 'besin-zinciri', side: 'besin-zinciri-deniz' }, grow: { pic: 'tohumdan-cicege' }, quiz: { pic: 'sayi-balonlari' }, count: { pic: 'kac-parmak' }, row: { pic: 'uclu-sira' },
@@ -23,7 +23,7 @@ export const FON = {
 };
 const V = 1, wayOf = (W, H) => W > H ? 'yatay' : 'dikey';
 const urlOf = (pic, W, H) => `fon/${pic}-${wayOf(W, H)}.webp?v=${V}`;
-export const fonUrl = (id, W, H) => FON[id] ? urlOf(FON[id].pic, W, H) : '', sideUrl = (id, W, H) => FON[id]?.side ? urlOf(FON[id].side, W, H) : '';
+export const fonUrl = (id, W, H) => FON[id] ? urlOf(FON[id].pic, W, H) : '', sideUrl = (id, W, H, n = 0) => FON[id]?.side ? urlOf([FON[id].side].flat()[n], W, H) : '';
 // Manzara ekranı boşluk bırakmadan kaplar; ufku istenen yere gelsin diye gerekirse büyür.
 export function fonBox(id, w, h, W, H) {
   const way = wayOf(W, H), f = FON[id], a = f.far?.[way], b = f.at?.[way]; let k = Math.max(W / w, H / h); if (!a) return { x: (W - w * k) / 2, y: (H - h * k) / 2, w: w * k, h: h * k };
@@ -38,7 +38,7 @@ function bring(root, url) {
 }
 export function paintFon(x, id, i, W, H) { const b = fonBox(id, i.width, i.height, W, H); x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingQuality = 'high'; x.drawImage(i, b.x, b.y, b.w, b.h); }
 // İkinci manzarayı ekrana çizer. Resim daha inmediyse ya da inemediyse false döner.
-export function paintSide(x, id, W, H) {
-  const url = sideUrl(id, W, H); if (!url || base === null) return false; if (!(url in ready)) { ready[url] = null; bring(base, url).then(i => { ready[url] = i; }); }
+export function paintSide(x, id, W, H, n = 0) {
+  const url = sideUrl(id, W, H, n); if (!url || base === null) return false; if (!(url in ready)) { ready[url] = null; bring(base, url).then(i => { ready[url] = i; }); }
   const i = ready[url]; if (!i) return false; const b = fonBox(id, i.width, i.height, W, H); x.drawImage(i, b.x, b.y, b.w, b.h); return true;
 }
