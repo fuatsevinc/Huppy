@@ -9416,3 +9416,12 @@ Fuat'ın sözü:
 - Masamdaki Köy'de oyuncunun eli koyu saydam eldiven gibi görünür: ince beyaz kenar, bilekte ışıklı yuvarlak simge. Ortak dosya `src/engine/glove.js`, isteyen oyun kaydına `glove: true` yazar.
 - Yeni oyun Parmak Yayı (`twang`, `parmak-yayi`): iki parmak arasına gerilen ışıklı iple nişan alıp atma, yürüyen ve uçan yaramazlar, yakındakini tutup fırlatma. Yeni oyun molasının istisnası, kendisi istedi. Videolar siteye ve depoya girmez, ad ve çizimler bizim.
 - **Dosyalar:** yeni `src/engine/glove.js`, `twang.js`, `twang-levels.js`, `twang3d.js`, `tests/parmak-yayi.test.mjs`, `tools/parmak-yayi/`; kayıt satırları için ortak listeler ve on dil dosyası.
+
+### 2027-01-02 | Claude (mamut konuşması) | HUP-448 | Kod bitti, pull request açılacak | Bölüme göre değişen müzik, telifi dolmuş ünlü ezgiler | `claude/project-thread-s265zw`
+
+> Oyunların müzikleri tek bir tane gibi bölümlerde müzikler değişmeli ve popüler melodiler de koyulabilri oyunların heyecanı ve ritmine uygun olarak
+
+- Yeni dosya `src/engine/tunes.js`: parçalar ve çalma listeleri. Seçim `sfx.js` içindeki `songOf`. Yalnızca kendi bestemiz ya da telifi dolmuş eser kullanılır.
+- Bütün oyunlar kendiliğinden yararlanır. Oyuna özel sıra için `this.tune`, örnek Mamut Vadisi (HUNT). Anlatımı `docs/yeni-oyun.md` sonunda.
+- Kulakla dinlenmedi, ses düzeyleri ölçüldü.
+- **Rapor:** Oyunlarda artık bölüm değişince müzik de değişiyor; Mozart, Beethoven ve Grieg gibi bestecilerin ünlü ezgileri eklendi.
