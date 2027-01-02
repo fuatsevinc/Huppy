@@ -13,6 +13,7 @@ import { STRUM_SONGS, slots } from '../src/engine/strum.js';
 import { TOUR, tourChart } from '../src/engine/sax-tour.js';
 import { BOW_TOUR, bowChart } from '../src/engine/bow-tour.js';
 import { HORN_TOUR, hornChart, valveOf } from '../src/engine/horn-tour.js';
+import { GUITAR_TOUR, guitarChart } from '../src/engine/guitar-tour.js';
 import { RECITAL, pianoChart } from '../src/engine/piano-tour.js';
 import { mapSigns } from '../src/engine/trip-map.js';
 import { TOUR_SONGS } from '../src/engine/tour-songs.js';
@@ -812,6 +813,47 @@ test('trompet turnesi: tuşlar sığar, kayıt ayrıdır, eski sürümler sürer
   for (const [W, H] of [[1280, 720], [1280, 591], [591, 1280]]) { const g = hornist(5, 0, true, W, H), K = g.touchKeys(); assert.equal(K.length, 6); K.forEach((k, i) => { assert.ok(k.x - k.r >= 0 && k.x + k.r <= W && k.y - k.r >= 0 && k.y + k.r <= H); K.slice(i + 1).forEach(q => assert.ok(Math.hypot(k.x - q.x, k.y - q.y) >= k.r + q.r)); }); const k = K[2]; g.pts = [{ id: 1, x: k.x, y: k.y, hit: true }]; g.trumpet(1 / 60, []); assert.equal(g.tour_.was[2], true); }
   const g = hornist(0); assert.equal(g.tour_.key, 'trompet-turne'); const S = hornConcert(g, score(g)); assert.deepEqual([...S.save.stars], [3]); assert.equal(g.turned(390, 844).tour_, S); assert.ok(!new Game('trumpet', 1280, 720, sound(), { touch: true, mode: 'ogren' }).tourOn());
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(t.play.hornTour.length, 8); assert.ok(t.play.hornTourHow.length <= 50 && t.play.hornTour.every(w => w && w.length <= 50), l); assert.ok(t.play.versions.trumpet.turne, l); } for (const touch of [true, false]) { const g = hornist(0, 0, touch); for (const R of HORN_TOUR) assert.ok(g.tourWord(R.hint)); }
+});
+
+// ---- gitar turnesi
+const picker = (n, ease = 0, touch = true, W = 1280, H = 720) => { const g = new Game('guitar', W, H, sound(), { touch, mode: 'turne' }); g.wait = 0; g.pts = []; g.update(1 / 60, []); if (!g.tour_) g.tourStart(); g.tourDeal(n, ease); return g; };
+const GUITAR_SIZES = [[1280, 720], [844, 390], [667, 375], [390, 844], [375, 667]];
+// Kamera oyuncusu: el, sıradaki notanın yerine saniyede 3 yer hızla gider ve orada tellere vurur.
+const guitarCam = (n, ease = 0, stay = false, late = () => 0) => { const g = picker(n, ease, false), S = g.tour_; let z = 0, busy = -9; for (let i = 0; i < 60 * 400 && S.phase === 'cal'; i++) { g.clock += 1 / 60; const now = g.tourNow(), q = S.C.notes.find(q => !q.bot && !q.trap && !q.gone && (q.hit == null || q.trill && now < q.t + q.d)), ring = S.C.notes.find(q => q.d && !q.trill && q.hit != null && !q.gone && !q.bot); if (q && !ring && !stay) z += Math.max(-.05, Math.min(.05, q.k - z)); const due = q && now >= q.t + late(S.C.notes.indexOf(q)) && (q.tie ? now > q.t + .05 : true) && g.clock - busy > .13; if (due) busy = g.clock; g.guitarTour(1 / 60, Math.round(z), !!due); } return S; };
+test('gitar turnesi: otuz konser çalınabilir, yenilikler yerinde, her konser üç yıldızla bitirilebilir', () => {
+  assert.equal(GUITAR_TOUR.length, 30); GUITAR_TOUR.forEach((R, n) => {
+    for (const slow of [1, 1.4]) { const C = guitarChart(R, n / 10 | 0, 0, slow), mine = C.notes.filter(q => !q.bot && !q.trap && !q.second), at = `${n} ${slow}`; assert.ok(mine.length >= 14 && C.end > 20 && C.end < 125, `${at} ${mine.length} ${C.end}`); assert.ok(C.notes.every(q => q.k >= 0 && q.k < R.k), at); for (let i = 1; i < mine.length; i++) assert.ok(mine[i].t - mine[i - 1].t > R.gap * .7, `${at} ${i}`);
+      for (const [f, key] of [['slide', 'tie'], ['trap', 'trap'], ['trill', 'trill']]) assert.equal(C.notes.some(q => q[key]), !!R[f], `${at} ${f}`); assert.ok(!R.gold || C.notes.some(q => q.gold), at); for (const q of mine.filter(q => q.tie)) assert.ok(q.tie.k !== q.k && Math.abs(q.tie.k - q.k) <= 2 && q.tie.t < q.t, at); for (const q of C.notes.filter(q => q.trap)) assert.ok(!mine.some(m => m.k === q.k && Math.abs(m.t - q.t) < .01), at);
+      const used = new Set(mine.map(q => q.k)).size; assert.ok(used >= Math.min(R.k, 3) - (slow > 1 ? 1 : 0), `${at} ${used}`); }
+    const g = picker(n), S = hornConcert(g, score(g)); assert.equal(S.stars, 3, `tam ${n} ${g.tourShare()}`);
+  });
+});
+test('gitar turnesi: akor konserinde aynı akor hep aynı renktir, akor ezgiyle birlikte duyulur', () => {
+  GUITAR_TOUR.forEach((R, n) => { if (!R.akor) return; const C = guitarChart(R, n / 10 | 0), by = {}; for (const q of C.notes) if (!q.trap) (by[q.c] ||= new Set()).add(q.k); assert.ok(Object.values(by).every(s => s.size === 1), `${n}`); assert.ok(Object.keys(by).length >= 3, `${n} ${Object.keys(by)}`); assert.equal(C.names.length, R.k, `${n}: ${C.names}`); });
+  const g = picker(1), q = g.tour_.C.notes.find(q => !q.bot), heard = []; g.sound.wire = (k, m) => heard.push(m); while (g.tour_.t < q.t + .05) { g.clock += 1 / 60; g.tourStep(1 / 60, [0, 1, 2, 3, 4].map(k => k === q.k && g.tour_.t > q.t - .03), []); } assert.ok(heard.length >= 4 && heard.includes(q.m), `${heard}`);
+});
+test('gitar turnesi: geç kalan geçer, susan ve gelişigüzel basan geçemez, kaydırma fazladan puan getirir', () => {
+  for (const n of [0, 7, 15, 21, 28]) { const g = picker(n); assert.ok(hornConcert(g, score(g, i => [.12, -.1, .15][i % 3])).won, `geç ${n}`); }
+  for (const n of [3, 9, 20, 29]) { const g = picker(n), plan = []; for (let t = 0; t < 120; t += .24) for (let k = 0; k < g.tour_.R.k; k++) plan.push([t, t + .12, k]); assert.ok(!hornConcert(g, plan).won, `gelişigüzel ${n} ${g.tourShare()}`); } assert.ok(!hornConcert(picker(3), []).won);
+});
+test('gitar turnesi: kamerada sol el yeri, sağ elin vuruşu zamanı verir; zorlanana yer sorulmaz', () => {
+  for (let n = 0; n < 30; n++) { const S = guitarCam(n); assert.ok(S.stars >= 2, `kamera ${n} ${S.stars}`); } for (const n of [0, 9, 20, 29]) assert.ok(guitarCam(n, 0, false, i => [.1, .04, .14][i % 3]).won, `kamera geç ${n}`);
+  assert.ok(!guitarCam(5, 0, true).won, 'eli hiç oynatmayan geçemez'); assert.ok(guitarCam(5, 2, true).won, 'zorlanana yer sorulmaz');
+});
+test('gitar turnesi: düğmeler sığar, tele dokunmak da çalar, kayıt ayrıdır, eski sürümler sürer, yazılar on dilde', async () => {
+  for (const [W, H] of GUITAR_SIZES) for (const n of [1, 3]) { const g = picker(n, 0, true, W, H), K = g.touchKeys(); g.pts = []; g.guitar(1 / 60, []); assert.equal(K.length, g.tour_.R.k); K.forEach((k, i) => { assert.ok(k.x - k.r >= 0 && k.x + k.r <= W && k.y - k.r >= 0 && k.y + k.r <= H, `${W} ${i}`); K.slice(i + 1).forEach(q => assert.ok(Math.hypot(k.x - q.x, k.y - q.y) >= k.r + q.r)); }); }
+  const g = picker(0); assert.equal(g.tour_.key, 'gitar-turne'); const S = hornConcert(g, score(g)); assert.deepEqual([...S.save.stars], [3]); assert.equal(g.turned(390, 844).tour_, S); for (const mode of ['serbest', 'ogren', 'yanki', 'grup', 'tek']) assert.ok(!new Game('guitar', 1280, 720, sound(), { touch: true, mode }).tourOn());
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(t.play.guitarTour.length, 11); assert.ok(t.play.guitarTourHow.length <= 50 && t.play.guitarTour.every(w => w && w.length <= 50), l); assert.ok(t.play.versions.guitar.turne, l); } for (const touch of [true, false]) { const g = picker(0, 0, touch); for (const R of GUITAR_TOUR) assert.ok(g.tourWord(R.hint)); }
+});
+test('gitar turnesi: haritada dokunarak konser seçilir, dokunarak çalınıp sıradakine geçilir', async () => {
+  const { mapSigns } = await import('../src/engine/trip-map.js');
+  for (const [W, H] of [[844, 390], [390, 844], [1280, 720]]) for (const hold of [2, 40]) {
+    const g = new Game('guitar', W, H, sound(), { touch: true, mode: 'turne' }), t = new Touch(), step = (n = 1) => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(5); g.tour_.save.stars = [3, 3, 3]; g.tour_.phase = 'harita'; step(2);
+    const b = mapSigns(g, g.tour_).find(b => b.i === 1), S = g.tour_; t.press(1, b.x, b.y); step(hold); t.release(1); step(3); assert.equal(S.phase, 'cal', `${W}x${H} ${hold}`); assert.equal(S.n, 1);
+  }
+  const g = new Game('guitar', 844, 390, sound(), { touch: true, mode: 'turne' }), t = new Touch(), step = (n = 1) => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(3); if (g.tour_.phase === 'harita') g.tourDeal(0);
+  const S = g.tour_, plan = score(g); let j = 0, down = null; for (let i = 0; i < 60 * 200 && S.phase === 'cal'; i++) { if (down && S.t >= down[1]) { t.release(1); down = null; } else if (!down && j < plan.length && S.t + 1 / 60 >= plan[j][0]) { down = plan[j++]; const k = g.touchKeys()[down[2]]; t.press(1, k.x, k.y); } step(); }
+  assert.ok(S.stars >= 2, `${S.stars} ${g.tourShare()}`); t.release(1); step(120); const k = g.touchKeys()[0]; t.press(1, k.x, k.y); step(3); t.release(1); step(3); assert.equal(S.phase, 'cal'); assert.equal(S.n, 1);
 });
 
 // ---- bateri turnesi

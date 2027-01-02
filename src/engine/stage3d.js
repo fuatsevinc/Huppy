@@ -63,9 +63,22 @@ function trumpet(kind) {
 // Telli çalgılar. Sap sola, gövde sağa bakar. strings: tellerin iki ucu, sahnedeki yerleri titreşim çizimi içindir.
 function neck(g, { x0, x1, w0, w1, n, z, wood, frets = 0, tail = true, body }) {
   const board = mat('#2a1a16', { roughness: .4 }), L = x1 - x0, bright = metal('#f1ecdf'), out = []; g.add(put(slab(L, w0, .5, board, .25), (x0 + x1) / 2, 0, z), put(slab(L - .5, w0 * .86, 1.1, wood, .4), (x0 + x1) / 2, 0, z - .75));
-  for (let i = 1; i <= frets; i++) { const X = x1 - L * (1 - 2 ** (-i / 9)) * 1.6 + 0, q = x0 + (i / (frets + .4)) ** .86 * L; void X; g.add(rod(V(q, -w0 * .46, z + .32), V(q, w0 * .46, z + .32), .1, bright)); if ([3, 5, 7, 9].includes(i)) g.add(put(cyl(.32, .32, .1, mat('#fff')), q - L / frets * .45, 0, z + .3, Math.PI / 2)); }
+  for (let i = 1; i <= frets; i++) { const X = x1 - L * (1 - 2 ** (-i / 9)) * 1.6 + 0, q = x0 + (i / (frets + .4)) ** .86 * L; void X; g.add(rod(V(q, -w0 * .46, z + .32), V(q, w0 * .46, z + .32), .1, bright)); if ([3, 5, 7, 9].includes(i)) g.add(put(cyl(.32, .32, .1, mat('#fff')), q - L / frets * .45, 0, z + .38, Math.PI / 2)); }
   for (let i = 0; i < n; i++) { const t = n > 1 ? i / (n - 1) - .5 : 0; out.push([V(x0 - .4, t * w0 * .78, z + .62), V(body, t * w1, z + .95)]); }
   return out;
+}
+// Akustik gitarın kapağı: ladin damarları, kenara doğru koyulaşan vernik, kenar şeridi, deliğin çevresinde halka süs ve tırnaklık. Resim kodla çizilir.
+function spruce(shape) {
+  const k = 44, X0 = -2, X1 = 22, Y = 9.6, W = (X1 - X0) * k, H = Y * 2 * k, c = document.createElement('canvas'), x = c.getContext('2d'), X = a => (a - X0) * k, P = b => (Y - b) * k; c.width = W; c.height = H; let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, line = new CatmullRomCurve3(shape.map(p => V(p[0], p[1])), true, 'catmullrom', .5).getPoints(160), path = (q = 1) => { x.beginPath(); line.forEach((p, i) => x[i ? 'lineTo' : 'moveTo'](X(9.5 + (p.x - 9.5) * q), P(p.y * q))); x.closePath(); };
+  const g = x.createLinearGradient(0, 0, 0, H); for (const [t, q] of [[0, '#d98a35'], [.3, '#f0b25c'], [.5, '#f8c877'], [.7, '#f0b25c'], [1, '#d98a35']]) g.addColorStop(t, q); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // Damarlar ortada sık, kenarda seyrektir; iki yarı birbirinin aynasıdır.
+  for (let d = 2; d < H / 2; d += 2.4 + d / H * 9 + rnd() * 2) { const a = .1 + rnd() * .2, w = .8 + rnd() * 1.3, f = rnd() * 6; for (const s of [1, -1]) { x.strokeStyle = `rgba(122,62,14,${a})`; x.lineWidth = w; x.beginPath(); for (let i = 0; i <= W; i += 40) x[i ? 'lineTo' : 'moveTo'](i, H / 2 + s * (d + Math.sin(i * .0042 + f * .2) * 2.5)); x.stroke(); } }
+  x.globalAlpha = .05; for (let i = 0; i < 26; i++) { x.fillStyle = i % 2 ? '#fff3c8' : '#a85a18'; x.beginPath(); x.ellipse(rnd() * W, rnd() * H, 14 + rnd() * 30, 60 + rnd() * 120, .1, 0, TAU); x.fill(); } x.globalAlpha = 1;
+  x.save(); path(); x.clip(); x.lineJoin = 'round'; x.strokeStyle = '#6e2408'; for (let i = 0; i < 16; i++) { x.globalAlpha = .075; x.lineWidth = k * (4.6 - i * .28); path(); x.stroke(); } x.globalAlpha = 1; x.strokeStyle = '#2b1206'; x.lineWidth = k * .34; path(.972); x.stroke(); x.strokeStyle = '#fff1cf'; x.lineWidth = k * .2; path(.972); x.stroke();
+  for (const [r, w, q] of [[3.75, .9, '#3a1608'], [3.95, .12, '#ffe9bd'], [3.55, .12, '#ffe9bd']]) { x.strokeStyle = q; x.lineWidth = k * w; x.beginPath(); x.arc(X(6.4), P(0), k * r, 0, TAU); x.stroke(); } for (let i = 0; i < 36; i++) { const a = i / 36 * TAU; x.fillStyle = i % 2 ? '#1fc2b2' : '#ffd66b'; x.beginPath(); x.arc(X(6.4) + Math.cos(a) * k * 3.75, P(0) + Math.sin(a) * k * 3.75, k * .11, 0, TAU); x.fill(); }
+  // Tırnaklık: deliğin altında koyu, parlak damla.
+  x.beginPath(); x.moveTo(X(7.2), P(-3.1)); x.bezierCurveTo(X(9.6), P(-3.2), X(10.4), P(-1.4), X(10.6), P(-1)); x.bezierCurveTo(X(13.4), P(-3), X(12.6), P(-6.6), X(10.4), P(-4.6)); x.bezierCurveTo(X(9), P(-3.9), X(8), P(-4.5), X(7.2), P(-3.1)); const t = x.createLinearGradient(X(8), P(-1), X(12), P(-6)); t.addColorStop(0, '#5a2310'); t.addColorStop(.45, '#2a0e06'); t.addColorStop(1, '#4a1a0c'); x.fillStyle = t; x.fill(); x.restore();
+  const m = new CanvasTexture(c); m.colorSpace = SRGBColorSpace; m.anisotropy = 4; m.repeat.set(1 / (X1 - X0), 1 / (Y * 2)); m.offset.set(-X0 / (X1 - X0), .5); return m;
 }
 const pegs = (g, x, n, gap, y, m) => { for (let i = 0; i < n; i++) for (const s of [1, -1]) g.add(rod(V(x - i * gap, s * y * .6, 1), V(x - i * gap, s * (y + 1.1), 1), .22, m), put(ball(.52, m), x - i * gap, s * (y + 1.4), 1), put(cyl(.32, .32, .7, m), x - i * gap, s * y * .5, 1.6, Math.PI / 2)); };
 function guitar(kind) {
@@ -82,7 +95,7 @@ function guitar(kind) {
       strings = neck(g, { x0: -27, x1: -.6, w0: 2.3, w1: 2.9, n, z: 4.9, wood, frets: 16, body: 11.6 }); g.add(put(slab(6, 2, 1.4, edge, .5), -30, 0, 4.2)); for (let i = 0; i < 3; i++) for (const s of [1, -1]) g.add(rod(V(-28.6 - i * 1.6, s * .8, 4.4), V(-28.6 - i * 1.6, s * 2.6, 4.4), .32, wood));
     } else {
       const k = uke ? .72 : 1, shape = [[-1, 0], [-.4, 5], [3, 6.9], [7, 5.4], [10, 5.4], [14, 8.4], [18.6, 7], [20, 0], [18.6, -7], [14, -8.4], [10, -5.4], [7, -5.4], [3, -6.9], [-.4, -5]].map(p => [p[0] * k, p[1] * k]), hole = new Path().absarc(6.4 * k, 0, 2.5 * k, 0, TAU);
-      g.add(put(plate(shape, 2.6, .3, edge), 0, 0, -1.7), put(plate(shape.map(p => [9.5 * k + (p[0] - 9.5 * k) * .97, p[1] * .96]), .2, .12, top, [hole]), 0, 0, 1.25), put(ring(2.75 * k, .28, mat(uke ? '#fff' : '#5a2410')), 6.4 * k, 0, 1.6), put(new Mesh(new CircleGeometry(2.55 * k, 32), mat('#160a06')), 6.4 * k, 0, 1.3), put(slab(1.3, 6 * k, .7, mat('#3a1a10'), .3), 14.2 * k, 0, 1.75));
+      g.add(put(plate(shape, 2.6, .3, edge), 0, 0, -1.7), put(plate(shape.map(p => [9.5 * k + (p[0] - 9.5 * k) * .97, p[1] * .96]), .2, .12, uke ? top : mat('#fff', { map: spruce(shape), roughness: .3, clearcoat: .8 }), [hole]), 0, 0, 1.25), put(ring(2.75 * k, .28, mat(uke ? '#fff' : '#5a2410')), 6.4 * k, 0, 1.6), put(new Mesh(new CircleGeometry(2.55 * k, 32), mat('#160a06')), 6.4 * k, 0, 1.3), put(slab(1.3, 6 * k, .7, mat('#3a1a10'), .3), 14.2 * k, 0, 1.75));
       const x0 = uke ? -15 : -23.5; strings = neck(g, { x0, x1: 3.2 * k, w0: uke ? 2.6 : 3.2, w1: uke ? 2.9 : 4, n, z, wood, frets: uke ? 9 : 12, body: 14.2 * k }); g.add(put(slab(uke ? 4.4 : 6.6, uke ? 3 : 4, .9, edge, .6), x0 - (uke ? 2.4 : 3.5), 0, 1)); pegs(g, x0 - 1.4, n / 2, 1.9, uke ? 1.6 : 2.1, bright);
     }
   }
@@ -128,7 +141,9 @@ export class Stage {
   // Çalgıyı kurar ve sahnede tek başına bırakır.
   use(name, kind) {
     if (this.crew && !this.tint) for (const k of this.crew) k.outer.visible = false;   // robotlar ve renkli tuşlar yalnızca turnede
-    const id = name + '/' + kind; if (this.now === id) return this.rig; let r = this.made[id];
+    const id = name + '/' + kind; if (this.now === id) return this.rig;
+    // Gitarın kapağı düzdür: eğik tutulunca odadaki lambayı ayna gibi yansıtıp bembeyaz görünmesin diye oda onun için döndürülür.
+    this.s.environmentRotation.y = name === 'guitar' ? 2.4 : 0; let r = this.made[id];
     if (!r) { r = this.made[id] = MODELS[name](kind); r.mid = r.a.clone().add(r.b).multiplyScalar(.5); r.pivot = new Group(); r.outer = new Group(); r.group.position.copy(r.mid).negate(); r.pivot.add(r.group); r.outer.add(r.pivot); if (r.bow) { r.free = new Group(); r.free.add(r.bow); } }
     if (this.rig) { this.s.remove(this.rig.outer); if (this.rig.free) this.s.remove(this.rig.free); } this.s.add(r.outer); if (r.free) this.s.add(r.free); this.now = id; return this.rig = r;
   }

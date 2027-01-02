@@ -52,7 +52,7 @@ Object.assign(Game.prototype, {
     Q.step = Math.floor(Q.clock / STEP) % 32;
   },
   // Saptaki akor noktasının yeri.
-  chordSpot(i) { const g = this.held, L = GUITAR[this.kind.id], { U } = this, c = Math.cos(g.angle || 0), q = Math.sin(g.angle || 0), d = (L.near + (L.far - L.near) * (i + .5) / COUNT) * g.size / 9.5; return { x: g.B.x - c * d + q * U * .085, y: g.B.y - q * d - c * U * .085, r: U * .042 }; },
+  chordSpot(i) { const g = this.held, L = GUITAR[this.kind.id], { U } = this, c = Math.cos(g.angle || 0), q = Math.sin(g.angle || 0), d = (L.near + (L.far - L.near) * (i + .5) / this.frets()) * g.size / 9.5; return { x: g.B.x - c * d + q * U * .085, y: g.B.y - q * d - c * U * .085, r: U * .042 }; },
   strumShow(x) {
     const id = this.mode.id; if (id !== 'ogren' && id !== 'yanki' && id !== 'grup') return;
     const { U, clock } = this, Q = this.windState(), want = this.strumWant(Q), ring = (k, grow) => { const p = this.touch ? this.touchKeys()[k] : this.chordSpot(k); for (const [c, w] of [[INK, .02], ['#fff', .013], [COLORS[k], .006]]) { x.strokeStyle = c; x.lineWidth = U * w; x.beginPath(); x.arc(p.x, p.y, p.r * grow, 0, TAU); x.stroke(); } return p; };
