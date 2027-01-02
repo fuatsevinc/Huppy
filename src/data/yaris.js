@@ -8,5 +8,5 @@ export const RACES = {
   escort: [90, 120], hole: [90, 200], dew: [90, 90], area: [90, 200], patrol: [90, 180], lander: [90, 90],
   angler: [90, 90], archer: [90, 170], billiard: [90, 50], pinball: [90, 75], clump: [90, 250], marble: [90, 150],
   bike: [90, 120], sprinkler: [120, 150], halo: [120, 130], voxel: [120, 110], beacon: [150, 150], glimmer: [120, 100],
-  globe: [180, 90], orchard: [120, 60], cottage: [120, 60], bistro: [120, 170], pamper: [120, 160], chick: [120, 45],
+  globe: [180, 90], orchard: [120, 60], cottage: [120, 60], bistro: [120, 170], pamper: [120, 160], chick: [120, 45], frogs: [120, 50],
 };

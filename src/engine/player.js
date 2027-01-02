@@ -124,6 +124,7 @@ import './stitch.js';
 import './ladybug.js';
 import './cookie.js';
 import './chick.js';
+import './frogs.js';
 import './flight.js';
 import { WILD } from './wild-animals.js';
 import './wild.js';
