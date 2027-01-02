@@ -9398,3 +9398,12 @@ Fuat'ın sözü:
 - **Denendi:** 2240 kural testi, derleme, ses ve video testi, telefon ve bilgisayar boyu ekranlar, gerçek el fotoğrafından yapılmış kamera görüntüsü. **Denenmedi:** gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
 - **Benzerleriyle fark:** onlar gerçek trompeti dinleyip düzeltiyor ve adım adım nota dersi veriyor, bizde bu yok. Bizde çalgı gerekmez, robot topluluğu, yıldızlar ve kamerayla çalma var.
 - **Rapor:** Trompet oyununda artık robotlarla çalınan 30 konserlik bir turne var.
+
+### 2027-01-02 | Claude (robot tasarımı konuşması) | HUP-452 | Başladı | Oyuncu kartında hayvan ve insan karakterleri | `claude/project-thread-5pdv7g`
+
+Fuat'ın sözü:
+
+> Oyuncu kartında sadece robot var kişi kendisine istediği hayvan yada insan karakteride seçebilmeli bunuda çeşitlendirelim
+
+- Robot varsayılan kalır. Hayvan ve insan karakterleri bedavadır, mevcut kıyafetler hepsine oturur; kayıtlı kartlar değişmez.
+- **Dosyalar:** yeni `src/engine/karakter3d.js`, `public/karakter/`; `src/data/kostum.js`, `kostum3d.js`, `maskot3d.js`, `atolye3d.js`, `tools/maskot/robot.js`, `tools/kostum/resim.mjs`, `kart.js`, `oyuncu.astro`, `src/i18n/kostum.js`, `src/net/wire.js` (yalnızca tasarım kodu), `docs/oyuncu.md`, testleri.
