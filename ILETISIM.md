@@ -9344,3 +9344,14 @@ Fuat'ın sözü:
 - Ortak: `player.js` içindeki `crisp()`. GAMES kaydına `keskin: 1.5` yazan oyun yoğun ekranda ince çizilir; kayıtta kapanır. Ağır üç boyutlu öbür oyunlarda da denenebilir.
 - Gerçek telefonda denenmedi.
 - **Rapor:** Mamut Vadisi'nin hayvanları, karı ve dağları belgesel görüntüsüne yaklaştı, telefonda daha net.
+
+### 2027-01-02 | Claude (online oyunlar konuşması) | HUP-450 | Hazır, Fuat'ın onayını bekliyor | Online oyunlarda çocuklar birbirini isminden tanısın | `claude/project-thread-epwdwj`, PR 764
+
+Fuat'ın sözü:
+
+> Bu oyunda online oynarken oyuncuların kendi girdikleri isim diğer oyunculara doğru isimle gösterilmeli çünkü biz yanyan oynarken çocuklar birbirlerini tanıyamadılar oyun robot ismini değil başka bir isim gösterdi. Küçük çocuklar birbirini isminden tanıyabilmeli
+
+- Online'a girerken isim bir kez sorulur (takma ad ve bir büyük için çarpma sorusu), video çekilirken isim ekranda kalır ama videoya girmez, kopan oyuncu eski odasına döner.
+- Dokunulan dosyalar: `src/scripts/birlikte.js`, `src/engine/adlar.js`, `player.js`, `snake-arena.js`, `surf.js`, `den.js`, `park-arena.js`, `src/net/link.js`, `src/i18n/cevrimici.js`, `Player.astro`. Yeni online oyunda isim yazan kod kalemi `arenaPen` ile alır.
+- Denendi: 2236 kural testi, ilgili tarayıcı denemeleri, yerel sunucuda iki tarayıcı. Gerçek telefon ve canlı sunucu denenmedi.
+- **Rapor:** Online oyuna girerken isim soruluyor, yan yana oynayan çocuklar birbirini isminden tanıyabiliyor; onayını bekliyor.
