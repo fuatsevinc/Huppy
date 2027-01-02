@@ -66,3 +66,8 @@ test('mamut: kısa dokunuş ok atar, düğmeler ve klavye silah değiştirir, a�
   t.press(1, 200, 700); tick(.1); t.move(1, 260, 820); tick(.5); assert.ok(Q.held && Q.sx < 195 && Q.draw > .9, `${Q.sx} ${Q.draw}`); t.release(1, g); tick(.1); assert.equal(Q.fired, 2); t.key('ArrowRight', true, g); const x = Q.sx; tick(.3); assert.ok(Q.sx > x);
 }));
 test('mamut: telefon çevrilince oyun sürer', () => seeded(21, () => { const g = start('vadi', { n: 1 }); arrive(g); g.score = 20; g.lives = 2; const o = g.turned(844, 390, {}); assert.equal(o.mammoth_.n, 1); assert.equal(o.score, 20); assert.equal(o.lives, 2); run(o, 2); assert.equal(o.mammoth_.phase, 'oyna'); }));
+
+test('çok yavaş cihazda görüntü birkaç saniyede hafifler, tek duraklama saymaz', async () => {
+  const { Steppe } = await import('../src/engine/mammoth3d.js'), make = () => ({ slow: 0, scale: 1, sun: { shadow: { mapSize: { x: 2048, set(x) { this.x = x; } } } } }), run = (dt, n) => { const o = make(); for (let i = 0; i < n; i++) Steppe.prototype.pace.call(o, dt); return o; };
+  const slow = run(.6, 20); assert.equal(slow.scale, .5); assert.equal(slow.sun.shadow.mapSize.x, 1024); assert.equal(run(1 / 60, 600).scale, 1); assert.equal(run(5, 3).scale, 1); assert.equal(run(.3, 1).scale, 1);
+});
