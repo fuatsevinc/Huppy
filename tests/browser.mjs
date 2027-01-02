@@ -131,6 +131,10 @@ const jobs = {
     const eye = await p.evaluate(async () => { const frame = () => new Promise(r => requestAnimationFrame(r)); window.__app.game.mammoth_.at = 3.2; for (let i = 0; i < 3; i++) await frame(); const c = window.__app.game.view.scene, v = c.herd3[0].eye(c.cam.position.clone()).project(c.cam); return [v.x, v.y]; }); assert.ok(Math.abs(eye[0]) < .3 && Math.abs(eye[1]) < .3, 'göz ekran dışında ' + eye); await shot(p, 'mamut-uyku'); await skip(4); assert.equal(await p.evaluate(() => window.__app.game.mammoth_.n), 1);
     await p.setViewportSize({ width: 844, height: 390 }); await p.waitForFunction(() => window.__app.game.W > window.__app.game.H && window.__app.game.deep_ && window.__app.game.mammoth_?.n === 1, null, { timeout: 60000 }); await shot(p, 'mamut-yan'); await p.evaluate(() => window.__app.play('mammoth')); await p.waitForFunction(() => window.__app.game.mammoth_?.n === 1 && window.__app.game.deep_ && window.__app.game.mammoth_.fired === 0, null, { timeout: 60000 }); assert.deepEqual(p.outside, []); await p.context().close();
   },
+  async 'yoğun ekranlı telefonda mamut vadisi ince çizilir, kayıtta ve öbür oyunda ölçü eskisidir'() {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 }), p = await ctx.newPage(); watch(p, 'keskin'); await p.goto(URL_ + '/tr/oyun/mamut-vadisi/'); await p.click('#go2'); await p.click('#modes [data-v=vadi]'); await p.waitForFunction(() => window.__app?.game?.mammoth_, null, { timeout: 60000 }); const size = () => p.evaluate(() => { const o = document.getElementById('out'), g = window.__app.game; return [o.width / g.W, o.height / g.H]; });
+    assert.deepEqual(await size(), [1.5, 1.5]); await p.click('#rec'); await p.waitForFunction(() => document.getElementById('rec').classList.contains('on')); assert.deepEqual(await size(), [1, 1]); await settle(p, 600); await p.click('#rec'); await p.waitForSelector('#done:not([hidden])'); assert.deepEqual(await size(), [1.5, 1.5]); await p.evaluate(() => window.__app.play('archer')); assert.deepEqual(await size(), [1, 1]); await ctx.close();
+  },
   async 'yastık fırtınası çoklu oyunda açılır: ışıkta duran kurtulur, hareket eden yanar'() {
     const p = await open('/tr/oyun/yastik-firtinasi/', { width: 844, height: 390 }); await p.click('#go3'); await p.waitForFunction(() => window.__app?.game?.arena_?.me && window.__app.game.deep_, null, { timeout: 90000 }); assert.ok(await p.evaluate(() => window.__app.game.den_.men.length > 0)); await shot(p, 'yastik-alan');
     await p.click('#ver'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => window.__app.game.mode?.id === 'klasik' && window.__app.game.deep_ && window.__app.game.arena_?.me, null, { timeout: 90000 }); await shot(p, 'yastik-tek'); await still(p); await p.evaluate(() => { window.__app.game.wait = 0; }); const light = () => p.evaluate(() => { const F = window.__app.game.arena_.link.field; F.phase = 1; F.left = .3; }), lives = () => p.evaluate(() => window.__app.game.lives), dark = () => p.waitForFunction(() => window.__app.game.arena_.link.field.phase === 0, null, { timeout: 60000 }); const full = await lives();
@@ -670,13 +674,13 @@ const jobs = {
   },
 };
 let bad = 0;
-// Ortak alanların büyük üç boyutlu sahneleri (HEAVY) önce ve tek başına açılır: yanında başka deneme olursa ekran kartı olmayan makine dolar, sayfalar tıklamaya cevap veremez.
+// Ortak alanların büyük üç boyutlu sahneleri ve tüylü mamut (HEAVY) önce ve tek başına açılır: yanında başka deneme olursa ekran kartı olmayan makine dolar, sayfalar tıklamaya cevap veremez.
 // Aynı anda en çok iki sahne: el ve beden takibi işlemciyi doldurur, yavaş makinede oyun saati ilerleyemez ve süre dolar.
 // PARCA=1/4: denemelerin yalnızca bir bölümü çalışır. GitHub'da parçalar aynı anda çalışır, birlikte hepsini kapsar.
 const [part, parts] = (process.env.PARCA || '1/1').split('/').map(Number);
 if (!(part >= 1 && part <= parts)) throw new Error('PARCA 1/4 gibi olmalı');
 const queue = Object.entries(jobs).filter(([n], i) => n.includes(process.argv[2] || '') && i % parts === part - 1);
-const HEAVY = /yan tutulan|çoklu oyun|paylaşılan bağlantı|ekran kartı/, heavy = queue.filter(([n]) => HEAVY.test(n)), light = queue.filter(([n]) => !HEAVY.test(n));
+const HEAVY = /yan tutulan|mamut vadisi|çoklu oyun|paylaşılan bağlantı|ekran kartı/, heavy = queue.filter(([n]) => HEAVY.test(n)), light = queue.filter(([n]) => !HEAVY.test(n));
 const run = async list => {
   for (let job; (job = list.shift());) {
     const [n, f] = job;
