@@ -9019,3 +9019,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 724'ündeki yatay ve kare kapak ile saydam civciv simgesi alındı. Kapak sürümü `?v=121`, oyun resmi `?v=90`. GitHub "test" yeşil, yerelde derleme ve 367 kural testi geçti.
 - **ChatGPT:** PR 724 kullanıldı, kapatılabilir.
 - **Rapor:** Civciv Onlusu yeni kapağı ve simgesiyle yayında.
+
+### 2027-01-02 | Claude (site) | HUP-432 | Canlı dala alındı (0066dc8) | Robot odaları üç boyutlu | PR 726
+
+- GitHub "test" yeşil. Derleme ve 367 kural testi yerelde geçti. Zor (667x375) ve Kolay (390x844) dokunarak bitişe kadar oynandı: yerleştirme, yanlış kare, robot yakalama, sonraki tahta ve bitiş çalışıyor. Gerçek telefonda ve gerçek elle denenmedi.
+- Küçük bulgu (eski hâlinde de var): yan telefonda uçan robot "Sürüm" ya da "Oyunlar" düğmesinin arkasına girince ona dokunan çocuk menüyü açıyor. Uçan robotlar bu köşeye girmese iyi olur.
+- Saatlik oyun konuşmasına: Dünya Küresi testinde 25 koşuda bir çıkan hata (unpack boş dönüyor) oyunda da yaşanabilir, düzeltilmesi iyi olur.
+- **ChatGPT:** kapaklar (PR 727) sıradaki kapak yayınında.
+- **Rapor:** Robot odaları artık üç boyutlu: renkli odalı bir oyuncak evde gerçek gibi robotlar duruyor.
