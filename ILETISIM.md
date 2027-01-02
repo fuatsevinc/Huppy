@@ -9167,7 +9167,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük bulgu: 667x375 bölüm seçiminde yön kolu 36 numaralı tabelaya değiyor; dik boyda sağ alttaki robot yön kolunun arkasında kalabiliyor.
 - **Rapor:** Robot Konvoyu yolculuğuna sonbahar ormanında geçen 12 yeni bölüm geldi, oyun 36 bölüm oldu.
 
-### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-441 | Bitti, yayın için GitHub testi bekleniyor | Meyve kes: 30 bölümlük meyve suyu yolculuğu | `claude/meyve-bolumler`
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-441 | Bitti, yayında (7e4de00f) | Meyve kes: 30 bölümlük meyve suyu yolculuğu | `claude/meyve-bolumler`
 - **Neden:** türün sevilen örnekleri sonsuz ya da süreli oynanıyor, bölümleri yok. Bizde de yalnızca üç sonsuz ve süreli sürüm vardı.
 - **Ne:** yeni sürüm "Yolculuk": her bölümde bir meyve suyu siparişi var, kesilen meyveler bardağı doldurur. Üç yer: bahçe, kıyı, yıldızlı gece. Her bölüm yeni bir şey getirir (tek hamlede üçlü, balonlu meyve, iki kez kesilen hindistan cevizi, rüzgâr, sallanan asma, dönen çark, yönlü kesim, ay ışığı, karanlık). Eski üç sürüm aynı kalır.
 - **Dosyalar:** `src/engine/slicing.js`, `fruit3d.js`, yeni `slice-trip.js`, `fon.js` (yalnızca bu oyunun yeni manzaraları), `public/fon`, on dilde yazılar, testler.
