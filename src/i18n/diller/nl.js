@@ -1782,7 +1782,7 @@ export default {
       tips: ['Zoek eerst buren die 10 maken: 9 en 1, 8 en 2, 7 en 3, 6 en 4, 5 en 5.', 'Meer dan twee eieren tegelijk geeft meer punten.', 'Lege plekken tellen als nul: trek het touw eroverheen naar een ei verderop.', 'Wacht even, dan wiebelen de goede eieren als hint.'],
     },
     frogs: {
-      name: 'Kikkerbruggetjes', how: 'Geef elk blad zoveel bruggen als het getal zegt',
+      name: 'Bruggen voor kikkers', how: 'Geef elk blad zoveel bruggen als het getal zegt',
       about: 'Elke kikker in de vijver zit op een blad met een getal. Dat getal zegt hoeveel bruggen het blad nodig heeft. Bouw houten bruggen tussen de bladeren, laat ze nooit kruisen en zorg dat alle kikkers bij elkaar op bezoek kunnen. Is de vijver klaar, dan rent de mascotte over de bruggen. Elke vijver heeft precies één oplossing, dus gokken hoeft nooit.',
       steps: ['Kies een versie. Bij Makkelijk ligt er één brug tussen twee bladeren, bij de andere kunnen het er twee zijn.', 'Zonder camera sleep je van een blad naar het blad ernaast of tik je twee bladeren aan. Tik op een brug om hem weg te halen. Met het toetsenbord loop je met de pijlen, kies je met spatie en bouw je met een pijl.', 'Met de camera houd je je vinger op een blad, ga je naar het blad ernaast en wacht je weer.', 'Een groen getal betekent klaar. Rood betekent te veel bruggen: sleep nog eens en hij verdwijnt.'],
       tips: ['Begin bij bladeren in de hoek en bladeren met maar één buur.', 'Bij het blad met het grootste getal is er vaak maar één mogelijkheid.', 'Sluit geen klein groepje af: alles moet samen één pad worden.', 'Zit je vast, druk dan op het lampje. Een foute brug kost niets, een hint kost een paar punten.'],
