@@ -156,7 +156,7 @@ Object.assign(Game.prototype, {
     const S = this.tour_, { U, W, H } = this, place = !S ? 0 : S.phase === 'harita' ? S.page : S.place; if (this.touch && place) paintSide(x, this.id, W, H, place - 1); if (!S || this.over) return;
     if (S.phase === 'harita') { mapDraw(this, x, S, { open: Math.min(this.tourBook().list.length, S.save.stars.length + 1), stars: S.save.stars, tones: this.tourBook().tones, ask: this.tourWord(17) }); return; }
     const st = this.view?.stage; if (st) this.tourTroupe(x, st, dt); const B = this.tourBook(), s = B.hold ? B.hold(this, x) : this.drawHeld(x, 'sax', this.kind.id, this.keysOn || [], 9); if (S.R.dark && S.phase === 'cal') { x.fillStyle = `rgba(4,5,22,${.55 * Math.min(1, S.t / 1.5)})`; x.fillRect(0, 0, W, H); }
-    if (B.hold) { this.drawNotes(x, dt); this.askHands(x); } else this.windDraw(x, dt, s); if (S.phase === 'cal') { this.tourNotes(x, s); this.tourRow(x); } else this.tourResult(x);
+    if (B.hold && !B.wind) { this.drawNotes(x, dt); this.askHands(x); } else this.windDraw(x, dt, s); if (S.phase === 'cal') { this.tourNotes(x, s); if (this.id === 'trumpet') this.hornSign(x, s); this.tourRow(x); } else this.tourResult(x);
   },
   // Sahnedeki robotlar: gitarcı, trompetçi ve dansçı. Ardı ardına tutulan notalar onları sahneye çağırır.
   tourTroupe(x, st, dt) {
