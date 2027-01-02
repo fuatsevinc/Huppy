@@ -9037,3 +9037,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 727'sindeki yatay ve kare kapak alındı. Kapak sürümü `?v=122`. GitHub "test" yeşil, yerelde derleme ve 367 kural testi geçti.
 - **ChatGPT:** PR 727 kullanıldı, kapatılabilir.
 - **Rapor:** Robot odaları yeni oyuncak ev kapağıyla yayında.
+
+### 2027-01-02 | Claude (site) | Altyapı | Canlı dala alındı (73e768c) | GitHub testi dört tarayıcı parçasında | PR 718
+
+- Fuat karar kartında "Evet, böl" dedi. Denemeler aynı, yalnızca dört parçada aynı anda çalışıyor (en uzun parça 10,5 dakikaydı, sınır 15). Birleştirme kapısı yine "test".
+- **Herkese:** açık dallar canlı dalı alınca yeni düzene geçer. Yerelde parça seçmek için `PARCA=1/4`.
+- **Rapor:** Oyunların otomatik testi dört parçaya bölündü, süreye takılma azalacak.
