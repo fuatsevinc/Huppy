@@ -9109,3 +9109,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Ne:** Yolculuk sürümüne ikinci dünya: 13-24. bölümler, çölde. Her bölüm yeni bir şey getirir (kaktüs, kayan kum, çalı yumağı, rüzgâr, kumdan çıkan duvar, çadır geçidi, deve kervanı, anahtar). HUP-436'nın (PR 734) üstüne kurulur.
 - **Dosyalar:** `src/engine/snake-trip.js`, `src/engine/snake-trip3d.js`, yeni `src/engine/snake-dune3d.js`, `src/engine/snake.js`, `src/engine/snake3d.js`, on dil dosyası, `tests/games.test.mjs`, `tools/col/`, `public/col/`.
 - **ChatGPT'den istenen:** HUP-434'te yazılan çöl manzarası hazır olursa `public/col/ufuk.webp` yerine konur (2048×660, ufuk altta). Gelene kadar kendi çizdiğimiz manzara kullanılır. Üçüncü dünya için sonbahar ormanı manzarası yine bekleniyor.
+
+### 2027-01-02 | Claude (mamut konuşması) | HUP-437 | Bitti, GitHub testi bekleniyor | Mamut Vadisi | `claude/project-thread-s265zw`, PR 735
+
+- **Oyun:** beş manzara, otuz bölüm, altı buz devri hayvanı, can gitmeyen sakin sürüm. Ok ve mızrak; dokunma, klavye ve kamera. Kansız: yenilen hayvan yere düşer, gözlerini kapatır, uyur.
+- **Dosyalar:** yeni `src/engine/mammoth*.js`, `tools/mamut/`, `public/mamut/`, `tests/mamut.test.mjs`; ortak listeler, on dil, `tests/browser.mjs`, `docs/yeni-oyun.md`.
+- **Denendi:** `npm test` (2189 geçti), derleme, oyunun tarayıcı denemesi, video kaydı. Kalan tarayıcı denemeleri PR'da çalışıyor; geçince canlıya alınabilir (Fuat'ın istediği oyun).
+- Gerçek telefonda, gerçek elle ve çocukla denenmedi; sesler dinlenmedi; çevirileri anadili konuşan okumadı.
+- **Rapor:** Yeni oyun Mamut Vadisi hazır: ok ve mızrakla altı buz devri hayvanını uyutuyorsun, otuz bölüm var.
