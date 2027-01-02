@@ -8,6 +8,7 @@ import './strum.js';
 import './bow.js';
 import './bow-tour.js';
 import './horn-tour.js';
+import './guitar-tour.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
 const VALVE_DROP = [0, 2, 1, 3, 3, 5, 4, 6];
 // Çalgının modeldeki sol ve sağ ucu; at: elin tuttuğu nokta.
@@ -18,7 +19,7 @@ Object.assign(Game.prototype, {
   // Ekrandaki tuşlar. Yatayda üflemelilerin tuşları iki yanda, ötekilerinki altta durur.
   touchKeys() {
     const { W, H, U, id } = this, song = !!this.mode.song, real = this.mode.id === 'gercek', wide = W > H;
-    const tour = this.tourOn() && this.tour_?.R, names = tour ? Array.from({ length: this.tourBook().keys }, (_, i) => this.tour_.names[i] || '') : id === 'sax' ? this.windNotes().map(m => noteName(m + SHIFT[this.kind.id])) : id === 'trumpet' ? real ? ['1', '2', '3', noteName(67), noteName(72)] : this.windNotes().map(noteName) : id === 'guitar' ? song ? [] : CHORDS.map(chordName) : this.bowNotes()?.map(noteName) || Array(5).fill('');
+    const tour = this.tourOn() && this.tour_?.R, names = tour ? Array.from({ length: this.tourBook().fit ? tour.k : this.tourBook().keys }, (_, i) => this.tour_.names[i] || '') : id === 'sax' ? this.windNotes().map(m => noteName(m + SHIFT[this.kind.id])) : id === 'trumpet' ? real ? ['1', '2', '3', noteName(67), noteName(72)] : this.windNotes().map(noteName) : id === 'guitar' ? song ? [] : CHORDS.map(chordName) : this.bowNotes()?.map(noteName) || Array(5).fill('');
     const n = names.length, sides = wide && (id === 'sax' || id === 'trumpet'), half = Math.ceil(n / 2), rows = !wide && n > 5 ? 2 : 1, per = Math.ceil(n / rows);
     return names.map((t, i) => {
       const key = { t: song ? '' : t, c: COLORS[i % 6], off: tour && i >= tour.k && !tour.solo };
@@ -70,9 +71,11 @@ Object.assign(Game.prototype, {
   },
   guitarTouch(dt) {
     // Yatay ekranda gövde, sağ üstteki düğmelerin altı ile akor tuşlarının üstü arasına sığar.
-    const { W, H, U } = this, wide = W > H, [l, r, at] = SPAN[this.kind.id], uke = this.kind.id === 'ukulele', k = wide ? Math.min(W * .94 / (r - l), H * (uke ? .66 : .48) / 17) : Math.min(W * .94 / (r + 13), H * .4 / 17), right = wide ? W / 2 + (r - l) * k / 2 : W * .97, B = { x: right - (r - at) * k, y: H * (wide ? .525 : .5) }; this.still(k * 9.5, { x: B.x - k * 20, y: B.y }, B);
+    const { W, H, U } = this, wide = W > H, [l, r, at] = SPAN[this.kind.id], uke = this.kind.id === 'ukulele', k = wide ? Math.min(W * .94 / (r - l), H * (uke ? .66 : .48) / 17) * (this.tourOn() ? .74 : 1) : Math.min(W * .94 / (r + 13), H * .4 / 17), right = wide ? W / 2 + (r - l) * k / 2 : W * .97, B = { x: right - (r - at) * k, y: H * (this.tourOn() ? wide ? .56 : .47 : wide ? .525 : .5) }; this.still(k * 9.5, { x: B.x - k * 20, y: B.y }, B);
     this.zone ??= 0; this.buzz = (this.buzz || 0) * Math.exp(-dt * 3); const was = this.padsOn, on = this.pressed(this.touchKeys()), hit = on.findIndex((v, i) => v && !was?.[i]), n = STRINGS[this.kind.id], gap = GUITAR[this.kind.id].gap * k;
-    if (hit >= 0) { this.zone = hit; this.strum(.6, 1); }
+    if (hit >= 0) { this.zone = hit; if (!this.tourOn()) this.strum(.6, 1); }
+    // Turnede düğme de çalar, tellere dokunmak da; tele dokununca son seçilen düğme sayılır.
+    if (this.tourOn()) { const S = this.tour_, loose = this.loose.some(p => p.hit && Math.abs(p.y - B.y) < k * 4.5), z = Math.min(this.zone, this.frets() - 1); if (!on.includes(true)) S.lift = true; if (loose) { on[z] = true; S.was[z] = false; } return this.tourStep(dt, on, []); }
     for (const p of this.loose) {
       const d = p.y - B.y, o = p.string; p.string = d; const single = this.mode.id === 'tek', string = v => clamp(Math.round(v / gap + (n - 1) / 2), 0, n - 1);
       // Dokunmak da çalar, tellerin üstünden kaydırmak da; aynı hareket iki kez sayılmaz.

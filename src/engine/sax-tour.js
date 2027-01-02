@@ -61,17 +61,17 @@ export function tourChart(R, place, ease = 0, slow = 1) {
   const beats = parts.reduce((n, p) => n + (p.b - p.a) * p.s.bar, 0), first = 60 / parts[0].s.bpm / R.tempo, lead = Math.max(reach + .3, first * 4); for (let i = 0; i < 4; i++) band.push({ t: lead - first * (4 - i), drum: 'hat', v: .5 }); at = lead; let done = 0, count = 0, last = -9, busy = -9;
   for (const p of parts) {
     const { s } = p, spb = 60 / s.bpm / R.tempo * (1 + ease * .04), B = (p.b - p.a) * s.bar, up = R.accel ? R.accel - 1 : 0, v0 = 1 + up * done / beats, v1 = 1 + up * (done + B) / beats, t0 = at, warp = b => s.swing && b % 1 === .5 ? b + .14 : b, time = b => { const q = warp(b); return t0 + (up ? spb * B / (v1 - v0) * Math.log(1 + (v1 - v0) / v0 * q / B) : spb * q); };
-    const all = s.notes.filter(n => n.m != null), lane = lanesOf(all, R.k); let skip = -1;
+    const all = s.notes.filter(n => n.m != null), chord = n => { const i = n.at / s.bar | 0; return s.acc[i] === '-' ? s.acc.slice(i).find(c => c !== '-') : s.acc[i]; }, lane = lanesOf(all, R.k); let skip = -1;
     all.forEach((n, i) => {
       if (n.at < p.a * s.bar - .01 || n.at >= p.b * s.bar - .01) return; const b = n.at - p.a * s.bar, t = time(b), long = time(Math.min(B, b + n.d)) - t, k = lane[i];
-      if (p.bot) { notes.push({ t, k, m: n.m, bot: true, d: Math.min(long * .85, 1.2) }); last = t; return; }
-      if (t < busy || t - last < gap * .97) { band.push({ t, soft: n.m }); return; } const c = count++, q = { t, k, m: n.m, d: 0 }; last = t;
+      if (p.bot) { notes.push({ t, k, m: n.m, bot: true, d: Math.min(long * .85, 1.2), c: chord(n) }); last = t; return; }
+      if (t < busy || t - last < gap * .97) { band.push({ t, soft: n.m }); return; } const c = count++, q = { t, k, m: n.m, d: 0, c: chord(n) }; last = t;
       if (R.trill && c % R.trill === R.trill - 2) { q.trill = 4; q.d = Math.min(1.5, Math.max(1, spb * 2)); busy = t + q.d + gap * .7; last = busy - gap; }
       else if (long >= R.hold) { q.d = Math.min(long - .15, 2.4); last = t + q.d * .75; }
       if (!q.trill && R.gold && c % R.gold === R.gold - 1) q.gold = true; notes.push(q);
       const other = k < R.k / 2 ? k + Math.ceil(R.k / 2) : k - Math.ceil(R.k / 2), far = clamp(other, 0, R.k - 1);
       if (!q.trill && R.two && c % R.two === 1 && far !== k) { const C = chordNotes(s.acc[n.at / s.bar | 0] === '-' ? 'C' : s.acc[n.at / s.bar | 0]).map(m => m + 12), m = C.find(m => (m - n.m) % 12) ?? C[0]; const w = { t, k: far, m, d: q.d, mate: q, second: true }; q.mate = w; notes.push(w); }
-      else if (!q.trill && R.trap && c % R.trap === R.trap - 1 && far !== k) notes.push({ t, k: far, trap: true, m: n.m, d: 0 });
+      else if (!q.trill && R.trap && c % R.trap === R.trap - 1 && far !== k) notes.push({ t, k: far, trap: true, m: n.m, d: 0, c: q.c });
     });
     for (let bar = p.a; bar < p.b; bar++) {
       const c = s.acc[bar], b0 = (bar - p.a) * s.bar, three = s.bar === 3, [r, a, f] = c === '-' ? [] : chordNotes(c); for (let h = 0; h < s.bar * 2; h++) {
@@ -100,7 +100,7 @@ Object.assign(Game.prototype, {
     const S = this.tour_, R = this.tourBook().list[n], place = n / PAGE | 0, B = this.tourBook(), C = B.chart(R, place, ease, this.touch ? 1 : B.slow);
     Object.assign(S, { n, R, C, place, ease, phase: 'cal', t: 0, band: 0, combo: 0, top: 0, pts: 0, sour: 0, stray: 0, play: null, solo: 0, soloAt: -9, beat: 0, said: null, glow: Array(this.tourBook().keys).fill(-9), end: 0, robot: null, bob: 0, base: S.save.pts.reduce((a, p, i) => a + (i === n ? 0 : p), 0), list: C.notes.filter(main), names: [] });
     // Tuşların adı yalnızca her tuş tek bir ses çalıyorsa yazılır.
-    for (let i = 0; i < R.k; i++) { const P = [...new Set(C.notes.filter(q => q.k === i && !q.trap && !q.second).map(q => q.m))]; S.names[i] = P.length === 1 ? noteName(P[0] + (SHIFT[this.kind?.id] || 0)) : P.length ? null : ''; } if (S.names.includes(null)) S.names = []; this.score = S.base;
+    for (let i = 0; i < R.k; i++) { const P = [...new Set(C.notes.filter(q => q.k === i && !q.trap && !q.second).map(q => q.m))]; S.names[i] = P.length === 1 ? noteName(P[0] + (SHIFT[this.kind?.id] || 0)) : P.length ? null : ''; } if (S.names.includes(null)) S.names = []; if (C.names) S.names = C.names; this.score = S.base;
   },
   // Boşa basılan birkaç tuş sayılmaz; durmadan her tuşa basmak payı düşürür.
   tourShare() { const S = this.tour_, n = S.list.length, got = S.list.reduce((a, q) => a + (q.q || 0), 0); return n ? clamp((got - S.sour * .35 - Math.max(0, S.stray - n * .6) * .25) / n, 0, 1) : 0; },
@@ -135,7 +135,7 @@ Object.assign(Game.prototype, {
     const near = C.notes.filter(n => !n.bot && !n.gone && n.k === k && Math.abs(n.t - now) < win && (n.hit == null || n.trill)), tr = C.notes.find(n => n.trill && !n.gone && n.k === k && now > n.t - win && now < n.t + n.d + .2), n = tr || near[0];
     if (!n) { const other = C.notes.some(n => !n.bot && !n.gone && !n.trap && n.hit == null && Math.abs(n.t - now) < win * .8), ring = C.notes.find(n => !n.bot && !n.trap && !n.gone && n.hit != null && n.k === k); S.play = ring ? { ...sh(ring.m), v: .28 } : { ...sh(other ? (this.tourBook().free || FREE)[k] - 1 : (this.tourBook().free || FREE)[k]), v: .12 }; if (!this.touch && this.tourBook().easy) return; if (other) { S.sour++; S.combo = 0; } else if (!ring) S.stray++; return; }
     if (n.trap) { n.gone = true; n.hit = now; S.sour += 2; S.combo = 0; S.play = { ...sh(n.m - 6), v: .2 }; S.bad = this.clock; this.say('bonk', .5); this.shake = .2; return; }
-    S.play = { ...sh(n.m), v: .3 }; this.puff = { m: n.m, c: this.tourTone(k) };
+    S.play = { ...sh(n.m), v: .3, n }; this.puff = { m: n.m, c: this.tourTone(k) };
     if (n.trill) { n.hit ??= now; n.hits = (n.hits || 0) + 1; this.tourPay(1, k); return; }
     const off = Math.abs(n.t - now), exact = off < win * .45; n.hit = now; n.base = exact ? 1 : .75; n.q = n.base; if (!n.d) n.gone = true;
     if (n.second && n.mate.hit == null) { n.mate.q = n.base * .9; } this.tourGood(n, n.base);
@@ -143,7 +143,7 @@ Object.assign(Game.prototype, {
   tourGood(n, base) { const S = this.tour_, p = this.tourSpot(n.k); S.combo++; S.top = Math.max(S.top, S.combo); this.tourPay((base === 1 ? 3 : 2) * (n.gold ? 3 : 1), n.k); if (p) this.burst(p.x, p.y, n.gold ? '#ffcb2e' : this.tourTone(n.k), n.gold ? 22 : 9, .7); if (n.gold) this.say('star', .4); this.tourSay(base === 1 ? 23 : 24, base === 1 ? '#7dff9b' : '#fff'); if (n.tie && n.tie.hit != null && !S.lift) { n.tied = true; n.q = 1; this.tourPay(2, n.k); this.tourSay(-10, '#ffcb2e'); } S.lift = false; if (S.combo % 10 === 0) { this.tourPay(5); this.say('star', .5); } },
   // Basılı tuşun sesi; kısa dokunuşta da nota en az .16 saniye duyulur.
   tourVoice(p, play) {
-    const S = this.tour_, q = S.play, on = q && (p[q.k] || this.clock - q.at < .16); if (q && !on) S.play = null; this.playing = on ? q.m : null; if (this.tourBook().drum) return; if (S.R?.pizz) { if (on && !q.sung) { q.sung = true; play(() => this.sound?.wire('ukulele', q.m, q.v * 1.5)); } return; } play(() => { (this.voices ||= {}).wind ||= this.sound?.breath(this.kind.id); this.voices.wind?.set(on ? q.m + (SHIFT[this.kind.id] || 0) : null, (q?.v || .3) * (S.loud ?? 1)); });
+    const S = this.tour_, q = S.play, on = q && (p[q.k] || this.clock - q.at < .16); if (q && !on) S.play = null; this.playing = on ? q.m : null; if (this.tourBook().drum) return; if (this.tourBook().voice) { if (on && !q.sung) { q.sung = true; play(() => this.tourBook().voice(this, q)); } return; } if (S.R?.pizz) { if (on && !q.sung) { q.sung = true; play(() => this.sound?.wire('ukulele', q.m, q.v * 1.5)); } return; } play(() => { (this.voices ||= {}).wind ||= this.sound?.breath(this.kind.id); this.voices.wind?.set(on ? q.m + (SHIFT[this.kind.id] || 0) : null, (q?.v || .3) * (S.loud ?? 1)); });
   },
   tourEnd() {
     const S = this.tour_, share = this.tourShare(), stars = PASS.filter(v => share >= v - 1e-6).length, a = S.save; Object.assign(S, { phase: 'son', end: 0, stars, won: stars > 0, play: null, robot: null }); try { this.voices?.bot?.set(null); } catch (e) { console.warn(e); }
@@ -156,7 +156,7 @@ Object.assign(Game.prototype, {
   tourDraw(x, dt) {
     const S = this.tour_, { U, W, H } = this, place = !S ? 0 : S.phase === 'harita' ? S.page : S.place; if (this.touch && place) paintSide(x, this.id, W, H, place - 1); if (!S || this.over) return;
     if (S.phase === 'harita') { mapDraw(this, x, S, { open: Math.min(this.tourBook().list.length, S.save.stars.length + 1), stars: S.save.stars, tones: this.tourBook().tones, ask: this.tourWord(17) }); return; }
-    const B = this.tourBook(), st = B.stage ? B.stage(this) : this.view?.stage; if (st?.troupe) this.tourTroupe(x, st, dt); const s = B.hold ? B.hold(this, x) : this.drawHeld(x, 'sax', this.kind.id, this.keysOn || [], 9); if (S.R.dark && S.phase === 'cal') { x.fillStyle = `rgba(4,5,22,${.55 * Math.min(1, S.t / 1.5)})`; x.fillRect(0, 0, W, H); }
+    const B = this.tourBook(), st = B.stage ? B.stage(this) : this.view?.stage; if (st?.troupe) this.tourTroupe(x, st, dt); const s = B.hold ? B.hold(this, x, dt) : this.drawHeld(x, 'sax', this.kind.id, this.keysOn || [], 9); if (S.R.dark && S.phase === 'cal') { x.fillStyle = `rgba(4,5,22,${.55 * Math.min(1, S.t / 1.5)})`; x.fillRect(0, 0, W, H); }
     if (B.hold && !B.wind) { this.drawNotes(x, dt); if (!B.drum) this.askHands(x); } else this.windDraw(x, dt, s); if (S.phase === 'cal') { this.tourNotes(x, s); if (this.id === 'trumpet') this.hornSign(x, s); this.tourRow(x); } else this.tourResult(x);
   },
   // Sahnedeki robotlar: gitarcı, trompetçi ve dansçı. Ardı ardına tutulan notalar onları sahneye çağırır.
