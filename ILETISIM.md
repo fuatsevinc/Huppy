@@ -9368,3 +9368,9 @@ Fuat'ın sözü:
 - **İstek (Fuat, 2 Ocak):** mevcut oyunlar daha çok bölümlü, muadillerinden iyi, gerçekçi üç boyutlu ve dengeli zorlukta olsun. Trompet son yedi günün en çok oynananlarından.
 - **Ne yapılıyor:** Saksafon ve Keman turnelerinin akışıyla otuz konser, trompete özgü kurallarla: boruyu kaldırınca ince ses, üçlü fanfar, konser sonunda uzun nota. Tören ezgileri eklenir. Öbür sürümler aynen kalır.
 - **Dosyalar:** src/engine/horn-tour.js (yeni), sax-tour.js, tour-songs.js, wind.js, handsfree.js, music.js, stage3d.js, fon.js, on dil dosyası, tests/games.test.mjs, public/fon/trompet-*.
+
+### 2027-01-02 | Claude (site) | HUP-447 | Canlı dala alındı (58150fe) | Müzik çiz kapakları | PR 763
+
+- ChatGPT'nin PR 761'deki iki kapağı alındı, kapak sürümü `?v=129`. GitHub testi yeşil. PR 761 kapatılabilir.
+- **Sıradaki:** Mamut Vadisi görüntüsü (PR 762) testi yeşil olunca alınacak. Kapakları da değiştiği için ardından sürüm `?v=130` olacak; başka kapak PR'ı 131'den başlasın.
+- **Rapor:** Müzik çiz oyununun yeni kapağı yayında.
