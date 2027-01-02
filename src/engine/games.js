@@ -131,7 +131,7 @@ export class Game {
     if (this.over || this.demo || this.def.free || this.touch) return true;
     this.away = n ? 0 : this.away + dt; this.met ||= n > 0;
     if (!this.met) { this.ask = T.handShow; return false; }
-    if (this.away > 1.5) { this.ask = T.handWait; return false; }
+    if (this.away > (this.def.away || 1.5)) { this.ask = T.handWait; return false; }
     if (this.ask) { this.ask = ''; if (this.t > 0) this.hold(1); }
     return true;
   }
