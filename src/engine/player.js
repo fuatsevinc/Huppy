@@ -139,6 +139,7 @@ import './racer.js';
 import './surf.js';
 import './den.js';
 import './mammoth.js';
+import './hamlet.js';
 import './hopper.js';
 import './helix.js';
 import './climber.js';
