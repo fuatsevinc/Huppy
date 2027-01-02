@@ -9200,7 +9200,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Saatlik oyun konuşmasına: yavaş telefonda dokunuş gecikmesi notaları kaçırtabilir; kare hızı düşükse vurma payını biraz genişletmek düşünülebilir.
 - **Rapor:** Saksafon'a üç sahnede geçen 30 konserlik bir turne geldi.
 
-### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-443 | Yayında (PR 747), küçük düzeltme testte (PR 749) | Piyano: 30 konserlik turne | `claude/piyano-bolumler`
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-443 | Yayında (PR 747, 749) | Piyano: 30 konserlik turne | `claude/piyano-bolumler`
 
 - Fuat'ın isteği: mevcut oyunlar daha çok bölümlü, gerçekçi ve benzerlerini geçecek düzeyde olsun.
 - Yapılan: gerçek tuşların üstüne üç boyutlu düşen notalar, 30 konser (salon, bahar bahçesi, kış köşkü), bekleyen ilk ders, siyah tuşlar, kaydırma, nota okuma. Kamerayla ve kamerasız.
