@@ -95,7 +95,7 @@ Object.assign(Game.prototype, {
   denDraw(x, dt = .016) {
     const { W, H } = this; if (!this.denReady()) { x.save(); x.fillStyle = '#232a5c'; x.fillRect(0, 0, W, H); boardText(x, T.arena.wait, { x: W / 2, y: H / 2, z: this.U * .05, w: W * .8, lines: 2 }); x.restore(); return; }
     const Q = this.den_, A = this.arena_, end = !!this.caught_, art = this.view?.scene?.render?.({ Q, C: this.denCam(), W, H, t: this.clock, dt, over: this.over, end: this.ending > 0 || end }); this.deep_ = !!art; x.save(); if (art) { x.drawImage(art, 0, 0, W, H); if (!this.touch && this.view.frame) this.wildMirror(x); } else this.denFlat(x, Q); x.restore(); if (!A?.me || end || this.over) return;
-    const M = A.me, P = null; x.save(); const others = this.arenaOthers(A).filter(p => Math.abs(p.x - M.x) < 20); this.arenaTags(x, M.state === 'yuru' ? [...others, M] : others, P); if (this.kol && A.dir != null) this.arenaArrow(x, A, P); this.arenaBoard(x, A, P); if (this.touch) this.denButton(x, A); const [s, c] = this.denWord(); if (s) boardText(x, s, this.denText(), c); x.restore();
+    const M = A.me, P = null; x.save(); const others = this.arenaOthers(A).filter(p => Math.abs(p.x - M.x) < 20); this.arenaTags(x, M.state === 'yuru' ? [...others, M] : others, P); if (this.kol && A.dir != null) this.arenaArrow(x, A, P); this.arenaBoard(x, A, P); if (this.touch) this.denButton(x, A); const [s, c] = this.denWord(); const pen = s && this.arenaPen(x, A.hurt == null && A.phase === DAWN && A.top?.[0]); if (pen) boardText(pen, s, this.denText(), c); x.restore();
   },
   // Atma düğmesi: üstünde yastık, altında eldeki yastık sayısı kadar nokta. Yastık yoksa soluktur.
   denButton(x, A) {

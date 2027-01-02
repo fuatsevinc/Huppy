@@ -56,7 +56,7 @@ Object.assign(Game.prototype, {
     const now = performance.now(); A.seen = now; if (!A.t && !A.link.field) A.link.step(0, null, now); if (!A.me || !A.track) return false; if (!Q.slots || !A.t) this.lapShow(A, Q, .02, this.lapNow(A)); return true;
   },
   lapOver(x) {
-    const A = this.arena_, M = A.me; if (!M || this.caught_) return; const P = this.snakePlace(), Q = this.park_, others = this.arenaOthers(A).filter(p => !p.down && Q.all.has(p.id)); x.save(); this.arenaTags(x, M.state === 'yuru' ? [...others, M] : others, P); if (this.kol && A.dir != null && A.hurt == null) this.arenaArrow(x, A, P); this.arenaBoard(x, A, P); if (this.touch) this.arenaButton(x, A); const s = this.lapWord(); if (s) boardText(x, s, P.text, A.hurt != null ? '#ffd0d6' : '#fff'); x.restore();
+    const A = this.arena_, M = A.me; if (!M || this.caught_) return; const P = this.snakePlace(), Q = this.park_, others = this.arenaOthers(A).filter(p => !p.down && Q.all.has(p.id)); x.save(); this.arenaTags(x, M.state === 'yuru' ? [...others, M] : others, P); if (this.kol && A.dir != null && A.hurt == null) this.arenaArrow(x, A, P); this.arenaBoard(x, A, P); if (this.touch) this.arenaButton(x, A); const s = this.lapWord(); const pen = s && this.arenaPen(x, A.hurt == null && A.cheer > 0 && A.podium?.[0]); if (pen) boardText(pen, s, P.text, A.hurt != null ? '#ffd0d6' : '#fff'); x.restore();
   },
   // Üç boyut açılamazsa: aynı halka düz şekillerle, uzaktan yakına.
   lapFlat(x, Q) {

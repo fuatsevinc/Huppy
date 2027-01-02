@@ -33,9 +33,11 @@ const watch = (p, name) => { p.on('pageerror', e => errors.push(name + ' ' + e.m
 // Her deneme açtığı sayfaları bitince bırakır. Açık kalan bir oyun sayfası çizmeyi ve el takibini sürdürür, sonraki denemeleri yavaşlatır.
 const mine = new AsyncLocalStorage(), newContext = browser.newContext.bind(browser);
 browser.newContext = async o => { const ctx = await newContext(o); mine.getStore()?.push(ctx); return ctx; };
-async function open(path, size = { width: 1280, height: 720 }) {
+// Online'a girerken açılan isim penceresi kendiliğinden geçilir; onu deneyen `isim: true` verir.
+async function open(path, size = { width: 1280, height: 720 }, isim = false) {
   const ctx = await browser.newContext({ viewport: size, permissions: ['camera', 'microphone'] }), p = await ctx.newPage(); p.outside = []; await ctx.route(u => /^http/.test(u.href) && !u.href.startsWith(URL_), r => r.fulfill({ body: '' }));
   watch(p, path); p.on('request', r => { if (/^http/.test(r.url()) && !r.url().startsWith(URL_)) p.outside.push(r.url()); });
+  if (!isim) await p.addInitScript(() => setInterval(() => { if (document.getElementById('isim')?.hidden === false) document.getElementById('isimgec').click(); }, 100));
   await p.goto(URL_ + path); return p;
 }
 // Oyun ekranı takip hazır olmadan açılır; denemeler takibin de hazır olmasını bekler.
@@ -153,6 +155,20 @@ const jobs = {
     await p.waitForFunction(() => window.__app?.game?.arena_?.me, null, { timeout: 180000 }); assert.ok(await p.isHidden('#pick')); p.setDefaultTimeout(90000); await still(p); await p.click('#cagir'); await p.click('#birgor'); const allowed = () => p.evaluate(() => JSON.parse(localStorage.oyuncular).kartlar[0].acik);
     await p.fill('#birsay', '5'); await p.click('#birizin button'); assert.equal(await allowed(), undefined); const [a, b] = (await p.textContent('#bircarp')).match(/\d+/g); await p.fill('#birsay', String(a * b)); await p.click('#birizin button'); assert.equal(await allowed(), true); await p.waitForFunction(() => /Kaptan/.test(document.getElementById('birad').textContent)); await shot(p, 'birlikte');
     await p.click('#birgor'); assert.equal(await allowed(), undefined); await p.click('#birkapat'); assert.ok(await p.isHidden('#birlikte')); await p.click('#ver'); await p.click('#modes [data-v=klasik]'); assert.ok(await p.isHidden('#cagir')); assert.deepEqual(p.outside, []); await p.context().close();
+  },
+  async 'online girişte isim bir kez sorulur, izinle görünür, videoya girmez'() {
+    for (const [path, size, mode] of [['dalga-kupasi', { width: 390, height: 844 }, 'arena'], ['meyve-kes', { width: 844, height: 390 }, 'yaris']]) {
+      const p = await open(`/tr/oyun/${path}/`, size, true); p.setDefaultTimeout(90000); await p.click('#go3'); await p.waitForSelector('#isim:visible'); await shot(p, 'isim-' + mode); const card = () => p.evaluate(() => JSON.parse(localStorage.oyuncular || 'null')?.kartlar[0]), go = () => p.click('#isim footer button:first-child');
+      await go(); assert.match(await p.textContent('#isimyan'), /isim/); await p.fill('#isimad', 'Kaptan'); await p.fill('#isimsay', '5'); await go(); assert.equal(await card(), undefined); const [a, b] = (await p.textContent('#isimcarp')).match(/\d+/g); await p.fill('#isimsay', String(a * b)); await go();
+      assert.ok(await p.isHidden('#isim')); const c = await card(); assert.deepEqual([c.ad, c.acik], ['Kaptan', 2]);
+      if (mode === 'arena') {
+        await p.waitForFunction(() => window.__app.game?.arena_?.me && window.__app.game.surf_?.net && window.__app.game.arena_.order?.length); assert.equal(await p.evaluate(() => window.__app.game.arena_.name), 'Kaptan');
+        const ink = () => p.evaluate(() => { const c = document.getElementById('adlar'); if (!c.width) return 0; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; }); await p.waitForTimeout(500); assert.ok(!await p.evaluate(() => document.getElementById('cam').classList.contains('kayit')));
+        await p.evaluate(() => document.getElementById('cam').classList.add('kayit')); await p.waitForFunction(() => document.getElementById('adlar').width === document.getElementById('out').width); await p.waitForTimeout(1500); assert.ok(await ink() > 50, 'çekimde isim ekranda durmalı'); await shot(p, 'isim-cekim');
+        await p.evaluate(() => document.getElementById('cam').classList.remove('kayit')); await p.waitForTimeout(1500); assert.equal(await ink(), 0);
+      }
+      assert.deepEqual(p.outside, []); await p.context().close();
+    }
   },
   async 'oyuncu kartı oyun sonunda açılır, puan birikir, bölüm geçilir, sayfada görünür ve silinir'() {
     const w = PLAYER_TEXTS.tr.end, stored = q => q.evaluate(() => Object.keys(localStorage).filter(k => !k.startsWith('rekor'))), p = await open('/tr/oyun/balon-patlat/', { width: 390, height: 844 }), end = async n => { await p.waitForFunction(() => window.__app.game.t > .3, null, { timeout: 60000 }); await p.evaluate(n => { const g = window.__app.game; g.score = n; g.finish(); }, n); await p.waitForSelector('#kazanc:visible', { timeout: 30000 }); };
@@ -686,7 +702,7 @@ let bad = 0;
 const [part, parts] = (process.env.PARCA || '1/1').split('/').map(Number);
 if (!(part >= 1 && part <= parts)) throw new Error('PARCA 1/4 gibi olmalı');
 const queue = Object.entries(jobs).filter(([n], i) => n.includes(process.argv[2] || '') && i % parts === part - 1);
-const HEAVY = /yan tutulan|çoklu oyun|paylaşılan bağlantı|ekran kartı/, heavy = queue.filter(([n]) => HEAVY.test(n)), light = queue.filter(([n]) => !HEAVY.test(n));
+const HEAVY = /yan tutulan|çoklu oyun|online girişte|paylaşılan bağlantı|ekran kartı/, heavy = queue.filter(([n]) => HEAVY.test(n)), light = queue.filter(([n]) => !HEAVY.test(n));
 const run = async list => {
   for (let job; (job = list.shift());) {
     const [n, f] = job;
