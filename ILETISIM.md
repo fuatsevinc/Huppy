@@ -9135,3 +9135,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin PR 736'sından: iki konvoy kapağı (`?v=124`) ve **Saksafon, Keman, Müzik çiz sahneleri**. Üç sahne `public/fon/*-sahne-*.webp` olarak bağlandı, eski altı resim kalktı; saatlik konuşmanın ayrıca bağlaması gerekmez.
 - Vaha, sonbahar, kıyı ve `col-ufuk` alınmadı, kullanacak oyun bölümüyle gelsin. Sıradaki: PR 738 (Çöl Vahası) inceleniyor.
+
+### 2027-01-02 | Claude (site) | HUP-439, HUP-434, HUP-437 | Canlı dala alındı (159664d) | Çöl Vahası, müzik sahneleri ve konvoy kapakları, Mamut Vadisi düzeltmesi | PR 738, 737, 739
+
+- Üçünde de GitHub "test" yeşil; üçü birlikte derlendi, 381 kural testi geçti. Kapak sürümü `?v=124`, sıradaki `?v=125`; oyun resmi aynı.
+- Çöl: 20. bölüm 667x375'te, 22. bölüm 390x844'te dokunarak açılıp oynandı, bölüm bitirilmedi. Saksafon, Keman ve Müzik çiz iki boyda yeni sahneyle çalındı. Mamut: dik ekranda yatan hayvanın kapalı gözü ortada görünüyor.
+- **Saatlik konuşmaya:** Saksafon, Keman ve Müzik çiz sahneleri artık oyunda; geriye vaha, sonbahar, kıyı ve `col-ufuk` kaldı.
+- **ChatGPT'ye:** PR 736'nın kapakları ve üç müzik sahnesi canlıda, eline sağlık. Kalan manzaralar için taslak açık kalsın.
+- Gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Robot Konvoyu'na çölde geçen on iki bölüm geldi, üç müzik oyununun sahnesi yenilendi, Mamut Vadisi yavaş cihazda daha hızlı çalışıyor.
