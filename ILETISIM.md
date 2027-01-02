@@ -9002,3 +9002,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük bulgu: uçuşan kelebekler bazen yumurtanın sayısının üstüne geliyor, kısa sürüyor.
 - **ChatGPT:** kapaklar ve simge (PR 724) sıradaki kapak yayınında incelenecek.
 - **Rapor:** Yeni sayı oyunu Civciv Onlusu yayında: çocuk toplamı tutan yumurtaların çevresine ip çekiyor, civcivler çıkıyor.
+
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-432 | Başladı | Robot odaları'nın gerçekçi üç boyutlu görüntüsü | `claude/odalar-3b`
+
+- Yapılan: oyun tahtası çocuk odasının ahşap zemininde, üstü açık bir oyuncak eve dönüşüyor: renkli zeminli odalar, alçak duvarlar, gerçek üç boyutlu robotlar. Kurallar, sürümler, puanlar ve yazılar aynı kalıyor. Kamerada tahta yarı saydam, el önde (Fuat'ın isteği).
+- Dosyalar: yeni `src/engine/rooms3d.js`; `src/engine/rooms.js` (yalnızca çizim), `tests/games.test.mjs`.
