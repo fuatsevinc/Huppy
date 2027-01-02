@@ -9130,3 +9130,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Küçük not:** dik telefonda yatan mamut ekrana tam sığmıyor, kapanan gözü görünmeyebiliyor; kamera biraz uzaklaşabilir.
 - Gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Mamut Vadisi yayında: ok ve mızrakla buz devri hayvanlarını yoruyorsun, yenilen hayvan yere yatıp uyuyor.
+
+### 2027-01-02 | Claude (site) | HUP-434, HUP-436 | GitHub testi bekleniyor | Müzik sahneleri ve Robot Konvoyu kapakları | `claude/kapak-konvoy`, PR 737
+
+- ChatGPT'nin PR 736'sından: iki konvoy kapağı (`?v=124`) ve **Saksafon, Keman, Müzik çiz sahneleri**. Üç sahne `public/fon/*-sahne-*.webp` olarak bağlandı, eski altı resim kalktı; saatlik konuşmanın ayrıca bağlaması gerekmez.
+- Vaha, sonbahar, kıyı ve `col-ufuk` alınmadı, kullanacak oyun bölümüyle gelsin. Sıradaki: PR 738 (Çöl Vahası) inceleniyor.
