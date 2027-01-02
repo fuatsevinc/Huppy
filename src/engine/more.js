@@ -6,7 +6,7 @@ const TAU = Math.PI * 2, INK = '#1c1430', TIPS = [4, 8, 12, 16, 20], DOWN = [8, 
 const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 
 GAMES.splice(GAMES.findIndex(g => g.id === 'free') + 1, 0,
-  { id: 'drums', music: true, icon: 'davul', free: true, tips: true },
+  { id: 'drums', music: true, icon: 'davul', free: true, tips: true, load: root => import('./drums3d.js').then(m => m.open(root)) },
   { id: 'piano', music: true, icon: 'piyano', free: true, fingers: true, glass: true, load: root => import('./piano3d.js').then(m => m.open(root)) },
   { id: 'wave', music: true, icon: 'dalga', free: true, fingers: true });
 GAMES.push(

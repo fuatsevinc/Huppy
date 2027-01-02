@@ -1,6 +1,7 @@
 // Bateri: davullar ve ziller havada durur, inen parmak çalar. Rock, elektronik ve darbuka serbesttir.
 // Ritim öğren: sıradaki davul parlar, doğru vurunca ilerler. Grupla çal: bas ve marimba eşlik eder, şerit örnek ritmi gösterir.
 import { Game, sprite } from './games.js';
+import './drum-tour.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 const hz = m => 440 * 2 ** ((m - 69) / 12), SHORT = { k: 'kick', s: 'snare', h: 'hat', c: 'crash', r: 'ride', 1: 'tom1', 2: 'tom2', f: 'floor' };
@@ -15,8 +16,9 @@ Object.assign(Game.prototype, {
   drumsSmall() { return this.W > this.H && this.keeperClear(this.W) > this.U * .2; },
   drumSet() {
     const { U, W, H } = this, wide = W > H, r = U * (wide ? .125 : .135), ride = this.drumsSmall() ? [.78, .43] : [.7, .33];   // yan telefonda sağdaki zil sürüm adının altında kalmaz
+    const low = this.tourOn() ? .035 : 0;   // turnede üstte nota kâğıdı durur
     return this.set ||= (wide ? [['crash', .2, .27, 1.2], ['ride', ...ride, 1.2], ['hat', .1, .5, 1], ['tom1', .335, .49, .9], ['tom2', .65, .555, .95], ['snare', .235, .73, 1.05], ['floor', .785, .71, 1.15], ['kick', .5, .74, 1.3]]
-      : [['crash', .22, .29, 1.1], ['ride', .76, .32, 1.1], ['hat', .15, .43, .95], ['tom1', .35, .54, .95], ['tom2', .67, .54, 1], ['snare', .19, .67, 1.05], ['floor', .81, .68, 1.1], ['kick', .5, .78, 1.2]]).map(([n, x, y, k]) => ({ n, x: x * W, y: y * H, rx: r * k, ry: r * k * (n === 'kick' ? .9 : .5), hit: 0 }));
+      : [['crash', .22, .29, 1.1], ['ride', .76, .32, 1.1], ['hat', .15, .43, .95], ['tom1', .35, .54, .95], ['tom2', .67, .54, 1], ['snare', .19, .67, 1.05], ['floor', .81, .68, 1.1], ['kick', .5, .78, 1.2]]).map(([n, x, y, k]) => ({ n, x: x * W, y: (y + (n === 'crash' || n === 'ride' && y < .4 ? low * (wide ? 1 : 1.9) : 0)) * H, rx: r * k, ry: r * k * (n === 'kick' ? .9 : .5), hit: 0 }));
   },
   // Dokunurken davulun gövdesi de çalar; iki davul üst üste gelirse yakın olan seçilir.
   drumAt(p) {
@@ -24,14 +26,15 @@ Object.assign(Game.prototype, {
   },
   drums(dt, hands) {
     const Q = this.drums_ ||= { beat: 0, at: 0, loop: 0, got: [], won: -9, step: -1, clock: 0, run: 0, good: -9 }, set = this.drumSet();
+    if (this.tourOn() && (!this.tour_ || this.tour_.phase === 'harita')) return this.drumTour(dt, [], this.touch ? (this.pts || []).map(p => ({ x: p.x, y: p.y, tap: p.hit })) : hands.filter(h => !h.lost).map(h => ({ ...h.l[8], tap: h.tap })));
     if (this.mode?.id === 'grup') this.drumsBand(dt, Q);
     // Elips, dikeyde ölçeklenip daire gibi sınanır.
     const inside = this.touch ? (d, a, b) => this.drumAt(b) === d : (d, a, b) => { const k = d.rx / d.ry, f = p => ({ x: p.x, y: d.y + (p.y - d.y) * k }); return seg(d, f(a), f(b)) < d.rx; };
-    for (const [d, v] of this.drumsOne(this.strikes(hands, set, dt, inside, true), Q)) {
-      d.hit = 1; d.v = v; this.burst(d.x, d.y, COLOR[d.n] || '#ffe27a', 8 + 10 * v, .7); try { this.sound?.drum(d.n, .35 + .65 * v, KITS.has(this.mode?.id) ? this.mode.id : 'rock'); } catch (e) { console.warn(e); }
+    const hits = this.drumsOne(this.strikes(hands, set, dt, inside, true), Q); for (const d of set) d.hit = Math.max(0, d.hit - dt * 4); if (this.tourOn()) return this.drumTour(dt, hits, []);
+    for (const [d, v] of hits) {
+      d.hit = 1; d.v = v; d.at = this.clock; this.burst(d.x, d.y, COLOR[d.n] || '#ffe27a', 8 + 10 * v, .7); try { this.sound?.drum(d.n, .35 + .65 * v, KITS.has(this.mode?.id) ? this.mode.id : 'rock'); } catch (e) { console.warn(e); }
       if (this.mode?.id === 'ogren') this.drumsLearn(d, Q); else if (this.mode?.id === 'grup') this.drumsTime(d, Q);
     }
-    for (const d of set) d.hit = Math.max(0, d.hit - dt * 4);
   },
   // Bir el bir vuruşta tek davul çalar: açık parmaklar yandaki davula da değerse sıradaki davul, yoksa parmaklara en yakın olan seçilir.
   drumsOne(hits, Q) {
@@ -40,7 +43,7 @@ Object.assign(Game.prototype, {
       if (want.length && !key && this.clock - (last.get(h.id) ?? -9) < .12) return false; last.set(h.id, this.clock); return true; });
   },
   // Sıradaki davullar. Yanlış davul da ses çıkarır ama ritmi ilerletmez ya da bozmaz.
-  drumsWant(Q = this.drums_) { return this.mode?.id === 'ogren' && Q ? BEATS[Q.beat][Q.at].filter(n => !Q.got.includes(n)) : []; },
+  drumsWant(Q = this.drums_) { return this.tourOn() ? this.drumTourWant() : this.mode?.id === 'ogren' && Q ? BEATS[Q.beat][Q.at].filter(n => !Q.got.includes(n)) : []; },
   drumsLearn(d, Q) {
     if (!this.drumsWant(Q).includes(d.n)) return; Q.got.push(d.n); if (this.drumsWant(Q).length) return;
     const B = BEATS[Q.beat]; Q.got = []; do Q.at++; while (Q.at < B.length && !B[Q.at].length); if (Q.at < B.length) return;
@@ -62,19 +65,24 @@ Object.assign(Game.prototype, {
     Q.good = this.clock; d.good = this.clock; if (++Q.run % 16 === 0) { this.confetti(); this.say('star'); }
   },
   drumsStrip() { const { U, W, H } = this, wide = W > H, x = U * .045, w = wide ? Math.min(U * .95, this.drumsSmall() ? W * (1 - 300 / (globalThis.innerWidth || W)) - x - U * .04 : W * .61 - x) : U * .61, h = U * (wide ? .1 : .085); return { x, y: U * (wide ? .025 : H > W * 1.6 ? .42 : .175), w, h, cell: w / 8 }; },
-  drumsDraw(x) {
-    const { U, clock } = this, Q = this.drums_, want = this.drumsWant(); x.lineJoin = x.lineCap = 'round';
+  drumsDraw(x, dt) {
+    if (this.tourOn()) return this.tourDraw(x, dt); this.drumsBody(x); const Q = this.drums_; if (Q && (this.mode?.id === 'ogren' || this.mode?.id === 'grup')) this.drumsRow(x, Q);
+  },
+  // Davul takımı: üç boyutlu sahne açıldıysa oradan, açılmadıysa resimlerden.
+  drumsBody(x) {
+    const { U, W, H, clock } = this, kit = this.view?.scene?.kit ? this.view.scene : null, tour = this.tourOn(), want = tour ? [] : this.drumsWant(); x.lineJoin = x.lineCap = 'round';
+    if (kit) { x.globalAlpha = this.touch ? 1 : .8;   // kamerada el ve yüz takımın ardından seçilir
+      x.drawImage(kit.render({ W, H, U, clock, set: this.drumSet(), style: KITS.has(this.mode?.id) ? this.mode.id : 'rock', sticks: !!this.touch }), 0, 0, W, H); x.globalAlpha = 1; }
     for (const d of this.drumSet()) {
       const h = d.hit, { rx, ry } = d, next = want.includes(d.n), glow = next ? .5 + .5 * Math.sin(clock * 6) : 0; x.save(); x.translate(d.x, d.y + h * U * .012);
       const el = (a, b, y = 0) => { x.beginPath(); x.ellipse(0, y, a, b, 0, 0, TAU); }, s = rx * 2.5;
       if (next) { x.fillStyle = `rgba(255,203,46,${.3 + .3 * glow})`; el(rx * (1.2 + .08 * glow), Math.max(ry, rx * .75) * (1.2 + .08 * glow)); x.fill(); }
-      if (CYM.has(d.n)) { for (const [c, w] of [[INK, .016], ['#d5d5de', .009]]) { x.strokeStyle = c; x.lineWidth = U * w; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, U * .15); x.stroke(); } x.rotate(Math.sin(clock * 32) * h * .16 + (d.n === 'crash' ? -.12 : d.n === 'ride' ? .1 : 0)); }
+      if (!kit) { if (CYM.has(d.n)) { for (const [c, w] of [[INK, .016], ['#d5d5de', .009]]) { x.strokeStyle = c; x.lineWidth = U * w; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, U * .15); x.stroke(); } x.rotate(Math.sin(clock * 32) * h * .16 + (d.n === 'crash' ? -.12 : d.n === 'ride' ? .1 : 0)); }
       else if (d.n === 'kick') x.scale(1 + h * .06, .9 * (1 + h * .06)); else x.scale(1, 1 - h * .06);
-      x.drawImage(sprite('d-' + d.n), -s / 2, -s / 2, s, s);
+      x.drawImage(sprite('d-' + d.n), -s / 2, -s / 2, s, s); }
       if (h > .02) { const good = d.good != null && clock - d.good < .3; x.globalAlpha = h; x.strokeStyle = good ? '#7dff9b' : '#fff'; x.lineWidth = U * (good ? .018 : .012); el(rx * (1.05 + (1 - h) * .35), ry * (1.05 + (1 - h) * .35)); x.stroke(); } x.restore();
       if (next) { const a = U * .03, y = d.y - Math.max(ry, rx * .5) - U * (.035 + .02 * glow); x.fillStyle = '#ffcb2e'; x.strokeStyle = INK; x.lineWidth = U * .006; x.beginPath(); x.moveTo(d.x - a, y - a); x.lineTo(d.x + a, y - a); x.lineTo(d.x, y + a * .6); x.closePath(); x.stroke(); x.fill(); }
     }
-    if (Q && (this.mode?.id === 'ogren' || this.mode?.id === 'grup')) this.drumsRow(x, Q);
   },
   // Ritim şeridi: her kutuda o an vurulacak davulun resmi durur, sıradaki kutu yanar.
   drumsRow(x, Q) {
