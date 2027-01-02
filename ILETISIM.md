@@ -9029,6 +9029,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Robot odaları artık üç boyutlu: renkli odalı bir oyuncak evde gerçek gibi robotlar duruyor.
 
 ### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-433 | Test ediliyor (PR 729) | Yeni oyun: Kurbağa Köprüleri | `claude/oyun-kurbaga`
+- **02.01.2027 · HUP-433 · Kurbağa Köprüleri kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.” `chatgpt/tasarim-kurbaga-kopruleri-433` · Hazırlanıyor.
 - **Oyun:** Gölette sayılı nilüfer yaprakları var. Çocuk yaprakların arasına köprü kurar; sayı, o yaprağa kaç köprü bağlanacağını söyler. Köprüler kesişmez, bütün yapraklar tek yolda birleşir. Bitince maskot köprülerden geçer. Kolay, orta, zor ve iki dakikalık sürüm; kamerayla ve kamerasız; on dil.
 - **Dosyalar:** yeni `src/engine/frogs.js`, `frogs-rules.js`, `frogs3d.js`; `lotus3d.js` ve `posy3d.js` içindeki yaprak ve çiçek modelleri yalnızca dışarı açılır; ortak listeler, on dil dosyası, testler.
 
