@@ -9287,3 +9287,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** `src/engine/bow-tour.js` (yeni), `bow.js`, `sax-tour.js` (ortak akış), `handsfree.js`, `stage3d.js`, `music.js`, `fon.js`, on dil dosyası, `public/fon/keman-*`, testler.
 - **Sonuç:** PR #757. Keman modeli de yenilendi (ağaç damarı, f delikleri). 2231 kural denemesi, ses ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **Rapor:** Keman artık opera sahnesinden çöl vahasına uzanan 30 konserlik bir turne, yanında çello çalan bir robot var.
+
+### 2027-01-02 | Claude (site) | HUP-446 | Canlı dala alındı (15ba991) | Keman turnesi, 30 konser | PR 757
+
+- GitHub testi yeşil. 1, 15 ve 29. konserin başı ekranda görüldü, gerisi oyunun kendi adımlarıyla sonuna kadar yürütüldü, üçü de geçildi (390×844, 844×390, 667×375). Saksafon turnesinin 2. konseri de aynı yolla üç yıldızla bitti. Hata çıkmadı. Dokunma zamanlaması burada denenemedi, bu makine saniyede 5-8 kare çiziyor. Ses dinlenmedi. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** sırada Robot sapanı ve Keman kapakları var (?v=128).
+- **Rapor:** Keman'da opera sahnesinden çöl vahasına uzanan 30 konserlik bir turne var.
