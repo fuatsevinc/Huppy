@@ -25,9 +25,9 @@ export class Link {
     const lost = () => { clearTimeout(this.wait); if (this.ws !== ws) return; this.ws = null; this.online = false; if (!this.shut && !this.field) this.home(this.keep?.()); };
     this.wait = setTimeout(() => { if (!open) { lost(); ws.close(); } }, WAIT); ws.onclose = ws.onerror = lost;
     ws.onmessage = e => {
-      if (this.ws !== ws) return; let m = null; try { m = w.unpack(new Uint8Array(e.data)); } catch (x) { console.warn(x); } if (!m) return; if (m.kind === 'rules') { rules = m; rules.wear = new Uint8Array(e.data)[3] > 0; return; }
+      if (this.ws !== ws) return; let m = null; try { m = w.unpack(new Uint8Array(e.data)); } catch (x) { console.warn(x); } if (!m) return; if (m.kind === 'rules') { rules = m; rules.wear = new Uint8Array(e.data)[3] || 0; return; }
       if (m.kind === 'hello' && w.kind > 1 && rules?.v !== w.kind) { lost(); ws.close(); return; }
-      if (m.kind === 'hello') { open = this.ready = this.online = true; clearTimeout(this.wait); this.field = null; this.fast = !!rules?.turbo; this.room = this.last = rules?.room || 0; this.tries = this.tried = 0; this.id = m.id; this.was = undefined; if (meet.at && this.room) meet.at.room = this.room; if (this.fast && this.name) ws.send(call(this.name)); this.dress = !!rules?.wear; if (this.dress && this.look) ws.send(wear(this.look)); } this.hear(m);
+      if (m.kind === 'hello') { open = this.ready = this.online = true; clearTimeout(this.wait); this.field = null; this.fast = !!rules?.turbo; this.room = this.last = rules?.room || 0; this.tries = this.tried = 0; this.id = m.id; this.was = undefined; if (meet.at && this.room) meet.at.room = this.room; if (this.fast && this.name) ws.send(call(this.name)); this.dress = rules?.wear || 0; if (this.dress && this.look) ws.send(wear(this.look, this.dress > 1)); } this.hear(m);
     };
   }
   // Cihazdaki alan. from: bağlantı koptuysa oyuncunun kaldığı yer ve konvoyu.
@@ -35,7 +35,7 @@ export class Link {
   // Öbür oyunculara görünecek ad; boşsa görünmez.
   call(name) { if (name === this.name) return; this.name = name; if (this.online && this.fast && this.ws?.readyState === 1) this.ws.send(call(name)); }
   // Oyuncunun robot tasarımı; sunucu tasarımı bilmiyorsa gönderilmez.
-  wear(code) { if (code === this.look) return; this.look = code; if (this.online && this.dress && this.ws?.readyState === 1) this.ws.send(wear(code)); }
+  wear(code) { if (code === this.look) return; this.look = code; if (this.online && this.dress && this.ws?.readyState === 1) this.ws.send(wear(code, this.dress > 1)); }
   // Paylaşılacak yer. Paylaşan da bu odaya bağlı kalır.
   spot() { if (!this.online || !this.room) return String(meet.at?.room || 1); meet.at = { room: this.room, seat: null }; return `${this.room}-${this.id}`; }
   // Her karede çağrılır: yönü bildirir (değişince en çok saniyede on, değişmese de saniyede bir), cihazdaki alanı yürütür.

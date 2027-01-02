@@ -42,7 +42,7 @@ export class Guests {
     }
     for (const id of this.all.keys()) { if (this.all.size <= KEEP) break; if (!out.has(id)) this.drop(id); } return out;
   }
-  drop(id) { const g = this.all.get(id); if (!g) return; this.all.delete(id); this.s.remove(g.root); for (const p of g.parts) { p.geometry.dispose(); if (p.material !== this.look) { p.material.emissiveMap?.dispose(); p.material.dispose(); } } }
+  drop(id) { const g = this.all.get(id); if (!g) return; this.all.delete(id); this.s.remove(g.root); for (const p of g.parts) { p.geometry.dispose(); if (p.material !== this.look) { p.material.emissiveMap?.dispose(); p.material.map?.dispose(); p.material.dispose(); } } }
 }
 // Kalabalık için hesaplanan duruşu ve yeri giyinik robota geçirir; kalabalıktaki eşi görünmez olur.
 export function wearAs(g, P) { const M = g.man; M.pose = null; M.move(P.pose, 1); M.root.position.copy(P.root.position); M.root.rotation.copy(P.root.rotation); M.root.scale.copy(P.root.scale); P.root.scale.setScalar(1e-4); }
