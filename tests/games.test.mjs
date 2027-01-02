@@ -11,6 +11,7 @@ import '../src/engine/handsfree.js';
 import { HELP as SAX_HELP, LEARN as SAX_LEARN, LONGEST as SAX_LONGEST, HORN, HORN_LEARN, VALVES } from '../src/engine/wind.js';
 import { STRUM_SONGS, slots } from '../src/engine/strum.js';
 import { TOUR, tourChart } from '../src/engine/sax-tour.js';
+import { RECITAL, pianoChart } from '../src/engine/piano-tour.js';
 import { mapSigns } from '../src/engine/trip-map.js';
 import { TOUR_SONGS } from '../src/engine/tour-songs.js';
 import { BOW_NOTES, BOW_SONGS } from '../src/engine/bow.js';
@@ -8455,4 +8456,34 @@ test('civciv onlusu: değişen hedef hep yapılabilir, ekran dönünce yuva koru
   seeded(7919 * 5, () => { const g = chickSet('degisen'), seen = new Set(); for (let n = 0; n < 12; n++) { const Q = g.chick_; if (Q.phase !== 'oyna') break; while (Q.swap < .9) g.update(1 / 30, []); seen.add(Q.T); assert.ok(Q.T >= 10 && Q.T <= 14); const m = chickMove(g); Q.from = m.a; Q.to = m.b; g.chickShut(); } assert.ok(seen.size > 2);
     const h = g.turned(720, 1280, {}); const sum = Chick.total(g.chickGrid(), [...g.chickGrid().keys()]); h.wait = 0; h.update(1 / 30, []); assert.equal(h.chick_.c, 5); assert.equal(Chick.total(h.chickGrid(), [...h.chickGrid().keys()]), sum); });
   for (const id of ['kolay', 'on', 'sure']) for (const [W, H] of [[1280, 720], [1280, 591], [720, 1280], [592, 1280]]) for (const touch of [true, false]) { const g = chickSet(id, { W, H, touch }), P = g.chickPlace(); assert.ok(P.x >= 0 && P.x + P.w <= W && P.y >= 0 && P.y + P.h <= H, `${id} ${W}x${H}`); assert.ok(P.s > 50, `${id} ${W}x${H} ${P.s}`); assert.ok(P.sign.y + P.sign.r < H); }
+});
+
+// ---- piyano turnesi
+const recitalist = (n, ease = 0, touch = true, W = 1280, H = 720) => { const g = new Game('piano', W, H, sound(), { touch, mode: 'turne' }); g.sound.hammer = () => ({ end() {} }); g.wait = 0; g.update(1 / 60, []); if (!g.tour_) g.recitalStart(); g.recitalDeal(n, ease); return g; };
+// plan: [basma, bırakma, ses]; oyunun saatine göre tuşları basar.
+const recital = (g, plan, max = 400) => { const S = g.tour_, K = g.keys(), F = new Map(); for (let i = 0; i < 60 * max && S.phase === 'cal'; i++) { for (const p of plan) { const f = F.get(p), k = K.find(k => k.m === p[2]); if (!f && S.t >= p[0] && S.t < p[1]) { const f = {}; F.set(p, f); g.keyDown(f, k, { x: 0, y: 0 }, .7); } else if (f && !f.up && S.t >= p[1]) { f.up = 1; g.keyUp(f); } } g.clock += 1 / 60; for (const k of K) k.hit = k.on ? 1 : 0; g.recitalStep(1 / 60); } return S; };
+const playSheet = (g, late = () => 0) => g.tour_.C.notes.filter(q => !q.bot && !q.trap).flatMap((q, i) => { const t = q.t + late(i); return q.glide ? q.glide.map((m, j) => [t + j * q.step, t + j * q.step + .1, m]) : q.trill ? [0, 1, 2, 3].map(j => [t + j * .2, t + j * .2 + .1, q.m]) : [[t, t + Math.max(.1, q.d), q.m]]; });
+test('piyano turnesi: otuz konserin notaları sıralı, klavyenin içinde ve çalınabilir aralıkta', () => {
+  assert.equal(RECITAL.length, 30); RECITAL.forEach((R, n) => { const C = pianoChart(R, n / 10 | 0), mine = C.notes.filter(q => !q.bot && !q.trap && !q.second); assert.ok(mine.length >= 14 && C.end > 20 && C.end < 110, `${n} ${mine.length} ${C.end}`); assert.ok(C.n <= 9 && C.notes.every(q => [q.m, ...q.glide || []].every(m => m >= C.lo && m <= C.hi) && q.t >= C.reach - .01), String(n)); for (let i = 1; i < mine.length; i++) assert.ok(mine[i].t - mine[i - 1].t > R.gap * .7, `${n} ${i}`); assert.ok(C.band.every((e, i) => !i || e.t >= C.band[i - 1].t)); });
+  for (const [f, key] of Object.entries({ two: 'second', gold: 'gold', trap: 'trap', trill: 'trill', glide: 'glide' })) RECITAL.forEach((R, n) => assert.equal(pianoChart(R, n / 10 | 0).notes.some(q => q[key]), !!R[f], n + f));
+});
+test('piyano turnesi: doğru çalan üç yıldız alır, biraz geç kalan da geçer, gelişigüzel basan geçemez', () => {
+  for (let n = 0; n < 30; n++) { const g = recitalist(n), S = recital(g, playSheet(g)); assert.equal(S.stars, 3, `tam ${n} ${g.tourShare()}`); }
+  for (const n of [1, 7, 15, 21, 28]) { const g = recitalist(n), S = recital(g, playSheet(g, i => [.12, -.1, .16][i % 3])); assert.ok(S.won, `geç ${n} ${g.tourShare()}`); }
+  for (const n of [1, 9, 20, 29]) { const g = recitalist(n), plan = []; for (let t = 0; t < 120; t += .24) for (const k of g.keys()) plan.push([t, t + .12, k.m]); assert.ok(!recital(g, plan).won, `gelişigüzel ${n} ${g.tourShare()}`); } assert.ok(!recital(recitalist(3), []).won);
+});
+test('piyano turnesi: bekleyen derste müzik oyuncuyu bekler, üç kez geçilemeyen konser de bekler', () => {
+  for (const [n, e] of [[0, 0], [20, 3], [29, 4]]) { const g = recitalist(n, e), S = g.tour_; assert.ok(S.C.wait); recital(g, [], 30); const first = S.C.notes.find(q => !q.bot && !q.trap); assert.equal(S.phase, 'cal'); assert.ok(Math.abs(S.t - first.t) < .2);
+    let now = 0; for (let i = 0; i < 60 * 300 && S.phase === 'cal'; i++) { const q = g.recitalNext(); g.clock += 1 / 60; if (q && (now += 1 / 60) > .5) { now = 0; const f = {}; g.keyDown(f, q, { x: 0, y: 0 }, .7); g.recitalStep(1 / 60); g.keyUp(f); } else g.recitalStep(1 / 60); } assert.ok(S.won, `${n} ${g.tourShare()}`); }
+});
+test('piyano turnesi: geçilen konser saklanır ve sonrakini açar; harita, ekran dönmesi ve tuş aralığı', () => {
+  const g = recitalist(1), S = g.tour_; recital(g, playSheet(g)); assert.equal(S.save.stars[1], 3); for (let i = 0; i < 260 && S.n === 1; i++) { g.clock += 1 / 60; g.recitalStep(1 / 60); } assert.equal(S.n, 2);
+  for (const [W, H, touch] of [[1280, 720, true], [1280, 591, true], [591, 1280, true], [1280, 720, false], [720, 1280, false]]) for (let n = 0; n < 30; n++) { const g = recitalist(n, 0, touch, W, H), M = new Set(g.keys().map(k => k.m)); assert.ok(g.tour_.C.notes.every(q => M.has(q.m) && (q.glide || []).every(m => M.has(m))), `${W} ${n}`); assert.ok(g.keys()[0].kw * (touch ? 1 : 2) > 58); }
+  const t = recitalist(4).turned(390, 844); assert.ok(t.tour_ && t.keys().some(k => k.m === t.tour_.C.lo));
+  const m = recitalist(0, 0, false); Object.assign(m.tour_, { phase: 'harita', page: 0 }); m.tour_.save.stars = [3, 2]; m.tour_.save.pts = [90, 50]; const b = mapSigns(m, m.tour_).find(b => b.i === 1), l = Array.from({ length: 21 }, () => ({ x: b.x, y: b.y })); for (let i = 0; i < 90 && m.tour_.phase === 'harita'; i++) { m.clock += 1 / 60; m.recitalMap(1 / 60, [{ l, p: l, hs: 90, id: 1 }]); } assert.equal(m.tour_.phase, 'cal'); assert.equal(m.tour_.n, 1);
+});
+test('piyano turnesi: çarpılı nota seriyi bozar, siyah tuşun kıyısı da sayılır, yazılar on dilde', async () => {
+  let g = recitalist(8), q = g.tour_.C.notes.find(n => n.trap); recital(g, [[q.t, q.t + .1, q.m]]); assert.equal(g.tour_.sour, 2);
+  g = recitalist(5); q = g.tour_.C.notes.find(n => !n.bot && [1, 3, 6, 8, 10].includes(n.m % 12)); recital(g, [[q.t, q.t + .1, q.m + 1]]); assert.equal(q.q, 1);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(t.play.pianoTour.length, 8); assert.ok(t.play.pianoTourHow.length <= 50 && t.play.pianoTour.every(w => w && w.length <= 50), l); assert.ok(t.play.versions.piano.turne); }
 });

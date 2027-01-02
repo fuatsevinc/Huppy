@@ -49,7 +49,7 @@ GAMES.splice(GAMES.findIndex(g => g.id === 'drums'), 0,
 // Eski çalgıların sürümleri.
 const versions = (id, modes) => { GAMES.find(g => g.id === id).modes = modes; };
 versions('drums', [{ id: 'rock' }, { id: 'elektronik' }, { id: 'dunya' }, { id: 'ogren', how: 'drumsLearnHow' }, { id: 'grup', how: 'drumsBandHow' }]);
-versions('piano', [{ id: 'piyano' }, { id: 'kutu' }, { id: 'org' }, { id: 'marimba' }, { id: 'ogren', learn: 'yildiz' }, ...['jingle', 'saints'].map(id => ({ id, song: id, learn: id }))]);
+versions('piano', [{ id: 'piyano' }, { id: 'turne', how: 'pianoTourHow', def: { free: false, lives: 0, goal: false } }, { id: 'kutu' }, { id: 'org' }, { id: 'marimba' }, { id: 'ogren', learn: 'yildiz' }, ...['jingle', 'saints'].map(id => ({ id, song: id, learn: id }))]);
 versions('wave', [{ id: 'sihir' }, { id: 'flut' }, { id: 'uzay' }, { id: 'koro' }]);
 
 // ---- sesler

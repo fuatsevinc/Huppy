@@ -3,6 +3,7 @@ import { Game } from './games.js';
 import { Sound } from './strings.js';
 import { SONGS, noteName } from './music.js';
 import { T } from '../i18n/oyun.js';
+import './piano-tour.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hz = m => 440 * 2 ** ((m - 69) / 12);
 const TIPS = [4, 8, 12, 16, 20], WHITE = [0, 2, 4, 5, 7, 9, 11], BLUE = ['#8fc0ff', '#4b8ff2'], DEEP = ['#5b93ff', '#1d4fc4'];
 // Siyah tuşlar iki beyazın tam ortasında durmaz; kayma beyaz tuş eninin payıdır.
@@ -35,14 +36,14 @@ Object.assign(Sound.prototype, {
 Object.assign(Game.prototype, {
   // Gövde, tuşlar ve alttaki şeridin yeri. Uzak kenar biraz dardır, klavye bu yüzden yatık görünür.
   pianoBox() {
-    const { W, H, U } = this, wide = W > H; return this.box_ ||= wide ? { top: H * .345, y: H * .465, h: H * .3, lip: H * .022, half: W * .452, body: W * .483, strip: H * .832, sh: H * .048 } : { top: H * .5 - U * .17, y: H * .5, h: H * (this.touch ? .23 : .2), lip: H * .011, half: W * .455, body: W * .485, strip: H * (this.touch ? .775 : .745), sh: U * .062 };
+    const { W, H, U } = this, wide = W > H; if (this.recitalOn()) return this.box_ ||= wide ? { top: H * .46 - (W > H * 1.9 ? H * .02 : 0), y: H * (W > H * 1.9 ? .53 : .56), h: H * (W > H * 1.9 ? .245 : .3), lip: H * .022, half: W * .452, body: W * .483 } : { top: H * .6 - U * .15, y: H * .6, h: H * .215, lip: H * .011, half: W * .455, body: W * .485 }; return this.box_ ||= wide ? { top: H * .345, y: H * .465, h: H * .3, lip: H * .022, half: W * .452, body: W * .483, strip: H * .832, sh: H * .048 } : { top: H * .5 - U * .17, y: H * .5, h: H * (this.touch ? .23 : .2), lip: H * .011, half: W * .455, body: W * .485, strip: H * (this.touch ? .775 : .745), sh: U * .062 };
   },
   tilt(y) { const B = this.pianoBox(); return .955 + .045 * clamp((y - B.y) / B.h, -.6, 1.1); },
   // u: klavyenin ortasından, yakın kenarda ölçülen uzaklık.
   keys() {
-    if (this.set) return this.set; const B = this.pianoBox(), [from, n] = range(this.W > this.H, this.touch), w = B.half * 2 / n, L = [];
+    if (this.set) return this.set; const B = this.pianoBox(), [from, n, skip = 0] = this.recitalRange() || range(this.W > this.H, this.touch), w = B.half * 2 / n, L = [];
     const key = (m, u, kw, h, black) => L.push({ i: L.length, m, black, u, kw, x: this.W / 2 + u, w: kw, y: B.y, h, hit: 0, on: 0, cool: 0 });
-    for (let i = 0; i < n; i++) key(from + WHITE[i % 7] + 12 * (i / 7 | 0), -B.half + i * w, w, B.h, false);
+    for (let i = 0; i < n; i++) key(from - WHITE[skip] + WHITE[(i + skip) % 7] + 12 * ((i + skip) / 7 | 0), -B.half + i * w, w, B.h, false);
     for (let i = 0; i < n - 1; i++) { const m = L[i].m + 1; if (isBlack(m)) key(m, -B.half + (i + 1 + LEAN[m % 12] - .29) * w, w * .58, B.h * .63, true); }
     return this.set = L;
   },
@@ -51,10 +52,11 @@ Object.assign(Game.prototype, {
   pianoSpots() { return this.keys().filter(k => !k.black).map(k => { const y = k.y + k.h * .82; return { x: this.W / 2 + (k.u + k.kw / 2) * this.tilt(y), y }; }); },
 
   piano(dt, hands) {
+    if (this.recitalOn() && this.recitalMap(dt, hands)) return;
     const F = this.fingers_ ||= new Map(), seen = new Set(), B = this.pianoBox(), { U } = this, w = B.half * 2 / this.keys().filter(k => !k.black).length;
     for (const h of hands) {
       const tips = this.touch ? [8] : TIPS, of = k => { const id = h.id + '/' + k; seen.add(id); let f = F.get(id); if (!f) F.set(id, f = { top: h.l[k].y, open: -9 }); return f; }, fs = tips.map(of);
-      if (this.touch) { const f = fs[0], q = h.l[8], k = this.keyAt(q); if (k !== f.key && (k || f.key)) { this.keyUp(f); if (k) this.keyDown(f, k, q, .7); } continue; }
+      if (this.touch) { const f = fs[0], q = h.l[8], k = this.keyAt(q); if (k !== (f.raw || null) && (k || f.raw)) { this.keyUp(f); f.raw = k; if (k) this.keyDown(f, k, q, .7); } continue; }
       const need = Math.max(U * .022, h.hs * .16), far = Math.max(...tips.map((k, i) => h.l[k].y - fs[i].top));
       tips.forEach((k, i) => {
         const f = fs[i], q = h.l[k], p = h.p[k], v = h.fresh ? 0 : (q.y - p.y) / Math.max(dt, .001) / U; if (straight(h.l, k)) f.open = this.clock;
@@ -76,13 +78,15 @@ Object.assign(Game.prototype, {
     }
     for (const [id, f] of F) if (!seen.has(id)) { this.keyUp(f); F.delete(id); }
     for (const k of this.keys()) k.hit = k.on ? 1 : Math.max(0, k.hit - dt * 5);
+    if (this.recitalOn()) this.recitalStep(dt);
   },
   keyDown(f, k, q, vol) {
+    if (this.recitalOn()) { k = this.recitalSnap(k); this.tour_.hits.push(k); }
     f.key = k; f.x = q.x; f.low = q.y; k.on++; k.hit = 1; if (this.clock < k.cool) return; k.cool = this.clock + .08;   // iki parmak aynı tuşa birlikte inerse tek ses
     this.lastNote = k.m; (this.struck ||= []).push(k); this.learn(k); if (!this.view?.scene?.concert) this.burst(this.W / 2 + (k.u + k.kw / 2) * this.tilt(k.y), k.y, BLUE[0], 6, .45);
     const V = this.voices ||= {}; try { V[k.m]?.end(); V[k.m] = this.sound?.hammer(k.m, vol, this.mode?.id); } catch (e) { console.warn(e); }
   },
-  keyUp(f) { const k = f.key; if (!k) return; f.key = null; if (--k.on > 0) return; k.on = 0; const V = this.voices || {}; try { V[k.m]?.end(); } catch (e) { console.warn(e); } delete V[k.m]; },
+  keyUp(f) { const k = f.key; if (!k) return; f.key = f.raw = null; if (--k.on > 0) return; k.on = 0; const V = this.voices || {}; try { V[k.m]?.end(); } catch (e) { console.warn(e); } delete V[k.m]; },
 
   // Öğrenme sürümü: sıradaki tuş sarı yanar, doğru tuşa basınca ezgi ilerler.
   lessonNow() { const s = this.mode?.learn; if (!s) return null; const L = this.lesson ||= { list: SONGS[s].notes.filter(n => n.m != null), i: 0 }; return L; },
@@ -122,29 +126,32 @@ Object.assign(Game.prototype, {
     x.fillStyle = '#050506'; x.beginPath(); x.moveTo(X(-B.half - U * .004, B.y), B.y - U * .006); x.lineTo(X(B.half + U * .004, B.y), B.y - U * .006); x.lineTo(X(B.half + U * .004, B.y + B.h), B.y + B.h + B.lip * 1.3); x.lineTo(X(-B.half - U * .004, B.y + B.h), B.y + B.h + B.lip * 1.3); x.closePath(); x.fill();
     x.fillStyle = '#8e1f2c'; x.fillRect(X(-B.half, B.y), B.y - U * .006, X(B.half, B.y) - X(-B.half, B.y), U * .006);
     const K = this.keys(); for (const k of K) k.black ? this.blackKey(x, k) : this.whiteKey(x, k);
+    if (!B.sh) return c;
     // Şerit: çalınabilen aralığın dışı sönüktür.
     const p = U * .008; x.fillStyle = '#0b0d11'; x.beginPath(); x.roundRect(W / 2 - B.body - p, B.strip - p, B.body * 2 + p * 2, B.sh + p * 2, U * .01); x.fill(); const lo = Math.min(...K.map(k => k.m)), hi = Math.max(...K.map(k => k.m));
     for (const black of [false, true]) for (let m = 21; m <= 108; m++) if (isBlack(m) === black) { const s = this.stripKey(m), out = m < lo || m > hi; x.fillStyle = black ? out ? '#24262b' : '#0c0d10' : out ? '#777a80' : '#f3f1ec'; x.fillRect(s.x, B.strip, s.w, s.h); }
     return c;
   },
   screenBox() { const { W, U } = this, B = this.pianoBox(), h = (B.y - B.top) * .62, w = U * .3; return { x: W / 2 - w / 2, y: B.top + (B.y - B.top) * .17, w, h }; },
-  pianoDraw(x) {
-    const { U, W } = this, B = this.pianoBox(), K = this.keys(), L = this.lessonNow(), next = L && K.find(k => k.m === L.list[L.i].m), scene = this.view?.scene?.concert ? this.view.scene : null, pulse = .5 + .5 * Math.sin(this.clock * 6); if (scene) this.pianoScene(x, scene, B, K, L, next, pulse); else x.drawImage(this.pianoBase(), 0, 0);
+  pianoDraw(x) { if (!this.recitalOn()) { this.pianoPaint(x); return; } this.recitalDraw(x, (bars, next) => this.pianoPaint(x, bars, next)); },
+  // bars, tourNext: yolculukta düşen notalar ve sıradaki tuş. Üç boyutlu sahne yoksa true döner.
+  pianoPaint(x, bars = null, tourNext = null) {
+    const { U, W } = this, B = this.pianoBox(), K = this.keys(), L = this.lessonNow(), next = L ? K.find(k => k.m === L.list[L.i].m) : tourNext, scene = this.view?.scene?.concert ? this.view.scene : null, pulse = .5 + .5 * Math.sin(this.clock * 6); if (scene) this.pianoScene(x, scene, B, K, L, next, pulse, bars); else x.drawImage(this.pianoBase(), 0, 0);
     // Yanan beyaz tuşun yanındaki siyahlar üstte kalsın diye yeniden çizilir.
     const gold = ['#ffe58a', '#ffc21f'], tone = k => k.hit > .05 ? k.black ? DEEP : BLUE : k === next ? gold : null, lit = K.filter(tone);
     if (!scene) for (const k of lit) if (!k.black) { this.whiteKey(x, k, null); x.globalAlpha = k.hit > .05 ? Math.min(1, k.hit * 1.6) : .55 + .45 * pulse; this.whiteKey(x, k, tone(k)); x.globalAlpha = 1; }
     if (!scene) for (const k of K) if (k.black && (tone(k) || lit.some(n => !n.black && Math.abs(n.m - k.m) === 1))) this.blackKey(x, k, tone(k));
     const w = K[0].kw, size = Math.min(U * .034, w * .4); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 ${size}px Rubik,system-ui,sans-serif`; const ly = B.y + B.h * .92; for (const k of K) if (!k.black) { x.fillStyle = k.hit > .05 ? '#0b2f73' : '#6d6a63'; x.fillText(T.notes[WHITE.indexOf(k.m % 12)], W / 2 + (k.u + k.kw / 2) * this.tilt(ly), ly + (k.hit > .05 ? B.lip * .7 : 0)); }
-    for (const black of [false, true]) for (const k of lit) if (k.black === black || !black) { const s = this.stripKey(k.m); if (k.black !== black) continue; x.fillStyle = (tone(k) || BLUE)[1]; x.fillRect(s.x, B.strip, s.w, s.h); if (!black) for (const m of [k.m - 1, k.m + 1]) if (isBlack(m)) { const b = this.stripKey(m); x.fillStyle = '#0c0d10'; x.fillRect(b.x, B.strip, b.w, b.h); } }
+    if (B.sh) for (const black of [false, true]) for (const k of lit) if (k.black === black || !black) { const s = this.stripKey(k.m); if (k.black !== black) continue; x.fillStyle = (tone(k) || BLUE)[1]; x.fillRect(s.x, B.strip, s.w, s.h); if (!black) for (const m of [k.m - 1, k.m + 1]) if (isBlack(m)) { const b = this.stripKey(m); x.fillStyle = '#0c0d10'; x.fillRect(b.x, B.strip, b.w, b.h); } }
     // Ekranda basılan notalar; öğrenirken sıradaki nota ve kaç nota kaldığı.
     const S = this.screenBox(), on = K.filter(k => k.on).sort((a, b) => a.m - b.m), t = L ? `${noteName(L.list[L.i].m)}   ${L.i + 1}/${L.list.length}` : on.length ? on.slice(0, 5).map(k => noteName(k.m)).join(' ') : this.lastNote ? noteName(this.lastNote) : '♪'; x.fillStyle = L ? '#ffcb2e' : '#8fc0ff'; x.globalAlpha = on.length || L ? 1 : .5; x.font = `700 ${Math.min(S.h * .52, S.w * 1.5 / t.length)}px Rubik,system-ui,sans-serif`; x.fillText(t, W / 2, S.y + S.h * .54); x.globalAlpha = 1;
     if (next) { const X = W / 2 + (next.u + next.kw / 2) * this.tilt(B.y), Y = B.y - U * (.035 + .02 * pulse), r = U * .026; x.fillStyle = '#ffcb2e'; x.strokeStyle = '#1c1430'; x.lineWidth = U * .008; x.lineJoin = 'round'; x.beginPath(); x.moveTo(X, Y + r * 1.4); x.lineTo(X - r, Y); x.lineTo(X + r, Y); x.closePath(); x.stroke(); x.fill(); }
-    if (L?.won && this.clock - L.won < 3) this.label(x, T.tuneDone, W / 2, B.top - U * .07, U * .06, '#7dff9b');
+    if (L?.won && this.clock - L.won < 3) this.label(x, T.tuneDone, W / 2, B.top - U * .07, U * .06, '#7dff9b'); return !scene;
   },
   // Üç boyutlu salon. Alttaki şerit düz çizimdekiyle aynıdır; sıradaki tuştan sonra gelecek tuş da hafifçe sararır.
-  pianoScene(x, scene, B, K, L, next, pulse) {
+  pianoScene(x, scene, B, K, L, next, pulse, bars) {
     const { W } = this, now = this.clock, dt = Math.min(.1, Math.max(0, now - (this.seen3 ?? now))), then = L && L.list[L.i + 1], hits = this.struck || []; this.seen3 = now; this.struck = [];
-    scene.seat(this, B, K, this.screenBox()); scene.draw(x, { K, hits, next, soon: then && then.m !== next?.m ? K.find(k => k.m === then.m) : null, pulse, mood: L?.won && now - L.won < 3 ? 'joy' : '', t: now, dt }); const s = this.strip_ ||= this.pianoStrip(), p = Math.ceil(this.U * .02); x.drawImage(s, 0, B.strip - p, W, s.height);
+    scene.seat(this, B, K, this.screenBox()); scene.draw(x, { K, hits, next, soon: then && then.m !== next?.m ? K.find(k => k.m === then.m) : null, pulse, mood: L?.won && now - L.won < 3 || this.tour_?.phase === 'son' && this.tour_.won ? 'joy' : '', bars, t: now, dt }); if (!B.sh) return; const s = this.strip_ ||= this.pianoStrip(), p = Math.ceil(this.U * .02); x.drawImage(s, 0, B.strip - p, W, s.height);
   },
   pianoStrip() { const B = this.pianoBox(), p = Math.ceil(this.U * .02), c = document.createElement('canvas'); c.width = this.W; c.height = Math.ceil(B.sh + p * 2); c.getContext('2d').drawImage(this.pianoBase(), 0, p - B.strip); return c; },
   // Yarı saydam elin üstünde parmak uçları: beyaz halka bekler, mavi dolu basar.
