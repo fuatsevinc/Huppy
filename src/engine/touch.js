@@ -519,11 +519,11 @@ export class Touch {
       p = bodyAt(air ? { ar: 100, fr: 120, al: 100, fl: 120, tr: 14, sr: -6, tl: 14, sl: -6 } : {}, this.x, hipY - lift + this.low * S * .22, S);
       if (this.low > .05 && !air) for (const s of [1, -1]) reach(p, s, true, this.x + s * S * .1, hipY + S * .55, S);
     } else {
-      const [a] = this.active(g, dt).sort((a, b) => b.hit - a.hit), pads = g.pads_ || []; let leg = g.id === 'kick', hit = a?.hit;
+      const now = this.active(g, dt); g.dots = now.filter(p => p.on || p.hit).map(p => ({ x: p.x, y: p.y, tap: p.hit })); const [a] = now.sort((a, b) => b.hit - a.hit), pads = g.pads_ || []; let leg = g.id === 'kick', hit = a?.hit;
       if (a && g.id === 'fight') leg = !!pads.toSorted((m, n) => Math.hypot(m.x - a.x, m.y - a.y) - Math.hypot(n.x - a.x, n.y - a.y))[0]?.foot; else if (a && g.id === 'keeper') leg = a.y > hipY + S * .1;
       // Top sektirirken basılan yükseklik vuruşu seçer: başın hizası kafa, bel hizası diz, aşağısı ayak.
       const part = g.id !== 'kick' || !a ? '' : a.y < hipY - S * .2 ? 'kafa' : a.y < hipY + S * .12 ? 'diz' : '';
-      if (a && Math.abs(a.x - this.x) > S * .05) this.side = Math.sign(a.x - this.x);
+      g.limb = a && !part ? 'ayak' : part; if (a && Math.abs(a.x - this.x) > S * .05) this.side = Math.sign(a.x - this.x);
       if (a && g.id !== 'fight') this.x += (clamp(a.x - this.side * S * (part === 'kafa' ? 0 : part === 'diz' ? .33 : leg ? .13 : .25), S * .2, W - S * .2) - this.x) * k; else if (g.id === 'fight') this.x = W / 2;
       p = bodyAt({ ar: 28, fr: 40, al: 28, fl: 40, ...part === 'diz' && (this.side > 0 ? { tr: 86, sr: 4 } : { tl: 86, sl: 4 }) }, this.x, hipY, S); if (a && !part) reach(p, this.side, leg, a.x, g.id === 'kick' ? Math.min(a.y, hipY + S * .585) : a.y, S);
       // Yumruk kısa bir vuruştur: elin duruşundan hedefe giden yol öbür hedefleri vurmaz.
@@ -554,6 +554,7 @@ export class Touch {
   // ---- çizim
   // Oyuncu maskotun çocuk halidir; üstündeki çizgiler oyunun izlediği noktaları gösterir.
   drawPlayer(x, p, S, g) {
+    if (g.id === 'kick') g.kickBack(x);
     const look = (this.mood ||= new Mood()).see(g, p[23].x, S); if (!drawKukla(x, p, S, look)) drawBody(x, p, S, { fill: '#41f9de', bones: false });
     drawLines(x, p, S, look);
   }

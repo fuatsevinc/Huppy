@@ -46,7 +46,7 @@ export async function loadSprites(root, names) { home = root; await Promise.all(
 const FRUITS = Object.keys(FRUIT), PIECES = FRUITS.map(f => 'iç-' + f), TOYS = ['ördek', 'ayı', 'araba', 'roket', 'gemi', 'top', 'davul', 'elma'];
 const DRUMS = ['crash', 'ride', 'hat', 'snare', 'tom1', 'tom2', 'floor', 'kick'].map(d => 'd-' + d), BALLOONS = [0, 1, 2, 3, 4, 9].map(k => 'balon' + k);
 const SHARED = {
-  free: ['elma', 'balon1', 'gitar', 'top'], catch: [...FRUITS, 'bomba'], pop: [...BALLOONS, ...FRUITS], slice: [...FRUITS, ...PIECES, 'bomba'], ball: BALLOONS, kick: ['top', 'futbol'], keeper: ['yıldıztop'], fight: ['hedef0', 'hedef1'],
+  free: ['elma', 'balon1', 'gitar', 'top'], catch: [...FRUITS, 'bomba'], pop: [...BALLOONS, ...FRUITS], slice: [...FRUITS, ...PIECES, 'bomba'], ball: BALLOONS, kick: ['top', 'futbol', 'yıldıztop', ...BALLOONS], keeper: ['yıldıztop'], fight: ['hedef0', 'hedef1'],
   mole: ['çukur', 'kirpi', 'altınköstebek'], pong: ['tenis'], simon: ['renk0', 'renk1', 'renk2', 'renk3'], rps: ['taş', 'kağıt', 'makas'], drums: DRUMS, echo: DRUMS, quiz: [...BALLOONS, ...FRUITS], foam: [...FRUITS, 'top', 'futbol'],
   seek: [...TOYS, 'küp', 'trompet', 'gitar', 'piyano'], pairs: TOYS, row: ['ördek', 'ayı'], differ: TOYS, count: [...FRUITS, ...TOYS], scale: TOYS, lever: TOYS,
 };
