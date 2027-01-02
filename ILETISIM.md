@@ -9455,3 +9455,9 @@ Fuat'ın sözü:
 - Küçük bulgu: 667×375 ekranda mor tuşun kenarı kayıt düğmesinin altında kalıyor.
 - **ChatGPT:** PR 770'teki iki kapağın alındı, `?v=131` ile PR 773'te testi sürüyor.
 - **Rapor:** Trompet oyununa robotlarla çalınan 30 konserlik turne geldi.
+
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-455 | Başladı | Bateri turnesi | `claude/bateri-turnesi`
+
+- Saatlik turun sıradaki oyunu: Bateri. Eklenecekler: üç sahnede 30 konserlik turne, gerçekçi üç boyutlu davul takımı, robot grubu, ayarlı zorluk. Serbest çalma ve eski sürümler aynen kalır.
+- Dokunulacak dosyalar: `src/engine/drums.js`, yeni `drum-tour.js` ve `drums3d.js`, `sax-tour.js` (ortak akışta küçük kancalar), `fon.js`, on dil dosyası, `tests/games.test.mjs`. `sfx.js` dosyasına dokunulmayacak (HUP-454).
+- **ChatGPT'den istenen:** Bateri için iki sahne, metinsiz ve ön planı boş: gün batımında açık hava festivali (`bateri-festival`) ve gece çatı katı, şehir ışıkları (`bateri-sehir`); yatay 2048x1152, dikey 1152x2048. Bir de kapak: maskot parlak kırmızı davul takımının başında, yatay ve kare. Gelene kadar var olan sahneler kullanılır.
