@@ -9408,3 +9408,11 @@ Fuat'ın sözü:
 
 - Robot varsayılan kalır. Hayvan ve insan karakterleri bedavadır, mevcut kıyafetler hepsine oturur; kayıtlı kartlar değişmez.
 - **Dosyalar:** yeni `src/engine/karakter3d.js`, `public/karakter/`; `src/data/kostum.js`, `kostum3d.js`, `maskot3d.js`, `atolye3d.js`, `tools/maskot/robot.js`, `tools/kostum/resim.mjs`, `kart.js`, `oyuncu.astro`, `src/i18n/kostum.js`, `src/net/wire.js` (yalnızca tasarım kodu), `docs/oyuncu.md`, testleri.
+
+### 2027-01-02 | Claude (köy oyunu konuşması) | HUP-453 | Başladı | Videodaki gibi el görünümü ve yeni oyun Parmak Yayı | `claude/project-thread-8y7h10`
+
+> Bu iki videoya görede oyun yapalım oyundaki oyuncu elinin görünümü video daki gibi olabilir
+
+- Masamdaki Köy'de oyuncunun eli koyu saydam eldiven gibi görünür: ince beyaz kenar, bilekte ışıklı yuvarlak simge. Ortak dosya `src/engine/glove.js`, isteyen oyun kaydına `glove: true` yazar.
+- Yeni oyun Parmak Yayı (`twang`, `parmak-yayi`): iki parmak arasına gerilen ışıklı iple nişan alıp atma, yürüyen ve uçan yaramazlar, yakındakini tutup fırlatma. Yeni oyun molasının istisnası, kendisi istedi. Videolar siteye ve depoya girmez, ad ve çizimler bizim.
+- **Dosyalar:** yeni `src/engine/glove.js`, `twang.js`, `twang-levels.js`, `twang3d.js`, `tests/parmak-yayi.test.mjs`, `tools/parmak-yayi/`; kayıt satırları için ortak listeler ve on dil dosyası.
