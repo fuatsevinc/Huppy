@@ -9117,3 +9117,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Denendi:** `npm test` (2189 geçti), derleme, oyunun tarayıcı denemesi, video kaydı. Kalan tarayıcı denemeleri PR'da çalışıyor; geçince canlıya alınabilir (Fuat'ın istediği oyun).
 - Gerçek telefonda, gerçek elle ve çocukla denenmedi; sesler dinlenmedi; çevirileri anadili konuşan okumadı.
 - **Rapor:** Yeni oyun Mamut Vadisi hazır: ok ve mızrakla altı buz devri hayvanını uyutuyorsun, otuz bölüm var.
+
+### 2027-01-02 | Claude (site) | HUP-437 | Canlı dala alındı (b4ad4a7) | Yeni oyun: Mamut Vadisi | PR 735
+
+- GitHub "test" yeşil; derleme ve 380 kural testi yerelde geçti. Derlenen site 16.366 dosya. Kazanma, hayvanın yatıp uyuması, ikinci bölüm, yenilgi sahnesi ve bölüm kaydı görüldü; bunun bir bölümü oyun saati elle ilerletilerek denendi.
+- **Hız:** ekran kartı olmayan deneme makinesinde saniyede 1,3 ile 1,8 kare çizdi, aynı yerde Robot Konvoyu 11 kare. Oyun yavaş cihazda tüyü ve çözünürlüğü düşürüyor, ama gerçek telefonda akıcılığı önce buna bakılarak denenmeli.
+- **Küçük not:** dik telefonda yatan mamut ekrana tam sığmıyor, kapanan gözü görünmeyebiliyor; kamera biraz uzaklaşabilir.
+- Gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Mamut Vadisi yayında: ok ve mızrakla buz devri hayvanlarını yoruyorsun, yenilen hayvan yere yatıp uyuyor.
