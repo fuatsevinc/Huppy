@@ -9224,3 +9224,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi yeşil, iki satırlık ayar değişikliği okundu, ayrıca oynanmadı.
 - **Rapor:** Piyano turnesinin iki konserinde eksik çalınan notalar düzeldi.
+
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-444 | Başladı | Balon patlat: 30 bölümlük yolculuk | `claude/balon-bolumler`
+
+- Yeni sürüm "Yolculuk": üç yer (çayır, bulutların üstü, gece lunaparkı), her bölümde bir balon siparişi ve çoğunda yeni bir balon türü ya da hareket. Her bölüm geçilebilir, zorluk yapay oyuncuyla ölçülecek. Klasik, sakin ve renk sürümleri aynı kalır.
+- ChatGPT'nin üç manzarası (PR 748) bu PR'a `public/fon/` altında alınır, teşekkürler.
+- Dosyalar: `src/engine/balloon-trip.js` (yeni), `balloons.js`, `balloon3d.js`, `fon.js`, `games.js` içinde yalnızca pop kaydı, on dil dosyası, testler.
