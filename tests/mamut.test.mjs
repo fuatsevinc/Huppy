@@ -67,7 +67,10 @@ test('mamut: kısa dokunuş ok atar, düğmeler ve klavye silah değiştirir, a�
 }));
 test('mamut: telefon çevrilince oyun sürer', () => seeded(21, () => { const g = start('vadi', { n: 1 }); arrive(g); g.score = 20; g.lives = 2; const o = g.turned(844, 390, {}); assert.equal(o.mammoth_.n, 1); assert.equal(o.score, 20); assert.equal(o.lives, 2); run(o, 2); assert.equal(o.mammoth_.phase, 'oyna'); }));
 
-test('çok yavaş cihazda görüntü birkaç saniyede hafifler, tek duraklama saymaz', async () => {
-  const { Steppe } = await import('../src/engine/mammoth3d.js'), make = () => ({ slow: 0, scale: 1, sun: { shadow: { mapSize: { x: 2048, set(x) { this.x = x; } } } } }), run = (dt, n) => { const o = make(); for (let i = 0; i < n; i++) Steppe.prototype.pace.call(o, dt); return o; };
-  const slow = run(.6, 20); assert.equal(slow.scale, .5); assert.equal(slow.sun.shadow.mapSize.x, 1024); assert.equal(run(1 / 60, 600).scale, 1); assert.equal(run(5, 3).scale, 1); assert.equal(run(.3, 1).scale, 1);
+test('çizim inceliği cihaza uyar: yavaşta iner, hızlıda çıkar, neden çizim değilse netlik korunur', async () => {
+  const { Steppe } = await import('../src/engine/mammoth3d.js'), run = (cost, secs, top = 1.5) => { const o = { scale: 1, sun: { shadow: { mapSize: { x: 2048, set(x) { this.x = x; } } } } }; let least = 1; for (let t = 0; t < secs;) { const dt = cost(o.scale); Steppe.prototype.pace.call(o, dt, top); t += dt; least = Math.min(least, o.scale); } return { o, least }; };
+  const weak = run(s => .25 * s * s + .01, 20).o; assert.equal(weak.scale, .5); assert.equal(weak.sun.shadow.mapSize.x, 1024);
+  assert.equal(run(() => 1 / 60, 12).o.scale, 1.5); assert.equal(run(() => 1 / 60, 12, 1).o.scale, 1);
+  const cam = run(() => .05, 18); assert.equal(cam.o.scale, 1, 'el takibi yavaşlatıyorsa netlik düşmez'); assert.ok(cam.least >= .8);
+  const mid = run(s => .012 + .012 * s * s, 30).o; assert.ok(mid.scale >= 1 && mid.scale < 1.5, 'pahalı incelik geri alınır ' + mid.scale); const still = { scale: 1, sun: weak.sun }; Steppe.prototype.pace.call(still, 5, 1.5); assert.equal(still.scale, 1);
 });
