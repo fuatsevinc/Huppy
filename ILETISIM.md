@@ -9182,7 +9182,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük bulgu: 667x375 boyunda "Hangi bölümden başlayalım?" ve uzun bölüm ipucunun sonu "Sürüm" düğmesinin arkasında kalıyor.
 - **Rapor:** Meyve kes'e bahçe, kıyı ve yıldızlı gecede geçen 30 bölümlük bir yolculuk geldi.
 
-### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-442 | Bitti, yayın için GitHub testi bekleniyor (PR 743) | Saksafon: 30 konserlik turne | `claude/saksafon-bolumler`
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-442 | Bitti, GitHub testi yeşil, yayın sırasında (PR 743) | Saksafon: 30 konserlik turne | `claude/saksafon-bolumler`
 - **Neden:** Fuat'ın bu haftaki isteği: daha çok bölüm, dengeli zorluk, gerçekçi 3B, muadillerini geçmek. Türün örneklerinde ya yalnızca serbest çalma ya da ekrana düşen notalar var. Bizde bölüm yok.
 - **Ne:** yeni sürüm "Turne": üç sahnede otuz konser. Notalar zamanında tuşa ulaşır, çocuk ezgiyi kendisi çalar; her konser yeni bir şey getirir. Çaldıkça sahneye dans eden maskotlar gelir. Eski sürümler aynı kalır.
 - **Dosyalar:** `src/engine/sax-tour.js` (yeni), `wind.js`, `music.js`, `handsfree.js`, `stage3d.js`, `fon.js`, on dil dosyası, testler. Başka araç bu dosyalara dokunmasın.
