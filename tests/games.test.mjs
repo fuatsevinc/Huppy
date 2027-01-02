@@ -8301,7 +8301,7 @@ test('dünya küresi: sorular haritada gerçekten var, Ostdorf bulunur, bağlant
   assert.ok(Object.keys(A.index.ulke).length > 200); for (const s of A.index.yaprak) assert.ok(existsSync(new URL(`../public/dunya/k/y${s}.sik`, import.meta.url)), s); for (const s of A.index.orta) assert.ok(existsSync(new URL(`../public/dunya/k/o${s}.sik`, import.meta.url)), s);
 });
 test('dünya küresi: şehrin kutusundan taşan ve kavşakta kesişen sokaklar da bağlantıdan doğru açılır', async () => {
-  const A = await atlasOf('tr'); for (const [name, x, y] of [['East 81st Street', -73.96195696386718, 40.777971], ['Winckelmannstraße', 16.320448703125003, 48.19072584057617], ['Loogestieg', 9.988682982910156, 53.58602025390625]]) { const back = await A.unpack(A.pack([{ type: 'sokak', x, y }], 7)); assert.equal(back?.list[0].name, name); }
+  const A = await atlasOf('tr'); for (const [name, x, y] of [['East 81st Street', -73.96195696386718, 40.777971], ['9 Eylül Meydanı', 27.143352653686524, 38.423726612548826], ['Linzer Straße', 16.320448703125003, 48.19072584057617], ['Loogestraße', 9.988682982910156, 53.58602025390625]]) { const back = await A.unpack(A.pack([{ type: 'sokak', x, y }], 7)); assert.equal(back?.list[0].name, name); }
   assert.equal(await A.unpack(A.pack([{ type: 'sokak', x: 0, y: 0 }], 7)), null);
 });
 test('dünya küresi: bütün sürümler sonuna kadar oynanır, puan doğru, ekran dönünce sürer', async () => {
