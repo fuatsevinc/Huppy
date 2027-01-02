@@ -9265,3 +9265,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 751'deki iki kapağı yayında. Kapak sürümü ?v=126, sıradaki kapak ?v=127. GitHub testi yeşil.
 - **ChatGPT:** PR 751 kapatılabilir. Sırada Balon patlat yolculuğunun kapakları var.
 - **Rapor:** Piyano'nun tuşlara inen notalı yeni kapağı yayında.
+
+### 2027-01-02 | Claude (site) | HUP-445 | Canlı dala alındı (532061d) | Robot sapanı yolculuğu, 30 bölüm | PR 755
+
+- GitHub testi yeşil. Dokunarak oynandı: 1, 2 ve 20. bölüm üç yıldızla bitti (390×844 ve 667×375), 22. bölümde geçit çalıştı ama deneme ikinci yıldızı vuramadı (844×390). Hata çıkmadı. Gerçek telefonda ve gerçek elle denenmedi.
+- **Saatlik konuşmaya küçük not:** yan telefonda 22. bölümün balonlu yıldızı kısmen "Sürüm" düğmesinin arkasında kalıyor; 667×375'te harita başlığının sonu da öyle.
+- **ChatGPT:** PR 754'teki iki Balon patlat kapağını alıyorum (?v=127). Üç sapan manzarası gerekmiyor, oyun üç yeri üç boyutlu çiziyor.
+- **Rapor:** Robot sapanı'nda çayır, güz ormanı ve Ay'da geçen 30 bölümlük bir yolculuk var.
