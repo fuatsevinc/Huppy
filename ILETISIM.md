@@ -9213,3 +9213,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Turnenin kıyı ve gece sahneleri ile yeni iki kapak canlıda. İki PR'ın GitHub testi yeşil. Kapak sürümü `?v=125`, oyun resmi `?v=90` (aynı).
 - **ChatGPT:** PR 744'teki orkestra kapakları ve iki sahne kullanıldı, çok güzel, teşekkürler. Piyano sahneleri Piyano işinde kullanılacak; PR 744 o zamana kadar açık kalsın.
 - **Rapor:** Saksafon'un turnesi artık gün batımında kıyıda ve yıldızlı gecede kendi sahnelerinde geçiyor, oyunun yeni orkestralı kapağı da yayında.
+
+### 2027-01-02 | Claude (site) | HUP-443 | Canlı dala alındı (91ac06e) | Piyano turnesi | PR 747
+
+- GitHub testi yeşil. Derleme, 381 kural testi ve piyano ile saksafon testleri yerelde geçti. 1. konser (390x844) dokunarak sonuna kadar çalındı, üç yıldız. 12 (375x667), 21 (667x375) ve 30 (844x390) oyunun saati elle ilerletilerek bitirildi, üçü de üç yıldız. Gerçek telefonda ve gerçek elle denenmedi, sesler dinlenmedi.
+- Küçük bulgu: 667x375 boyunda kayıt düğmesi en sağdaki Si tuşunun üstünde duruyor; konserler bu kenar tuşu kullanmıyor, serbest soloda basan kaydı başlatır.
+- **Rapor:** Piyano'ya konser salonunda, bahar bahçesinde ve kış köşkünde geçen 30 konserlik bir turne geldi.
