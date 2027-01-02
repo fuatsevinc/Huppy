@@ -17,7 +17,7 @@ export const FON = {
   train: { pic: 'oruntu-treni' }, float: { pic: 'yuzer-mi-batar-mi' }, molecule: { pic: 'molekul-fabrikasi' }, split: { pic: 'karisimi-ayir' }, shapes: { pic: 'sekil-yerlestir' },
   pairs: { pic: 'esini-bul' }, differ: { pic: 'farki-bul' }, puppet: { pic: 'golge-kuklasi' }, weather: { pic: 'hava-nasil' }, eyes: { pic: 'hayvan-gozu' },
   trace: { pic: 'havada-harf-ciz' }, color: { pic: 'boyama-kitabi' }, foam: { pic: 'kopuk-patlat' }, atlas: { pic: 'haritada-bul' }, rps: { pic: 'tas-kagit-makas' }, simon: { pic: 'renk-hafizasi' },
-  guitar: { pic: 'hava-gitari' }, violin: { pic: 'keman-sahne' }, beat: { pic: 'ritim-yagmuru' }, wave: { pic: 'sihirli-ses' }, scale: { pic: 'terazi' },   sketch: { pic: 'muzik-ciz-sahne' }, piano: { pic: 'piyano' }, sax: { pic: 'saksafon-sahne' }, trumpet: { pic: 'trompet' },
+  guitar: { pic: 'hava-gitari' }, violin: { pic: 'keman-sahne' }, beat: { pic: 'ritim-yagmuru' }, wave: { pic: 'sihirli-ses' }, scale: { pic: 'terazi' },   sketch: { pic: 'muzik-ciz-sahne' }, piano: { pic: 'piyano' }, sax: { pic: 'saksafon-sahne', side: ['meyve-kiyi', 'meyve-gece'] }, trumpet: { pic: 'trompet' },
   rooms: { pic: 'robot-odalari' },
   sling: { pic: 'robot-sapani', far: { yatay: .57, dikey: .40 }, at: { yatay: .80, dikey: .66 } },
 };

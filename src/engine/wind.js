@@ -28,10 +28,12 @@ Object.assign(Game.prototype, {
   windWant(Q = this.windState()) { const id = this.mode?.id; return id === 'ogren' ? this.windNotes().indexOf(this.windList(Q)[Q.i].m) : id === 'yanki' && Q.phase === 'play' && Q.miss ? Q.line[Q.at] : null; },
   sax(dt, hands) {
     if (this.touch) return this.saxTouch(dt);
+    if (this.tourOn() && (!this.tour_ || this.tour_.phase === 'harita')) { this.held = null; return this.tourStep(dt, none(), hands.filter(h => !h.lost).map(h => ({ ...h.l[8], tap: h.tap }))); }
     const g = this.grip(hands, dt, 'y'), raw = [...g.press.slice(0, 3), ...g.press.slice(4, 7)];
     let p = this.windFresh(raw, [g.up, g.low], dt);
     // Gerçek düzende birkaç parmak birlikte iner. Hepsi yerleşmeden nota değişmez, yoksa aradaki sesler de duyulur.
     if (this.mode.id === 'gercek') p = this.windSettle(p, SETTLE, dt);
+    if (this.tourOn()) return this.tourStep(dt, p, []);
     this.windPlay(p, dt, hands.length > 1);
   },
   // Yeni bulunan elin zaten kapalı duran parmağı basmış sayılmaz; açılıp yeniden kapanınca çalar. Her elin üç tuşu vardır.
@@ -107,6 +109,7 @@ Object.assign(Game.prototype, {
     Q.step = Math.floor(Q.clock / STEP) % 32;
   },
   saxDraw(x, dt) {
+    if (this.tourOn()) return this.tourDraw(x, dt);
     const s = this.drawHeld(x, 'sax', this.kind.id, this.keysOn || [], 9); this.windDraw(x, dt, s); this.windShow(x, s);
   },
   windShow(x, s) {

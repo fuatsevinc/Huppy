@@ -33,7 +33,7 @@ const songs = (...ids) => ids.map(id => ({ id, song: id }));
 GAMES.splice(GAMES.findIndex(g => g.id === 'drums'), 0,
   { id: 'sax', icon: 'saksafon', free: true, fingers: true, held: true, music: true, art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun'],   // kuralları wind.js içinde
     kinds: [{ id: 'alto' }, { id: 'soprano' }, { id: 'bariton' }],
-    modes: [{ id: 'serbest' }, { id: 'ogren', how: 'saxLearn', row: true }, { id: 'yanki', how: 'saxEcho', row: true }, { id: 'grup', how: 'saxBand', row: true }, { id: 'gercek' }, ...songs('jingle', 'nese', 'saints', 'yildiz', 'elise')] },
+    modes: [{ id: 'serbest' }, { id: 'turne', how: 'saxTourHow', def: { free: false, lives: 0, goal: false } }, { id: 'ogren', how: 'saxLearn', row: true }, { id: 'yanki', how: 'saxEcho', row: true }, { id: 'grup', how: 'saxBand', row: true }, { id: 'gercek' }, ...songs('jingle', 'nese', 'saints', 'yildiz', 'elise')] },
   { id: 'trumpet', icon: 'trompet', free: true, fingers: true, held: true, music: true, art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun'],   // kuralları wind.js içinde
     kinds: [{ id: 'altin' }, { id: 'gumus' }, { id: 'kirmizi' }],
     modes: [{ id: 'serbest' }, { id: 'ogren', how: 'hornLearn', row: true }, { id: 'yanki', how: 'saxEcho', row: true }, { id: 'grup', how: 'saxBand', row: true }, { id: 'gercek' }, ...songs('saints', 'jingle', 'nese', 'cancan')] },
