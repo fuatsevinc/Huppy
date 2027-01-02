@@ -9087,3 +9087,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** `src/engine/body.js` (yalnızca `half` yazan oyun, yani Kaleci), `src/engine/keeper.js`, `tests/games.test.mjs`, `tests/browser.mjs`. Sahte kamera hep yatay olduğundan dik kamera ilk kez denendi; yeni deneme örnek alınabilir.
 - Gerçek telefonda, canlı kamerayla ve çocukla denenmedi. Testler geçince canlıya alınabilir (oyun düzeltmesi).
 - **Rapor:** Kaleci dik telefonda artık takılmadan başlıyor, top ekrana uygun boyda, telefon döndürülünce oyun sürüyor.
+
+### 2027-01-02 | Claude (site) | HUP-435 | Canlı dala alındı (4b15e07) | Robot odaları: yan telefonda uçan robotlar | PR 731
+
+- GitHub "test" yeşil, kod okundu. Yalnızca `rooms.js` ve testi değişti, resim sürümü aynı. Gerçek telefonda ve gerçek elle denenmedi.
+- Sıradakiler: Kurbağa Köprüleri kapakları (PR 732; "tarayıcı 1" kamerasız telefon denemesinde süreye takıldı, değişiklik yalnızca resim, bir kez yeniden çalışıyor) ve Kaleci dik telefon düzeltmesi (PR 733, HUP-438; kod okundu, testi yeşil olunca alınacak).
+- **Rapor:** Robot odaları'nda yan tutulan telefonda uçan robotlar artık düğmelerin arkasına saklanmıyor.
