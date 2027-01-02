@@ -2,7 +2,8 @@
 // Yerler snake-trip.js içindedir; burada yalnızca çizilir. W: snake3d.js'teki kış sahnesi.
 import { AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, CapsuleGeometry, CircleGeometry, Color, CylinderGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, PlaneGeometry, Points, ShaderMaterial, SphereGeometry, TorusGeometry, Vector3 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { BALL, HUT, PLOW, gateU } from './snake-trip.js';
+import { Sands } from './snake-dune3d.js';
+import { BALL, HUT, PAGE, PLOW, gateU } from './snake-trip.js';
 const TAU = Math.PI * 2, hash = n => { const v = Math.sin(n * 91.7 + 4.3) * 24634.6345; return v - Math.floor(v); };
 // Işık: güneş, gök, yer; uzaktaki dağın ve ağaçların rengi; glow: fener ve kapının parlaklığı; night: yıldızlar ve kutup ışığı.
 const LIGHT = [
@@ -10,6 +11,11 @@ const LIGHT = [
   { sun: '#ffac6e', power: 3.5, sky: '#a48be0', floor: '#cfb4d0', fill: .7, far: '#ffc49a', wood: '#ffd2b8', haze: [.95, .72, .68], env: .55, glow: .7, night: 0 },
   { sun: '#a9c0ff', power: 2.0, sky: '#5b7fe0', floor: '#8fa6e6', fill: .85, far: '#8fa8e8', wood: '#8a9cd0', haze: [.42, .52, .86], env: .45, glow: 1, night: .25 },
   { sun: '#8fb4ff', power: 1.35, sky: '#3f6ad0', floor: '#4a66b8', fill: .8, far: '#3c4f98', wood: '#4c5f9c', haze: [.13, .20, .46], env: .28, glow: 1.25, night: 1 },
+  // Çöl: sabah, öğleden sonra, gün batımı, yıldızlı gece
+  { sun: '#ffe2b0', power: 3.5, sky: '#9cc4ff', floor: '#e0a468', fill: .72, far: '#ffffff', wood: '#ffffff', haze: [.95, .74, .54], env: .6, glow: .25, night: 0 },
+  { sun: '#ffd08a', power: 3.8, sky: '#a9bcf0', floor: '#dd8f50', fill: .66, far: '#ffe3bd', wood: '#fff0d4', haze: [.96, .68, .42], env: .55, glow: .4, night: 0 },
+  { sun: '#ff8f55', power: 3.3, sky: '#9a7bd0', floor: '#c9697a', fill: .72, far: '#ff9f7c', wood: '#f2a888', haze: [.90, .46, .38], env: .45, glow: .9, night: 0 },
+  { sun: '#9db8ff', power: 1.5, sky: '#4a70f0', floor: '#5a58b0', fill: 1.25, far: '#34407e', wood: '#56659e', haze: [.16, .17, .38], env: .28, glow: 1.25, night: 1 },
 ].map(l => ({ ...l, sun: new Color(l.sun), sky: new Color(l.sky), floor: new Color(l.floor), far: new Color(l.far), wood: new Color(l.wood), haze: new Color(...l.haze) }));
 const tone = (g, c) => { c = new Color(c); const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new BufferAttribute(a, 3)); return g; };
 const box = (w, h, d, x, y, z, c, ry = 0) => tone(new BoxGeometry(w, h, d).rotateY(ry).translate(x, y, z), c);
@@ -17,7 +23,7 @@ const box = (w, h, d, x, y, z, c, ry = 0) => tone(new BoxGeometry(w, h, d).rotat
 export class Tour {
   constructor(W) {
     this.W = W; this.now = null; this.set = new Group(); W.s.add(this.set); this.coat = new MeshPhysicalMaterial({ vertexColors: true, roughness: .38, clearcoat: .7, clearcoatRoughness: .2 }); this.soft = new MeshStandardMaterial({ color: '#f4f8ff', roughness: .9, envMapIntensity: .5 }); this.lamp = new MeshBasicMaterial({ color: '#ffd27a', toneMapped: false });
-    this.night();
+    this.night(); this.sands = new Sands(W);
   }
   // Yıldızlar ve kutup ışığı: dağ resminin önünde, oyunun arkasında durur.
   night() {
@@ -29,23 +35,23 @@ export class Tour {
   }
   // Işık bir andan ötekine yumuşakça geçer. k: 0-3.
   shine(k, dt) {
-    const W = this.W, L = LIGHT[k]; if (!this.mix) this.mix = Object.fromEntries(Object.entries(L).map(([n, v]) => [n, v.isColor ? v.clone() : v])); const M = this.mix, f = this.now == null ? 1 : 1 - Math.exp(-dt * 1.6); this.now = k; for (const [n, v] of Object.entries(L)) if (v.isColor) M[n].lerp(v, f); else M[n] += (v - M[n]) * f;
-    W.sun.color.copy(M.sun); W.sun.intensity = M.power; W.hemi.color.copy(M.sky); W.hemi.groundColor.copy(M.floor); W.hemi.intensity = M.fill; W.back.material.color.copy(M.far); W.leaf?.color.copy(M.wood); W.u.haze.value.copy(M.haze); W.s.environmentIntensity = M.env / .8; this.u.on.value = M.night;
+    const W = this.W, L = LIGHT[k]; if (!this.mix) this.mix = Object.fromEntries(Object.entries(L).map(([n, v]) => [n, v.isColor ? v.clone() : v])); const M = this.mix, f = this.now == null ? 1 : 1 - Math.exp(-dt * 1.6); this.now = k; this.had ??= k > 3; for (const [n, v] of Object.entries(L)) if (v.isColor) M[n].lerp(v, this.now > 3 === this.had ? f : 1); else M[n] += (v - M[n]) * f;
+    this.had = k > 3; for (const l of this.sands.leaf || []) l.color.copy(M.wood); W.sun.color.copy(M.sun); W.sun.intensity = M.power; W.hemi.color.copy(M.sky); W.hemi.groundColor.copy(M.floor); W.hemi.intensity = M.fill; W.back.material.color.copy(M.far); W.leaf?.color.copy(M.wood); W.u.haze.value.copy(M.haze); W.s.environmentIntensity = M.env / .8; this.u.on.value = M.night;
     this.lamp.color.set('#ffd27a').multiplyScalar(.75 + M.glow * .6);
   }
-  hide() { this.set.visible = false; this.stars.visible = this.veil.visible = false; }
+  hide() { this.sands.swap(false); this.sands.hush(); this.set.visible = false; this.stars.visible = this.veil.visible = false; }
   // Bölüm değişince o bölümün engelleri yeniden kurulur.
   dress(S, P) {
     const key = [S.n, this.W.key].join('|'); if (key === this.key) return; this.key = key; const W = this.W, { w, d } = W; this.set.traverse(o => { if (o.geometry && !o.userData.kept) o.geometry.dispose(); }); this.set.clear(); W.tx.globalCompositeOperation = 'source-over'; W.tx.fillStyle = '#000'; W.tx.fillRect(0, 0, 512, 512); W.mark.needsUpdate = true; W.last = null;
     const R = S.trip, at = (u, v) => ({ x: (u - .5) * w, z: (v - 1) * d }), put = (g, m, x = 0, y = 0, z = 0, cast = true) => { const o = new Mesh(g, m); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = true; this.set.add(o); return o; };
     // Kapı: iki taş ayak, kemer, iki fener; robotlar tamam olunca ışıktan perde açılır.
-    const gz = -d + 1.1, G = this.gate = new Group(); const gate = W.world({ x: P.x + P.w * gateU(P), y: P.y }); G.position.set(gate.x, 0, gz); this.size = P.w > P.h ? 1 : .86; this.set.add(G); const stone = []; for (const s of [-1, 1]) for (let i = 0; i < 4; i++) stone.push(box(1.15 - i * .05, .78, 1.1, s * 3.1 + (hash(i + s) - .5) * .08, .36 + i * .78, 0, ['#8b93a8', '#7b8399', '#98a0b4', '#858da2'][i], (hash(i * 3 + s) - .5) * .12)); stone.push(tone(new TorusGeometry(3.1, .42, 10, 30, Math.PI).translate(0, 3.1, 0), '#a8642f'));
-    const a = new Mesh(mergeGeometries(stone.map(g => g.index ? g.toNonIndexed() : g)), this.coat), b = new Mesh(new TorusGeometry(3.14, .36, 8, 30, Math.PI).scale(1, 1, .8).translate(0, 3.42, 0), this.soft); a.castShadow = b.castShadow = true; G.add(a, b); for (const s of [-1, 1]) { const l = new Mesh(new CapsuleGeometry(.26, .32, 4, 12), this.lamp); l.position.set(s * 3.1, 3.55, .78); G.add(l); }
+    const gz = -d + 1.1, G = this.gate = new Group(); const gate = W.world({ x: P.x + P.w * gateU(P), y: P.y }); G.position.set(gate.x, 0, gz); this.size = P.w > P.h ? 1 : .86; this.set.add(G); const stone = []; for (const s of [-1, 1]) for (let i = 0; i < 4; i++) stone.push(box(1.15 - i * .05, .78, 1.1, s * 3.1 + (hash(i + s) - .5) * .08, .36 + i * .78, 0, (R.dune ? ['#c98a52', '#b9763f', '#d69a62', '#1fa8a4'] : ['#8b93a8', '#7b8399', '#98a0b4', '#858da2'])[i], (hash(i * 3 + s) - .5) * .12)); stone.push(tone(new TorusGeometry(3.1, .42, 10, 30, Math.PI).translate(0, 3.1, 0), R.dune ? '#d08a4c' : '#a8642f'));
+    const a = new Mesh(mergeGeometries(stone.map(g => g.index ? g.toNonIndexed() : g)), this.coat), b = new Mesh(new TorusGeometry(3.14, .36, 8, 30, Math.PI).scale(1, 1, .8).translate(0, 3.42, 0), this.soft); a.castShadow = b.castShadow = true; b.visible = !R.dune; G.add(a, b); for (const s of [-1, 1]) { const l = new Mesh(new CapsuleGeometry(.26, .32, 4, 12), this.lamp); l.position.set(s * 3.1, 3.55, .78); G.add(l); }
     this.sheet = new Mesh(new PlaneGeometry(5.4, 5.6).translate(0, 2.8, 0), new ShaderMaterial({ transparent: true, depthWrite: false, side: DoubleSide, uniforms: { t: this.u.t, k: { value: 0 } }, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 v; uniform float t,k; void main(){ vec2 p=(v-vec2(.5,0.))*vec2(5.4,5.6); float e=p.y<3.1?2.75-abs(p.x):2.75-length(p-vec2(0.,3.1)); if(e<0.) discard; float w=.5+.5*sin(p.y*3.-t*4.+sin(p.x*2.+t)*1.2); gl_FragColor=vec4(mix(vec3(.25,.95,.75),vec3(1.,.95,.6),w*.6),k*(.38+.3*w+.5*smoothstep(.6,0.,e))); }' })); this.sheet.userData.own = true; G.add(this.sheet);
-    for (const f of R.fences) this.rail(at(f[0], f[1]), at(f[2], f[3]));
+    if (R.dune) this.sands.dress(S, at, (g, m, ...p) => { if (g.isBufferGeometry) return put(g, m, ...p); this.set.add(g); return g; }); else for (const f of R.fences) this.rail(at(f[0], f[1]), at(f[2], f[3]));
     for (const [u, v, r] of R.ice) this.lake(at(u, v), r, u * 31 + v * 17);
-    R.holes.forEach((h, i) => this.hut(at(...h), ['#4fe3ff', '#ffb14f'][i]));
-    this.balls = R.balls.map((_, i) => { const g = new SphereGeometry(BALL, 30, 22), p = g.attributes.position; for (let j = 0; j < p.count; j++) { const q = new Vector3().fromBufferAttribute(p, j).normalize(), k = 1 + .035 * Math.sin(q.x * 7 + i) * Math.sin(q.y * 6) + .025 * Math.sin(q.z * 13 + q.x * 9); p.setXYZ(j, q.x * BALL * k, q.y * BALL * k, q.z * BALL * k); } g.computeVertexNormals(); const o = new Group(), m = new Mesh(g, this.soft); m.castShadow = m.receiveShadow = true; o.add(m); const bits = []; for (let j = 0; j < 9; j++) { const q = new Vector3(hash(j + i * 9) - .5, hash(j + 50) - .5, hash(j + 90) - .5).normalize().multiplyScalar(BALL * .99); bits.push(new SphereGeometry(.16 + hash(j) * .14, 7, 5).translate(q.x, q.y, q.z)); } o.add(new Mesh(mergeGeometries(bits), this.bark ||= new MeshStandardMaterial({ color: '#8a7358', roughness: .9 }))); this.set.add(o); return o; });
+    if (!R.dune) R.holes.forEach((h, i) => this.hut(at(...h), ['#4fe3ff', '#ffb14f'][i]));
+    if (!R.dune) this.balls = R.balls.map((_, i) => { const g = new SphereGeometry(BALL, 30, 22), p = g.attributes.position; for (let j = 0; j < p.count; j++) { const q = new Vector3().fromBufferAttribute(p, j).normalize(), k = 1 + .035 * Math.sin(q.x * 7 + i) * Math.sin(q.y * 6) + .025 * Math.sin(q.z * 13 + q.x * 9); p.setXYZ(j, q.x * BALL * k, q.y * BALL * k, q.z * BALL * k); } g.computeVertexNormals(); const o = new Group(), m = new Mesh(g, this.soft); m.castShadow = m.receiveShadow = true; o.add(m); const bits = []; for (let j = 0; j < 9; j++) { const q = new Vector3(hash(j + i * 9) - .5, hash(j + 50) - .5, hash(j + 90) - .5).normalize().multiplyScalar(BALL * .99); bits.push(new SphereGeometry(.16 + hash(j) * .14, 7, 5).translate(q.x, q.y, q.z)); } o.add(new Mesh(mergeGeometries(bits), this.bark ||= new MeshStandardMaterial({ color: '#8a7358', roughness: .9 }))); this.set.add(o); return o; });
     this.plow = R.plow ? this.truck() : null; this.gem = put(new SphereGeometry(1.15, 28, 20), this.glass ||= new MeshPhysicalMaterial({ color: '#8fe9ff', transparent: true, opacity: .42, roughness: .05, clearcoat: 1, emissive: '#2bb8ff', emissiveIntensity: .35, depthWrite: false }), 0, 1.6, 0, false); this.dome = put(new SphereGeometry(2.5, 32, 22), this.glass, 0, 1.9, 0, false);
   }
   rail(a, b) {
@@ -71,8 +77,8 @@ export class Tour {
     const g = new Group(), m = new Mesh(mergeGeometries(parts.map(p => p.toNonIndexed())), this.paint ||= Object.assign(this.coat.clone(), { side: DoubleSide })); m.castShadow = m.receiveShadow = true; this.beam = new Mesh(new SphereGeometry(.24, 14, 10), new MeshBasicMaterial({ color: '#ffb52b', toneMapped: false })); this.beam.position.set(0, 3.08, -.45); for (const s of [-1, 1]) { const e = new Mesh(new SphereGeometry(.19, 12, 8), this.lamp); e.position.set(s * .9, 1.35, 1.36); g.add(e); } g.add(m, this.beam); g.scale.setScalar(k); this.set.add(g); return g;
   }
   show(g, S, h, t, dt) {
-    this.set.visible = this.stars.visible = this.veil.visible = true; const W = this.W, r = W.P.r; this.dress(S, W.P); this.u.t.value = t; const open = Math.min(1, S.open * 1.6); this.sheet.material.uniforms.k.value = open; this.gate.scale.setScalar(this.size + .03 * open * Math.sin(t * 5));
-    S.balls.forEach((b, i) => { const o = this.balls[i], p = W.world(b), yaw = Math.atan2(b.dx, b.dy); o.position.set(p.x, BALL * .93, p.z); o.rotation.set(b.a, yaw, 0, 'YXZ'); const way = Math.sin(S.clock / S.trip.balls[i].s * Math.PI); if (Math.abs(way) > .35 && Math.random() < dt * 22) W.blow(p.x - Math.sin(yaw) * way * 1.4, .2, p.z - Math.cos(yaw) * way * 1.4, 1, 1.4); });
+    this.set.visible = this.stars.visible = this.veil.visible = true; const W = this.W, r = W.P.r; if (S.n > PAGE - 3 || S.reach.length > PAGE - 2) this.sands.load(); this.sands.swap(!!S.trip.dune); this.sands.hush(); this.dress(S, W.P); this.veil.visible = !S.trip.dune; this.u.t.value = t; const open = Math.min(1, S.open * 1.6); this.sheet.material.uniforms.k.value = open; this.gate.scale.setScalar(this.size + .03 * open * Math.sin(t * 5));
+    if (S.trip.dune) this.sands.show(g, S, t, dt); else S.balls.forEach((b, i) => { const o = this.balls[i], p = W.world(b), yaw = Math.atan2(b.dx, b.dy); o.position.set(p.x, BALL * .93, p.z); o.rotation.set(b.a, yaw, 0, 'YXZ'); const way = Math.sin(S.clock / S.trip.balls[i].s * Math.PI); if (Math.abs(way) > .35 && Math.random() < dt * 22) W.blow(p.x - Math.sin(yaw) * way * 1.4, .2, p.z - Math.cos(yaw) * way * 1.4, 1, 1.4); });
     if (this.plow && S.plow) { const p = W.world(S.plow), to = Math.PI / 2 - S.plow.a; let d = (to - this.plow.rotation.y) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; this.plow.position.set(p.x, Math.sin(t * 17) * .02, p.z); this.plow.rotation.y += d * (1 - Math.exp(-dt * 7)); this.beam.material.color.set(Math.sin(t * 9) > 0 ? '#ffe27a' : '#c96a00'); const yaw = this.plow.rotation.y; if (Math.random() < dt * 45) { const s = Math.random() < .5 ? -1 : 1; W.blow(p.x + Math.sin(yaw) * 2.8 + Math.cos(yaw) * s * 1.8, .4, p.z + Math.cos(yaw) * 2.8 - Math.sin(yaw) * s * 1.8, 1, 2.2, Math.cos(yaw) * s * 2.5, -Math.sin(yaw) * s * 2.5); } }
     this.gem.visible = !!S.gift && (S.gift.left > 3 || Math.sin(t * 14) > -.3); if (S.gift) { const p = W.world(g.snakeAt(S.gift)); this.gem.position.set(p.x, 1.8 + .25 * Math.sin(t * 3), p.z); this.gem.scale.setScalar(1 + .06 * Math.sin(t * 6)); } this.dome.visible = S.shield || S.safe > 0 && S.go && Math.sin(t * 16) > 0; this.dome.position.set(h.x, 1.9, h.z);
   }
