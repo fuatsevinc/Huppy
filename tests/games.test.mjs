@@ -33,6 +33,7 @@ import { ERAS, FIRST as AGE_FIRST, ROUNDS as AGE_ROUNDS, RULES as AGE_RULES, str
 import { BEASTS, planFor as eyePlan, ROUNDS as EYE_ROUNDS, sceneFor as eyeScene, SEE } from '../src/engine/eyes.js';
 import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as DAMA_RULES, setup as damaSetup, turns as damaTurns } from '../src/engine/checkers.js';
 import { CONVOY, CRATES } from '../src/engine/snake.js';
+import { BALL, HUT, PLOW, TRIP, near as fenceGap } from '../src/engine/snake-trip.js';
 import { FOUR, lines as fourLines, open as fourOpen, robotDrop, rowOf as fourRow, winner as fourWinner, wins as fourWins } from '../src/engine/four.js';
 import { FULL as SUDOKU_FULL, SUDOKU, FIRST as SUDOKU_FIRST, AGAIN as SUDOKU_AGAIN, clash as sudokuClash, fits as sudokuFits, groups as sudokuGroups, next as sudokuNext, puzzle as sudokuPuzzle, solve as sudokuSolve } from '../src/engine/sudoku.js';
 import { BLOCKS, PIECES, allFit, best as bestBlock, deal as dealBlocks, fullLines, garden as blockGarden, linesOf, places as blockPlaces, reward as blockReward, worth as blockWorth } from '../src/engine/blocks.js';
@@ -5047,6 +5048,40 @@ test('robot odaları: yan telefonda uçan robotlar düğmelerin arkasına girmez
 const convoy = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('snake', W, H, null, { touch, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, touch ? t.hands(g, 1 / 60) : []); }, near = () => { const S = g.snake_; return g.snakeSpots().sort((a, b) => Math.hypot(a.x - S.head.x, a.y - S.head.y) - Math.hypot(b.x - S.head.x, b.y - S.head.y))[0]; }; g.wait = 0; g.met = true; step(3); return { g, t, S: g.snake_, step, near }; };
 test('robot konvoyu: sakin sürüm her ekranda sonuna kadar oynanır, can gitmez', () => {
   for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const { g, t, S, step, near } = convoy('sakin', W, H); for (let i = 0; i < 9000 && !S.end; i++) { const p = near(); t.move(9, p.x, p.y, true); step(); } assert.ok(S.end, `${W}x${H} ${S.got}`); assert.equal(S.cars.length, CONVOY.sakin.goal); step(200); assert.ok(g.over); assert.ok(g.score >= g.stars[2]); }
+});
+// Yolculuğu oynayan yapay oyuncu: saniyede beş kez en açık yöne döner, bir saniye ileriyi görür. Çarpınca canı tazelenir, böylece bölümün bitip bitmediğine bakılır.
+const voyage = (n, W, H, seed) => seeded(7919 * seed, () => {
+  const { g, t, S } = convoy('yolculuk', W, H); g.tripDeal(n); S.phase = 'yuru'; const D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y); let falls = 0, next = 0, was = -1, since = 0, off = 0;
+  for (let tm = 0; tm < 200; tm += 1 / 60) {
+    const P = g.snakePlace(), h = S.head, { r } = P; if (S.end) return { ok: true, falls, tm };
+    if (tm >= next && S.phase === 'yuru') {
+      next = tm + .18; const at = (u, v) => g.snakeAt({ u, v }, P); let goal = { ...g.snakeSpots().sort((a, b) => D(a, h) - D(b, h)).at(falls % 3 === 2 ? -1 : 0) }, best = 0, low = 1e9; if (S.got !== was) { was = S.got; since = tm; } if (tm - since > 7) { since = tm; off = tm + 1.6; } if (tm < off) goal = at(.5, .5 + .25 * Math.sin(tm)); const v = Math.max(S.v, g.U * .2), cars = g.snakeCars(P).slice(4);
+      for (let k = 0; k < 24; k++) {
+        const a = k / 12 * Math.PI; let ang = S.ang, p = { ...h }, pen = 0;
+        for (let s = .1; s <= 1.15 && !pen; s += .1) { const q = Math.atan2(Math.sin(a - ang), Math.cos(a - ang)), m = .5 * (g.tripIcy(p, P) ? .45 : 1); ang += Math.max(-m, Math.min(m, q)); p = { x: p.x + Math.cos(ang) * v * .1, y: p.y + Math.sin(ang) * v * .1 }; const room = Math.min(p.x - P.x - r * 1.3, P.x + P.w - p.x - r * 1.3, p.y - P.y - r * 1.3, P.y + P.h - p.y - r * 1.3, ...S.crates.map(c => { const q = at(c.u, c.v); return Math.max(Math.abs(q.x - p.x), Math.abs(q.y - p.y)) - P.box / 2 - r; }), ...S.trip.fences.map(f => fenceGap(p, at(f[0], f[1]), at(f[2], f[3])) - r * 1.1), ...S.balls.map(b => D(b, p) - r * (BALL + 1.2)), ...(seed % 3 ? S.trip.holes.map(q => D(at(...q), p) - r * (HUT + .3)) : []), ...(S.plow ? [D(S.plow, p) - r * (PLOW + 1.2)] : []), ...cars.map(c => D(c, p) - r * 1.6)); if (room < 0) pen = (3 - s) * 1000; }
+        if (pen + D(goal, p) < low) { low = pen + D(goal, p); best = a; }
+      } t.move(9, h.x + Math.cos(best) * r * 9, h.y + Math.sin(best) * r * 9, true);
+    } const had = g.lives; g.update(1 / 60, t.hands(g, 1 / 60)); if (g.lives < had) { falls++; g.lives = 3; g.ending = 0; }
+  } return { ok: false, falls };
+});
+test('robot konvoyu, yolculuk: on iki bölümün hepsi iki yönde de geçilir', () => {
+  assert.equal(TRIP.length, 12); for (let n = 0; n < 12; n++) for (const [W, H] of [[1280, 720], [640, 1280]]) { const runs = []; for (let seed = 1; seed < 6 && !runs.at(-1)?.ok; seed++) runs.push(voyage(n, W, H, seed)); assert.ok(runs.at(-1).ok, `${n + 1}. bölüm ${W}x${H}`); }
+});
+test('robot konvoyu, yolculuk: her bölümde başlangıç ve kapı açık, sonraki bölüm daha uzun', () => {
+  for (const [W, H] of [[1280, 720], [1280, 590], [640, 1280], [720, 960]]) for (let n = 0; n < 12; n++) { const { g, S } = convoy('yolculuk', W, H); g.tripDeal(n); const P = g.snakePlace(), at = (u, v) => g.snakeAt({ u, v }, P), name = `${n + 1} ${W}x${H}`, door = g.tripGate(P); for (const f of S.trip.fences) { assert.ok(fenceGap(S.head, at(f[0], f[1]), at(f[2], f[3])) > P.r * 2.2, name); assert.ok(fenceGap(door, at(f[0], f[1]), at(f[2], f[3])) > P.r * 2.5, name); } for (const c of S.crates) { assert.ok(Math.hypot(at(c.u, c.v).x - S.head.x, at(c.u, c.v).y - S.head.y) > P.r * 4, name); assert.ok(Math.hypot(at(c.u, c.v).x - door.x, at(c.u, c.v).y - door.y) > P.r * 4, name); } for (const q of S.trip.holes) assert.ok(Math.hypot(at(...q).x - S.head.x, at(...q).y - S.head.y) > P.r * (HUT + 2), name); }
+  assert.ok(TRIP.every((l, i) => !i || l.goal >= TRIP[i - 1].goal - 1) && TRIP[11].goal > TRIP[0].goal * 2);
+});
+test('robot konvoyu, yolculuk: kaldığı bölümden sürer, seçilen bölüm o bölümün puanıyla başlar', () => {
+  const store = {}, was = Object.getOwnPropertyDescriptor(globalThis, 'localStorage'); Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); } } });
+  try {
+    const a = convoy('yolculuk'); assert.equal(a.S.phase, 'yuru'); a.S.got = TRIP[0].goal; a.g.score = 9; a.g.tripFull(); a.S.head = a.g.tripGate(a.g.snakePlace()); a.step(5); assert.ok(a.S.end); assert.equal(a.g.score, 15); a.step(200); assert.equal(a.S.n, 1); assert.deepEqual(JSON.parse(store['konvoy-yolculuk']), [0, 15]);
+    const b = convoy('yolculuk'); assert.equal(b.S.phase, 'harita'); assert.equal(b.g.score, 15); const [one, , three] = b.g.tripSigns(); b.t.move(9, three.x, three.y, true); b.step(20); assert.equal(b.S.phase, 'harita'); b.t.move(9, one.x, one.y, true); b.step(20); assert.equal(b.S.phase, 'yuru'); assert.equal(b.S.n, 0); assert.equal(b.g.score, 0);
+    store['konvoy-yolculuk'] = '{"bozuk":1}'; assert.equal(convoy('yolculuk').S.n, 0);
+  } finally { if (was) Object.defineProperty(globalThis, 'localStorage', was); else delete globalThis.localStorage; }
+});
+test('robot konvoyu, yolculuk: tünel öteki eve çıkarır, kalkan bir çarpmayı siler, kartopu can götürür', () => {
+  const a = convoy('yolculuk'); a.g.tripDeal(7); const P = a.g.snakePlace(), [p, q] = TRIP[7].holes.map(([u, v]) => a.g.snakeAt({ u, v }, P)); a.S.food = []; a.S.cars = [0, 1, 2]; a.S.go = true; a.S.head = { x: p.x + P.r, y: p.y }; a.S.trail = [{ ...a.S.head }]; a.step(2); assert.ok(Math.hypot(a.S.head.x - q.x, a.S.head.y - q.y) < P.r * (HUT + 2)); a.S.safe = 9; a.t.key('ArrowLeft', true, a.g); a.step(60); for (const c of a.g.snakeCars()) assert.ok(Math.min(Math.hypot(c.x - p.x, c.y - p.y), Math.hypot(c.x - q.x, c.y - q.y)) < P.r * 14);
+  const b = convoy('yolculuk'); b.g.tripDeal(3); b.S.go = true; b.S.safe = 0; b.S.shield = true; b.S.food = []; b.S.v = 200; b.S.head = { x: b.S.balls[0].x, y: b.S.balls[0].y }; b.step(1); assert.equal(b.g.lives, 3); assert.ok(!b.S.shield && b.S.safe > 1); b.S.safe = 0; b.S.v = 200; b.S.head = { x: b.S.balls[0].x, y: b.S.balls[0].y }; b.S.aim = { x: 640, y: 600 }; b.step(1); assert.equal(b.g.lives, 2); assert.equal(b.S.why, 6);
 });
 test('robot konvoyu: konvoy başın izinden aralıklı gider', () => {
   const { g, t, S, step } = convoy('sakin'); S.food = []; S.cars = [0, 1, 2, 3, 4, 5]; for (let i = 0; i < 500; i++) { t.move(9, 640 + Math.cos(i / 60) * 330, 440 + Math.sin(i / 30) * 120, true); step(); }
