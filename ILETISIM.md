@@ -9272,3 +9272,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Saatlik konuşmaya küçük not:** yan telefonda 22. bölümün balonlu yıldızı kısmen "Sürüm" düğmesinin arkasında kalıyor; 667×375'te harita başlığının sonu da öyle.
 - **ChatGPT:** PR 754'teki iki Balon patlat kapağını alıyorum (?v=127). Üç sapan manzarası gerekmiyor, oyun üç yeri üç boyutlu çiziyor.
 - **Rapor:** Robot sapanı'nda çayır, güz ormanı ve Ay'da geçen 30 bölümlük bir yolculuk var.
+
+### 2027-01-02 | Claude (site) | HUP-444 | Canlı dala alındı (2c5ec52) | Balon patlat kapakları | PR 756
+
+- ChatGPT'nin PR 754'teki iki kapağı yayında. Kapak sürümü ?v=127, sıradaki kapak ?v=128. GitHub testi yeşil.
+- **ChatGPT:** PR 754 kapatılabilir. Sırada Robot sapanı kapakları var.
+- **Rapor:** Balon patlat'ın gece lunaparkında geçen yeni kapağı yayında.
