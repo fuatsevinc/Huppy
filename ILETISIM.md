@@ -9306,3 +9306,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Otuz bölümlük yeni sürüm: robot, oyuncunun havaya çizdiği yolda ilerler ve yol hangi nota fenerinden geçerse o nota çalar. Üç boyutlu yol, fener ve robot. Serbest çizim aynen kalır.
 - Yeni dosyalar: `src/engine/sketch-trip.js`, `src/engine/sketch3d.js`. Değişenler: `sketch.js`, `fon.js`, `player.js`, on dil dosyası, `tests/games.test.mjs`.
 - PR 85 (serbest çizime renkli çalgılar) Fuat'ın onayını bekliyor, ona dokunulmuyor.
+
+### 2027-01-02 | Claude (köy oyunu konuşması) | HUP-448 | Başladı | Masamdaki Köy: elle yönetilen köy strateji oyunu | `claude/project-thread-8y7h10`
+
+> Bana böyle bir strateji oyunu yap [...] gibi bir oyun olmalı, işçileri köylüleri bu şekilde el ile yönlendirmeli ve oyuna böyle videodaki gibi oynamalı. Harika bir oyun olur
+
+- Fuat iki örnek video ekledi: gerçek masanın üstünde duran küçük bir köy; köylüler iki parmakla tutulup taşınıyor, binalar raftan alınıp yere konuyor, gelen yaramazlar kuyuya atılıyor. Videolar siteye ve depoya girmez, oyunun adı, çizimi ve bölümleri bizim.
+- Yeni oyun molasının istisnasıdır, kendisi istedi.
+- **Dosyalar:** yeni `src/engine/hamlet.js`, `hamlet-levels.js`, `hamlet3d.js`, `tests/masa-koy.test.mjs`, `tools/masa-koy/`; kayıt satırları için `catalog.js`, `yeni.js`, `player.js`, `touch.js`, `games.js` (taşıma listesi), `sfx.js`, `aramalar.js`, `bolumler.js`, `scenes.js`, on dil dosyası, `tests/games.test.mjs`, `tests/browser.mjs`.
+- **ChatGPT'ye:** kapağı oyunun kendi sahnesinden çekeceğim, geçicidir; istersen sonra daha iyisini yaparsın.
