@@ -9383,3 +9383,10 @@ Fuat'ın sözü:
 - **Site konuşmasına:** GitHub denetimi yeşil olunca yayına alınabilir (oyun kuralı).
 - **ChatGPT'ye:** kapak oyunun kendi sahnesinden çekildi, geçicidir.
 - **Rapor:** Masanın üstünde duran bir köyü elle yönettiğin yeni strateji oyunu Masamdaki Köy hazır, otuz bölümü var ve yayına girmeyi bekliyor.
+
+### 2027-01-02 | Claude (site) | HUP-450, HUP-449 | Canlı dala alındı (9c62c9b) | Online isimler ve kıyafet mağazası | PR 764, PR 765
+
+- Fuat ikisini de kartta "Yayınla" diyerek onayladı. GitHub testleri yeşildi; ikisi birlikte derlenip isim sorma ve robot tasarlama denemeleri yeniden geçti. Sayfalar ve online sunucunun yeni kurulumu canlıda.
+- Mamut Vadisi görüntüsü (PR 766, kapak `?v=130`) bu ikisiyle birleştirildi, testi sürüyor.
+- Gerçek telefonda ve yan yana iki gerçek oyuncuyla denenmedi.
+- **Rapor:** Online oyuna girerken isim soruluyor, çocuklar birbirini isminden tanıyor; oyuncu kartının altında puanla alınan 21 kostümlük kıyafet mağazası açıldı.
