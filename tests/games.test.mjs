@@ -1314,6 +1314,16 @@ test('robot odaları: kamerada durunca robot konur, uçan robot el değince yaka
   const g = new Game('rooms', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }, run = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; g.wait = 0; run(60); const Q = g.rooms_; assert.equal(Q.phase, 'play'); const P = g.roomsPlace(); for (let i = 0; i < 40; i++) { h.l[8] = { x: P.x + P.S * i / 40, y: P.y + P.S * .4 }; run(1); } assert.equal(Q.bots.length + Q.slips, 0); for (const i of Q.sol) { h.l[8] = g.roomsAt(i); run(75); } assert.equal(Q.bots.length, Q.k); assert.equal(g.turned(390, 844).rooms_, Q); run(110); assert.equal(Q.phase, 'catch'); run(35); const f = Q.fly.find(f => !f.got); if (f) { h.l = h.l.map(() => ({ x: f.x * 1280, y: f.y * 720 })); run(2); assert.ok(f.got); }
 });
 
+test('robot odaları: üç boyutlu ev kamerada yalnızca değişince, robotlar her karede çizilir; canlar yıldız yazısına binmez', () => {
+  const at = [], x = new Proxy({}, { get: (_, k) => k === 'measureText' ? () => ({ width: 90 }) : k === 'roundRect' ? (...a) => at.push(a) : () => {}, set: () => true }), old = globalThis.document; globalThis.document = { createElement: () => ({ getContext: () => x }) };
+  try {
+    for (const touch of [true, false]) {
+      const g = new Game('rooms', 1280, 720, null, { touch, mode: 'zor' }), calls = [], far = posyTip({ x: 5, y: 5 }), step = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [far]); }; g.wait = 0; step(60); assert.equal(g.rooms_.phase, 'play'); g.view = { scene: { rooms3: true, render: o => { calls.push(o.part || 'hep'); return {}; } } }; const draw = () => { calls.length = 0; g.roomsDraw(x); return calls.join(); };
+      assert.equal(draw(), touch ? 'hep' : 'ev,robot'); assert.equal(draw(), touch ? 'hep' : 'robot'); g.roomsPut(g.rooms_.sol[0]); step(30); assert.equal(draw(), touch ? 'hep' : 'ev,robot'); assert.equal(draw(), touch ? 'hep' : 'robot'); g.view = {}; if (!touch) { g.roomsDraw(x); assert.match(g.sheetKey, /false$/, 'sahne kapanınca düz tahta yeniden çizilir'); }
+    }
+    for (const [W, H] of [[1280, 720], [390, 844], [667, 375]]) { const g = new Game('rooms', W, H, null, { touch: true, mode: 'usta' }); g.wait = 0; for (let i = 0; i < 60; i++) g.update(1 / 60, []); at.length = 0; g.view = { scene: { rooms3: true, render: () => ({}) } }; g.roomsDraw(x); const pil = at.filter(a => Math.abs(a[2] - g.U * .042) < .01 && a[0] < W * .3); assert.equal(pil.length, 3); assert.ok(pil.every(a => a[1] > g.U * .2)); }
+  } finally { globalThis.document = old; }
+});
 test('robot odaları: kamerada kısa duruş, hızlı geçiş, kaybolan el ve ikinci el can götürmez', () => {
   const g = new Game('rooms', 720, 1280, null, { mode: 'usta' }), hand = id => ({ id, hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 1200 })) }), h = hand(1), h2 = hand(2), run = (n, list = [h]) => { for (let i = 0; i < n; i++) g.update(1 / 30, list); }; g.wait = 0; run(60);
   const Q = g.rooms_, wrong = Q.grid.map((_, i) => i).filter(i => !Q.sol.includes(i)), at = i => { const p = g.roomsAt(i); return { x: p.x, y: p.y }; };

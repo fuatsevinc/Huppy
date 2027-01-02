@@ -4,7 +4,7 @@ import { T } from '../i18n/oyun.js';
 import { GAMES, Game, sprite } from './games.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), INK = '#1c1430', D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), pickOne = a => a[Math.random() * a.length | 0], mixed = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
 export const ART = ['robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'robot-dusun', 'robot-uyku', 'robot-tamam'];
-GAMES.push({ id: 'rooms', icon: 'robot-tamam', art: ART, glass: true, modes: [{ id: 'minik', stars: [8, 18, 32] }, { id: 'kolay', stars: [10, 24, 40] }, { id: 'zor', stars: [8, 26, 46] }, { id: 'usta', stars: [9, 32, 56] }] });
+GAMES.push({ id: 'rooms', icon: 'robot-tamam', art: ART, glass: true, load: root => import('./rooms3d.js').then(m => m.open(root)), modes: [{ id: 'minik', stars: [8, 18, 32] }, { id: 'kolay', stars: [10, 24, 40] }, { id: 'zor', stars: [8, 26, 46] }, { id: 'usta', stars: [9, 32, 56] }] });
 const COLORS = ['#ff7f96', '#ffd84d', '#6fc9ff', '#8fdc5a', '#b48bff', '#ffab4a', '#3fc9b4', '#f59be4', '#7f93f5', '#c79a74'];
 // boards: her tahtanın kenarı ve oda sayısı. Yalnızca minikte satır, sütun ve değme kuralı yoktur.
 // hold: kamerada robotun konması için parmağın karede durduğu süre. Can varken uzundur: oyuncu parmağı tahtadayken düşünür, yanlışlıkla can gitmesin.
@@ -55,7 +55,7 @@ Object.assign(Game.prototype, {
   roomsPlace() {
     // Kareye yakın kamerada (mid) düğmeler yana geçer, yoksa tahta çok küçülür.
     const { U, W, H } = this, mid = H > W * 1.05 && H < W * 1.55, tall = H > W && !mid, y = tall ? U * .54 : mid ? U * .44 : H * .2, S = tall ? Math.min(W * .92, H * .9 - y - U * .24) : mid ? Math.min(W * .7, H * .89 - y) : H * .67, x = W / 2 - S / 2, r = U * .068, by = y + S + U * .135;
-    return { S, x, y, r, tall, n: this.rooms_?.n || 4, tools: tall ? { mark: { x: W * .62, y: by }, hint: { x: W * .82, y: by } } : { mark: { x: (x + S + W) / 2, y: H * .47 }, hint: { x: (x + S + W) / 2, y: H * .69 } }, guide: tall ? { x: W * .2, y: by - U * .005, s: U * .27 } : { x: x / 2, y: H * .6, s: Math.min(x * .85, H * .42) }, chips: tall ? { x: W / 2, y: U * .445 } : mid ? { x: W / 2, y: U * .36 } : { x: W * .44, y: H * .105 } };
+    return { S, x, y, r, tall, n: this.rooms_?.n || 4, tools: tall ? { mark: { x: W * .62, y: by }, hint: { x: W * .82, y: by } } : { mark: { x: (x + S + W) / 2, y: H * .47 }, hint: { x: (x + S + W) / 2, y: H * .69 } }, guide: tall ? { x: W * .2, y: by - U * .005, s: U * .27 } : { x: x / 2, y: H * .6, s: Math.min(x * .85, H * .42) }, chips: tall ? { x: W / 2, y: U * .445 } : mid ? { x: W / 2, y: U * .36 } : { x: W * .355, y: H * .105 } };
   },
   roomsAt(i) { const P = this.roomsPlace(), s = P.S / P.n; return { x: P.x + (i % P.n + .5) * s, y: P.y + ((i / P.n | 0) + .5) * s, s }; },
   roomsDeal() {
@@ -115,6 +115,12 @@ Object.assign(Game.prototype, {
     const img = sprite(name), bob = Math.sin(t * 2.6 + seed * 3) * .03, w = s * (1 + squash), h = s * (1 - squash); x.save(); x.translate(X, Y - (bob + jump) * s + squash * s * .5); x.rotate(tilt + Math.sin(t * 1.9 + seed * 5) * .05);
     if (head && img.naturalWidth) { const k = img.naturalWidth; x.drawImage(img, k * .1, 0, k * .8, k * .74, -w / 2, -h * .48, w, h * .925); } else x.drawImage(img, -w / 2, -h / 2, w, h); x.restore();
   },
+  // Üç boyutlu ev. Kamerada ev yarı saydam tuvalde bekler, yalnızca değişince yeniden çizilir; robotlar her karede üstüne dolgun çizilir.
+  roomsHouse(x, V, Q, P, kept, see, t) {
+    const { U, W, H } = this, now = performance.now(), dt = Math.min(.1, (now - (this.roomsLast || now)) / 1000), q = { Q, P: { ...P, s: P.S / P.n, cam: !this.touch, fly: U * (this.mode.id === 'minik' ? .3 : .23) }, W, H, t, dt, colors: Q.tint.map(c => COLORS[c]), tip: this.touch ? null : Q.tip }; this.roomsLast = now;
+    if (this.touch) { x.drawImage(V.render(q), 0, 0, W, H); return; }
+    if (!kept) { const c = this.sheet.getContext('2d'); c.clearRect(0, 0, W, H); c.drawImage(V.render({ ...q, part: 'ev' }), 0, 0, W, H); } x.globalAlpha = see; x.drawImage(this.sheet, 0, 0); x.globalAlpha = 1; x.drawImage(V.render({ ...q, part: 'robot' }), 0, 0, W, H);
+  },
   roomsDraw(x) {
     const Q = this.rooms_; if (!Q || this.over) return; const { U, W, H } = this, P = this.roomsPlace(), { S, n } = P, s = S / n, t = this.clock, flying = Q.phase === 'catch', color = i => COLORS[Q.tint[Q.grid[i]]];
     const dot = (p, r, c, line = INK, w = U * .007) => { x.beginPath(); x.arc(p.x, p.y, r, 0, TAU); x.fillStyle = c; x.fill(); if (line) { x.strokeStyle = line; x.lineWidth = w; x.stroke(); } }, cross = (X, Y, r, c, w) => { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(X - r, Y - r); x.lineTo(X + r, Y + r); x.moveTo(X + r, Y - r); x.lineTo(X - r, Y + r); x.stroke(); };
@@ -122,7 +128,8 @@ Object.assign(Game.prototype, {
     // Kamerada tahta yarı saydamdır, oyuncu arkada kendini görür. Üst üste binen parçalar ayrı ayrı saydamlaşmasın diye tahta önce ayrı tuvale çizilir.
     // O tuval yalnızca tahta değişince yeniden çizilir; telefonda el takibine daha çok süre kalır.
     // Kamerasız oyunda tahta doğrudan çizilir; anahtar yalnızca o tuval çizilince yazılır, yoksa robotlar uçarken olmayan tuval aranır.
-    const see = flying ? .35 : this.touch ? 1 : .6, main = x, key = Q.phase === 'open' ? '' : [Q.round, Q.bots.length, W, H].join(), kept = see < 1 && key && this.sheetKey === key; if (see < 1) this.sheetKey = key; if (see < 1 && !kept) { const c = this.sheet ||= document.createElement('canvas'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } x = c.getContext('2d'); x.clearRect(0, 0, W, H); }
+    const V = this.view?.scene?.rooms3 ? this.view.scene : null, see = flying ? .35 : this.touch ? 1 : .6, main = x, key = Q.phase === 'open' ? '' : [Q.round, Q.bots.filter(b => !V || b.age > .3).length, W, H, !!V].join(), kept = see < 1 && key && this.sheetKey === key; if (see < 1) this.sheetKey = key; if (see < 1 && !kept) { const c = this.sheet ||= document.createElement('canvas'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } x = c.getContext('2d'); x.clearRect(0, 0, W, H); }
+    if (V) this.roomsHouse(main, V, Q, P, kept, see, t); else {
     if (!kept) { x.fillStyle = '#0005'; x.beginPath(); x.roundRect(P.x - m, P.y - m + S * .02, S + m * 2, S + m * 2, S * .05); x.fill(); x.fillStyle = INK; x.beginPath(); x.roundRect(P.x - m, P.y - m, S + m * 2, S + m * 2, S * .05); x.fill(); }
     if (!kept) for (let i = 0; i < n * n; i++) {
       const c = i % n, r = i / n | 0, X = P.x + c * s, Y = P.y + r * s, open = Q.phase === 'open' ? clamp(Q.t * 4 - (c + r) / n, 0, 1) : 1, g = s * .035; if (!open) continue; const lit = home.get(Q.grid[i]), k = s * open, o = (s - k) / 2;
@@ -136,8 +143,9 @@ Object.assign(Game.prototype, {
       const X = P.x + i % n * s, Y = P.y + (i / n | 0) * s, M = Q.marks[i], a = clamp(Q.pops[i] * 6, 0, 1); if (M && a > 0) { const z = a * (1 + .5 * Math.sin(a * Math.PI)), w = M === 3 ? Math.sin(Math.min(1, Q.pops[i] * 2) * 20) * s * .05 * Math.max(0, 1 - Q.pops[i] * 2) : 0; if (M === 3) cross(X + s / 2 + w, Y + s / 2, s * .2 * z, '#fff', s * .19); cross(X + s / 2 + w, Y + s / 2, s * (M === 3 ? .2 : .13) * z, M === 3 ? '#e5203a' : M === 2 ? INK : '#ffffffd0', s * (M === 3 ? .12 : .08)); }
     }
     if (Q.glow !== null && Q.phase === 'play') { const a = this.roomsAt(Q.glow), z = s * (.4 + .06 * Math.sin(t * 6)); x.strokeStyle = '#fff'; x.lineWidth = s * .09; x.beginPath(); x.roundRect(a.x - z, a.y - z, z * 2, z * 2, s * .16); x.stroke(); x.strokeStyle = INK; x.lineWidth = s * .035; x.stroke(); }
-    x.globalAlpha = 1; const head = s < U * .1;
-    if (!flying) for (const [k, b] of Q.bots.entries()) {
+    }
+    x = main; x.globalAlpha = 1; const head = s < U * .1;
+    if (!flying && !V) for (const [k, b] of Q.bots.entries()) {
       const a = this.roomsAt(b.i), f = clamp(b.age / .45, 0, 1), e = 1 - (1 - f) ** 2, land = b.age > .45 ? Math.max(0, .28 - (b.age - .45)) : 0, party = Q.phase === 'party', hop = party ? Math.abs(Math.sin(Q.t * 7 - k * .5)) * .22 : Math.max(0, Math.sin(t * 1.3 + b.seed * 7) - .93) * 3, X = b.from.x + (a.x - b.from.x) * e, Y = b.from.y + (a.y - b.from.y) * e - Math.sin(f * Math.PI) * S * .16;
       this.roomsBot(x, party ? 'robot-sevinc' : b.age < 1.6 ? 'robot-sevinc' : Q.phase === 'lost' ? 'robot-uzgun' : Math.sin(t * .7 + b.seed * 4) > .3 ? 'robot-merhaba' : 'robot-tamam', X, Y, s * (head ? 1.02 : 1.08) * (1 + (1 - e) * .5), { t, seed: b.seed, jump: hop, squash: land * .8 * Math.sin(land * 22), head });
     }
@@ -145,16 +153,16 @@ Object.assign(Game.prototype, {
     const gap = Math.min(U * .07, U * .62 / Q.k), w = gap * Q.k, order = Q.tint; if (Q.rule > 0 && !flying) this.roomsRule(x, P.chips); else { x.fillStyle = '#ffffffe8'; x.strokeStyle = INK; x.lineWidth = U * .007; x.beginPath(); x.roundRect(P.chips.x - w / 2 - gap * .35, P.chips.y - gap * .68, w + gap * .7, gap * 1.36, gap * .68); x.fill(); x.stroke();
     order.forEach((c, g) => { const p = { x: P.chips.x - w / 2 + (g + .5) * gap, y: P.chips.y + gap * .06 }, r = gap * .34, b = home.get(g), on = b && b.age > .4; x.globalAlpha = on ? 1 : .5; x.strokeStyle = INK; x.lineWidth = U * .004; x.beginPath(); x.moveTo(p.x, p.y - r); x.lineTo(p.x, p.y - r * 1.4); x.stroke(); dot({ x: p.x, y: p.y - r * 1.45 }, r * .2, on ? '#4fe3ff' : '#fff', INK, U * .003); dot(p, r, COLORS[c], INK, U * .004); x.fillStyle = INK; x.beginPath(); x.roundRect(p.x - r * .66, p.y - r * .42, r * 1.32, r * .84, r * .4); x.fill(); if (on) for (const d of [-1, 1]) dot({ x: p.x + d * r * .3, y: p.y }, r * .15, '#4fe3ff', null); x.globalAlpha = 1; }); }
     // Canlar pildir. Yanlış yerde bir pil biter.
-    if (Q.R.lives) for (let i = 0; i < Q.R.lives; i++) { const X = U * (.05 + i * .062), Y = U * (P.tall ? .155 : .15), bw = U * .042, bh = U * .062; x.globalAlpha = i < Q.lives ? 1 : .35; x.fillStyle = '#fff'; x.strokeStyle = INK; x.lineWidth = U * .006; x.beginPath(); x.roundRect(X + bw * .3, Y - U * .01, bw * .4, U * .014, U * .003); x.fill(); x.stroke(); x.beginPath(); x.roundRect(X, Y, bw, bh, U * .01); x.fill(); x.stroke(); if (i < Q.lives) { x.fillStyle = '#3ed35c'; x.beginPath(); x.roundRect(X + bw * .18, Y + bh * .16, bw * .64, bh * .68, U * .005); x.fill(); } x.globalAlpha = 1; }
+    if (Q.R.lives) for (let i = 0; i < Q.R.lives; i++) { const X = U * (.05 + i * .062), Y = U * (P.tall ? .245 : .225), bw = U * .042, bh = U * .062; x.globalAlpha = i < Q.lives ? 1 : .35; x.fillStyle = '#fff'; x.strokeStyle = INK; x.lineWidth = U * .006; x.beginPath(); x.roundRect(X + bw * .3, Y - U * .01, bw * .4, U * .014, U * .003); x.fill(); x.stroke(); x.beginPath(); x.roundRect(X, Y, bw, bh, U * .01); x.fill(); x.stroke(); if (i < Q.lives) { x.fillStyle = '#3ed35c'; x.beginPath(); x.roundRect(X + bw * .18, Y + bh * .16, bw * .64, bh * .68, U * .005); x.fill(); } x.globalAlpha = 1; }
     if (!flying) {
-      const G = P.guide, lean = Q.tip && !this.touch ? clamp((Q.tip.x - G.x) / W, -.5, .5) * .3 : 0, cheer = Q.mood === 'robot-sevinc'; this.roomsBot(x, Q.mood, G.x, G.y, G.s, { t, seed: 1, tilt: lean + (Q.mood === 'robot-uzgun' ? Math.sin(t * 14) * .05 : 0), jump: cheer ? Math.abs(Math.sin(t * 8)) * .1 : 0 });
+      const G = P.guide, lean = Q.tip && !this.touch ? clamp((Q.tip.x - G.x) / W, -.5, .5) * .3 : 0, cheer = Q.mood === 'robot-sevinc'; if (!V) this.roomsBot(x, Q.mood, G.x, G.y, G.s, { t, seed: 1, tilt: lean + (Q.mood === 'robot-uzgun' ? Math.sin(t * 14) * .05 : 0), jump: cheer ? Math.abs(Math.sin(t * 8)) * .1 : 0 });
       if (Q.phase === 'play' && !Q.R.free) {
         if (Q.R.lives) { const p = P.tools.mark; dot(p, P.r * (Q.tool ? 1.1 : 1), Q.tool ? '#ffcb2e' : '#fff', Q.tool ? '#fff' : INK, U * .009); cross(p.x, p.y, P.r * .36, INK, P.r * .24); }
         const p = P.tools.hint, off = Q.R.lives && !Q.hints; x.globalAlpha = off ? .4 : 1; dot(p, P.r, '#fff'); dot({ x: p.x, y: p.y - P.r * .14 }, P.r * .4, '#ffcb2e', INK, U * .006); x.fillStyle = INK; x.beginPath(); x.roundRect(p.x - P.r * .2, p.y + P.r * .26, P.r * .4, P.r * .3, P.r * .08); x.fill();
         if (Q.R.lives) { dot({ x: p.x + P.r * .75, y: p.y - P.r * .75 }, P.r * .38, '#e5203a', '#fff', U * .005); x.font = `800 ${P.r * .5}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(Q.hints, p.x + P.r * .75, p.y - P.r * .72); } x.globalAlpha = 1;
       }
     } else {
-      const r = U * (this.mode.id === 'minik' ? .3 : .23); for (const [k, f] of Q.fly.entries()) { if (f.got > .5) continue; const g = f.got * 2; x.globalAlpha = 1 - g; this.roomsBot(x, f.got ? 'robot-sevinc' : k % 2 ? 'robot-merhaba' : 'robot-tamam', f.x * W, f.y * H - g * U * .15, r * (1 + g * .5), { t: t * 1.6, seed: f.seed, tilt: f.got ? g * 6 : f.vx * W / U * .8 }); } x.globalAlpha = 1;
+      const r = U * (this.mode.id === 'minik' ? .3 : .23); if (!V) for (const [k, f] of Q.fly.entries()) { if (f.got > .5) continue; const g = f.got * 2; x.globalAlpha = 1 - g; this.roomsBot(x, f.got ? 'robot-sevinc' : k % 2 ? 'robot-merhaba' : 'robot-tamam', f.x * W, f.y * H - g * U * .15, r * (1 + g * .5), { t: t * 1.6, seed: f.seed, tilt: f.got ? g * 6 : f.vx * W / U * .8 }); } x.globalAlpha = 1;
       const size = Math.min(U * .085, W * .8 / T.robots.length * 1.7), a = clamp(3 - Q.t, 0, 1); x.globalAlpha = a; x.font = `800 ${size}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = size * .22; x.strokeText(T.robots, W / 2, H * .5); x.fillStyle = '#ffcb2e'; x.fillText(T.robots, W / 2, H * .5); x.globalAlpha = 1;
     }
     x.restore();
