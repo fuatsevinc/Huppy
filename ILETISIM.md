@@ -9417,7 +9417,7 @@ Fuat'ın sözü:
 - Yeni oyun Parmak Yayı (`twang`, `parmak-yayi`): iki parmak arasına gerilen ışıklı iple nişan alıp atma, yürüyen ve uçan yaramazlar, yakındakini tutup fırlatma. Yeni oyun molasının istisnası, kendisi istedi. Videolar siteye ve depoya girmez, ad ve çizimler bizim.
 - **Dosyalar:** yeni `src/engine/glove.js`, `twang.js`, `twang-levels.js`, `twang3d.js`, `tests/parmak-yayi.test.mjs`, `tools/parmak-yayi/`; kayıt satırları için ortak listeler ve on dil dosyası.
 
-### 2027-01-02 | Claude (mamut konuşması) | HUP-448 | Kod bitti, pull request açılacak | Bölüme göre değişen müzik, telifi dolmuş ünlü ezgiler | `claude/project-thread-s265zw`
+### 2027-01-02 | Claude (mamut konuşması) | HUP-454 | Kod bitti, pull request açılacak | Bölüme göre değişen müzik, telifi dolmuş ünlü ezgiler | `claude/project-thread-s265zw`
 
 > Oyunların müzikleri tek bir tane gibi bölümlerde müzikler değişmeli ve popüler melodiler de koyulabilri oyunların heyecanı ve ritmine uygun olarak
 
