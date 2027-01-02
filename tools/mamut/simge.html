@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Mamut simgesi</title><body style="margin:0"><script type="module">
+// Mamut Vadisi'nin simgesi: oyundaki mamudun başı, saydam zeminde. tools/mamut/kapak.mjs açar.
+import { AmbientLight, DirectionalLight, HemisphereLight, PerspectiveCamera, Scene, WebGLRenderer, ACESFilmicToneMapping } from 'three'; import { Beast, fetchBeast } from '../../src/engine/mammoth-beast.js';
+const r = new WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }), s = new Scene(), c = new PerspectiveCamera(24, 1, .1, 50); r.setSize(1200, 1200); r.toneMapping = ACESFilmicToneMapping; r.toneMappingExposure = 1.25; document.body.append(r.domElement); const d = new DirectionalLight('#fff0d8', 4); d.position.set(-4, 7, 8); s.add(d, new HemisphereLight('#cfe2ff', '#e8dccb', 1.8), new AmbientLight('#ffffff', .4));
+const b = new Beast(await fetchBeast('../../public/mamut/mamut.bin'), { shells: 30 }); s.add(b.root); b.pose({ x: 0, z: 0, yaw: .52, phase: 0, go: 0, head: [0, -.05], roar: .25, hurl: 0 }, 1); c.position.set(.25, 2.0, 14.5); c.lookAt(.25, 1.82, 0); r.render(s, c); document.title = 'tamam';
+</script>
