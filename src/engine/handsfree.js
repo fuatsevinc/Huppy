@@ -7,6 +7,7 @@ import './sax-tour.js';
 import './strum.js';
 import './bow.js';
 import './bow-tour.js';
+import './horn-tour.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
 const VALVE_DROP = [0, 2, 1, 3, 3, 5, 4, 6];
 // Çalgının modeldeki sol ve sağ ucu; at: elin tuttuğu nokta.
@@ -61,8 +62,10 @@ Object.assign(Game.prototype, {
   },
   trumpetTouch(dt) {
     // Dik ekranda trompet, üstteki şerit ile tuşların arasına sığacak boydadır.
-    const { W, H, U } = this, wide = W > H, real = this.mode.id === 'gercek', keys = this.touchKeys(), top = keys[0].y - keys[0].r, k = Math.min((wide ? W - U * .84 : W * .94) / 50, wide ? H * .5 / 14 : (top - H * .34) / 14.5), x0 = W / 2 - k * 4, y = wide ? H * .55 : Math.min(H * .47, top - k * 6.8); this.still(k * 9.5, { x: x0 - k, y: y - k * 4.6 }, { x: x0 + k * 9, y: y + k * 1.5 }); this.held.angle = Math.atan2(k * 6.1, k * 10);
+    const { W, H, U } = this, wide = W > H, real = this.mode.id === 'gercek', keys = this.touchKeys(), top = keys[0].y - keys[0].r, k = Math.min((wide ? W - U * .84 : W * .94) / 50, wide ? H * .5 / 14 : (top - H * .34) / 14.5) * (this.tourOn() && wide ? .8 : 1), x0 = W / 2 - k * 4, y = this.tourOn() ? H * (wide ? .43 : .41) : wide ? H * .55 : Math.min(H * .47, top - k * 6.8);
+     this.still(k * 9.5, { x: x0 - k, y: y - k * 4.6 }, { x: x0 + k * 9, y: y + k * 1.5 }); this.held.angle = Math.atan2(k * 6.1, k * 10);
     const on = this.pressed(keys, p => real ? Math.round((p.x - x0) / (k * 3.4)) + 1 : Math.floor((p.x - x0 + k * 20) / (k * 48) * keys.length));
+    if (this.tourOn()) { const v = VALVES[on.lastIndexOf(true)] || 0; this.valves = [v & 1, v & 2, v & 4]; return this.tourStep(dt, on, []); }
     if (real) { if (on[4]) this.high = true; else if (on[3]) this.high = false; const drop = VALVE_DROP[(on[0] ? 1 : 0) + (on[1] ? 2 : 0) + (on[2] ? 4 : 0)]; this.windPlay(on, dt, true, p => p.some(Boolean) ? (this.high ? 72 : 67) - drop : null); this.valves = on; } else { this.windPlay(on, dt); const now = this.keysOn, v = now.some(Boolean) ? VALVES[this.mode.song || !now[this.last] ? now.lastIndexOf(true) : this.last] : 0; this.valves = [v & 1, v & 2, v & 4]; }
   },
   guitarTouch(dt) {

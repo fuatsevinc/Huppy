@@ -45,17 +45,20 @@ Object.assign(Game.prototype, {
 
   // ---- trompet: soldaki el pistonlarda. Boru yukarı kalkınca ses incelir.
   trumpet(dt, hands) {
+    if (this.tourOn() && this.hornMap(dt, this.touch ? (this.pts || []).map(p => ({ x: p.x, y: p.y, tap: p.hit })) : hands.filter(h => !h.lost).map(h => ({ ...h.l[8], tap: h.tap })))) { this.held = null; this.padsOn = null; return; }
     if (this.touch) return this.trumpetTouch(dt);
     const Q = this.windState(), g = this.grip(hands, dt, 'x'), id = this.mode.id, tilt = Math.atan2(g.A.y - g.B.y, g.B.x - g.A.x) * 180 / Math.PI, h = this.high ? 14 : 24; this.high = tilt > h;
     const lead = id === 'ogren' || id === 'yanki', p = this.windFresh(g.press.slice(0, 3), [g.up], dt), v = this.mode.song ? p : this.windSettle(p, lead ? CHORD : SETTLE, dt), code = c => c.reduce((s, on, i) => s + (on ? 1 << i : 0), 0);
+    if (this.tourOn()) { this.valves = p; return this.hornTour(dt, p); }
     if (this.mode.song) { this.valves = null; return this.windPlay(p, dt, hands.length > 1); }
     if (id === 'gercek') { this.valves = null; const blown = g.press.slice(4).filter(Boolean).length > 1; return this.windPlay(v, dt, hands.length > 1, () => blown ? (this.high ? 72 : 67) - DROP[code(v)] : null); }
     // Parmaklar hep birlikte kalkmaz: pistonlardan bir bölümünün bırakılması yeni nota sayılmaz, yeni bir piston inmelidir.
     let c = code(v); if (lead) { if (Q.base == null || c & ~Q.base || !c) Q.base = c; else if (c !== Q.base) c = 0; } let k = c ? VALVES.indexOf(c) : -1; if (this.high && k === 0) k = 7; Q.lift = this.high && k > 0 && k < 7;
     this.windPlay(one(k, 8), dt, hands.length > 1); const now = this.keysOn.indexOf(true); this.valves = now < 0 ? v : [0, 1, 2].map(i => !!(VALVES[now] & 1 << i));
   },
+  trumpetHeld(x) { const g = this.held; return this.drawHeld(x, 'trumpet', this.kind.id, this.valves || this.keysOn || [], 9.5, (s, k) => s.pin(s.rig.a, g.A, Math.atan2(g.B.y - g.A.y, g.B.x - g.A.x), k, g.yaw, g.pitch)); },
   trumpetDraw(x, dt) {
-    const g = this.held, s = this.drawHeld(x, 'trumpet', this.kind.id, this.valves || this.keysOn || [], 9.5, (s, k) => s.pin(s.rig.a, g.A, Math.atan2(g.B.y - g.A.y, g.B.x - g.A.x), k, g.yaw, g.pitch)); this.windDraw(x, dt, s); this.windShow(x, s);
+    if (this.tourOn()) return this.tourDraw(x, dt); const s = this.trumpetHeld(x); this.windDraw(x, dt, s); this.windShow(x, s);
   },
 
   // p: basılı tuşlar, ready: oyuncu hazır mı (kamerada iki el görünüyor mu).
