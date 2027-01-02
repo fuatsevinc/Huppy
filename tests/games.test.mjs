@@ -162,6 +162,7 @@ import { ATOMS, GUESSES as MOLGUESSES, MOLECULES, counts as molCounts, guessList
 import { kindOf, newPool, THINGS } from '../src/engine/float.js';
 import { newTrain, same, WAGONS } from '../src/engine/train.js';
 import { LEVELS, PULL, REST, SEEN, advance, build, power, shoot as launch } from '../src/engine/sling.js';
+import { TRIP as TRIP30, eased as easedTrip, tripLoad as tripSaved, waitX as waitAt } from '../src/engine/sling-trip.js';
 import { COLORS as COLORS_OF } from '../src/engine/balloons.js';
 import { newList as fruitList, RULES as CATCHING } from '../src/engine/catching.js';
 import { RULES as SLICING } from '../src/engine/slicing.js';
@@ -2053,6 +2054,55 @@ test('robot sapanı: cam çarpınca kırılır ve robot yoluna devam eder, yay z
   const w = build(12), b = launch(w, { x: -1.8, y: .3 }, 'n'); b.y = -.6; b.x = 6.5; b.vx = 10; b.vy = 0; let broken = 0; for (let i = 0; i < 40 && !broken; i++) broken += advance(w, 1 / 120).broken.length; assert.equal(broken, 1); assert.ok(b.vx > 7); assert.equal(b.hit, 0); let woke = 0; for (let i = 0; i < 240; i++) woke += advance(w, 1 / 120).woke.length; assert.equal(woke, 1);
   const y = build(15), c = launch(y, { x: -1, y: 0 }, 'n'); c.x = 7.7; c.y = -3; c.vx = 0; c.vy = 0; let up = 0; for (let i = 0; i < 160; i++) { advance(y, 1 / 120); up = Math.min(up, c.vy); } assert.ok(up < -4, `${up}`);
   const s = slingGame(); fling(s, { x: -.55, y: .02 }); s.step(200); assert.equal(s.g.sling_.phase, 'nişan'); assert.ok(s.g.sling_.trail.length > 2);
+});
+
+// Yolculuk: her bölüm için üç yıldızlık sayıyı aşmayan atışlar (açı, çekiş, gücün saniyesi).
+const WAYS = [[[4,0.8,0]],[[4,1,0]],[[-4,0.8,0]],[[12,1,0.25]],[[12,0.8,0]],[[4,0.8,0.25],[-4,0.62,0.25]],[[4,0.8,0]],[[-4,0.8,0]],[[44,0.8,0],[-4,0.8,0.25]],[[12,1,0],[-4,1,0.25]],[[20,1,0],[4,1,0]],[[-4,1,0]],[[28,1,0],[-4,0.62,0.25]],[[12,1,0.25],[20,1,0.25]],[[-4,1,0.45]],[[36,0.62,0]],[[-4,1,0]],[[-4,0.62,0]],[[36,1,0],[-4,0.62,0.25]],[[-4,0.8,0],[28,0.8,0.25]],[[4,0.8,0]],[[4,0.8,0]],[[-4,0.62,0]],[[20,0.62,0]],[[20,1,0]],[[4,1,0],[4,0.62,0.25]],[[4,1,1.4]],[[12,1,0],[12,0.62,0.25]],[[-4,0.62,0],[-4,0.62,0.45]],[[36,0.62,0],[-4,0.62,0.7],[20,0.62,0],[12,0.62,0.25]]];
+const roadCopy = w => { const c = build(TRIP30[0]); return Object.assign(c, { bodies: structuredClone(w.bodies), n: w.n, asleep: w.asleep, g: w.g, wind: w.wind, ports: w.ports, wells: w.wells, time: w.time }); };
+const roadLeft = w => w.bodies.reduce((s, b) => s + (b.type === 'yıldız' ? b.dev ? b.hp : 1 : 0), 0);
+const roadGame = (stars = [], W = 1280, H = 720) => { const s = slingGame('yolculuk', W, H), { g } = s; g.slingSave = { stars, pts: stars.map(() => 20) }; return s; };
+
+test('sapan yolculuğu: otuz bölüm kendiliğinden bozulmaz ve verilen robotlarla üç yıldızla geçilebilir', () => {
+  assert.equal(TRIP30.length, 30); assert.equal(WAYS.length, 30);
+  TRIP30.forEach((L, n) => {
+    assert.ok(L.par < L.bots.length, `bölüm ${n + 1}: pay yok`); assert.ok(WAYS[n].length <= L.par, `bölüm ${n + 1}`);
+    for (const k of [0, 2, 3]) { const e = build(easedTrip(L, k)), all = roadLeft(e), boxes = e.bodies.filter(b => b.type === 'kutu').length; e.asleep = false; for (let i = 0; i < 360; i++) advance(e, 1 / 120); assert.equal(roadLeft(e), all, `bölüm ${n + 1} kendiliğinden uyandı (${k})`); assert.equal(e.bodies.filter(b => b.type === 'kutu').length, boxes, `bölüm ${n + 1} kendiliğinden kırıldı`); }
+    let w = build(L); WAYS[n].forEach(([a, f, at], i) => { const c = roadCopy(w), r = a * Math.PI / 180, b = launch(c, { x: -Math.cos(r) * PULL * f, y: Math.min(1.7, Math.sin(r) * PULL * f) }, L.bots[i]); for (let j = 0; j < 1100; j++) { if (at && !b.used && b.age >= at) power(c, b); advance(c, 1 / 120); if (!c.bodies.some(o => o.type === 'robot') && (c.asleep || j > 800 || !roadLeft(c))) break; } w = c; }); assert.equal(roadLeft(w), 0, `bölüm ${n + 1} bitmedi`);
+  });
+});
+
+test('sapan yolculuğu: her dünya yeni şeyler getirir, yenilen deneme bölümü yumuşatır', () => {
+  const kinds = (a, b) => new Set(TRIP30.slice(a, b).flatMap(L => [...L.bots, ...L.blocks.map(q => 'blok' + (q[4] || '')), ...L.stars.map(q => 'yıldız' + (q[2] || '')), ...(L.wind ? ['rüzgâr'] : []), ...(L.ports?.length ? ['geçit'] : []), ...(L.wells?.length ? ['çekim'] : [])]));
+  const a = kinds(0, 10), b = kinds(10, 20), c = kinds(20, 30); for (const k of ['g', 'rüzgâr', 'blokt', 'blokm']) { assert.ok(!a.has(k), k); assert.ok(b.has(k), k); } for (const k of ['geçit', 'çekim']) { assert.ok(!a.has(k) && !b.has(k), k); assert.ok(c.has(k), k); }
+  const L = TRIP30.find(q => q.wind && q.stars.some(s => s[2] === 'd')) || TRIP30[19], e = easedTrip(L, 3); assert.equal(easedTrip(L, 0), L); assert.ok(!e.wind); for (const q of TRIP30) { const z = easedTrip(q, 3); assert.ok(z.blocks.every(o => o[4] !== 'm')); assert.ok(z.stars.every(o => !['m', 's'].includes(o[2]))); }
+});
+
+test('sapan yolculuğu: bekleyen robot seçilir, bölüm bitince yıldız ve puan saklanır, harita açılır', () => {
+  const old = globalThis.localStorage, box = {}; Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: k => box[k] ?? null, setItem: (k, v) => { box[k] = String(v); } } });
+  try {
+    for (const bad of ['{', 'null', '{"stars":[9],"pts":[1]}', '{"stars":[1,2],"pts":[1]}', `{"stars":[${Array(31).fill(1)}],"pts":[${Array(31).fill(1)}]}`]) { box['sapan-yolculuk'] = bad; assert.deepEqual(tripSaved(), { stars: [], pts: [] }, bad); } delete box['sapan-yolculuk'];
+    const s = slingGame('yolculuk'), { g, step } = s; assert.equal(g.sling_.at, 0); assert.equal(g.sling_.phase, 'nişan');
+    g.slingLoad(3); step(3); const S = g.sling_, q = [...S.queue], V = g.slingView(), i = q.findIndex((k, n) => n && k !== q[0]), p = V.px({ x: waitAt(i - 1, q.length - 1), y: -.29 }); tap(s, p.x, p.y); step(2); assert.equal(S.queue[0], q[i]); assert.equal(S.queue[i], q[0]); assert.equal(S.queue.length, q.length);
+    g.slingLoad(0); step(2); const [[a, f]] = WAYS[0], r = a * Math.PI / 180; fling(s, { x: -Math.cos(r) * PULL * f, y: Math.sin(r) * PULL * f }); for (let n = 0; n < 600 && g.sling_.phase !== 'bitti'; n++) step(); assert.equal(g.sling_.phase, 'bitti'); const kept = JSON.parse(box['sapan-yolculuk']); assert.deepEqual(kept.stars, [3]); assert.ok(kept.pts[0] > 0); assert.equal(g.score, kept.pts[0]); for (let n = 0; n < 600 && g.sling_.at !== 1; n++) step(); assert.equal(g.sling_.at, 1);
+    const again = slingGame('yolculuk').g; assert.equal(again.sling_.phase, 'harita'); assert.equal(again.score, kept.pts[0]);
+  } finally { if (old === undefined) delete globalThis.localStorage; else Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: old }); }
+});
+
+test('sapan yolculuğu: robotlar bitince oyun bitmez, bölüm yardımla yeniden başlar', () => {
+  const s = roadGame(), { g, step } = s, n = TRIP30[0].bots.length; g.slingLoad(0); step(2); for (let i = 0; i < 12 && !g.sling_.tries; i++) { if (g.sling_.phase === 'nişan') fling(s, { x: -.14, y: .6 }); step(60 * 6); } assert.equal(g.sling_.tries, 1); assert.ok(!g.over); assert.equal(g.sling_.at, 0); assert.ok(g.sling_.queue.length > n, 'fazladan robot');
+});
+
+test('sapan yolculuğu: geçit öbür ağızdan çıkarır, çekim ve rüzgâr yolu büker, konfeti kutusu patlar', () => {
+  const at = k => TRIP30.findIndex(L => L[k] && (L[k].length ?? 1)), fly = (L, k = 40) => { const w = build(L), b = launch(w, { x: -1.5, y: .9 }, 'n'); w.bodies = [b]; for (let i = 0; i < k; i++) advance(w, 1 / 120); return b; };
+  const P = TRIP30[at('ports')], w = build(P), [p, q] = w.ports, b = launch(w, { x: -1, y: 0 }, 'n'); w.bodies = [b]; b.x = p.x - .3; b.y = p.y; b.vx = 8; b.vy = 0; let warps = 0; for (let i = 0; i < 30; i++) warps += advance(w, 1 / 120).warps.length; assert.equal(warps, 1); assert.ok(Math.hypot(b.x - q.x, b.y - q.y) < 3);
+  const W = TRIP30[at('wind')]; assert.ok(Math.abs(fly(W).x - fly({ ...W, wind: 0 }).x) > .02); const near = wells => { const w = build({ ...TRIP30[at('wells')], ...wells && { wells } }), b = launch(w, { x: -1, y: 0 }, 'n'), q = TRIP30[at('wells')].wells[0]; w.bodies = [b]; b.x = q[0] - 1.6; b.y = -q[1]; b.vx = 0; b.vy = 0; for (let i = 0; i < 20; i++) advance(w, 1 / 120); return b; }; assert.ok(near().x > near([]).x + .02, 'çekim yok');
+  const K = TRIP30.find(L => L.blocks.some(o => o[4] === 'k')), c = build(K), box = c.bodies.find(o => o.konfeti), h = launch(c, { x: -1, y: 0 }, 'g'); h.x = box.x - box.hw - .6; h.y = box.y; h.vx = 14; h.vy = 0; c.asleep = false; let booms = 0; for (let i = 0; i < 120; i++) booms += advance(c, 1 / 120).booms.length; assert.ok(booms > 0);
+});
+
+test('sapan yolculuğu: bütün bölümler her boyda çizilir, yazılar on dilde tam', async () => {
+  const x = new Proxy({}, { get: (t, k) => k in t ? t[k] : k === 'measureText' ? () => ({ width: 10 }) : () => ({ addColorStop() {} }), set: (t, k, v) => (t[k] = v, true) }), old = globalThis.document; globalThis.document = { createElement: () => ({ getContext: () => x }) };
+  try { for (const [W, H] of [[1280, 720], [390, 844], [844, 390]]) { const { g, step } = roadGame(Array(29).fill(2), W, H); for (let n = 0; n < 30; n++) { g.slingLoad(n); step(2); g.slingDraw(x, 1 / 60); } g.sling_.phase = 'harita'; Object.assign(g.sling_, { page: 1, pick: null, hold: 0 }); step(2); g.slingDraw(x, 1 / 60); } } finally { globalThis.document = old; }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const m = await import(`../src/i18n/diller/${l}.js`), d = Object.values(m).find(o => o?.slingWords) || Object.values(m.default || {}).find?.(o => o?.slingWords) || m.default; assert.equal(d.slingWords.length, 24, l); assert.ok(d.slingWords.every(Boolean), l); for (const L of TRIP30) assert.ok(d.slingWords[5 + L.hint], `${l} ${L.hint}`); }
 });
 
 // --- Müzik çiz ---
