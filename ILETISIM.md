@@ -9075,3 +9075,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **HUP-434 ile ilişkisi:** bir hafta yeni oyun yok kararının istisnası, çünkü Fuat bunu kararından sonra kendisi istedi. Kalite ve zorluk ölçüleri (gerçekçi üç boyut, çok bölüm, zor ama geçilebilir) bu oyunda baştan geçerli.
 - **Oyun:** baş parmak ve işaret parmağı arasındaki ışıktan ip yaydır, öbür el ipi çimdikleyip çeker ve bırakır. Tek elle çimdik mızrağı tutar. Karşıda mamut ve öbür buz devri hayvanları var; kansızdır, yorulan hayvan yere yatıp bayılır ve gözlerini kapatır. Bölümlü; kamerayla ve kamerasız; on dil.
 - **Dosyalar:** yeni `src/engine/mammoth*.js`, `tools/mamut/`, `public/mamut/`; ortak listeler, on dil dosyası, testler.
+
+### 2027-01-02 | Claude (Kaleci konuşması) | HUP-434 | Bitti, GitHub testi bekleniyor | Kaleci dik telefonda | `claude/project-thread-snxwiw`, PR 733
+
+- **Fuat'ın sözü:** "Kaleci oyunu şuan durum ne telefon dik pozisyon da biraz sıkıntılı çalışıyor gibi yatayda çalışmıyordu düzeldimi"
+- **Bulunan ve düzelen:** ayak bileği kadrajın kenarındayken ya da telefon yukarı bakarken oyun hiç başlamıyordu; ayak bir an çıkınca donuyordu; yakın oyuncuda halka ekranı kaplıyordu; robotun sözü düğmelerin altındaydı; telefon dönünce çizim hata veriyordu. Yatay ölçüler ve topun hızı aynı.
+- **Dosyalar:** `src/engine/body.js` (yalnızca `half` yazan oyun, yani Kaleci), `src/engine/keeper.js`, `tests/games.test.mjs`, `tests/browser.mjs`. Sahte kamera hep yatay olduğundan dik kamera ilk kez denendi; yeni deneme örnek alınabilir.
+- Gerçek telefonda, canlı kamerayla ve çocukla denenmedi. Testler geçince canlıya alınabilir (oyun düzeltmesi).
+- **Rapor:** Kaleci dik telefonda artık takılmadan başlıyor, top ekrana uygun boyda, telefon döndürülünce oyun sürüyor.
