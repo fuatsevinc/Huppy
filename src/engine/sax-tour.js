@@ -44,8 +44,8 @@ export const TOUR = [
 ];
 export const PASS = [.5, .72, .9], REACH = [1.9, 1.6, 1.4];   // bir, iki ve üç yıldız; notanın tuşa varma süresi (sahneye göre)
 const WIN = [.32, .27, .23], SOLO = [[0, 'C'], [1, 'Am'], [2, 'F'], [3, 'G']], word = (n, v) => v ? fill(T.saxTour[n], v) : T.saxTour[n];
-export const tourLoad = () => { try { const a = JSON.parse(localStorage.getItem(KEY)), n = a?.stars?.length; if (Array.isArray(a?.stars) && Array.isArray(a.pts) && a.pts.length === n && n <= TOUR.length && a.stars.every(s => s > 0 && s < 4) && a.pts.every(p => Number.isInteger(p) && p >= 0)) return a; } catch { /* kayıt yok ya da bozuk */ } return { stars: [], pts: [] }; };
-const keep = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch { /* depo kapalı, turne yine oynanır */ } };
+export const tourLoad = (key = KEY) => { try { const a = JSON.parse(localStorage.getItem(key)), n = a?.stars?.length; if (Array.isArray(a?.stars) && Array.isArray(a.pts) && a.pts.length === n && n <= TOUR.length && a.stars.every(s => s > 0 && s < 4) && a.pts.every(p => Number.isInteger(p) && p >= 0)) return a; } catch { /* kayıt yok ya da bozuk */ } return { stars: [], pts: [] }; };
+const keep = (a, key = KEY) => { try { localStorage.setItem(key, JSON.stringify(a)); } catch { /* depo kapalı, turne yine oynanır */ } };
 
 // Ezginin her sesine bir tuş: ince ses üstte. Ses sayısı tuştan çoksa ezginin inip çıkışı korunur.
 export function lanesOf(notes, K) {
@@ -141,7 +141,7 @@ Object.assign(Game.prototype, {
   },
   tourEnd() {
     const S = this.tour_, share = this.tourShare(), stars = PASS.filter(v => share >= v - 1e-6).length, a = S.save; Object.assign(S, { phase: 'son', end: 0, stars, won: stars > 0, play: null, robot: null }); try { this.voices?.bot?.set(null); } catch (e) { console.warn(e); }
-    if (!stars) { this.score = S.base + (a.pts[S.n] || 0); this.say('miss', .6); return; } a.stars[S.n] = Math.max(a.stars[S.n] || 0, stars); a.pts[S.n] = Math.max(a.pts[S.n] || 0, S.pts); keep(a); this.score = a.pts.reduce((p, q) => p + q, 0); this.say('level'); this.say('cheer'); this.confetti(); this.confetti(); if (stars === 3) this.party = 3, this.endAt = this.clock;
+    if (!stars) { this.score = S.base + (a.pts[S.n] || 0); this.say('miss', .6); return; } a.stars[S.n] = Math.max(a.stars[S.n] || 0, stars); a.pts[S.n] = Math.max(a.pts[S.n] || 0, S.pts); keep(a, S.key); this.score = a.pts.reduce((p, q) => p + q, 0); this.say('level'); this.say('cheer'); this.confetti(); this.confetti(); if (stars === 3) this.party = 3, this.endAt = this.clock;
   },
 
   // ---- çizim
@@ -202,6 +202,6 @@ Object.assign(Game.prototype, {
   },
   tourResult(x) {
     const S = this.tour_, { U, W, H } = this, k = Math.min(1, S.end * 3), tall = H > W, y = H * (tall ? .24 : .30); x.save(); x.fillStyle = `rgba(13,10,22,${.55 * k})`; x.fillRect(0, 0, W, H); for (let i = 0; i < 3; i++) { const a = clamp(S.end * 2.2 - i * .55, 0, 1), on = i < S.stars, z = on ? 1 + .35 * Math.sin(a * Math.PI) : 1; star(x, W / 2 + (i - 1) * U * .2, y - (i === 1 ? U * .03 : 0), U * .085 * z * (on ? a : 1), on && a > 0, (i - 1) * .14); }
-    const next = S.n + 1, t = !S.won ? word(19) : next >= TOUR.length ? word(22) : next === PAGE && S.stars ? word(20) : next === PAGE * 2 ? word(21) : word(18); let z = U * .09 * k; x.font = `700 ${z}px Rubik,system-ui,sans-serif`; const w = x.measureText(t).width; if (w > W * .88) { z *= W * .88 / w; x.font = `700 ${z}px Rubik,system-ui,sans-serif`; } x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = z * .22; x.strokeStyle = '#0d0a16'; x.strokeText(t, W / 2, y + U * .17); x.fillStyle = S.won ? '#ffcb2e' : '#9fe8ff'; x.fillText(t, W / 2, y + U * .17); x.restore();
+    const next = S.n + 1, said = i => S.words?.[i] || word(i), t = !S.won ? word(19) : next >= TOUR.length ? word(22) : next === PAGE ? said(20) : next === PAGE * 2 ? said(21) : word(18); let z = U * .09 * k; x.font = `700 ${z}px Rubik,system-ui,sans-serif`; const w = x.measureText(t).width; if (w > W * .88) { z *= W * .88 / w; x.font = `700 ${z}px Rubik,system-ui,sans-serif`; } x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = z * .22; x.strokeStyle = '#0d0a16'; x.strokeText(t, W / 2, y + U * .17); x.fillStyle = S.won ? '#ffcb2e' : '#9fe8ff'; x.fillText(t, W / 2, y + U * .17); x.restore();
   },
 });
