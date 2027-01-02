@@ -139,6 +139,7 @@ import './racer.js';
 import './surf.js';
 import './den.js';
 import './mammoth.js';
+import './hamlet.js';
 import './hopper.js';
 import './helix.js';
 import './climber.js';
@@ -376,6 +377,8 @@ function setup() {
   const q = 480 / Math.max(W, H); small.width = W * q; small.height = H * q; handC.width = W / 3; handC.height = H / 3;
   seg = null; flow = new Flow(W, H); strs = new Strings(U, Math.hypot(W, H), sound); if (touch) { touch.clear(); ground(); } clearAll(); if (R && !touch) paintReady(); layout();
 }
+// Ayrıntılı oyun (GAMES kaydında keskin) yoğun ekranda daha çok noktayla çizilir; oyunun ölçüsü W, H aynı kalır. Kayıtta video ölçüsü değişmesin diye kapanır.
+function crisp(off) { const k = off || !game?.def.keskin ? 1 : Math.max(1, Math.min(game.def.keskin, $('stage').clientWidth * devicePixelRatio / W || 1)), w = Math.round(W * k), h = Math.round(H * k); if (out.width !== w || out.height !== h) { out.width = w; out.height = h; } ox.setTransform(w / W, 0, 0, h / H, 0, 0); ox.imageSmoothingQuality = 'high'; if (game?.view) game.view.keskin = w / W; }
 // Kamerasız oyunun zemini: oyunun kendi manzarası varsa o, inene kadar ve olmayan oyunda ortak zemin.
 let fonAt = '';
 function ground() {
@@ -387,7 +390,7 @@ const screenSize = () => { const r = clamp(innerWidth / innerHeight, .5, 2); ret
 // Telefon dönünce ölçüler değişir. Puan, can ve süre korunur; alan yeni ekrana göre kurulur ve oyun geri sayımla sürer.
 function rotate() {
   setup(); body = null; tracks = []; if (!game) return;
-  const was = game; game.stop(); game = game.turned(W, H, picks[mode]); if (settled === was) settled = game; aimStage(); game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } };
+  const was = game; game.stop(); game = game.turned(W, H, picks[mode]); if (settled === was) settled = game; aimStage(); game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } }; crisp(!!rec);
 }
 // Nesne boyama yalnızca "Tel ve boya" açılınca hazırlanır; öbür oyunlar 6 MB daha az indirir.
 let segModel = null;
@@ -547,7 +550,7 @@ function playGame(now, dt) {
   if (game.look) { const name = game.look; game.look = null; openLook(name); }
 }
 function play(id) {
-  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; shell.classList.toggle('kol', !!touch?.stick.finger && sticks(id, picks[id]?.mode)); if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); $('yan').hidden = true; versionButton(); if (day) { const d = dayOf(id); if (d !== day) { day.leave(); day = d || day; } if (game && d && picks[id]?.race) day.enter(id); else day.leave(); } together?.fit(); if (together && !tv && (game?.mode?.id === 'arena' || day?.on)) { const n = together.greet(); if (n) toast(fill(together.T.shown, { n })); } if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; shell.classList.toggle('kol', !!touch?.stick.finger && sticks(id, picks[id]?.mode)); if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } }; crisp(!!rec); $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); $('yan').hidden = true; versionButton(); if (day) { const d = dayOf(id); if (d !== day) { day.leave(); day = d || day; } if (game && d && picks[id]?.race) day.enter(id); else day.leave(); } together?.fit(); if (together && !tv && (game?.mode?.id === 'arena' || day?.on)) { const n = together.greet(); if (n) toast(fill(together.T.shown, { n })); } if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
@@ -831,10 +834,10 @@ async function record() {
   const type = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => window.MediaRecorder?.isTypeSupported(t));
   if (!type || !out.captureStream) { toast(T.noRec); return; }
   loadBadge(); $('rec').disabled = true; if (!touch) await askMic(); const heard = sound && await sound.awake(); $('rec').disabled = false; if (!live() || rec) { if (!rec) closeMic(); return; }
-  const s = out.captureStream(30), near = mic?.getAudioTracks() || [], au = heard ? sound.mix(near) : null; (au?.tracks || near).forEach(t => s.addTrack(t));
+  crisp(true); const s = out.captureStream(30), near = mic?.getAudioTracks() || [], au = heard ? sound.mix(near) : null; (au?.tracks || near).forEach(t => s.addTrack(t));
   const m = new MediaRecorder(s, { mimeType: type, videoBitsPerSecond: 8e6 }), parts = [];
   m.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
-  m.onstop = () => { au?.end(); closeMic(); s.getVideoTracks().forEach(t => t.stop()); rec = null; shell.classList.remove('kayit'); $('rec').classList.remove('on'); $('rec').setAttribute('aria-label', T.recStart); $('time').hidden = true; finish(new Blob(parts, { type: type.split(';')[0] })); };
+  m.onstop = () => { au?.end(); closeMic(); s.getVideoTracks().forEach(t => t.stop()); rec = null; crisp(); shell.classList.remove('kayit'); $('rec').classList.remove('on'); $('rec').setAttribute('aria-label', T.recStart); $('time').hidden = true; finish(new Blob(parts, { type: type.split(';')[0] })); };
   m.start(1000); rec = { m, t0: performance.now() }; placeBadge(); shell.classList.add('kayit'); $('rec').classList.add('on'); $('rec').setAttribute('aria-label', T.recStop); $('time').hidden = false;
 }
 function finish(blob) {

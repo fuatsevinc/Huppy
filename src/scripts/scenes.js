@@ -185,6 +185,7 @@ export const scenes = {
   pinball: ['#5a2fc8','#1f4fb4','tilt-top robot-merhaba'],
   billiard: ['#6b3a28','#3a1d18','bilardo-top robot-merhaba'],
   mammoth: ['#8fc1ee','#3f74b8','mamut robot-merhaba'],
+  hamlet: ['#c98a52','#7a4526','koy robot-merhaba'],
   archer: ['#7ec9ee','#4f9a3c','yay-hedef robot-merhaba'],
   angler: ['#1a7fb0','#0d2f5c','olta-balik robot-merhaba'],
   lander: ['#14132e','#5b6b8c','ay-modulu'],
@@ -1080,6 +1081,13 @@ export function paint(ctx, id, time, target) {
       x.fillStyle='#8a4f2a'; x.beginPath(); x.roundRect(4,30,92,62,8); x.fill(); x.fillStyle='#12805c'; x.beginPath(); x.roundRect(11,37,78,48,3); x.fill(); x.fillStyle='#0b0a0d'; for(const X of [12,50,88]) for(const Y of [37,85]){ x.beginPath(); x.arc(X,Y,5.4,0,7); x.fill(); }
       const pull=p<.3?p/.3:p<.34?1-(p-.3)/.04:0, a=p<.34?0:Math.min(1,(p-.34)/.14), b=p<.48?0:Math.min(1,(p-.48)/.22), e=b*(2-b); ball(70,74,'#2f7fe8'); ball(34,48,'#ffc928'); if(b<1) ball(60+27*e,54-16*e,'#ee3f34'); ball(28+24*a+3*e,66-8*a,'#ffffff');
       if(p<.5){ x.strokeStyle='#edc98c'; x.lineWidth=2; x.beginPath(); x.moveTo(21-pull*9,68.4+pull*3); x.lineTo(-8-pull*9,78+pull*3); x.stroke(); } draw(b>=1?'robot-sevinc':'robot-merhaba',24,20+Math.sin(time*2)*.6,28); break;
+    }
+    case 'hamlet': {
+      // El, köylüyü tutup ağacın yanına taşır; köy evinin önünde odun birikir.
+      x.fillStyle='#8a4f2a'; x.beginPath(); x.roundRect(3,44,94,48,5); x.fill(); x.fillStyle='#6fb53e'; x.beginPath(); x.roundRect(7,44,86,42,4); x.fill(); x.fillStyle='#c9a468'; x.beginPath(); x.ellipse(50,70,34,5,-.06,0,7); x.fill();
+      for(const [a,b,r] of [[78,46,10],[86,52,8],[71,52,7]]) { x.fillStyle='#7a4f2c'; x.fillRect(a-1.4,b,2.8,13); x.fillStyle='#3f9a34'; x.beginPath(); x.arc(a,b,r,0,7); x.fill(); x.fillStyle='#5fbd45'; x.beginPath(); x.arc(a-r*.25,b-r*.3,r*.6,0,7); x.fill(); } draw('koy',26,42,42);
+      const k=time%4/4, go=Math.min(1,Math.max(0,(k-.2)/.4)), e=go*go*(3-2*go), up=k<.2?k/.2:k<.6?1:Math.max(0,1-(k-.6)/.1), X=42+e*24, Y=76-up*16, sw=Math.sin(time*9)*.16*up; x.save(); x.translate(X,Y-12); x.rotate(sw); x.fillStyle='#3f7fd6'; x.beginPath(); x.roundRect(-4,2,8,10,3); x.fill(); x.fillStyle='#f0bf94'; x.beginPath(); x.arc(0,-1,4.2,0,7); x.fill(); x.fillStyle='#f2cf72'; x.beginPath(); x.ellipse(0,-4,7.5,2.2,0,0,7); x.ellipse(0,-5.4,4,3,0,0,7); x.fill(); x.restore();
+      const lift=k<.7?0:Math.min(1,(k-.7)/.12), hx=X+lift*8, hy=Y-19-lift*14; x.lineCap=x.lineJoin='round'; for(const [c,w] of [['#ffffff',7.4],['#232a4c',5]]) { x.strokeStyle=c; x.lineWidth=w; x.beginPath(); x.moveTo(hx+14,hy+10); x.lineTo(hx+12,hy-4); x.quadraticCurveTo(hx+4,hy-9,hx-1-lift*3,hy); x.moveTo(hx+13,hy+2); x.quadraticCurveTo(hx+6,hy+4,hx+2,hy+1+lift*3); x.moveTo(hx+12,hy-5); x.lineTo(hx+10,hy-13); x.moveTo(hx+15,hy-4); x.lineTo(hx+16,hy-13); x.stroke(); x.lineWidth=w+6; x.beginPath(); x.moveTo(hx+14,hy); x.lineTo(hx+19,hy+13); x.stroke(); } break;
     }
     case 'mammoth': {
       // Mamut ovada sallanır, ok gelir, mamut yan yatıp uyur.

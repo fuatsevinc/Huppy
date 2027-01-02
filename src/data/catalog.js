@@ -135,6 +135,7 @@ import '../engine/racer.js';
 import '../engine/surf.js';
 import '../engine/den.js';
 import '../engine/mammoth.js';
+import '../engine/hamlet.js';
 import '../engine/hopper.js';
 import '../engine/helix.js';
 import '../engine/climber.js';
@@ -258,6 +259,7 @@ const CONTENT = {
   climber: { slug: 'tepe-arabasi', category: 'hizli', color: '#d9601a' },
   helix: { slug: 'sarmal-kule', category: 'hizli', color: '#4f8a3a' },
   hopper: { slug: 'yayli-robot', category: 'hizli', color: '#5a8fe0' },
+  hamlet: { slug: 'masamdaki-koy', category: 'zihin', color: '#4fae3a' },
   mammoth: { slug: 'mamut-vadisi', category: 'hizli', color: '#3f74b8' },
   den: { slug: 'yastik-firtinasi', category: 'hizli', color: '#4a5cc8' },
   surf: { slug: 'dalga-kupasi', category: 'hizli', color: '#0f8fb8' },
