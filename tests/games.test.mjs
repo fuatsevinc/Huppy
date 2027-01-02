@@ -175,6 +175,7 @@ import { BONUS, numbersFor, RULES as MOLES } from '../src/engine/moles.js';
 import { HOOP, RULES as BOUNCE } from '../src/engine/bouncing.js';
 import { GIFTS as PONG_GIFTS, RULES as PONG, WINS as PONG_WINS } from '../src/engine/rally.js';
 import { RULES as JUGGLE } from '../src/engine/juggle.js';
+import { TRIP as KICK_TRIP, eased as kickEased, GOALS as KICK_GOALS } from '../src/engine/juggle-trip.js';
 import { CHEER, COMFORT, PENALTIES, READY, RULES as KEEPER } from '../src/engine/keeper.js';
 import { COURSE, RULES as DODGE } from '../src/engine/dodge.js';
 import { BEATS, LOOPS, STEP as EIGHTH } from '../src/engine/drums.js';
@@ -5001,6 +5002,47 @@ test('top sektir: dik telefonda yakın duran, kıpırdamayan oyuncunun üstünde
 test('top sektir: kolayda düşen top can götürmez, süre biter; klasikte yıldız 3 puan verir, düşünce seri sıfırlanır', () => {
   const a = juggler('kolay'); for (let i = 0; i < 3 && !a.g.over; i++) { a.g.next = 0; a.step(2); Object.assign(a.g.items[0], { x: a.g.S * .2, y: a.g.floor }); a.step(30); assert.ok(!a.g.over); } a.step(61 * 60); assert.ok(a.g.over); assert.equal(a.g.lives, 0);
   const { g, step } = juggler('klasik'), Q = g.kick_; Q.star = { x: 300, y: 200, t: 1 }; ball(g, { x: 300, y: 200 }); step(); assert.equal(g.score, 3); assert.equal(Q.star, null); Q.run = 4; g.items[0].y = g.floor + g.S; step(); assert.equal(Q.run, 0); assert.equal(g.lives, 2); assert.equal(Q.gone.length, 1);
+});
+
+// Yolculuk: gerçek dokunuşla (Touch) oynayan yapay oyuncu, sıradaki vuruşu karta göre seçer.
+const kickTripGame = (n, W, H) => { const a = juggler('yolculuk', W, H); a.g.kickDeal(n); return a; }, kickWish = Q => { const N = Q.need, R = Q.trip; return R.seq && N.dizi > 0 ? R.seq[Q.step] : ['ayak', 'diz', 'kafa'].find(k => N[k] > 0) || 'ayak'; };
+test('top sektir yolculuk: otuz bölümün her biri dokunarak geçilir, hedefler ekranda kalır', () => {
+  KICK_TRIP.forEach((_, n) => seeded(7919 * (n + 5), () => {
+    const [W, H] = [[1280, 720], [390, 844], [844, 390]][n % 3]; let won = false;
+    for (let go = 0; go < 4 && !won; go++) { const { g, t, step } = kickTripGame(n, W, H), Q = g.kick_, S = g.S, hip = g.base.hip; if (go) Q.trip = kickEased(KICK_TRIP[n], go); let id = 0, up = 0;
+      for (let i = 0; i < 60 * 150 && !Q.end && !g.over; i++) {
+        const w = kickWish(Q), b = g.items.filter(b => b.vy > 0).sort((a, c) => c.y - a.y)[0]; if (b && !up) { const tt = ((w === 'kafa' ? g.base.nose : w === 'diz' ? hip : g.base.foot - S * .1) - b.y) / b.vy; if (tt < .16 && tt > -.3) { t.press(++id, b.x + b.vx * .12 + (Math.random() - .5) * S * .1, w === 'kafa' ? hip - S * .4 : w === 'diz' ? hip : Math.min(H - 2, g.base.foot - S * .12)); up = 18; } }
+        if (up && --up === 0) t.release(id); step(); for (const o of Q.goals) assert.ok(o.x >= S * .19 && o.x <= W - S * .19 && o.y > 0, `${n + 1} ${o.k}`);
+      } won = !!Q.end; } assert.ok(won, `bölüm ${n + 1}`);
+  }));
+});
+test('top sektir yolculuk: kamerada ayağını, dizini ve başını kullanan oyuncu ilerler, kıpırdamayan ilerlemez', () => {
+  for (const n of [0, 1, 2, 3, 4, 5, 6, 12, 14, 16, 20, 29]) for (const still of [false, true]) seeded(31 * (n + 2), () => {
+    const W = 1280, H = 720, s = H * .72, g = new Game('kick', W, H, null, { mode: 'yolculuk' }); let x = W / 2, leg = 1, k = 0, t = 0, prev = null, a = {}; const pose = () => bodyAt({ ar: 15, fr: 10, al: 15, fl: 10, tr: 4, sr: 2, tl: 4, sl: 2, ...a }, x, H * .95 - s * .55, s); g.wait = 0;
+    const step = () => { const p = pose(); g.body = { p, prev: prev || p }; prev = p; g.update(1 / 30, []); }; for (let i = 0; i < 120 && !g.kick_?.save; i++) step(); g.kickDeal(n); const Q = g.kick_;
+    for (let i = 0; i < 30 * 120 && !Q.end && !g.over; i++) {
+      if (!still) { const w = kickWish(Q), b = g.items.filter(b => b.vy > 0).sort((a, c) => c.y - a.y)[0], S = g.S; if (b) { const side = b.x > x ? 1 : -1, off = w === 'kafa' ? 0 : .3; x += Math.max(-S / 25, Math.min(S / 25, b.x + b.vx * .2 - side * off * S - x)); const near = (w === 'diz' ? g.base.hip : g.base.foot - S * .15) - b.y < S * .28; if (near && t <= 0 && w !== 'kafa') { t = 12; leg = side; } } k += ((t-- > 0 ? 1 : 0) - k) * .45; const knee = kickWish(Q) === 'diz', th = 4 + k * (knee ? 76 : 30), sh = 2 + k * (knee ? -2 : 38); a = leg > 0 ? { tr: th, sr: sh } : { tl: th, sl: sh }; }
+      step();
+    }
+    const left = Object.values(Q.need).reduce((p, q) => p + Math.max(0, q), 0), all = Object.values(KICK_TRIP[n].o).reduce((p, q) => p + q, 0); if (still) assert.ok(!Q.end, `${n + 1} kıpırdamadan geçti`); else assert.ok(Q.end || left <= all * .6, `${n + 1}: kalan ${JSON.stringify(Q.need)}`);
+  });
+});
+test('top sektir yolculuk: halka inerken geçince sayılır, düşen top seriyi, dikenli balon canı götürür', () => {
+  const { g, step } = kickTripGame(6, 1280, 720), Q = g.kick_, S = g.S, put = o => { const b = { i: 0, kind: 'futbol', r: S * .08, vx: 0, vy: S * .5, a: 0, cool: 9, weak: 0, ...o }; g.items = [b]; return b; }, goal = { k: 'halka', t: 1, x: 640, x0: 640, y: 200, y0: 200, r: S * .155, c: 0, was: null };
+  Q.goals = [goal]; put({ x: 640, y: 170 }); step(20); assert.equal(Q.need.halka, 4); Q.goals = [{ ...goal, was: null }]; put({ x: 640 + S * .2, y: 170 }); step(20); assert.equal(Q.need.halka, 4, 'yanından geçen sayılmaz');
+  g.kickDeal(7); Q.need.seri = 3; Q.run = 5; put({ x: 200, y: g.floor + S * .07, cool: 9 }); step(5); assert.equal(Q.need.seri, 8); assert.equal(g.lives, 3); assert.equal(Q.drops, 1);
+  g.kickDeal(14); step(30); const p = Q.spikes[0]; Object.assign(p, { at: Q.goals[0], x: 900, x0: 900, y: 200 }); put({ x: 900, y: 200, live: false }); step(1); assert.equal(g.lives, 3, 'yeni atılan top patlamaz'); put({ x: p.x, y: p.y, live: true }); step(1); assert.equal(g.lives, 2); assert.equal(Q.lost, 1);
+});
+test('top sektir yolculuk: harita gerçek dokunuşla açılır, üç can bitince bölüm kolaylaşır', () => {
+  const was = globalThis.localStorage, box = { 'ayak-yolculuk': JSON.stringify({ stars: [3, 2, 1], pts: [30, 30, 30] }) }; Object.defineProperty(globalThis, 'localStorage', { value: { getItem: k => box[k] ?? null, setItem: (k, v) => { box[k] = v; } }, configurable: true, writable: true });
+  try { for (const [W, H] of [[1280, 720], [390, 844]]) { const { g, t, step } = juggler('yolculuk', W, H), Q = g.kick_; assert.equal(Q.phase, 'harita'); assert.equal(g.score, 90); step(30); assert.equal(Q.phase, 'harita'); const b = mapSigns(g, Q).find(b => b.i === 2); t.press(1, b.x, b.y); step(40); t.release(1); assert.equal(Q.phase, 'oyna'); assert.equal(Q.n, 2); Q.need = { diz: 0 }; step(1); assert.ok(Q.end); assert.equal(JSON.parse(box['ayak-yolculuk']).stars[2], 3); box['ayak-yolculuk'] = JSON.stringify({ stars: [3, 2, 1], pts: [30, 30, 30] }); } } finally { Object.defineProperty(globalThis, 'localStorage', { value: was, configurable: true, writable: true }); }
+  const R = KICK_TRIP[29], e = kickEased(R, 2); assert.ok(e.t > R.t && e.g < R.g && e.move < R.move && e.spike < R.spike); assert.equal(kickEased(R, 0), R);
+});
+test('top sektir yolculuk: her bölüm düz ve üç boyutlu çizilir, on dilde yazılar tam', async () => {
+  const was = globalThis.document, x = new Proxy({}, { get: (_, k) => k === 'createRadialGradient' || k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : k === 'measureText' ? () => ({ width: 9 }) : () => {}, set: () => true }); globalThis.document = { createElement: () => ({ getContext: () => x }) };
+  try { for (const flat of [true, false]) for (const [W, H] of [[1280, 720], [390, 844]]) KICK_TRIP.forEach((R, n) => seeded(97 * (n + 1), () => { const { g, step } = kickTripGame(n, W, H), seen = []; g.view = flat ? null : { scene: { juggles: true, render: v => (seen.push(v), {}) } }; for (let k = 0; k < 4; k++) { step(40); g.kickBack(x); g.kickDraw(x); } assert.equal(g.kick_.n, n); if (!flat) { const v = seen.at(-1); assert.equal(v.goals.length > 0, KICK_GOALS.some(k => R.o[k])); assert.ok(v.spikes.length <= (R.spike || 0)); for (const q of [...v.items, ...v.goals, ...v.spikes]) assert.ok(Number.isFinite(q.x + q.y + q.r)); } g.kick_.phase = 'harita'; g.kickDraw(x); })); } finally { globalThis.document = was; }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.ok(t.play.juggleTripHow.length <= 50, l); assert.equal(new Set(t.play.juggleTrip).size, 18, l); for (const w of t.play.juggleTrip) assert.ok(w.length <= 50, w); assert.ok(t.play.versions?.kick?.yolculuk || t.versions?.kick?.yolculuk, l); }
+  for (const R of KICK_TRIP) assert.ok(R.hint < 16 && R.t >= 28);
 });
 
 // ---- Kaleci
