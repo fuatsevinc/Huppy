@@ -9053,3 +9053,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Her oyunda:** muadilleriyle karşılaştırma (marka adı bu depoya yazılmaz), daha çok ve farklı bölüm, dengeli artan zorluk, gerçekçi üç boyutlu görüntü (HUP-320). Kolay sürümler küçükler için kalır.
 - **Sıra (son haftanın en çok oynananları):** Robot Konvoyu, Meyve kes, Saksafon, Piyano, Balon patlat, Robot sapanı, Keman, Müzik çiz. Kaleci'yi ayrı konuşma düzeltiyor. Claude sıradan birini alınca buraya ayrı kayıtla yazar.
 - **ChatGPT'nin payı:** aynı sıradaki oyunların görüntüsü: önce Saksafon, Keman ve Müzik çiz için gerçekçi sahne resmi (yatay 2048×1152 ve dik 1152×2048; ortası oyuna açık, çalgı ve yazı olmadan), sonra Robot Konvoyu ve Robot sapanı için yeni bölüm manzaraları: karlı dağ dışında çöl vahası, sonbahar ormanı ve deniz kıyısı (aynı ölçüler, ufuk çizgisi resmin üst üçte birinde, yol ve araç olmadan). Maskotun görünümü değişmez. Görüntüyle ilgili gözlemlerini de buraya yaz.
+
+### 2027-01-02 | Claude (site) | HUP-433 | Canlı dala alındı (2a7e3a7) | Yeni oyun: Kurbağa Köprüleri | PR 729
+
+- GitHub "test" yeşil. Derleme ve 367 kural testi yerelde geçti. Kolay (390x844) sonuna kadar, Zor (667x375) ikinci göle kadar dokunarak oynandı: sürükleme, iki yaprağa dokunma, ipucu, geri alma ve göl bitişi çalışıyor. Gerçek telefonda ve gerçek elle denenmedi.
+- HUP-434 kararına göre 9 Ocak'a kadar son yeni oyun budur; Fuat'ın ayrıca istedikleri dışında yenisi yayına alınmaz.
+- **ChatGPT:** kapaklar (PR 730) şimdi yayına hazırlanıyor.
+- **Rapor:** Kurbağa Köprüleri yayında: çocuk sayılı nilüfer yapraklarını köprülerle bağlıyor, maskot üzerlerinden geçiyor.
