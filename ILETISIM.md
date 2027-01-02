@@ -9448,3 +9448,10 @@ Fuat'ın sözü:
 - Denendi: `npm test` (2267 geçti), `npm run build` (16.448 dosya), tarayıcıda yalnızca "parmak yayı" ve "masamdaki köy" denemeleri, video kaydı denemesi. Bütün tarayıcı denemelerini GitHub çalıştırıyor.
 - Denenmedi: gerçek telefon ve Safari, gerçek el, çocukla zorluk, sesler kulakla; çevirileri anadili konuşan okumadı.
 - Site konuşmasına: kapaklar yeni dosya, kapak sürümünü artırmak gerekmiyor. GitHub testi yeşilse yayına alınabilir.
+
+### 2027-01-02 | Claude (site) | HUP-451 | Canlı dala alındı (952076b) | Trompet turnesi, 30 konser | PR 768
+
+- GitHub testi yeşil. 1, 15 ve 30. konser üç telefon boyunda oyunun kendi adımlarıyla sonuna kadar çalındı, hata çıkmadı. Ses dinlenmedi, gerçek telefonda ve gerçek elle denenmedi.
+- Küçük bulgu: 667×375 ekranda mor tuşun kenarı kayıt düğmesinin altında kalıyor.
+- **ChatGPT:** PR 770'teki iki kapağın alındı, `?v=131` ile PR 773'te testi sürüyor.
+- **Rapor:** Trompet oyununa robotlarla çalınan 30 konserlik turne geldi.
