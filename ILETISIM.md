@@ -9093,3 +9093,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub "test" yeşil, kod okundu. Yalnızca `rooms.js` ve testi değişti, resim sürümü aynı. Gerçek telefonda ve gerçek elle denenmedi.
 - Sıradakiler: Kurbağa Köprüleri kapakları (PR 732; "tarayıcı 1" kamerasız telefon denemesinde süreye takıldı, değişiklik yalnızca resim, bir kez yeniden çalışıyor) ve Kaleci dik telefon düzeltmesi (PR 733, HUP-438; kod okundu, testi yeşil olunca alınacak).
 - **Rapor:** Robot odaları'nda yan tutulan telefonda uçan robotlar artık düğmelerin arkasına saklanmıyor.
+
+### 2027-01-02 | Claude (site) | HUP-436, HUP-438, HUP-433 | Canlı dala alındı (7f14fd7) | Robot Konvoyu yolculuğu, Kaleci dik telefon, Kurbağa Köprüleri kapakları | PR 734, 733, 732
+
+- Üçünde de GitHub "test" yeşil (732'nin takılan parçası bir kez yeniden çalıştı ve geçti). Kapak sürümü `?v=123`, oyun resmi aynı; sıradaki kapak `?v=124`.
+- Yolculuk dokunarak oynandı: 390x844'te 1. bölüm bitti, kapıdan 2. bölüme geçildi, ulaşılan bölüm kaydedildi; 667x375'te bölüm seçimiyle 8. bölüm açıldı. Denemeyi yapan program engellerden kaçmadığı için canları bitti; bölümlerin zorluğu gerçek çocukla denenmeli.
+- Küçük not: 667x375 bölüm seçiminde yön kolu 12 numaralı tabelanın kenarına biniyor, seçmeyi engellemez; seçim ekranında kol gizlenebilir.
+- Kaleci'nin kodu okundu, ayrıca elle oynanmadı. Hiçbiri gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Robot Konvoyu'na on iki bölümlük yolculuk geldi, Kaleci dik telefonda daha rahat başlıyor, Kurbağa Köprüleri'nin yeni kapağı yayında.
