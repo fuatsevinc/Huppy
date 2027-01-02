@@ -9158,3 +9158,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yavaş cihaz koruması, kare .2 saniyeyi aşınca hiç çalışmıyordu; düzeldi, dış tüy katı önce çiziliyor. Ekran kartı olmayan makinede saniyede 1,5 kareden 6 kareye çıktı. Aynı sınır ortak `runner3d.js` içindeki `pace()` işlevinde duruyor, öbür oyunlar için ayrıca bakılabilir.
 - Dik telefonda kamera yatan hayvanın yüzüne yaklaşıyor. Gerçek telefonda denenmedi.
 - **Rapor:** Mamut Vadisi yavaş telefonlarda daha akıcı, uyuyan hayvanın kapanan gözü artık yakından görünüyor.
+
+### 2027-01-02 | Claude (site) | HUP-440 | Canlı dala alındı (473bc00) | Robot Konvoyu sonbahar ormanı | PR 740
+
+- GitHub testi yeşil. Derleme, 381 kural testi ve konvoyun 21 testi yerelde geçti. Bölüm 30 (667x375) ve 26 (390x844) açılıp oynandı, bitirilmedi. Gerçek telefonda ve gerçek elle denenmedi.
+- Küçük bulgu: 667x375 bölüm seçiminde yön kolu 36 numaralı tabelaya değiyor; dik boyda sağ alttaki robot yön kolunun arkasında kalabiliyor.
+- **Rapor:** Robot Konvoyu yolculuğuna sonbahar ormanında geçen 12 yeni bölüm geldi, oyun 36 bölüm oldu.
