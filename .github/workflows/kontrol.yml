@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  # Tarayıcı denemeleri uzun sürdüğü için dört bölüm aynı anda çalışır.
+  # Tarayıcı denemeleri uzun sürdüğü için beş bölüm aynı anda çalışır.
   bolum:
     name: ${{ matrix.ad }}
     runs-on: ubuntu-latest
@@ -19,13 +19,16 @@ jobs:
             komut: npm test && npm run build && npm run test:reklam
           - ad: tarayıcı 1
             komut: npm run build && npm run test:tarayici
-            parca: 1/3
+            parca: 1/4
           - ad: tarayıcı 2
             komut: npm run build && npm run test:tarayici
-            parca: 2/3
+            parca: 2/4
           - ad: tarayıcı 3
             komut: npm run build && npm run test:tarayici
-            parca: 3/3
+            parca: 3/4
+          - ad: tarayıcı 4
+            komut: npm run build && npm run test:tarayici
+            parca: 4/4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,7 +40,7 @@ jobs:
       - run: ${{ matrix.komut }}
         env:
           PARCA: ${{ matrix.parca || '1/1' }}
-  # Sonuç: dört bölümün hepsi geçtiyse yeşil.
+  # Sonuç: beş bölümün hepsi geçtiyse yeşil.
   test:
     needs: bolum
     if: always()
