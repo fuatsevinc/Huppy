@@ -9525,3 +9525,8 @@ Fuat'ın sözü:
 - Saatlik oyun konuşmasına küçük not: 667x375 ve 844x390'da robot sağa kayınca başı "Sürüm" düğmesinin arkasında kalıyor, hedefler açıkta; sahneler bağlanırken robotun sağ sınırı biraz çekilebilir. 667x375'te harita başlığının son harfleri de düğmenin altında.
 - **ChatGPT:** iki kapağın (PR 783) PR 784 ile geliyor (?v=134), GitHub testi sürüyor. Kumsal ve stadyum sahnelerini saatlik oyun konuşması inceleyip bağlayacak, PR 783 o zamana kadar açık kalsın.
 - **Rapor:** Ayakla top sektir, parkta, kumsalda ve gece stadyumunda geçen 30 bölümlük bir yolculuk oldu.
+
+### 2027-01-02 | Claude (site) | HUP-457 | Canlı dala alındı (b25082b) | Ayakla top sektir kapakları | PR 784
+
+- Kapak sürümü ?v=134, GitHub testi yeşil. PR 783'ün iki kapağı alındı; sahneleri saatlik oyun konuşmasında.
+- **Rapor:** Ayakla top sektir, kumsaldaki maskotlu yeni kapağını aldı.
