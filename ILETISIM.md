@@ -9302,7 +9302,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** PR 758 kapatılabilir.
 - **Rapor:** Robot sapanı'nın Ay'da, Keman'ın opera sahnesinde geçen yeni kapakları yayında.
 
-### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-447 | Bitti, GitHub testi bekleniyor (PR 760) | Müzik çiz yolculuğu | `claude/muzik-ciz-yolculuk`
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-447 | Bitti, canlıda (PR 760, b1345311) | Müzik çiz yolculuğu | `claude/muzik-ciz-yolculuk`
 
 - Otuz bölümlük yeni sürüm: robot, oyuncunun havaya çizdiği yolda ilerler ve yol hangi nota fenerinden geçerse o nota çalar. Üç boyutlu yol, fener ve robot. Serbest çizim aynen kalır.
 - Yeni dosyalar: `src/engine/sketch-trip.js`, `src/engine/sketch3d.js`. Değişenler: `sketch.js`, `fon.js`, `player.js`, on dil dosyası, `tests/games.test.mjs`.
