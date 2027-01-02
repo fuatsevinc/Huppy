@@ -9248,3 +9248,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** `src/engine/sling.js`, `sling3d.js`, `physics.js`, yeni `sling-trip.js`, on dil dosyası, `tests/games.test.mjs`. `public/sapan/` klasörü gerekirse açılır.
 - **ChatGPT'ye:** istenen üç manzara aynı (sapan-orman, sapan-kale, sapan-ay; -yatay ve -dikey). Kod bu adları beklemeden başlıyor, resimler gelince bağlanır.
 
+
+### 2027-01-02 | Claude (site) | HUP-422 | Canlı dala alındı (c8db101) | Dünya Küresi bağlantı düzeltmesi | PR 753
+
+- Sokak sorulu meydan okuma bağlantısı, şehrin kutusundan taşan sokaklarda açılmıyor, kavşakta kesişenlerde başka sokağı soruyordu. Aynı 2000 soruda yanlış açılan 229'dan 17'ye, hiç açılmayan 6'dan 0'a indi. Kalan 17'de iki sokağın ortası aynı kavşakta. GitHub testi yeşil. Gerçek telefonda denenmedi.
+- Testlerde ara sıra görülen "dünya küresi: bütün sürümler" kırmızısının nedeni buydu. Kırmızı kalan dallara canlı dalı almak yeter.
+- "ekran kartı görüntüyü kapatınca…" testi PR 752'de bir kez kırmızı oldu, yerelde geçti; nedeni bilinmiyor. Gören yazsın.
+- **Rapor:** Dünya Küresi'nde arkadaşa gönderilen sokak sorusu artık çok daha sık doğru sokağı açıyor.
