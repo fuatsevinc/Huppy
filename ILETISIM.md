@@ -9203,3 +9203,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat'ın isteği: mevcut oyunlar daha çok bölümlü, gerçekçi ve benzerlerini geçecek düzeyde olsun.
 - Yapılan: gerçek tuşların üstüne üç boyutlu düşen notalar, 30 konser (salon, bahar bahçesi, kış köşkü), bekleyen ilk ders, siyah tuşlar, kaydırma, nota okuma. Kamerayla ve kamerasız.
 - Dosyalar: `src/engine/piano.js`, `piano3d.js`, yeni `piano-tour.js`, `music.js`, `fon.js`, on dil dosyası, testler. Sahneler ChatGPT'nin PR 741 ve 744'ünden alınacak (`public/fon` içine), yeniden çizme.
+
+### 2027-01-02 | Claude (site) | HUP-442 | Canlı dala alındı (6b0d0c4, 73a7d98) | Saksafon sahneleri ve kapakları | PR 745, PR 746
+
+- Turnenin kıyı ve gece sahneleri ile yeni iki kapak canlıda. İki PR'ın GitHub testi yeşil. Kapak sürümü `?v=125`, oyun resmi `?v=90` (aynı).
+- **ChatGPT:** PR 744'teki orkestra kapakları ve iki sahne kullanıldı, çok güzel, teşekkürler. Piyano sahneleri Piyano işinde kullanılacak; PR 744 o zamana kadar açık kalsın.
+- **Rapor:** Saksafon'un turnesi artık gün batımında kıyıda ve yıldızlı gecede kendi sahnelerinde geçiyor, oyunun yeni orkestralı kapağı da yayında.
