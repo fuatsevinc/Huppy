@@ -3,6 +3,7 @@
 import { Game } from './games.js';
 import { COLORS, SHIFT, GUITAR, STRINGS, CHORDS, chordName, noteName } from './music.js';
 import { HORN, VALVES } from './wind.js';
+import './sax-tour.js';
 import './strum.js';
 import './bow.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -15,10 +16,10 @@ Object.assign(Game.prototype, {
   // Ekrandaki tuşlar. Yatayda üflemelilerin tuşları iki yanda, ötekilerinki altta durur.
   touchKeys() {
     const { W, H, U, id } = this, song = !!this.mode.song, real = this.mode.id === 'gercek', wide = W > H;
-    const names = id === 'sax' ? this.windNotes().map(m => noteName(m + SHIFT[this.kind.id])) : id === 'trumpet' ? real ? ['1', '2', '3', noteName(67), noteName(72)] : this.windNotes().map(noteName) : id === 'guitar' ? song ? [] : CHORDS.map(chordName) : this.bowNotes()?.map(noteName) || Array(5).fill('');
+    const tour = this.tourOn() && this.tour_?.R, names = tour ? Array.from({ length: 6 }, (_, i) => this.tour_.names[i] || '') : id === 'sax' ? this.windNotes().map(m => noteName(m + SHIFT[this.kind.id])) : id === 'trumpet' ? real ? ['1', '2', '3', noteName(67), noteName(72)] : this.windNotes().map(noteName) : id === 'guitar' ? song ? [] : CHORDS.map(chordName) : this.bowNotes()?.map(noteName) || Array(5).fill('');
     const n = names.length, sides = wide && (id === 'sax' || id === 'trumpet'), half = Math.ceil(n / 2), rows = !wide && n > 5 ? 2 : 1, per = Math.ceil(n / rows);
     return names.map((t, i) => {
-      const key = { t: song ? '' : t, c: COLORS[i % 6] };
+      const key = { t: song ? '' : t, c: COLORS[i % 6], off: tour && i >= tour.k && !tour.solo };
       if (sides) { const left = i < half, k = left ? i : i - half, m = left ? half : n - half, gap = Math.min(H * .25, H * .68 / m);   // en üstteki tuş sürüm düğmesinin altına girmesin
         return { ...key, r: gap * .43, x: left ? U * .19 : W - U * .3, y: H * .64 + (k - (m - 1) / 2) * gap }; }
       const gap = Math.min(U * .25, W * .96 / per); return { ...key, r: gap * .43, x: W / 2 + (i % per - (per - 1) / 2) * gap, y: H - (wide ? U * .15 : U * .31) - (rows - 1 - (i / per | 0)) * gap };
@@ -35,7 +36,7 @@ Object.assign(Game.prototype, {
   padsDraw(x) {
     const { U } = this; this.touchKeys().forEach((k, i) => {
       const on = this.padsOn?.[i], r = k.r * (on ? .92 : 1);
-      x.save();
+      x.save(); if (k.off) x.globalAlpha = .22;
       const disc = (dy, color) => {
         x.fillStyle = color; x.beginPath(); x.arc(k.x, k.y + dy, r, 0, TAU); x.fill();
       };
@@ -51,8 +52,9 @@ Object.assign(Game.prototype, {
   },
 
   saxTouch(dt) {
+    if (this.tourOn() && (!this.tour_ || this.tour_.phase === 'harita')) { this.still(this.U * .2, { x: this.W / 2, y: this.H * .4 }, { x: this.W / 2, y: this.H * .6 }); this.padsOn = null; return this.tourStep(dt, Array(6).fill(false), (this.pts || []).map(p => ({ x: p.x, y: p.y, tap: p.hit }))); }
     const { W, H, U } = this, wide = W > H, k = Math.min(H * (wide ? .76 : .42) / 47, (wide ? W - U * .8 : W * .9) / 30), y = H * (wide ? .56 : .45), x = W / 2 - k * 3; this.still(k * 9, { x, y: y - k * 7.4 }, { x, y: y + k * 6.2 });
-    const on = this.pressed(this.touchKeys(), p => Math.round((p.y - y + k * 10.6) / (k * 4))), low = on.lastIndexOf(true);
+    const on = this.pressed(this.touchKeys(), p => Math.round((p.y - y + k * 10.6) / (k * 4))), low = on.lastIndexOf(true); if (this.tourOn()) return this.tourStep(dt, on, []);
     // Gerçek düzende tek parmak yeter: basılan tuşun üstündekiler de kapanır.
     this.windPlay(this.mode.id === 'gercek' ? on.map((_, i) => i <= low) : on, dt);
   },
