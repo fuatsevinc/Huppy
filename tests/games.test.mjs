@@ -4726,7 +4726,7 @@ test('kaleci: ayaklar kadraja sığmıyorsa yalnızca ellerle oynanır', () => {
   // Ayaktayken başlayan oyuncu yaklaşırsa oyun kısa bir aradan sonra ellerle sürer.
   const g = new Game('keeper', 1280, 720, null, { mode: 'klasik' }), far = bodyAt({}, 640, 330, 430), near = bodyAt({}, 640, 610, 1000); const go = (b, n) => { for (let i = 0; i < n; i++) { g.body = { p: b, prev: b }; g.update(.04, []); } }; go(far, 130); assert.ok(!g.half && g.t > 0); const lives = g.lives; go(near, 60); assert.ok(!g.half); go(near, 30); assert.ok(g.half); assert.equal(g.lives, lives);
 });
-// HUP-434: dik telefonda ayak bileği kadrajın kenarındayken ya da telefon yukarı bakarken oyun hiç başlamıyordu.
+// HUP-438: dik telefonda ayak bileği kadrajın kenarındayken ya da telefon yukarı bakarken oyun hiç başlamıyordu.
 const stood = (W, H, S, hip) => { const p = bodyAt({}, W / 2, hip, S); for (const q of p) if (q.y > H * 1.02) q.v = .1; return p; };
 const feed = (g, n, f) => { for (let i = 0; i < n; i++) { const p = f(i); g.body = p && { p, prev: p }; g.update(.04, []); } };
 test('kaleci: dik telefonda ayaklar kenardayken, bir görünüp bir kaybolurken ve kamera yukarı bakarken de başlar', () => {
