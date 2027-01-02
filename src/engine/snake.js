@@ -3,7 +3,7 @@ import { boardText } from './checkers.js';
 import { GAMES, Game, SPRITES, sticker } from './games.js';
 import './rooms.js';
 import './snake-arena.js';
-import { TRIP_STARS, tripLoad } from './snake-trip.js';
+import { PAGE, TRIP_STARS, tripLoad } from './snake-trip.js';
 import { T } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), wrap = a => ((a + Math.PI) % TAU + TAU) % TAU - Math.PI;
 export const MINIS = ['#ff4d5e', '#ff9a1f', '#ffd21f', '#3fc95a', '#1fc4c9', '#3a8bff', '#9a5bff', '#ff6fbf'];
@@ -39,7 +39,7 @@ Object.assign(Game.prototype, {
   // Robot ortaya döner; kuyruğu, o yürüdükçe arkasından yeniden dizilir.
   snakeStart(P = this.snakePlace()) { const S = this.snake_; S.head = this.snakeAt({ u: .5, v: Math.min(.5, P.low * .8) }, P); S.trail = [{ ...S.head }]; S.ang = -Math.PI / 2; S.aim = null; S.go = false; S.v = 0; S.phase = 'yuru'; S.t = 0; S.safe = S.trip ? 1.5 : 0; },
   snakeFood() { const S = this.snake_, o = this.snakeFree(); S.food.push({ ...o, c: S.made++ % MINIS.length, age: 0 }); },
-  snakeDeal() { this.snake_ = { cars: [], food: [], crates: [], got: 0, made: 0, map: 0, run: 0, why: 0, t: 0, happy: 9, fresh: 9, end: 0, star: null }; if (this.mode.id === 'yolculuk') { const S = this.snake_; S.reach = tripLoad(); const n = S.reach.length - 1; this.score = S.reach[n]; this.tripDeal(n); if (n) S.phase = 'harita'; return; } this.snakeStart(); this.snakeFood(); this.snakeFood(); },
+  snakeDeal() { this.snake_ = { cars: [], food: [], crates: [], got: 0, made: 0, map: 0, run: 0, why: 0, t: 0, happy: 9, fresh: 9, end: 0, star: null }; if (this.mode.id === 'yolculuk') { const S = this.snake_; S.reach = tripLoad(); const n = S.reach.length - 1; S.page = n / PAGE | 0; this.score = S.reach[n]; this.tripDeal(n); if (n) S.phase = 'harita'; return; } this.snakeStart(); this.snakeFood(); this.snakeFood(); },
   snakeCrates() { const S = this.snake_, P = this.snakePlace(); S.map = Math.min(CRATES.length - 1, S.map + 1); S.fresh = 0; S.crates = CRATES[S.map].map(([u, v]) => ({ u, v, age: 0 })); S.food = S.food.filter(f => S.crates.every(c => D(this.snakeAt(c, P), this.snakeAt(f, P)) > P.box + P.r * 1.5)); while (S.food.length < 2) this.snakeFood(); this.say('level', .5); },
   snakeCrash(why) { const S = this.snake_; if (S.safe > 0) return; if (S.shield) { this.tripSaved(); return; } S.phase = 'carpti'; S.why = why; S.t = 0; S.run = 0; this.shake = .3; const at = this.snakeSee(S.head); this.burst(at.x, at.y, '#ffd21f', 18); this.lose(1.2); },
   snakeEat(i, P) {
@@ -60,8 +60,8 @@ Object.assign(Game.prototype, {
     if (S.trip && this.tripStep(dt, hands, P)) return; if (S.end) { S.end += dt; if (S.end > 2.6) this.finish(); return; } if (S.phase === 'carpti') { if (S.t > 1.2 && this.lives > 0) { S.cars.length = Math.ceil(S.cars.length / 2); this.snakeStart(P); } return; }
     // Robot yola parmak gösterilince çıkar. Kamerada el kaybolursa yavaşlayıp durur, çocuk görmeden duvara gitmez.
     const seen = this.snakeAim(hands, P), h = S.head, far = S.aim ? D(S.aim, h) : 0; if (!S.go) { if (S.aim && far > P.r * 1.6) { S.go = true; S.ang = Math.atan2(S.aim.y - h.y, S.aim.x - h.x); } else return; }
-    if (S.aim && !S.aim.key && this.touch && !seen && far < P.r) S.aim = null; const rest = !seen && !this.touch || calm && (S.aim ? far < P.r * 1.1 : true), want = rest ? 0 : Math.min(R.top, R.v0 + R.dv * S.got) * this.U; S.v += (want - S.v) * (1 - Math.exp(-dt * 7)); if (S.v < this.U * .01) return;
-    const grip = R.turn * (S.trip && this.tripIcy(h, P) ? .45 : 1); if (S.aim && far > P.r * .8) S.ang += clamp(wrap(Math.atan2(S.aim.y - h.y, S.aim.x - h.x) - S.ang), -grip * dt, grip * dt); h.x += Math.cos(S.ang) * S.v * dt; h.y += Math.sin(S.ang) * S.v * dt;
+    if (S.aim && !S.aim.key && this.touch && !seen && far < P.r) S.aim = null; const rest = !seen && !this.touch || calm && (S.aim ? far < P.r * 1.1 : true), want = rest ? 0 : Math.min(R.top, R.v0 + R.dv * S.got) * this.U * (S.trip && this.tripSandy(h, P) ? .5 : 1); S.v += (want - S.v) * (1 - Math.exp(-dt * 7)); if (S.v < this.U * .01) return;
+    const grip = R.turn * (S.trip && this.tripIcy(h, P) ? .45 : 1); if (S.aim && far > P.r * .8) S.ang += clamp(wrap(Math.atan2(S.aim.y - h.y, S.aim.x - h.x) - S.ang), -grip * dt, grip * dt); h.x += Math.cos(S.ang) * S.v * dt; h.y += Math.sin(S.ang) * S.v * dt; const wind = S.trip && this.tripWind(); if (wind) h.x += wind.x * wind.k * this.U * .09 * dt;
     const x0 = P.x + P.r, x1 = P.x + P.w - P.r, y0 = P.y + P.r, y1 = P.y + P.h - P.r, out = h.x < x0 || h.x > x1 || h.y < y0 || h.y > y1; if (out) { h.x = clamp(h.x, x0, x1); h.y = clamp(h.y, y0, y1); }
     if (D(h, S.trail[0]) > P.r * .3) { S.trail.unshift({ ...h }); const most = Math.ceil((S.cars.length + 3) * 2.05 / .3) + 4; if (S.trail.length > most + 6) S.trail.length = most + 6; }
     const bump = S.trip ? this.tripHit(P, h) : 0; if (bump && !(S.safe > 0)) { this.snakeCrash(bump); return; } if (out && !calm && !(S.safe > 0)) { this.snakeCrash(3); return; } if (!calm && !(S.safe > 0) && this.snakeCars(P).some((c, k) => k > 3 && D(c, h) < P.r * 1.3)) { this.snakeCrash(4); return; }
@@ -78,7 +78,7 @@ Object.assign(Game.prototype, {
     const scene = this.view?.scene; if (scene) {
       const now = performance.now(), art = scene.render({ g: this, S, cars, t, dt: Math.min(.1, (now - (this.snakeLast || now)) / 1000), hurt }); this.snakeLast = now; x.save(); x.drawImage(art, 0, 0, W, H); if (cam) { x.globalAlpha *= .55; this.handsBehind?.(x); x.globalAlpha = 1; this.wildMirror?.(x); }
       // Ekranın dışında kalan robotu kenardaki ok gösterir.
-      if (!hurt && !S.end) for (const f of S.open ? [{ gate: true, c: 3 }] : S.food) { const p = this.snakeSee(f.gate ? this.tripGate(P) : this.snakeAt(f, P)), e = U * .06, X = clamp(p.x, e, W - e); if (X === p.x) continue; const k = p.x < X ? -1 : 1, z = U * (.026 + .004 * Math.sin(t * 7)); x.save(); x.translate(X, clamp(p.y, H * .3, H * .78)); x.scale(k, 1); x.beginPath(); x.moveTo(z, 0); x.lineTo(-z * .7, -z); x.lineTo(-z * .7, z); x.closePath(); x.lineWidth = z * .5; x.strokeStyle = '#fff'; x.stroke(); x.fillStyle = MINIS[f.c]; x.fill(); x.restore(); }
+      if (!hurt && !S.end) for (const f of S.key ? [{ ...S.key, c: 2 }] : S.open ? [{ gate: true, c: 3 }] : S.food) { const p = this.snakeSee(f.gate ? this.tripGate(P) : this.snakeAt(f, P)), e = U * .06, X = clamp(p.x, e, W - e); if (X === p.x) continue; const k = p.x < X ? -1 : 1, z = U * (.026 + .004 * Math.sin(t * 7)); x.save(); x.translate(X, clamp(p.y, H * .3, H * .78)); x.scale(k, 1); x.beginPath(); x.moveTo(z, 0); x.lineTo(-z * .7, -z); x.lineTo(-z * .7, z); x.closePath(); x.lineWidth = z * .5; x.strokeStyle = '#fff'; x.stroke(); x.fillStyle = MINIS[f.c]; x.fill(); x.restore(); }
       if (S.phase === 'harita') this.tripMap(x); boardText(x, this.snakeWord(), P.text, hurt ? '#ffd0d6' : '#fff'); x.restore(); return;
     }
     x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1f7f8f'); g.addColorStop(1, '#17456f'); x.fillStyle = g; x.fillRect(0, 0, W, H); } this.handsBehind?.(x);   // gerçek el konvoyun arkasında kalır
