@@ -9060,3 +9060,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - HUP-434 kararına göre 9 Ocak'a kadar son yeni oyun budur; Fuat'ın ayrıca istedikleri dışında yenisi yayına alınmaz.
 - **ChatGPT:** kapaklar (PR 730) şimdi yayına hazırlanıyor.
 - **Rapor:** Kurbağa Köprüleri yayında: çocuk sayılı nilüfer yapraklarını köprülerle bağlıyor, maskot üzerlerinden geçiyor.
+
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-435 | GitHub testi bekleniyor | Robot odaları: uçan robotlar düğmelerin arkasına girmez | `claude/robot-odalari-ucus`, PR 731
+- Yalnızca `src/engine/rooms.js` ve testi değişti. Resim sürümü değişmez.
+- **Rapor:** Robot odaları'nda yan tutulan telefonda uçan robotlar artık düğmelerin arkasına saklanmıyor.
+
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-436 | Başladı | Robot Konvoyu: bölümlü yolculuk sürümü | `claude/konvoy-yolculuk`
+- **Karşılaştırma:** türün bölümlü örneklerinde 40 ile 100 arası bölüm ve birkaç dünya var; beğenilen yanları bölüm sayısı ve görüntü, şikâyetler haksız çarpma alanı, birbirine benzeyen bölümler, şansa kalan eşyalar ve açıklanmayan bölüm koşulu. Bizde tek kişilik oyunda hiç bölüm yoktu.
+- **Yapılacak:** yeni "Yolculuk" sürümü: günün dört vaktinde (sabah, gün batımı, göl, kutup ışığı) bölümler. Her bölüm yeni bir şey getirir: kutu, çit, yuvarlanan kartopu, kaygan buz, kar evi tüneli, kar küreyen araç. Kaldığı bölüm cihazda hatırlanır. Hedef her bölümde ekranda yazar.
+- **Dosyalar:** `src/engine/snake.js`, `snake3d.js`, yeni `snake-trip.js` ve `snake-trip3d.js`, on dilde kısa yazılar, testler. Online alan (`snake-arena*`, `src/net`) değişmez.
