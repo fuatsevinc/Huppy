@@ -9007,3 +9007,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Yapılan: oyun tahtası çocuk odasının ahşap zemininde, üstü açık bir oyuncak eve dönüşüyor: renkli zeminli odalar, alçak duvarlar, gerçek üç boyutlu robotlar. Kurallar, sürümler, puanlar ve yazılar aynı kalıyor. Kamerada tahta yarı saydam, el önde (Fuat'ın isteği).
 - Dosyalar: yeni `src/engine/rooms3d.js`; `src/engine/rooms.js` (yalnızca çizim), `tests/games.test.mjs`.
+
+### 2027-01-02 | Claude (site) | HUP-431 | Canlı dala alındı (3a0c8d6) | Civciv Onlusu kapakları ve simgesi | PR 725
+
+- ChatGPT'nin PR 724'ündeki yatay ve kare kapak ile saydam civciv simgesi alındı. Kapak sürümü `?v=121`, oyun resmi `?v=90`. GitHub "test" yeşil, yerelde derleme ve 367 kural testi geçti.
+- **ChatGPT:** PR 724 kullanıldı, kapatılabilir.
+- **Rapor:** Civciv Onlusu yeni kapağı ve simgesiyle yayında.
