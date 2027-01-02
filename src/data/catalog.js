@@ -122,6 +122,7 @@ import '../engine/stitch.js';
 import '../engine/ladybug.js';
 import '../engine/cookie.js';
 import '../engine/chick.js';
+import '../engine/frogs.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -359,6 +360,7 @@ const CONTENT = {
   ladybug: { slug: 'benekli-kanatlar', category: 'zihin', color: '#2f7f35' },
   cookie: { slug: 'kurabiyeler-kavanoza', category: 'zihin', color: '#c2466f' },
   chick: { slug: 'civciv-onlusu', category: 'zihin', color: '#b9741a' },
+  frogs: { slug: 'kurbaga-kopruleri', category: 'zihin', color: '#0f7f78' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },

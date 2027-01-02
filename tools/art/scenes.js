@@ -2,6 +2,7 @@
 import { drawKukla } from '../../src/engine/kukla.js';
 import { bodyAt } from '../../src/engine/body.js';
 import { drawTruck } from '../../src/engine/depot.js';
+import { drawBridge, drawCount, drawPad } from '../../src/engine/frogs.js';
 import { MINIS, drawMini } from '../../src/engine/snake.js';
 import { drawCube } from '../../src/engine/cubes.js';
 import { drawBlock } from '../../src/engine/blocks.js';
@@ -87,7 +88,7 @@ const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96)
 export const W = 1200, H = 800;
 // Dünya Küresi kapağındaki küre oyunun kendi görüntüsüdür.
 const worldShot = await (async () => { const g = await new Globe('/public/').start(), c = cv(1200, 800)[0] || cv(1200, 800), draw = () => c.getContext('2d').drawImage(g.render({ lon: 22, lat: 32, R: 300, X: 600, Y: 385 }, 1200, 800, 0, 1), 0, 0, 1200, 800); for (let i = 0; i < 40 && !g.win.ready; i++) { g.render({ lon: 22, lat: 32, R: 300, X: 600, Y: 385 }, 1200, 800, 0, 1); await new Promise(r => setTimeout(r, 100)); } draw(); return c; })();
-export const SQUARE = { chick: [600, 800], cookie: [600, 800], ladybug: [600, 800], globe: [600, 800], stitch: [600, 800], whirl: [600, 800], sow: [600, 800], floe: [600, 800], catwalk: [600, 800], boing: [560, 800], homeward: [770, 800], brew: [620, 780], gelato: [600, 760], daynight: [600, 760], nosay: [640, 800], fog: [600, 760], cirrus: [400, 800], clover: [600, 800], rill: [600, 800], posy: [600, 800], lido: [600, 800], nook: [600, 800], quay: [600, 800], parade: [600, 800], seasons: [600, 800], tiles: [600, 800], jigsaw: [600, 800], yarn: [600, 800], lantern: [600, 800], hogs: [640, 800], hoses: [640, 800], vines: [640, 800], pour: [745, 800], crawl: [640, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
+export const SQUARE = { frogs: [600, 800], chick: [600, 800], cookie: [600, 800], ladybug: [600, 800], globe: [600, 800], stitch: [600, 800], whirl: [600, 800], sow: [600, 800], floe: [600, 800], catwalk: [600, 800], boing: [560, 800], homeward: [770, 800], brew: [620, 780], gelato: [600, 760], daynight: [600, 760], nosay: [640, 800], fog: [600, 760], cirrus: [400, 800], clover: [600, 800], rill: [600, 800], posy: [600, 800], lido: [600, 800], nook: [600, 800], quay: [600, 800], parade: [600, 800], seasons: [600, 800], tiles: [600, 800], jigsaw: [600, 800], yarn: [600, 800], lantern: [600, 800], hogs: [640, 800], hoses: [640, 800], vines: [640, 800], pour: [745, 800], crawl: [640, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
 const lines = c => mat(c, { metalness: .85, roughness: .1, clearcoat: 1, clearcoatRoughness: .04, emissive: c, emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 });
 const glow = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
 
@@ -162,6 +163,11 @@ export const ART = {
   globe: () => ({ wall: null, bg(x) {
     const g = x.createRadialGradient(600, 380, 120, 600, 400, 760); g.addColorStop(0, '#3f7df0'); g.addColorStop(.5, '#1c2f86'); g.addColorStop(1, '#090c2a'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); reseed(21); for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(255,255,255,${rand(.25, .95)})`; x.beginPath(); x.arc(rand(0, 1200), rand(0, 800), rand(1, 4), 0, 7); x.fill(); } x.drawImage(worldShot, 0, 0);
   }, g: G(hand('pinch', 190, 545, 330, .2, false, { sleeve: '#ffb400', z: 200 }), hand('pinch', 1010, 545, 330, -.2, true, { sleeve: '#ffb400', z: 200 }), at(pin(), 640, 250, 300, 0, 0, .1, 1.5)) }),
+  frogs: () => ({ wall: null, bg(x) {
+    // Gölette sayılı yapraklar, aralarında tahta köprüler, ortada kurbağa.
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#46c7b8'); g.addColorStop(1, '#0d6f80'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.strokeStyle = '#ffffff30'; x.lineWidth = 6; for (let i = 0; i < 40; i++) { x.beginPath(); x.ellipse(i * 211 % 1200, i * 97 % 800, 50, 18, 0, 0, 4); x.stroke(); }
+    const P = [[150, 150, 2], [600, 110, 3], [1050, 150, 2], [150, 660, 1], [1050, 660, 2]], B = [[0, 1, 1], [1, 2, 2], [0, 3, 1], [2, 4, 1]]; for (const [a, b, n] of B) drawBridge(x, { x: P[a][0], y: P[a][1] }, { x: P[b][0], y: P[b][1] }, 190, n); for (const [X, Y, n] of P) { drawPad(x, X, Y, 104, '#57b84e'); drawCount(x, X, Y, 56, n); } soft(x, 600, 440, 380, '#eafff0b0');
+  }, g: G(place('kurbaga-yaprak', 600, 440, 560)) }),
   chick: () => ({ wall: null, bg(x) {
     // Saman yuvada sayılı yumurtalar, ortada civciv.
     x.fillStyle = '#e2b04e'; x.fillRect(0, 0, 1200, 800); x.lineCap = 'round'; for (let i = 0; i < 900; i++) { const a = i * 2.4, X = i * 97.3 % 1200, Y = i * 61.7 % 800; x.strokeStyle = ['#f6d67e', '#c98f2c', '#fbe7a4', '#b57c24'][i % 4]; x.lineWidth = 5; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + Math.cos(a) * 70, Y + Math.sin(a) * 70); x.stroke(); }

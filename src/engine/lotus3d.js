@@ -18,11 +18,11 @@ function petal(a, b) {
   g.setAttribute('color', new Float32BufferAttribute(C, 3)); g.computeVertexNormals(); return g;
 }
 // Nilüfer yaprağı: bir yanı yarık, kenarı hafif kalkık daire.
-function pad() {
+export function pad() {
   const g = new BufferGeometry(), pos = [], uv = [], idx = [], R = [0, .35, .7, .9, 1], N = 57; for (const r of R) for (let i = 0; i < N; i++) { const a = .16 + (TAU - .32) * i / (N - 1), k = r * (1 + .025 * Math.sin(a * 7)); pos.push(Math.cos(a) * k, r > .85 ? (r - .85) * .55 + .012 * Math.sin(a * 9) : 0, Math.sin(a) * k); uv.push(.5 + Math.cos(a) * r * .5, .5 + Math.sin(a) * r * .5); }
   for (let j = 0; j < R.length - 1; j++) for (let i = 0; i < N - 1; i++) { const a = j * N + i; idx.push(a, a + 1, a + N, a + 1, a + N + 1, a + N); } g.setIndex(idx); g.setAttribute('position', new Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); return g;
 }
-const leafArt = () => paint(512, 512, x => {
+export const leafArt = () => paint(512, 512, x => {
   const g = x.createRadialGradient(256, 256, 10, 256, 256, 256); g.addColorStop(0, '#a5d66a'); g.addColorStop(.25, '#4f9a45'); g.addColorStop(.86, '#256b3a'); g.addColorStop(1, '#7c5a3c'); x.fillStyle = g; x.fillRect(0, 0, 512, 512); x.translate(256, 256); x.lineCap = 'round';
   for (let i = 0; i < 22; i++) { x.save(); x.rotate(i / 22 * TAU + .14); x.strokeStyle = '#b9e68a90'; x.lineWidth = 3.4; x.beginPath(); x.moveTo(0, 0); x.lineTo(172, 0); x.lineTo(240, 22); x.moveTo(172, 0); x.lineTo(240, -22); x.stroke(); x.restore(); }
   for (let i = 0; i < 500; i++) { const a = hash(i) * TAU, r = Math.sqrt(hash(i + 9)) * 250, q = 2 + hash(i + 4) * 9; x.fillStyle = hash(i + 2) > .5 ? '#0f3f2414' : '#d6ffa312'; x.beginPath(); x.arc(Math.cos(a) * r, Math.sin(a) * r, q, 0, TAU); x.fill(); }

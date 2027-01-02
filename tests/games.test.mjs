@@ -8224,6 +8224,46 @@ test('kurabiyeler: klavye bitirir, iki kişi sırayla oynar, yerler ekrandan ta�
 });
 
 // ---- Civciv Onlusu
+
+// ---- Kurbağa Köprüleri
+const Frogs = await import('../src/engine/frogs-rules.js');
+const frogsSet = (mode, { W = 1280, H = 720, touch = true } = {}) => { const g = new Game('frogs', W, H, null, { touch, mode }); g.wait = 0; g.update(1 / 30, touch ? [] : [posyTip({ x: 5, y: 5 })]); return g; };
+const frogsSolve = g => { const Q = g.frogs_; Q.answer.forEach((v, e) => { while (Q.phase === 'oyna' && Q.S[e] < v) g.frogsToggle(e); }); };
+test('kurbağa köprüleri: her gölün tek çözümü var, köprüler kesişmez, yapraklar yan yana gelmez', () => {
+  for (const [id, M] of Object.entries(Frogs.PONDS)) for (const n of M.pads) for (let k = 1; k < 7; k++) seeded(7919 * k, () => {
+    const p = Frogs.pond(M, n), { pads: P, links: L, answer: A } = p; assert.equal(P.length, n); assert.ok(Frogs.solved(P, L, A), id); assert.equal(Frogs.solve(P, L, M.max).length, 1); assert.ok(A.every(v => v >= 0 && v <= M.max)); L.forEach((l, e) => { if (A[e]) for (const c of l.cross) assert.equal(A[c], 0); }); for (const a of P) { assert.ok(a.n > 0 && a.x < p.w && a.y < p.h && p.w <= M.w && p.h <= M.h); for (const b of P) if (a !== b) assert.ok(Math.abs(a.x - b.x) + Math.abs(a.y - b.y) > 1); }
+    const S = L.map(() => 0); S[A.indexOf(0) >= 0 ? A.indexOf(0) : 0] = A.includes(0) ? 1 : 0; let left = 60; while (!Frogs.solved(P, L, S) && left--) { const h = Frogs.hint(p, S); S[h.e] += h.more ? 1 : -1; } assert.ok(left > 0, id); const w = Frogs.walk(L, A, n); assert.ok(w.length >= 3); for (let i = 1; i < w.length; i++) assert.ok(A[Frogs.between(L, w[i - 1], w[i])] > 0);
+  });
+});
+test('kurbağa köprüleri: bilinen küçük göl, kopuk çözüm kabul edilmez', () => {
+  const P = [[0, 0, 1], [2, 0, 1], [0, 2, 1], [2, 2, 1]].map(([x, y, n]) => ({ x, y, n })), L = Frogs.links(P), S = L.map(l => l.flat ? 1 : 0); assert.equal(L.length, 4); assert.ok(Frogs.full(P, L, S)); assert.ok(!Frogs.solved(P, L, S)); assert.equal(Frogs.solve(P, L, 2).length, 0);
+  const X = [[1, 0, 1], [1, 2, 1], [0, 1, 1], [2, 1, 1]].map(([x, y, n]) => ({ x, y, n })), M = Frogs.links(X); assert.deepEqual(M.map(l => l.cross), [[1], [0]]); assert.equal(Frogs.blocked(M, [1, 0], 1), 0);
+});
+test('kurbağa köprüleri: sürüklemek ve iki dokunuş köprü kurar, köprüye dokununca kalkar, kesişen köprü kurulmaz', () => {
+  for (const [W, H] of [[1280, 720], [592, 1280]]) seeded(7919 * 3, () => {
+    const g = frogsSet('orta', { W, H }), Q = () => g.frogs_, at = i => g.frogsAt(i), step = p => g.update(1 / 30, p ? [posyTip(p)] : []), mid = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }), e = Q().answer.findIndex(v => v > 0), l = Q().links[e];
+    step(at(l.a)); step(mid(at(l.a), at(l.b), .5)); assert.equal(Q().aim, e); step(at(l.b)); step(null); assert.equal(Q().S[e], 1); step(at(l.a)); step(null); assert.equal(Q().from, l.a); step(at(l.b)); step(null); assert.equal(Q().S[e], 2); assert.equal(Q().from, null);
+    step(mid(at(l.a), at(l.b), .5)); step(null); assert.equal(Q().S[e], 0); assert.equal(g.score, 0); g.frogsUndo(); assert.equal(Q().S[e], 2); step(at(l.a)); step(null); step(at(l.a)); step(null); assert.equal(Q().from, null);
+  });
+  let met = false; for (let n = 1; n < 30 && !met; n++) seeded(7919 * n, () => { const g = frogsSet('zor'), Q = g.frogs_, e = Q.links.findIndex(l => l.cross.length); if (e < 0) return; met = true; assert.ok(g.frogsToggle(e)); const S = Q.S; assert.ok(!g.frogsToggle(Q.links[e].cross[0])); assert.equal(Q.S, S); assert.ok(Q.bad > 0); }); assert.ok(met);
+});
+test('kurbağa köprüleri: bütün sürümler klavyeyle biter, ipucu puanı azaltır, süreli sürümde göl bitmez', () => {
+  for (const id of ['kolay', 'orta', 'zor']) seeded(7919 * 2, () => {
+    const g = frogsSet(id); for (let n = 0; n < 2500 && !g.over; n++) { const Q = g.frogs_; if (Q.phase === 'oyna' && n % 4 === 0) { const e = Q.answer.findIndex((v, e) => Q.S[e] < v), l = Q.links[e], a = g.frogsAt(l.a), b = g.frogsAt(l.b); Q.pad = l.a; Q.from = null; g.frogsPad = ['sec', [Math.sign(Math.round(b.x - a.x)), Math.sign(Math.round(b.y - a.y))], 'sec']; } g.update(1 / 30, []); } assert.ok(g.over, id); assert.equal(g.score, 120);
+  });
+  seeded(7919, () => { const g = frogsSet('orta'); g.frogsHint(); g.frogsHint(); frogsSolve(g); assert.equal(g.score, 20); });
+  seeded(7919, () => { const g = frogsSet('sure'); let n = 0; while (!g.over && n++ < 30 * 130) { if (g.frogs_.phase === 'oyna' && g.frogs_.age > 9) frogsSolve(g); g.update(1 / 30, []); } assert.ok(g.over); assert.ok(g.score >= g.stars[2], String(g.score)); assert.ok(n > 30 * 110); });
+});
+test('kurbağa köprüleri: kamerada bekleyerek köprü kurulur, el giderse bir şey olmaz', () => {
+  seeded(7919 * 4, () => {
+    const g = frogsSet('orta', { touch: false }), Q = g.frogs_, hold = (p, s) => { for (let n = 0; n < s * 30; n++) g.update(1 / 30, [posyTip(p)]); }, e = Q.answer.findIndex(v => v > 0), l = Q.links[e]; hold(g.frogsAt(l.a), .3); assert.equal(Q.from, null); hold(g.frogsAt(l.a), .5); assert.equal(Q.from, l.a); hold(g.frogsAt(l.b), .7); assert.equal(Q.S[e], 1); assert.equal(Q.from, l.b); hold(g.frogsAt(l.b), 2); assert.equal(Q.S[e], 1); hold(g.frogsAt(l.a), .7); assert.equal(Q.S[e], 2); const k = g.frogsPlace().keys[0]; hold(k, 1.2); assert.equal(Q.S[e], 1);
+  });
+});
+test('kurbağa köprüleri: ekran dönünce göl korunur, hiçbir şey taşmaz, kolayda ipucu kendiliğinden gelir', () => {
+  seeded(7919 * 5, () => { const g = frogsSet('orta'); g.frogsToggle(0); const h = g.turned(720, 1280, {}); h.wait = 0; h.update(1 / 30, []); assert.equal(h.frogs_.S[0], 1); assert.ok(h.frogsPlace().high); const k = frogsSet('kolay'); for (let n = 0; n < 30 * 10; n++) k.update(1 / 30, []); assert.ok(k.frogs_.hint); frogsSolve(k); assert.equal(k.score, 30); });
+  for (const id of Object.keys(Frogs.PONDS)) for (const [W, H] of [[1280, 720], [1280, 591], [720, 1280], [592, 1280]]) for (const touch of [true, false]) seeded(7919, () => { const g = frogsSet(id, { W, H, touch }), P = g.frogsPlace(), r = P.s * .6; assert.ok(P.gx - r >= 0 && P.gx + (P.c - 1) * P.s + r <= W && P.gy - r > H * .1 && P.gy + (P.r - 1) * P.s + r <= H, `${id} ${W}x${H} ${touch}`); assert.ok(P.s > (id === 'zor' ? 60 : 66), `${id} ${W}x${H} ${P.s}`); for (const k of P.keys) assert.ok(k.y + k.r < H && !g.frogs_.pads.some((_, i) => { const a = g.frogsAt(i); return Math.hypot(a.x - k.x, a.y - k.y) < k.r + r; }), `${id} ${W}x${H} düğme`); });
+});
+
 const Chick = await import('../src/engine/chick-rules.js');
 const chickSet = (mode, { W = 1280, H = 720, touch = true } = {}) => { const g = new Game('chick', W, H, null, { touch, mode }); g.wait = 0; for (let i = 0; i < 40; i++) g.update(1 / 30, touch ? [] : [posyTip({ x: 5, y: 5 })]); return g; };
 const chickMove = g => { const Q = g.chick_, m = Chick.moves(g.chickGrid(), Q.c, Q.T)[0]; return { a: m.q.y * Q.c + m.q.x, b: (m.q.y + m.q.h - 1) * Q.c + m.q.x + m.q.w - 1, n: m.cells.length, two: m.q.w * m.q.h > 1 }; };
