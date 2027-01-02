@@ -10,7 +10,7 @@ test('manzarası olan her oyun sitede var, yatay ve dik resmi yerinde ve küçü
     assert.ok(CATALOG.some(g => g.id === id), id);
     for (const [W, H] of [[16, 9], [9, 16]]) for (const u of [fonUrl(id, W, H), sideUrl(id, W, H)].filter(Boolean)) { const f = new URL('../public/' + u.split('?')[0], import.meta.url); assert.ok(existsSync(f), f.pathname); assert.ok(statSync(f).size < 300e3, f.pathname); }
   }
-  assert.equal(fonUrl('yok', 9, 16), ''); assert.match(sideUrl('chain', 9, 16), /deniz-dikey/); assert.equal(sideUrl('pop', 9, 16), '');
+  assert.equal(fonUrl('yok', 9, 16), ''); assert.match(sideUrl('chain', 9, 16), /deniz-dikey/); assert.match(sideUrl('pop', 9, 16, 2), /balon-lunapark-dikey/); assert.equal(sideUrl('keeper', 9, 16), '');
 });
 test('manzara her ekranı boşluksuz kaplar, resmin oranı bozulmaz', () => {
   for (const id of Object.keys(FON)) for (const [W, H] of SCREENS) {
