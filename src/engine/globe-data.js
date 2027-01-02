@@ -67,6 +67,8 @@ export class Atlas {
   city(id) { const c = this.cities.get(id); if (c) return c.data; const o = { data: null }; this.cities.set(id, o); o.wait = this.get(`${this.root}s/${id}.sik${V}`).then(async r => { if (!r.ok) throw Error(id + ' ' + r.status); o.data = readCity(await unpack(r), this.streets[id]); this.fresh = true; return o.data; }).catch(e => { console.warn('sokaklar inmedi', e); setTimeout(() => this.cities.delete(id), 4000); return null; }); return null; }
   async needCity(id) { return this.city(id) || this.cities.get(id)?.wait; }
   cityAt(x, y) { for (const [id, [a, b, w, h]] of Object.entries(this.streets)) if (x > a && x < a + w && y > b && y < b + h) return id; return null; }
+  // Kutusunun biraz dışına taşan sokağın şehri de bulunur (0,02 derece, yaklaşık iki kilometre).
+  cityNear(x, y) { const off = ([a, b, w, h]) => Math.max(a - x, x - a - w, b - y, y - b - h), l = Object.entries(this.streets).map(([id, box]) => [off(box), id]).sort((p, q) => p[0] - q[0])[0]; return l?.[0] < .02 ? l[1] : null; }
   cityName(id) { const [a, b, w, h] = this.streets[id], t = id === 'balingen' ? null : this.towns.filter(t => Math.abs(t.x - a - w / 2) < w * .8 && Math.abs(t.y - b - h / 2) < h * .8).sort((p, q) => p.rank - q.rank)[0]; return t?.name || 'Balingen'; }
   cityLand(id) { const [a, b, w, h] = this.streets[id], x = a + w / 2, y = b + h / 2; return this.landAt(x, y)?.cc || this.towns.map(t => [far(x, y, t.x, t.y), t.cc]).sort((p, q) => p[0] - q[0])[0][1]; }
   landAt(x, y) { return this.lands.find(l => l.boxes.some((b, i) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && inside([l.rings[i]], x, y))) || null; }
@@ -85,7 +87,7 @@ export class Atlas {
   }
   async ask_sokak(rnd) {
     const all = Object.keys(this.streets), mine = TOWNS[this.lang].filter(c => all.includes(c)), id = mine.length && rnd() < .5 ? pick(mine, rnd) : pick(this.lang === 'ja' ? all : all.filter(c => !TOWNS.ja.includes(c)), rnd), C = await this.needCity(id), S = C?.streets.filter(s => s.ask && (this.lang === 'ja' || LATIN.test(s.name))) || []; if (!S.length) return null;
-    const main = S.filter(s => s.rank <= 4), s = pick(main.length > 12 && rnd() < .6 ? main : S, rnd), l = [...s.lines].sort((a, b) => b.p.length - a.p.length)[0].p, m = (l.length >> 2) * 2; return { type: 'sokak', name: s.name, x: l[m], y: l[m + 1], city: id, cc: this.cityLand(id), lines: s.lines };
+    const main = S.filter(s => s.rank <= 4), s = pick(main.length > 12 && rnd() < .6 ? main : S, rnd), [x, y] = midOf(s.lines); return { type: 'sokak', name: s.name, x, y, city: id, cc: this.cityLand(id), lines: s.lines };
   }
   // Meydan okuma bağlantısı: soruların türü ve yeri; adlar açılınca aynı veriden bulunur. Kişiye ait bilgi yoktur.
   pack(list, score) { return list.map(q => { const a = Math.round((q.x + 180) * 1e4), b = Math.round((q.y + 90) * 1e4); return 'uskm'['ulke sehir koy sokak'.split(' ').indexOf(q.type)] + (a * 1800001 + b).toString(36); }).join('.') + '~' + score; }
@@ -95,11 +97,13 @@ export class Atlas {
       const n = parseInt(s.slice(1), 36), x = Math.floor(n / 1800001) / 1e4 - 180, y = n % 1800001 / 1e4 - 90, by = (l, r) => l.map(t => [far(x, y, t.x, t.y), t]).sort((p, q) => p[0] - q[0]).find(([d]) => d < r)?.[1]; let q = null; if (!(x <= 180 && y <= 90)) return null;
       if (s[0] === 'u') { const l = by(this.lands.filter(l => l.ask), 30); q = l && { type: 'ulke', name: l.name, x: l.x, y: l.y, cc: l.cc }; } else if (s[0] === 's') { const t = by(this.towns.filter(t => t.ask), 5); q = t && { type: 'sehir', name: t.name, x: t.x, y: t.y, cc: t.cc }; }
       else if (s[0] === 'k') { const k = this.seen([x - .001, y - .001, x + .001, y + .001], true)[0], T = k && await this.need(k), p = T && by(T.places.filter(p => p.ask), 1); q = p && { type: 'koy', name: p.name, x: p.x, y: p.y, cc: p.cc, region: p.region }; }
-      else { const id = this.cityAt(x, y), C = id && await this.needCity(id); let best = .03, hit = null; for (const t of C?.streets || []) if (t.ask) { const d = toLines(t.lines, x, y); if (d < best) { best = d; hit = t; } } q = hit && { type: 'sokak', name: hit.name, x, y, city: id, cc: this.cityLand(id), lines: hit.lines }; }
+      else { const id = this.cityAt(x, y) || this.cityNear(x, y), C = id && await this.needCity(id); let best = .03, hit = null; for (const t of C?.streets || []) if (t.ask) { const d = far(x, y, ...midOf(t.lines)); if (d < best) { best = d; hit = t; } } q = hit && { type: 'sokak', name: hit.name, x, y, city: id, cc: this.cityLand(id), lines: hit.lines }; }
       if (!q) return null; out.push(q);
     }
     return { list: out, score: +m[2] };
   }
 }
+// Sokağın sorulan noktası: en uzun çizgisinin ortası. Kavşakta kesişen sokaklar bağlantıda bununla ayrılır.
+const midOf = L => { const l = [...L].sort((a, b) => b.p.length - a.p.length)[0].p, m = (l.length >> 2) * 2; return [l[m], l[m + 1]]; };
 // Noktanın çizgilere uzaklığı (km).
 export function toLines(L, x, y) { const k = Math.cos(y * RAD) * 111.2, h = 111.2; let best = 1e9; for (const { p } of L) for (let i = 2; i < p.length; i += 2) { const ax = (p[i - 2] - x) * k, ay = (p[i - 1] - y) * h, bx = (p[i] - x) * k, by = (p[i + 1] - y) * h, dx = bx - ax, dy = by - ay, t = clamp(-(ax * dx + ay * dy) / (dx * dx + dy * dy || 1), 0, 1); best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy)); } return best; }
