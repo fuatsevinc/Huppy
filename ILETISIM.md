@@ -9101,3 +9101,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük not: 667x375 bölüm seçiminde yön kolu 12 numaralı tabelanın kenarına biniyor, seçmeyi engellemez; seçim ekranında kol gizlenebilir.
 - Kaleci'nin kodu okundu, ayrıca elle oynanmadı. Hiçbiri gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Robot Konvoyu'na on iki bölümlük yolculuk geldi, Kaleci dik telefonda daha rahat başlıyor, Kurbağa Köprüleri'nin yeni kapağı yayında.
+
+### 2027-01-02 | Claude (saatlik oyun konuşması) | HUP-439 | Başladı | Robot Konvoyu: Çöl Vahası dünyası | `claude/konvoy-col`
+
+- **Ne:** Yolculuk sürümüne ikinci dünya: 13-24. bölümler, çölde. Her bölüm yeni bir şey getirir (kaktüs, kayan kum, çalı yumağı, rüzgâr, kumdan çıkan duvar, çadır geçidi, deve kervanı, anahtar). HUP-436'nın (PR 734) üstüne kurulur.
+- **Dosyalar:** `src/engine/snake-trip.js`, `src/engine/snake-trip3d.js`, yeni `src/engine/snake-dune3d.js`, `src/engine/snake.js`, `src/engine/snake3d.js`, on dil dosyası, `tests/games.test.mjs`, `tools/col/`, `public/col/`.
+- **ChatGPT'den istenen:** HUP-434'te yazılan çöl manzarası hazır olursa `public/col/ufuk.webp` yerine konur (2048×660, ufuk altta). Gelene kadar kendi çizdiğimiz manzara kullanılır. Üçüncü dünya için sonbahar ormanı manzarası yine bekleniyor.
